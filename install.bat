@@ -73,7 +73,13 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 if errorlevel 1 ( echo [X] pip install failed. & pause & exit /b 1 )
 
-if not exist .env (
+set "NEED_ENV="
+if not exist .env set "NEED_ENV=1"
+findstr /C:"DB_HOST=db" .env >nul 2>&1 && set "NEED_ENV=1"
+findstr /C:"DB_ENGINE=django.db.backends.postgresql" .env >nul 2>&1 && set "NEED_ENV=1"
+findstr /C:"HORILLA_ENV=production" .env >nul 2>&1 && set "NEED_ENV=1"
+if defined NEED_ENV (
+    if exist .env copy .env .env.backup >nul
     echo [*] Creating .env ^(dev mode: SQLite, no Redis^)...
     > .env (
         echo DJANGO_SETTINGS_MODULE=horilla.settings
@@ -92,7 +98,7 @@ if not exist .env (
 
 echo [*] Running migrations + collectstatic...
 python manage.py migrate --noinput
-python manage.py compilemessages --noinput
+python manage.py compilemessages
 python manage.py collectstatic --noinput
 
 echo.
