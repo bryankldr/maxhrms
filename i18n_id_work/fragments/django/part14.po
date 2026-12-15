@@ -1,0 +1,2135 @@
+#, python-format
+msgid "Stage names must be unique (\"%(name)s\" is repeated)."
+msgstr "Nama tahap harus unik (\"%(name)s\" diulang)."
+
+msgid "Choose a valid stage type."
+msgstr "Pilih jenis tahap yang valid."
+
+msgid "Add at least one stage to the pipeline."
+msgstr "Tambahkan minimal satu tahap ke pipeline."
+
+#, python-format
+msgid "A pipeline can have at most %(max)s stages."
+msgstr "Pipeline maksimal dapat memiliki %(max)s tahap."
+
+msgid "The pipeline needs at least one stage of type Applied."
+msgstr "Pipeline memerlukan minimal satu tahap bertipe Melamar."
+
+msgid "Skills"
+msgstr "Keterampilan"
+
+#| msgid "shift-request-view"
+msgid "New Skill Created Successfully"
+msgstr "Keterampilan Baru Berhasil Dibuat"
+
+msgid "Add Recruitment"
+msgstr "Tambah Rekrutmen"
+
+#| msgid "user-request-view"
+msgid "A stage that is still in use cannot be deleted."
+msgstr "Tahap yang masih digunakan tidak dapat dihapus."
+
+#| msgid "shift-request-view"
+msgid "Recruitment Updated Successfully"
+msgstr "Rekrutmen Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Recruitment Created Successfully"
+msgstr "Rekrutmen Berhasil Dibuat"
+
+#| msgid "shift-request-view"
+msgid "Candidate Added successfully."
+msgstr "Kandidat Berhasil Ditambahkan."
+
+#| msgid "department-update"
+msgid "Recruitment added"
+msgstr "Rekrutmen ditambahkan"
+
+#| msgid "department-update"
+msgid "Update Talent Pool"
+msgstr "Perbarui Pool Talenta"
+
+#| msgid "shift-request-view"
+msgid "Talent Pool updated successfully."
+msgstr "Pool Talenta berhasil diperbarui."
+
+#| msgid "update-allowance"
+msgid "Add Candidate to Talent Pool"
+msgstr "Tambahkan Kandidat ke Pool Talenta"
+
+#| msgid "shift-request-view"
+msgid "Candidate updated successfully."
+msgstr "Kandidat berhasil diperbarui."
+
+msgid "Candidate added successfully."
+msgstr "Kandidat berhasil ditambahkan."
+
+#| msgid "create-allowance"
+msgid "Skill"
+msgstr "Keterampilan"
+
+msgid "Are you sure want to delete this skill?"
+msgstr "Apakah Anda yakin ingin menghapus keterampilan ini?"
+
+#| msgid "create-allowance"
+msgid "Update Skills"
+msgstr "Perbarui Keterampilan"
+
+#| msgid "type-update"
+msgid "Skill updated"
+msgstr "Keterampilan diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Skill created successfully!"
+msgstr "Keterampilan berhasil dibuat!"
+
+msgid "Edit Stage"
+msgstr "Ubah Tahap"
+
+#| msgid "department-update"
+msgid "Stage added"
+msgstr "Tahap ditambahkan"
+
+#| msgid "view-allowance"
+msgid "LinkedIn Accounts"
+msgstr "Akun LinkedIn"
+
+msgid "Not Sent"
+msgstr "Belum Dikirim"
+
+msgid "Sent"
+msgstr "Terkirim"
+
+msgid "Accepted"
+msgstr "Diterima"
+
+msgid "Joined"
+msgstr "Bergabung"
+
+#| msgid "shift-request-view"
+msgid "No Reason"
+msgstr "Tanpa Alasan"
+
+msgid "Inside Software"
+msgstr "Dalam Software"
+
+msgid "Referral"
+msgstr "Referensi"
+
+#| msgid "create-allowance"
+msgid "Select rejection reason..."
+msgstr "Pilih alasan penolakan..."
+
+#| msgid "recruitment"
+msgid "Select recruitment..."
+msgstr "Pilih rekrutmen..."
+
+#| msgid "recruitment"
+msgid "Select talent pool..."
+msgstr "Pilih pool talenta..."
+
+msgid "Response contains..."
+msgstr "Respons berisi..."
+
+#| msgid "attendance"
+msgid "Search candidate..."
+msgstr "Cari kandidat..."
+
+#| msgid "employee"
+msgid "---Choose Skills---"
+msgstr "---Pilih Keterampilan---"
+
+#| msgid "create-allowance"
+msgid "Create new skill "
+msgstr "Buat keterampilan baru "
+
+msgid "LinkedIn account is required for publishing."
+msgstr "Akun LinkedIn diperlukan untuk mempublikasikan."
+
+#| msgid "employee"
+msgid "This stage already exists for the recruitment."
+msgstr "Tahap ini sudah ada untuk rekrutmen tersebut."
+
+msgid "Choose valid choice"
+msgstr "Pilih opsi yang valid"
+
+#| msgid "user-request-view"
+msgid "Invalid candidate selected."
+msgstr "Kandidat yang dipilih tidak valid."
+
+msgid "Talent Pools"
+msgstr "Pool Talenta"
+
+msgid "Interview date cannot be in the past."
+msgstr "Tanggal wawancara tidak boleh di masa lalu."
+
+msgid "Interview time cannot be in the past."
+msgstr "Waktu wawancara tidak boleh di masa lalu."
+
+msgid "Invalid input: Only digits and spaces are allowed."
+msgstr "Input tidak valid: Hanya angka dan spasi yang diperbolehkan."
+
+msgid "File must be a PDF."
+msgstr "File harus berupa PDF."
+
+#| msgid "employee"
+msgid "Survey Template"
+msgstr "Template Survei"
+
+msgid "To start recruitment for multiple job positions"
+msgstr "Untuk memulai rekrutmen untuk beberapa posisi pekerjaan"
+
+msgid "To close the recruitment, If closed then not visible on pipeline view."
+msgstr "Untuk menutup rekrutmen, jika ditutup maka tidak terlihat di tampilan pipeline."
+
+#| msgid "view-allowance"
+msgid "LinkedIn Account"
+msgstr "Akun LinkedIn"
+
+msgid "Profile image not mandatory for candidate creation"
+msgstr "Gambar profil tidak wajib untuk pembuatan kandidat"
+
+msgid "Optional Profile Image"
+msgstr "Gambar Profil Opsional"
+
+msgid "Resume not mandatory for candidate creation"
+msgstr "Resume tidak wajib untuk pembuatan kandidat"
+
+#| msgid "recruitment"
+msgid "Optional Resume"
+msgstr "Resume Opsional"
+
+msgid "Recruitments"
+msgstr "Rekrutmen"
+
+msgid "Vacancy must be greater than zero if the recruitment is publishing."
+msgstr "Kekosongan harus lebih dari nol jika rekrutmen dipublikasikan."
+
+msgid "End date cannot be less than start date."
+msgstr "Tanggal akhir tidak boleh kurang dari tanggal mulai."
+
+#| msgid "employee"
+msgid "A stage of this type already exists for this recruitment."
+msgstr "Tahap dengan jenis ini sudah ada untuk rekrutmen ini."
+
+#, python-format
+#| msgid "employee"
+msgid "A '%(type)s' stage already exists for this recruitment."
+msgstr "Tahap '%(type)s' sudah ada untuk rekrutmen ini."
+
+msgid "Inside software"
+msgstr "Dalam software"
+
+#| msgid "onboarding"
+msgid "Job Boards"
+msgstr "Job Board"
+
+#| msgid "company"
+msgid "Company Career Site"
+msgstr "Situs Karier Perusahaan"
+
+msgid "Social Media"
+msgstr "Media Sosial"
+
+#| msgid "employee"
+msgid "Employee Referral"
+msgstr "Referensi Karyawan"
+
+#| msgid "department-update"
+msgid "Recruiter / Headhunter"
+msgstr "Perekrut / Headhunter"
+
+#| msgid "employee"
+msgid "Search Engine"
+msgstr "Mesin Pencari"
+
+msgid "College or University"
+msgstr "Perguruan Tinggi atau Universitas"
+
+#| msgid "recruitment"
+msgid "Advertisement / Event"
+msgstr "Iklan / Acara"
+
+msgid "Converted"
+msgstr "Dikonversi"
+
+#| msgid "recruitment"
+msgid "Portal Password"
+msgstr "Kata Sandi Portal"
+
+#| msgid "recruitment"
+msgid "Not sent"
+msgstr "Belum dikirim"
+
+#| msgid "feedback-creation"
+msgid "Onboarding not started yet"
+msgstr "Onboarding belum dimulai"
+
+#| msgid "employee"
+msgid "Employee is uniques for candidate"
+msgstr "Karyawan bersifat unik untuk kandidat"
+
+msgid "Yes/No"
+msgstr "Ya/Tidak"
+
+msgid "Choices"
+msgstr "Pilihan"
+
+msgid "Multiple Choice"
+msgstr "Pilihan Ganda"
+
+msgid "Textarea"
+msgstr "Textarea"
+
+msgid "Separate choices by ',  '"
+msgstr "Pisahkan pilihan dengan ',  '"
+
+#| msgid "type-update"
+msgid "Probation Period (Days)"
+msgstr "Masa Percobaan (Hari)"
+
+#| msgid "employee"
+msgid "Schedule Interviews"
+msgstr "Jadwalkan Wawancara"
+
+msgid "App Name"
+msgstr "Nama Aplikasi"
+
+msgid "API Token"
+msgstr "Token API"
+
+msgid "Email mismatched."
+msgstr "Email tidak cocok."
+
+msgid "Check the credentials"
+msgstr "Periksa kredensial"
+
+#| msgid "department-update"
+msgid "Recruitment Pipeline"
+msgstr "Pipeline Rekrutmen"
+
+msgid "Open Recruitments"
+msgstr "Rekrutmen Terbuka"
+
+msgid "Interviews"
+msgstr "Wawancara"
+
+msgid "Job Openings"
+msgstr "Lowongan Kerja"
+
+#| msgid "recruitment-view"
+msgid "Recruitment Survey"
+msgstr "Survei Rekrutmen"
+
+#| msgid "attendance-view"
+msgid "Candidate Portal"
+msgstr "Portal Kandidat"
+
+msgid "Allow candidates to track their recruitment pipeline status"
+msgstr "Izinkan kandidat melacak status pipeline rekrutmen mereka"
+
+msgid "Rating Visibility"
+msgstr "Visibilitas Rating"
+
+#| msgid "recruitment"
+msgid "Allow candidates to view their recruitment rating"
+msgstr "Izinkan kandidat melihat rating rekrutmen mereka"
+
+msgid "Delete image"
+msgstr "Hapus gambar"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "e.g. Jane Doe"
+msgstr "mis. Jane Doe"
+
+msgid "Open Recruitment"
+msgstr "Rekrutmen Terbuka"
+
+msgid "Choose Open Position"
+msgstr "Pilih Posisi Terbuka"
+
+#| msgid "department-update"
+msgid "Change:"
+msgstr "Ubah:"
+
+msgid "e.g. Kerala"
+msgstr "mis. Kerala"
+
+msgid "e.g. 611 293"
+msgstr "mis. 611 293"
+
+#| msgid "update-deduction"
+msgid "Registration Form"
+msgstr "Formulir Pendaftaran"
+
+msgid "Are you sure you want to convert this candidate into an employee?"
+msgstr "Apakah Anda yakin ingin mengubah kandidat ini menjadi karyawan?"
+
+msgid "Do you want to archive this candidate?"
+msgstr "Apakah Anda ingin mengarsipkan kandidat ini?"
+
+msgid "Do you want to un-archive this candidate?"
+msgstr "Apakah Anda ingin mengembalikan kandidat ini dari arsip?"
+
+msgid "There are currently no candidates to consider."
+msgstr "Saat ini tidak ada kandidat yang perlu dipertimbangkan."
+
+#| msgid "department-update"
+msgid "Changed by"
+msgstr "Diubah oleh"
+
+#| msgid "employee"
+msgid "Converted to employee."
+msgstr "Dikonversi menjadi karyawan."
+
+#| msgid "employee"
+msgid "To employee "
+msgstr "Menjadi karyawan "
+
+msgid "Converted "
+msgstr "Dikonversi "
+
+#| msgid "attendance-view"
+msgid "Candidate in Onboarding "
+msgstr "Kandidat dalam Onboarding "
+
+msgid "Candidate is Converted "
+msgstr "Kandidat telah Dikonversi "
+
+msgid "To Talent Pool"
+msgstr "Ke Pool Talenta"
+
+msgid "Are you sure you want to cancel this rejection?"
+msgstr "Apakah Anda yakin ingin membatalkan penolakan ini?"
+
+#| msgid "attendance"
+msgid "Cancel Rejection"
+msgstr "Batalkan Penolakan"
+
+#, python-format
+msgid "Application Tracking - %(company_name)s"
+msgstr "Pelacakan Lamaran - %(company_name)s"
+
+#| msgid "update-deduction"
+msgid "Your application for"
+msgstr "Lamaran Anda untuk"
+
+#| msgid "user-request-view"
+msgid "Pending docs"
+msgstr "Dokumen tertunda"
+
+#| msgid "onboarding"
+msgid "Complete"
+msgstr "Selesai"
+
+msgid "Congratulations — you've been selected!"
+msgstr "Selamat — Anda telah dipilih!"
+
+msgid "Please upload your remaining documents to finish onboarding."
+msgstr "Silakan unggah dokumen yang tersisa untuk menyelesaikan onboarding."
+
+#| msgid "shift-request-view"
+msgid "You were not selected for this position."
+msgstr "Anda tidak terpilih untuk posisi ini."
+
+msgid "Thank you for your time and interest."
+msgstr "Terima kasih atas waktu dan minat Anda."
+
+#| msgid "attendance"
+msgid "Your application is under review."
+msgstr "Lamaran Anda sedang ditinjau."
+
+msgid "We'll keep you posted as it moves through the process."
+msgstr "Kami akan memberi tahu Anda saat lamaran bergerak melalui proses."
+
+#| msgid "update-deduction"
+msgid "Application progress"
+msgstr "Kemajuan lamaran"
+
+#, python-format
+msgid "Stage %(position)s of %(total)s"
+msgstr "Tahap %(position)s dari %(total)s"
+
+#, python-format
+#| msgid "onboarding"
+msgid "%(count)s to upload"
+msgstr "%(count)s untuk diunggah"
+
+#| msgid "shift-request-view"
+msgid "No document requests found."
+msgstr "Tidak ada permintaan dokumen ditemukan."
+
+msgid "Write a note…"
+msgstr "Tulis catatan…"
+
+msgid "No notes have been added for this candidate."
+msgstr "Belum ada catatan yang ditambahkan untuk kandidat ini."
+
+msgid "Not-Hired"
+msgstr "Tidak Diterima"
+
+msgid "Click to choose a file"
+msgstr "Klik untuk memilih file"
+
+msgid "or drag and drop it here"
+msgstr "atau seret dan letakkan di sini"
+
+msgid "Max size"
+msgstr "Ukuran maks"
+
+msgid "Example: Candidate requested salary details before next round."
+msgstr "Contoh: Kandidat meminta rincian gaji sebelum ronde berikutnya."
+
+msgid "Write clear notes for future follow-up with the hiring team."
+msgstr "Tulis catatan yang jelas untuk tindak lanjut di masa depan dengan tim perekrutan."
+
+#| msgid "shift-request-view"
+msgid "No notes yet for this candidate"
+msgstr "Belum ada catatan untuk kandidat ini"
+
+msgid "Add a quick note above to keep the team aligned."
+msgstr "Tambahkan catatan singkat di atas untuk menjaga keselarasan tim."
+
+msgid "Are you sure you want to remove this interviewer?"
+msgstr "Apakah Anda yakin ingin menghapus pewawancara ini?"
+
+msgid " Remove"
+msgstr " Hapus"
+
+#| msgid "type-view"
+msgid "Interviewers"
+msgstr "Pewawancara"
+
+msgid " Edit"
+msgstr " Ubah"
+
+msgid " Are you sure you want to delete this interview?"
+msgstr " Apakah Anda yakin ingin menghapus wawancara ini?"
+
+msgid "No Interviews Found."
+msgstr "Tidak Ada Wawancara Ditemukan."
+
+#| msgid "update-deduction"
+msgid "Track your application"
+msgstr "Lacak lamaran Anda"
+
+#| msgid "onboarding"
+msgid "Login page"
+msgstr "Halaman login"
+
+msgid "Regards,"
+msgstr "Hormat kami,"
+
+#| msgid "shift-request-view"
+msgid "There are no ratings to display at the moment."
+msgstr "Saat ini tidak ada rating untuk ditampilkan."
+
+msgid "Enter your credentials to view your application status."
+msgstr "Masukkan kredensial Anda untuk melihat status lamaran."
+
+msgid "Enter the password from your invitation mail"
+msgstr "Masukkan kata sandi dari email undangan Anda"
+
+#| msgid "employee"
+msgid "Show Result"
+msgstr "Tampilkan Hasil"
+
+#| msgid "shift-request-view"
+msgid "Registration Success"
+msgstr "Pendaftaran Berhasil"
+
+msgid "Application Submitted"
+msgstr "Lamaran Terkirim"
+
+#, python-format
+msgid "Thanks, %(name)s, your"
+msgstr "Terima kasih, %(name)s,"
+
+msgid "Your"
+msgstr "Anda"
+
+#| msgid "attendance"
+msgid "application has been received."
+msgstr "lamaran Anda telah diterima."
+
+msgid "We'll be in touch if there's a match. Feel free to close this window."
+msgstr "Kami akan menghubungi Anda jika ada kecocokan. Silakan tutup jendela ini."
+
+#| msgid "job-position-view"
+msgid "View more open positions"
+msgstr "Lihat lebih banyak posisi terbuka"
+
+#| msgid "shift-request-view"
+msgid "No interviews match this filter"
+msgstr "Tidak ada wawancara yang cocok dengan filter ini"
+
+#| msgid "onboarding"
+msgid "Loading more..."
+msgstr "Memuat lebih banyak..."
+
+#| msgid "employee"
+msgid "Close note"
+msgstr "Tutup catatan"
+
+#| msgid "onboarding"
+msgid "'s Onboarding Tasks"
+msgstr " Tugas Onboarding"
+
+#| msgid "employee"
+msgid "Convert To Employee"
+msgstr "Konversi Menjadi Karyawan"
+
+#| msgid "attendance-view"
+msgid "Candidate Is Converted"
+msgstr "Kandidat Telah Dikonversi"
+
+#| msgid "offboarding"
+msgid "Add To Talent Pool"
+msgstr "Tambahkan ke Pool Talenta"
+
+msgid "View Candidate Self Tracking"
+msgstr "Lihat Pelacakan Mandiri Kandidat"
+
+#| msgid "shift-request-view"
+msgid "There are no tasks assigned for this candidate."
+msgstr "Tidak ada tugas yang ditugaskan untuk kandidat ini."
+
+msgid "This candidate does not have a resume on file."
+msgstr "Kandidat ini tidak memiliki resume tersimpan."
+
+msgid "No survey templates have been established yet."
+msgstr "Belum ada template survei yang dibuat."
+
+#| msgid "shift-request-view"
+msgid "No resume uploaded"
+msgstr "Belum ada resume diunggah"
+
+msgid "No interviewers"
+msgstr "Tidak ada pewawancara"
+
+msgid "Interviews Scheduled"
+msgstr "Wawancara Terjadwal"
+
+msgid "Review, score and manage the resumes uploaded for this recruitment."
+msgstr "Tinjau, beri nilai, dan kelola resume yang diunggah untuk rekrutmen ini."
+
+msgid "Are you sure you want to remove this recruitment manager?"
+msgstr "Apakah Anda yakin ingin menghapus manajer rekrutmen ini?"
+
+msgid "No jobs"
+msgstr "Tidak ada pekerjaan"
+
+msgid "Define reasons for rejecting a candidate."
+msgstr "Tentukan alasan penolakan kandidat."
+
+msgid "Manage the list of skills available for candidates and employees."
+msgstr "Kelola daftar keterampilan yang tersedia untuk kandidat dan karyawan."
+
+#| msgid "department-update"
+msgid "Define the recruitment pipeline stages."
+msgstr "Tentukan tahap pipeline rekrutmen."
+
+#| msgid "job-position-view"
+msgid "Survey Question"
+msgstr "Pertanyaan Survei"
+
+msgid "Are sure want to remove this manager?"
+msgstr "Apakah Anda yakin ingin menghapus manajer ini?"
+
+msgid "Check Connection"
+msgstr "Periksa Koneksi"
+
+msgid "Do you want to delete the linkedin account?"
+msgstr "Apakah Anda ingin menghapus akun LinkedIn?"
+
+#, python-format
+#| msgid "onboarding"
+msgid "%(counter)s resume uploaded"
+msgid_plural "%(counter)s resumes uploaded"
+msgstr[0] "%(counter)s resume diunggah"
+msgstr[1] "%(counter)s resume diunggah"
+
+#| msgid "user-request-view"
+msgid "Reading resumes..."
+msgstr "Membaca resume..."
+
+#| msgid "candidates-view"
+msgid "No rows selected!"
+msgstr "Tidak ada baris yang dipilih!"
+
+#| msgid "type-update"
+msgid "Stage bulk update"
+msgstr "Pembaruan massal tahap"
+
+msgid "Move"
+msgstr "Pindah"
+
+msgid " Added In Rejected Candidates"
+msgstr " Ditambahkan ke Kandidat Ditolak"
+
+#| msgid "update-deduction"
+msgid " Add To Rejected Candidates"
+msgstr " Tambahkan ke Kandidat Ditolak"
+
+#| msgid "employee"
+msgid " View Note"
+msgstr " Lihat Catatan"
+
+#| msgid "recruitment"
+msgid " Request Document"
+msgstr " Minta Dokumen"
+
+msgid " Resume"
+msgstr " Resume"
+
+#| msgid "update-deduction"
+msgid " Actions"
+msgstr " Tindakan"
+
+msgid "Are you sure you want to delete this candidate?"
+msgstr "Apakah Anda yakin ingin menghapus kandidat ini?"
+
+msgid "Need verification"
+msgstr "Perlu verifikasi"
+
+#| msgid "type-update"
+msgid "Confirm Stage Change"
+msgstr "Konfirmasi Perubahan Tahap"
+
+msgid "Don't show this again in this session"
+msgstr "Jangan tampilkan ini lagi di sesi ini"
+
+#| msgid "attendance"
+msgid "Total vacancy is"
+msgstr "Total kekosongan adalah"
+
+msgid "Ok"
+msgstr "Ok"
+
+msgid "candidates"
+msgstr "kandidat"
+
+#| msgid "candidate-update"
+msgid "Add Candidates"
+msgstr "Tambah Kandidat"
+
+#| msgid "update-allowance"
+msgid "Add to Sill Zone"
+msgstr "Tambahkan ke Zona Skill"
+
+#| msgid "recruitment"
+msgid "Send Mail to"
+msgstr "Kirim Email ke"
+
+msgid "Send Mail to Multiple Candidates"
+msgstr "Kirim Email ke Beberapa Kandidat"
+
+msgid "Congrats..."
+msgstr "Selamat..."
+
+#| msgid "create-allowance"
+msgid "Unable to load preview"
+msgstr "Tidak dapat memuat pratinjau"
+
+msgid "Example: Candidate asked to reschedule interview to Friday."
+msgstr "Contoh: Kandidat meminta menjadwalkan ulang wawancara ke hari Jumat."
+
+#| msgid "candidate-view"
+msgid "Visible to candidate"
+msgstr "Terlihat oleh kandidat"
+
+msgid "Attach files to this note"
+msgstr "Lampirkan file ke catatan ini"
+
+#| msgid "recruitment"
+msgid "Attach files"
+msgstr "Lampirkan file"
+
+msgid "Switch to Ongoing Recruitments"
+msgstr "Beralih ke Rekrutmen Berlangsung"
+
+msgid "Switch to Closed Recruitments"
+msgstr "Beralih ke Rekrutmen Ditutup"
+
+msgid "At present, there is no closed recruitment."
+msgstr "Saat ini, tidak ada rekrutmen yang ditutup."
+
+msgid "At present, there is no ongoing recruitment."
+msgstr "Saat ini, tidak ada rekrutmen yang berlangsung."
+
+#| msgid "recruitment"
+msgid "Recruitment Dashboard"
+msgstr "Dasbor Rekrutmen"
+
+#| msgid "attendance-view"
+msgid "Candidate By Stage Type"
+msgstr "Kandidat Berdasarkan Jenis Tahap"
+
+msgid "Open recruitments · click a stage to show or hide it"
+msgstr "Rekrutmen terbuka · klik tahap untuk menampilkan atau menyembunyikannya"
+
+#| msgid "department-update"
+msgid "Ongoing Recruitment Candidates"
+msgstr "Kandidat Rekrutmen Berlangsung"
+
+#| msgid "recruitment"
+msgid "Shortlist Rate by Recruitment"
+msgstr "Tingkat Shortlist per Rekrutmen"
+
+msgid "Conversion efficiency"
+msgstr "Efisiensi konversi"
+
+#| msgid "cancelled"
+msgid "Vacancy vs Shortlisted"
+msgstr "Kekosongan vs Shortlist"
+
+#| msgid "recruitment"
+msgid "Positions filled per recruitment"
+msgstr "Posisi terisi per rekrutmen"
+
+#| msgid "attendance-view"
+msgid "Active candidates per pool"
+msgstr "Kandidat aktif per pool"
+
+#| msgid "rotating-shift-update"
+msgid "Source Conversion Rate"
+msgstr "Tingkat Konversi Sumber"
+
+msgid "Shortlisted candidates by joining date"
+msgstr "Kandidat shortlist berdasarkan tanggal bergabung"
+
+#| msgid "shift-request-view"
+msgid "From month"
+msgstr "Dari bulan"
+
+#| msgid "shift-request-view"
+msgid "To month"
+msgstr "Sampai bulan"
+
+#| msgid "attendance-view"
+msgid "Rejected Candidates by Reason"
+msgstr "Kandidat Ditolak berdasarkan Alasan"
+
+msgid "Rejected candidates per rejection reason · click a bar to list them"
+msgstr "Kandidat ditolak per alasan penolakan · klik batang untuk menampilkannya"
+
+#| msgid "employee"
+msgid "Scheduled this period"
+msgstr "Dijadwalkan periode ini"
+
+#| msgid "recruitment"
+msgid "Active Recruitments"
+msgstr "Rekrutmen Aktif"
+
+msgid "Of"
+msgstr "Dari"
+
+#| msgid "attendance"
+msgid "Total Candidates"
+msgstr "Total Kandidat"
+
+#| msgid "type-view"
+msgid "Shortlisted / Total"
+msgstr "Shortlist / Total"
+
+#| msgid "attendance-view"
+msgid "Acceptance Rate"
+msgstr "Tingkat Penerimaan"
+
+#| msgid "attendance-view"
+msgid "Accepted Offers"
+msgstr "Tawaran Diterima"
+
+#| msgid "attendance-view"
+msgid "Offer Accepted"
+msgstr "Tawaran Diterima"
+
+#| msgid "candidates-view"
+msgid "No stage selected"
+msgstr "Tidak ada tahap yang dipilih"
+
+#| msgid "attendance"
+msgid "Total candidates"
+msgstr "Total kandidat"
+
+#| msgid "assign-view"
+msgid "Not hired"
+msgstr "Tidak diterima"
+
+#| msgid "requested"
+msgid "hired"
+msgstr "diterima"
+
+#| msgid "assign-view"
+msgid "not hired"
+msgstr "tidak diterima"
+
+#| msgid "work-records"
+msgid "sources"
+msgstr "sumber"
+
+#| msgid "candidates-view"
+msgid "No source data available yet"
+msgstr "Belum ada data sumber tersedia"
+
+#| msgid "shift-request-view"
+msgid "No interviews scheduled"
+msgstr "Tidak ada wawancara terjadwal"
+
+#| msgid "attendance"
+msgid "Open candidate"
+msgstr "Kandidat terbuka"
+
+#| msgid "recruitment"
+msgid "recruitments"
+msgstr "rekrutmen"
+
+msgid "shortlisted of"
+msgstr "shortlist dari"
+
+#| msgid "type-update"
+msgid "remaining"
+msgstr "tersisa"
+
+msgid "applied"
+msgstr "melamar"
+
+#| msgid "recruitment"
+msgid "No ongoing recruitments"
+msgstr "Tidak ada rekrutmen berlangsung"
+
+#| msgid "recruitment"
+msgid "No talent pools yet"
+msgstr "Belum ada pool talenta"
+
+#| msgid "onboarding"
+msgid "No shortlisted candidates yet"
+msgstr "Belum ada kandidat shortlist"
+
+msgid "shortlisted"
+msgstr "shortlist"
+
+msgid "No joinings in this period"
+msgstr "Tidak ada penerimaan pada periode ini"
+
+#| msgid "update-deduction"
+msgid "No rejected candidates yet"
+msgstr "Belum ada kandidat ditolak"
+
+#| msgid "recruitment"
+msgid "rejected candidates"
+msgstr "kandidat ditolak"
+
+msgid "click a bar to list them"
+msgstr "klik batang untuk menampilkannya"
+
+#| msgid "recruitment"
+msgid "Rejected candidates"
+msgstr "Kandidat ditolak"
+
+#| msgid "attendance"
+msgid "candidate(s)"
+msgstr "kandidat"
+
+msgid "Dear"
+msgstr "Yth."
+
+msgid "Good day!"
+msgstr "Semoga harimu menyenangkan!"
+
+#| msgid "job-position-view"
+msgid ". For the position of"
+msgstr ". Untuk posisi"
+
+msgid "Welcome aboard! We look forward to having you on our team."
+msgstr "Selamat bergabung! Kami berharap dapat memiliki Anda di tim kami."
+
+#| msgid "department-update"
+msgid "HR Manager"
+msgstr "Manajer HR"
+
+msgid "Apply Now"
+msgstr "Lamar Sekarang"
+
+msgid "Capacity"
+msgstr "Kapasitas"
+
+msgid "Total vacancies"
+msgstr "Total kekosongan"
+
+msgid "Title, job position, dates and managers."
+msgstr "Judul, posisi pekerjaan, tanggal, dan manajer."
+
+msgid "Reorder, rename or remove stages."
+msgstr "Susun ulang, ganti nama, atau hapus tahap."
+
+#| msgid "employee"
+msgid "Default or custom stages."
+msgstr "Tahap default atau kustom."
+
+#| msgid "assign-view"
+msgid "Add stage"
+msgstr "Tambah tahap"
+
+#| msgid "pipeline"
+msgid "Default pipeline"
+msgstr "Pipeline default"
+
+msgid "One stage for every stage type."
+msgstr "Satu tahap untuk setiap jenis tahap."
+
+#| msgid "pipeline"
+msgid "Custom pipeline"
+msgstr "Pipeline kustom"
+
+msgid "Build the stages you need."
+msgstr "Bangun tahap yang Anda butuhkan."
+
+#| msgid "feedback-creation"
+msgid "Create a custom pipeline"
+msgstr "Buat pipeline kustom"
+
+msgid "Stage names must be unique."
+msgstr "Nama tahap harus unik."
+
+msgid "Drag to reorder"
+msgstr "Seret untuk menyusun ulang"
+
+#| msgid "department-update"
+msgid "Stage name"
+msgstr "Nama tahap"
+
+#| msgid "department-update"
+msgid "Remove stage"
+msgstr "Hapus tahap"
+
+#| msgid "stage-view"
+msgid "this stage"
+msgstr "tahap ini"
+
+msgid "Its notes and files are removed when you save."
+msgstr "Catatan dan file-nya akan dihapus saat Anda menyimpan."
+
+msgid "posted on"
+msgstr "diposting pada"
+
+#| msgid "view-allowance"
+msgid "LinkedIn account"
+msgstr "Akun LinkedIn"
+
+msgid "Jobs"
+msgstr "Pekerjaan"
+
+msgid "Are you sure to delete this recruitment?"
+msgstr "Apakah Anda yakin ingin menghapus rekrutmen ini?"
+
+#| msgid "recruitment"
+msgid "Duplicate Recruitment"
+msgstr "Duplikasi Rekrutmen"
+
+#| msgid "job-position-view"
+msgid "Job positions :"
+msgstr "Posisi pekerjaan :"
+
+msgid "'s Talent Pools"
+msgstr " Pool Talenta"
+
+#| msgid "shift-request-view"
+msgid "There are currently no talent pools to consider."
+msgstr "Saat ini tidak ada pool talenta yang perlu dipertimbangkan."
+
+#| msgid "user-request-view"
+msgid "Do you want to delete this talent pool?"
+msgstr "Apakah Anda ingin menghapus pool talenta ini?"
+
+#| msgid "candidate-update"
+msgid "Add candidate"
+msgstr "Tambah kandidat"
+
+msgid "You have no Candidate."
+msgstr "Anda tidak memiliki Kandidat."
+
+#| msgid "candidates-view"
+msgid "No recruitment stages are currently available."
+msgstr "Saat ini tidak ada tahap rekrutmen yang tersedia."
+
+#| msgid "type-view"
+msgid "interview"
+msgstr "wawancara"
+
+#| msgid "update-deduction"
+msgid "Add more option.."
+msgstr "Tambah opsi lainnya.."
+
+#, python-format
+msgid "%(name)s's Survey"
+msgstr "Survei %(name)s"
+
+msgid "A few extra questions for"
+msgstr "Beberapa pertanyaan tambahan untuk"
+
+msgid "Survey Filter"
+msgstr "Filter Survei"
+
+msgid "No questions have been established yet."
+msgstr "Belum ada pertanyaan yang dibuat."
+
+msgid "No template have been established yet."
+msgstr "Belum ada template yang dibuat."
+
+#| msgid "department-update"
+msgid " Create template group"
+msgstr " Buat grup template"
+
+#| msgid "job-position-view"
+msgid "Create survey questions"
+msgstr "Buat pertanyaan survei"
+
+#| msgid "recruitment-view"
+msgid "Submit Survey"
+msgstr "Kirim Survei"
+
+msgid "Answer every required question to submit."
+msgstr "Jawab semua pertanyaan wajib untuk mengirim."
+
+#| msgid "employee"
+msgid "All rights reserved."
+msgstr "Hak cipta dilindungi."
+
+msgid "Mandatory Question"
+msgstr "Pertanyaan Wajib"
+
+msgid "Failed to update question order."
+msgstr "Gagal memperbarui urutan pertanyaan."
+
+msgid "Recruitment added."
+msgstr "Rekrutmen ditambahkan."
+
+msgid "Recruitment manager removed successfully."
+msgstr "Manajer rekrutmen berhasil dihapus."
+
+#, python-format
+msgid "You are removed from recruitment manager from %(recruitment_obj)s"
+msgstr "Anda dihapus dari manajer rekrutmen %(recruitment_obj)s"
+
+msgid "Recruitment Updated."
+msgstr "Rekrutmen Diperbarui."
+
+#, python-format
+msgid "%(recruitment_obj)s is updated. You are chosen as one of the managers."
+msgstr "%(recruitment_obj)s telah diperbarui. Anda dipilih sebagai salah satu manajer."
+
+msgid "Recruitment deleted successfully."
+msgstr "Rekrutmen berhasil dihapus."
+
+msgid "You cannot delete this recruitment"
+msgstr "Anda tidak dapat menghapus rekrutmen ini"
+
+#, python-format
+#| msgid "attendance-view"
+msgid "New candidate arrived on stage %(stage)s"
+msgstr "Kandidat baru tiba di tahap %(stage)s"
+
+msgid "Candidate added."
+msgstr "Kandidat ditambahkan."
+
+msgid "Stage added."
+msgstr "Tahap ditambahkan."
+
+msgid "You don't have access"
+msgstr "Anda tidak memiliki akses"
+
+msgid "Stage updated."
+msgstr "Tahap diperbarui."
+
+msgid "Recruitment updated."
+msgstr "Rekrutmen diperbarui."
+
+msgid "Recruitment deleted."
+msgstr "Rekrutmen dihapus."
+
+#| msgid "recruitment"
+msgid "Recruitment already in use."
+msgstr "Rekrutmen sudah digunakan."
+
+#| msgid "rotating-shift-update"
+msgid "Sequence updated."
+msgstr "Urutan diperbarui."
+
+msgid "Candidate stage updated"
+msgstr "Tahap kandidat diperbarui"
+
+msgid "Something went wrong, Try again."
+msgstr "Terjadi kesalahan, Coba lagi."
+
+msgid "Note deleted"
+msgstr "Catatan dihapus"
+
+msgid "You cannot delete this note."
+msgstr "Anda tidak dapat menghapus catatan ini."
+
+#, python-format
+msgid "You are removed from stage managers from stage %(stage_obj)s"
+msgstr "Anda dihapus dari manajer tahap %(stage_obj)s"
+
+msgid "Stage manager removed successfully."
+msgstr "Manajer tahap berhasil dihapus."
+
+msgid "Stage deleted successfully."
+msgstr "Tahap berhasil dihapus."
+
+msgid "You cannot delete this stage"
+msgstr "Anda tidak dapat menghapus tahap ini"
+
+msgid "Candidate Updated Successfully."
+msgstr "Kandidat Berhasil Diperbarui."
+
+msgid "Candidate deleted successfully."
+msgstr "Kandidat berhasil dihapus."
+
+msgid "You cannot delete this candidate"
+msgstr "Anda tidak dapat menghapus kandidat ini"
+
+#, python-format
+msgid "%(candidate_obj)s deleted."
+msgstr "%(candidate_obj)s dihapus."
+
+#, python-format
+msgid "You cannot delete %(candidate_obj)s"
+msgstr "Anda tidak dapat menghapus %(candidate_obj)s"
+
+#, python-format
+msgid "%(candidate_obj)s is %(message)s"
+msgstr "%(candidate_obj)s %(message)s"
+
+msgid "Application saved."
+msgstr "Lamaran disimpan."
+
+msgid "Couldn’t delete the recruitment post from LinkedIn."
+msgstr "Tidak dapat menghapus postingan rekrutmen dari LinkedIn."
+
+#, python-brace-format
+msgid "You cannot delete this recruitment as it is using in {}"
+msgstr "Anda tidak dapat menghapus rekrutmen ini karena sedang digunakan di {}"
+
+#| msgid "recruitment"
+msgid "Recruitment Does not exists.."
+msgstr "Rekrutmen Tidak ada.."
+
+#, python-brace-format
+msgid "Recruitment already in use for {}."
+msgstr "Rekrutmen sudah digunakan untuk {}."
+
+msgid "Note deleted."
+msgstr "Catatan dihapus."
+
+msgid "No Stage Note found matching the query."
+msgstr "Tidak ada Catatan Tahap yang cocok dengan kueri."
+
+#, python-brace-format
+msgid "You cannot delete this stage while it's in use for {}"
+msgstr "Anda tidak dapat menghapus tahap ini karena sedang digunakan untuk {}"
+
+msgid "The required permission was not found. Please contact an administrator."
+msgstr "Izin yang diperlukan tidak ditemukan. Silakan hubungi administrator."
+
+msgid "An error occurred while deleting the stage."
+msgstr "Terjadi kesalahan saat menghapus tahap."
+
+msgid "Stage Does not exists.."
+msgstr "Tahap Tidak ada.."
+
+#, python-brace-format
+msgid "You cannot delete this candidate because the candidate is in {}."
+msgstr "Anda tidak dapat menghapus kandidat ini karena kandidat berada di {}."
+
+msgid "Candidate Does not exists."
+msgstr "Kandidat Tidak ada."
+
+#, python-format
+msgid "%(candidate)s deleted."
+msgstr "%(candidate)s dihapus."
+
+#, python-format
+msgid "You cannot delete %(candidate)s"
+msgstr "Anda tidak dapat menghapus %(candidate)s"
+
+#, python-format
+msgid "Candidate is %(message)s"
+msgstr "Kandidat %(message)s"
+
+#, python-format
+msgid "No %(model_name)s found matching the query."
+msgstr "Tidak ada %(model_name)s yang cocok dengan kueri."
+
+#| msgid "job-position-view"
+msgid "No position"
+msgstr "Tidak ada posisi"
+
+#, python-format
+msgid "Hired in %(year)s"
+msgstr "Diterima pada %(year)s"
+
+msgid "Openings"
+msgstr "Lowongan"
+
+#| msgid "shift-request-view"
+msgid "No LinkedIn Account found matching the query."
+msgstr "Tidak ada Akun LinkedIn yang cocok dengan kueri."
+
+#| msgid "shift-request-view"
+msgid "LinkedIn Account activated successfully."
+msgstr "Akun LinkedIn berhasil diaktifkan."
+
+#| msgid "shift-request-view"
+msgid "LinkedIn Account deactivated successfully."
+msgstr "Akun LinkedIn berhasil dinonaktifkan."
+
+#| msgid "onboarding"
+msgid "LinkedIn data deleted"
+msgstr "Data LinkedIn dihapus"
+
+#| msgid "shift-request-view"
+msgid "LinkedIn connection success."
+msgstr "Koneksi LinkedIn berhasil."
+
+msgid "LinkedIn connection failed."
+msgstr "Koneksi LinkedIn gagal."
+
+#| msgid "recruitment"
+msgid "Missing Recruitment ID"
+msgstr "ID Rekrutmen Tidak Ada"
+
+#| msgid "department-update"
+msgid "No Recruitment found matching the query."
+msgstr "Tidak ada Rekrutmen yang cocok dengan kueri."
+
+#| msgid "employee"
+msgid "Missing Survey Template Title"
+msgstr "Judul Template Survei Tidak Ada"
+
+msgid "No Survey Template found matching the query."
+msgstr "Tidak ada Template Survei yang cocok dengan kueri."
+
+msgid "No candidate found matching the query."
+msgstr "Tidak ada kandidat yang cocok dengan kueri."
+
+msgid "File size exceeds the limit. Maximum size is 5 MB"
+msgstr "Ukuran file melebihi batas. Ukuran maksimum 5 MB"
+
+msgid "That file type isn't allowed."
+msgstr "Jenis file tersebut tidak diizinkan."
+
+msgid "Your answers are submitted."
+msgstr "Jawaban Anda telah dikirim."
+
+msgid "New survey question updated."
+msgstr "Pertanyaan survei baru diperbarui."
+
+msgid "Question was deleted successfully"
+msgstr "Pertanyaan berhasil dihapus"
+
+msgid "You cannot delete this question"
+msgstr "Anda tidak dapat menghapus pertanyaan ini"
+
+#| msgid "department-update"
+msgid "Recruitment ID is missing"
+msgstr "ID Rekrutmen tidak ada"
+
+#| msgid "recruitment"
+msgid "Invalid Recruitment ID"
+msgstr "ID Rekrutmen tidak valid"
+
+#, python-format
+msgid "%(field_label)s: %(error)s"
+msgstr "%(field_label)s: %(error)s"
+
+#| msgid "user-request-view"
+msgid "This template group cannot be deleted"
+msgstr "Grup template ini tidak dapat dihapus"
+
+#| msgid "department-update"
+msgid "Template group deleted"
+msgstr "Grup template dihapus"
+
+#| msgid "action-type"
+msgid "Question added"
+msgstr "Pertanyaan ditambahkan"
+
+#| msgid "recruitment"
+msgid "The recruitment entry you are trying to edit does not exist."
+msgstr "Entri rekrutmen yang sedang Anda coba edit tidak ada."
+
+#| msgid "department-update"
+msgid "Recruitment ID missing."
+msgstr "ID Rekrutmen tidak ada."
+
+msgid "Pipeline cache expired."
+msgstr "Cache pipeline kedaluwarsa."
+
+msgid "Vaccancy is filled"
+msgstr "Kekosongan terpenuhi"
+
+msgid "No Candidate found matching the query."
+msgstr "Tidak ada Kandidat yang cocok dengan kueri."
+
+#| msgid "shift-request-view"
+msgid "Recruitment archived successfully."
+msgstr "Rekrutmen berhasil diarsipkan."
+
+#| msgid "shift-request-view"
+msgid "Recruitment un-archived successfully."
+msgstr "Rekrutmen berhasil dikeluarkan dari arsip."
+
+#| msgid "shift-request-view"
+msgid "Recruitment closed successfully"
+msgstr "Rekrutmen berhasil ditutup"
+
+#| msgid "shift-request-view"
+msgid "Recruitment reopend successfully"
+msgstr "Rekrutmen berhasil dibuka kembali"
+
+msgid "No change detected."
+msgstr "Tidak ada perubahan terdeteksi."
+
+msgid "Files uploaded successfully"
+msgstr "File berhasil diunggah"
+
+#| msgid "shift-request-view"
+msgid "No Stage Files found matching the query."
+msgstr "Tidak ada File Tahap yang cocok dengan kueri."
+
+#| msgid "candidate-update"
+msgid "Candidate view status updated"
+msgstr "Status tampilan kandidat diperbarui"
+
+#| msgid "request-attendance-view"
+msgid "Job position field is required"
+msgstr "Kolom posisi pekerjaan wajib diisi"
+
+msgid "No Meeting found matching the query"
+msgstr "Tidak ada Pertemuan yang cocok dengan kueri"
+
+#| msgid "shift-request-view"
+msgid "Interviewer removed successfully."
+msgstr "Pewawancara berhasil dihapus."
+
+msgid "Candidate Does not exists.."
+msgstr "Kandidat Tidak ada.."
+
+#| msgid "user-request-view"
+msgid "This candidate is already converted to an employee."
+msgstr "Kandidat ini sudah dikonversi menjadi karyawan."
+
+msgid "Only active, non-rejected candidates can be converted."
+msgstr "Hanya kandidat aktif yang tidak ditolak yang dapat dikonversi."
+
+#| msgid "employee"
+msgid "User instance with this mail already exists"
+msgstr "Instance pengguna dengan email ini sudah ada"
+
+#| msgid "user-request-view"
+msgid "Candidate has been successfully converted into an employee."
+msgstr "Kandidat telah berhasil dikonversi menjadi karyawan."
+
+msgid "An error occurred while creating employee data."
+msgstr "Terjadi kesalahan saat membuat data karyawan."
+
+#| msgid "employee"
+msgid "An employee with this email already exists"
+msgstr "Karyawan dengan email ini sudah ada"
+
+#| msgid "shift-request-view"
+msgid "Interview deleted successfully."
+msgstr "Wawancara berhasil dihapus."
+
+#| msgid "employee"
+msgid "Scheduled Interview not found"
+msgstr "Wawancara Terjadwal tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "Interview updated successfully."
+msgstr "Wawancara berhasil diperbarui."
+
+#| msgid "candidate-view"
+msgid "Mail sent to candidate"
+msgstr "Email terkirim ke kandidat"
+
+msgid "Missing Sequence"
+msgstr "Urutan Tidak Ada"
+
+msgid "No Candidate found matching the query"
+msgstr "Tidak ada Kandidat yang cocok dengan kueri"
+
+#| msgid "shift-request-view"
+msgid "Talent Pool created successfully."
+msgstr "Pool Talenta berhasil dibuat."
+
+#| msgid "shift-request-view"
+msgid "Talent pool deleted successfully."
+msgstr "Pool talenta berhasil dihapus."
+
+#| msgid "shift-request-view"
+msgid "Talent pool not found."
+msgstr "Pool talenta tidak ditemukan."
+
+#| msgid "shift-request-view"
+msgid "Talent pool archived successfully."
+msgstr "Pool talenta berhasil diarsipkan."
+
+#| msgid "shift-request-view"
+msgid "Talent pool unarchived successfully."
+msgstr "Pool talenta berhasil dikeluarkan dari arsip."
+
+msgid "Candidate edited successfully."
+msgstr "Kandidat berhasil diedit."
+
+msgid "Candidate archived successfully.."
+msgstr "Kandidat berhasil diarsipkan.."
+
+msgid "Candidate unarchived successfully.."
+msgstr "Kandidat berhasil dikeluarkan dari arsip.."
+
+#| msgid "shift-request-view"
+msgid "Candidate added to talent pool successfully"
+msgstr "Kandidat berhasil ditambahkan ke pool talenta"
+
+msgid "Application Tracking is enabled "
+msgstr "Pelacakan Lamaran diaktifkan "
+
+msgid "Application Tracking is disabled "
+msgstr "Pelacakan Lamaran dinonaktifkan "
+
+msgid "Rating visibility is enabled "
+msgstr "Visibilitas rating diaktifkan "
+
+msgid "Rating visibility is disabled "
+msgstr "Visibilitas rating dinonaktifkan "
+
+#| msgid "rotating-shift-update"
+msgid "Default probation period updated"
+msgstr "Masa percobaan default diperbarui"
+
+msgid "Enter a valid number of days"
+msgstr "Masukkan jumlah hari yang valid"
+
+msgid "Too many attempts. Please try again in a few minutes."
+msgstr "Terlalu banyak percobaan. Silakan coba lagi dalam beberapa menit."
+
+#| msgid "shift-request-view"
+msgid "Logged in successfully."
+msgstr "Berhasil login."
+
+#| msgid "attendance-view"
+msgid "Candidate self tracking is not enabled."
+msgstr "Pelacakan mandiri kandidat tidak diaktifkan."
+
+msgid "The candidate has no email address."
+msgstr "Kandidat tidak memiliki alamat email."
+
+#, python-format
+msgid "Your application tracking login - %(company)s"
+msgstr "Login pelacakan lamaran Anda - %(company)s"
+
+msgid "The invitation could not be sent."
+msgstr "Undangan tidak dapat dikirim."
+
+#, python-format
+#| msgid "employee"
+msgid "Invitation sent to %(email)s."
+msgstr "Undangan terkirim ke %(email)s."
+
+msgid "You have been logged out."
+msgstr "Anda telah keluar."
+
+#| msgid "department-update"
+msgid "Recruitment Manager"
+msgstr "Manajer Rekrutmen"
+
+#| msgid "recruitment"
+msgid "Recruiter"
+msgstr "Perekrut"
+
+#| msgid "recruitment"
+msgid "Reject reason saved"
+msgstr "Alasan penolakan disimpan"
+
+#| msgid "shift-request-view"
+msgid "No Rejection Reason found matching the query."
+msgstr "Tidak ada Alasan Penolakan yang cocok dengan kueri."
+
+msgid "No message"
+msgstr "Tidak ada pesan"
+
+#| msgid "shift-request-view"
+msgid "Skill created successfully"
+msgstr "Keterampilan berhasil dibuat"
+
+#, python-format
+#| msgid "onboarding"
+msgid "%(title)s is deleted."
+msgstr "%(title)s dihapus."
+
+#| msgid "shift-request-view"
+msgid "Resume not found"
+msgstr "Resume tidak ditemukan"
+
+#| msgid "candidate-reject-reasons"
+msgid "Candidate created from resume."
+msgstr "Kandidat dibuat dari resume."
+
+#, python-format
+msgid "%(label)s has added a note on the candidate %(candidate)s"
+msgstr "%(label)s telah menambahkan catatan pada kandidat %(candidate)s"
+
+#| msgid "shift-request-view"
+msgid "Candidate rejection deleted successfully"
+msgstr "Penolakan kandidat berhasil dihapus"
+
+#| msgid "attendance-view"
+msgid "Candidate rejection not found"
+msgstr "Penolakan kandidat tidak ditemukan"
+
+msgid "Error occurred while deleting candidate rejection"
+msgstr "Terjadi kesalahan saat menghapus penolakan kandidat"
+
+#, python-format
+msgid "Horilla report ready: %(name)s"
+msgstr "Laporan Horilla siap: %(name)s"
+
+#, python-format
+msgid "Horilla report export failed: %(name)s"
+msgstr "Ekspor laporan Horilla gagal: %(name)s"
+
+#| msgid "report"
+msgid "Report Audit"
+msgstr "Audit Laporan"
+
+#| msgid "Set up now"
+msgid "Send now"
+msgstr "Kirim sekarang"
+
+msgid "Pause/Activate"
+msgstr "Jeda/Aktifkan"
+
+#| msgid "feedback-creation"
+msgid "Report Subscriptions"
+msgstr "Langganan Laporan"
+
+#| msgid "feedback-creation"
+msgid "Subscription"
+msgstr "Langganan"
+
+#| msgid "attendance-view"
+msgid "Last sent"
+msgstr "Terakhir dikirim"
+
+msgid "Paused"
+msgstr "Dijeda"
+
+#| msgid "feedback-creation"
+msgid "Create a subscription"
+msgstr "Buat langganan"
+
+#| msgid "job-position-view"
+msgid "You do not have permission to subscribe to this report."
+msgstr "Anda tidak memiliki izin untuk berlangganan laporan ini."
+
+#, python-format
+#| msgid "assign-view"
+msgid "Edit %(name)s"
+msgstr "Ubah %(name)s"
+
+#| msgid "rotating-shift-update"
+msgid "Subscription updated."
+msgstr "Langganan diperbarui."
+
+msgid "Comparison"
+msgstr "Perbandingan"
+
+msgid "Attached is your scheduled Horilla report:"
+msgstr "Terlampir laporan Horilla terjadwal Anda:"
+
+#, python-format
+msgid "Showing first %(n)s rows."
+msgstr "Menampilkan %(n)s baris pertama."
+
+#| msgid "recruitment"
+msgid "Period preset"
+msgstr "Preset periode"
+
+#| msgid "onboarding"
+msgid "Compared against"
+msgstr "Dibandingkan dengan"
+
+#| msgid "employee"
+msgid "Employment status"
+msgstr "Status kepegawaian"
+
+#| msgid "recruitment"
+msgid "Leave status"
+msgstr "Status cuti"
+
+#| msgid "recruitment"
+msgid "Offer letter status"
+msgstr "Status surat penawaran"
+
+msgid "Confidential - for internal use only"
+msgstr "Rahasia - hanya untuk penggunaan internal"
+
+#| msgid "Chart error"
+msgid "Chart"
+msgstr "Bagan"
+
+#| msgid "employee"
+msgid "Standard Report"
+msgstr "Laporan Standar"
+
+#| msgid "department"
+msgid "All departments"
+msgstr "Semua departemen"
+
+#| msgid "update-deduction"
+msgid "All positions"
+msgstr "Semua posisi"
+
+#| msgid "work-records"
+msgid "All roles"
+msgstr "Semua peran"
+
+#| msgid "company"
+msgid "All types"
+msgstr "Semua jenis"
+
+#| msgid "work_type"
+msgid "All work types"
+msgstr "Semua jenis pekerjaan"
+
+#| msgid "shift"
+msgid "All shifts"
+msgstr "Semua shift"
+
+#| msgid "company"
+msgid "Session / all companies"
+msgstr "Sesi / semua perusahaan"
+
+#| msgid "update-deduction"
+msgid "All locations"
+msgstr "Semua lokasi"
+
+#| msgid "company"
+msgid "All genders"
+msgstr "Semua jenis kelamin"
+
+#| msgid "company"
+msgid "All managers"
+msgstr "Semua manajer"
+
+msgid "All leave types"
+msgstr "Semua jenis cuti"
+
+#| msgid "recruitment"
+msgid "All recruitments"
+msgstr "Semua rekrutmen"
+
+#| msgid "work-records"
+msgid "All sources"
+msgstr "Semua sumber"
+
+#| msgid "onboarding"
+msgid "All offer statuses"
+msgstr "Semua status penawaran"
+
+#| msgid "shift-request-view"
+msgid "Last month"
+msgstr "Bulan lalu"
+
+msgid "Last 30 days"
+msgstr "30 hari terakhir"
+
+msgid "Last 90 days"
+msgstr "90 hari terakhir"
+
+msgid "Last year"
+msgstr "Tahun lalu"
+
+#| msgid "shift-request-view"
+msgid "All time"
+msgstr "Sepanjang waktu"
+
+#| msgid "Inside Software"
+msgid "Software"
+msgstr "Software"
+
+#| msgid "Review"
+msgid "Review ongoing"
+msgstr "Peninjauan berlangsung"
+
+#| msgid "recruitment"
+msgid "Select a report…"
+msgstr "Pilih laporan…"
+
+#| msgid "type-update"
+msgid "Exit date"
+msgstr "Tanggal keluar"
+
+msgid "Tenure (years)"
+msgstr "Masa kerja (tahun)"
+
+#| msgid "recruitment"
+msgid "Audit Activity"
+msgstr "Aktivitas Audit"
+
+msgid "Audit log is not available in this installation."
+msgstr "Log audit tidak tersedia di instalasi ini."
+
+#| msgid "dashboard"
+msgid "Access"
+msgstr "Akses"
+
+msgid "Log entries"
+msgstr "Entri log"
+
+#| msgid "period-view"
+msgid "In period"
+msgstr "Dalam periode"
+
+msgid "Models touched"
+msgstr "Model terkait"
+
+#| msgid "job-position-view"
+msgid "Top 20 shown"
+msgstr "20 teratas ditampilkan"
+
+#| msgid "create-allowance"
+msgid "Action types"
+msgstr "Jenis tindakan"
+
+#| msgid "onboarding"
+msgid "Deletes"
+msgstr "Penghapusan"
+
+#| msgid "mail-automations"
+msgid "Action=delete"
+msgstr "Action=delete"
+
+msgid "Events"
+msgstr "Peristiwa"
+
+#| msgid "employee"
+msgid "Employment contract"
+msgstr "Kontrak kerja"
+
+#| msgid "shift-request-view"
+msgid "Work-info contract end"
+msgstr "Akhir kontrak info kerja"
+
+#| msgid "recruitment"
+msgid "contract_end_date"
+msgstr "contract_end_date"
+
+msgid "Document (visa-like title)"
+msgstr "Dokumen (judul mirip visa)"
+
+#| msgid "employee"
+msgid "Document (other)"
+msgstr "Dokumen (lainnya)"
+
+#| msgid "configuration"
+msgid "Contracts & Document Expiry"
+msgstr "Kedaluwarsa Kontrak & Dokumen"
+
+msgid "No contracts or documents with expiry in the selected window."
+msgstr "Tidak ada kontrak atau dokumen yang kedaluwarsa dalam rentang yang dipilih."
+
+#| msgid "configuration"
+msgid "Contracts ending"
+msgstr "Kontrak berakhir"
+
+#| msgid "employee"
+msgid "Payroll Contract rows in window"
+msgstr "Baris Kontrak Payroll dalam rentang"
+
+#| msgid "recruitment"
+msgid "Visa-like documents"
+msgstr "Dokumen mirip visa"
+
+msgid "Title/request contains visa/passport/permit"
+msgstr "Judul/permintaan berisi visa/paspor/izin"
+
+msgid "Other expiring documents"
+msgstr "Dokumen kedaluwarsa lainnya"
+
+msgid "Not classified as visa-like"
+msgstr "Tidak diklasifikasikan sebagai mirip visa"
+
+msgid "Rows listed"
+msgstr "Baris terdaftar"
+
+msgid "Capped"
+msgstr "Dibatasi"
+
+#| msgid "type-view"
+msgid "Expiry mix"
+msgstr "Komposisi kedaluwarsa"
+
+msgid "Visa-like docs"
+msgstr "Dokumen mirip visa"
+
+#| msgid "employee"
+msgid "Other docs"
+msgstr "Dokumen lainnya"
+
+msgid "Kind"
+msgstr "Jenis"
+
+#| msgid "type-view"
+msgid "Expiry"
+msgstr "Kedaluwarsa"
+
+#| msgid "employee"
+msgid "Asset Register"
+msgstr "Register Aset"
+
+#| msgid "recruitment"
+msgid "Asset app is not installed."
+msgstr "Aplikasi aset tidak terinstal."
+
+#| msgid "employee"
+msgid "No assets recorded."
+msgstr "Tidak ada aset tercatat."
+
+#| msgid "employee"
+msgid "Assets tracked"
+msgstr "Aset terlacak"
+
+#| msgid "work-records"
+msgid "All recorded assets"
+msgstr "Semua aset tercatat"
+
+#| msgid "recruitment"
+msgid "Currently assigned"
+msgstr "Saat ini ditugaskan"
+
+msgid "Handed out, not yet returned"
+msgstr "Dibagikan, belum dikembalikan"
+
+msgid "Held over 180 days"
+msgstr "Dipegang lebih dari 180 hari"
+
+#| msgid "employee-permission-assign"
+msgid "Longest-outstanding assignments"
+msgstr "Penugasan tertua"
+
+#| msgid "employee"
+msgid "By asset status"
+msgstr "Berdasarkan status aset"
+
+#| msgid "employee"
+msgid "Assets by Status"
+msgstr "Aset berdasarkan Status"
+
+msgid "Assignment Ageing (days held)"
+msgstr "Penuaan Penugasan (hari dipegang)"
+
+#| msgid "assign-view"
+msgid "Assignments"
+msgstr "Penugasan"
+
+#| msgid "assign-view"
+msgid "Assigned On"
+msgstr "Ditugaskan Pada"
+
+msgid "Days Held"
+msgstr "Hari Dipegang"
+
+msgid "Ageing"
+msgstr "Penuaan"
+
+#| msgid "job-position-view"
+msgid "Workforce Composition"
+msgstr "Komposisi Tenaga Kerja"
+
+msgid "Headcount, FTE proxy, and distribution by dept/type/job/location."
+msgstr "Jumlah karyawan, proksi FTE, dan distribusi berdasarkan dept/jenis/pekerjaan/lokasi."
+
+msgid "Diversity Snapshot"
+msgstr "Snapshot Keberagaman"
+
+msgid "Tenure & Longevity"
+msgstr "Masa Kerja & Lama Bekerja"
+
+#| msgid "attendance-view"
+msgid "Average tenure and tenure bands by department."
+msgstr "Rata-rata masa kerja dan rentang masa kerja per departemen."
+
+msgid "Turnover (All Exits)"
+msgstr "Turnover (Semua Keluar)"
+
+#| msgid "assign-view"
+msgid "Joiners & Leavers"
+msgstr "Pendatang & Keluar"
+
+msgid "Present days, late comes, overtime, and department breakdown."
+msgstr "Hari hadir, keterlambatan, lembur, dan rincian departemen."
+
+msgid "Absenteeism Rate"
+msgstr "Tingkat Absensi"
+
+#| msgid "recruitment"
+msgid "Overtime Analysis"
+msgstr "Analisis Lembur"
+
+msgid "Leave Planning (Used vs Entitlement)"
+msgstr "Perencanaan Cuti (Terpakai vs Hak)"
+
+#| msgid "department-update"
+msgid "Open Leave Balance (Days)"
+msgstr "Saldo Cuti Terbuka (Hari)"
+
+#| msgid "employee"
+msgid "Labor Cost Summary"
+msgstr "Ringkasan Biaya Tenaga Kerja"
+
+#| msgid "configuration"
+msgid "Cost Composition"
+msgstr "Komposisi Biaya"
+
+#| msgid "employee"
+msgid "Payroll Headcount Cost"
+msgstr "Biaya Tenaga Kerja Payroll"
+
+#| msgid "employee"
+msgid "Payslip Register"
+msgstr "Register Slip Gaji"
+
+#| msgid "recruitment-view"
+msgid "Recruitment Funnel"
+msgstr "Funnel Rekrutmen"
+
+#| msgid "pipeline"
+msgid "Time to Hire / Fill"
+msgstr "Waktu untuk Merekrut / Mengisi"
+
+#| msgid "attendance-view"
+msgid "Offer & Acceptance"
+msgstr "Penawaran & Penerimaan"
+
+msgid "Offer letter status mix and acceptance rate."
+msgstr "Komposisi status surat penawaran dan tingkat penerimaan."
+
+#| msgid "onboarding"
+msgid "Onboarding Progress"
+msgstr "Kemajuan Onboarding"
+
+msgid "Objective & KR Health"
+msgstr "Kesehatan Objective & KR"
+
+msgid "Span of Control"
+msgstr "Rentang Kendali"
+
+msgid "Manager count, average span, and manager-to-headcount ratio."
+msgstr "Jumlah manajer, rata-rata rentang, dan rasio manajer terhadap jumlah karyawan."
+
+#| msgid "pipeline"
+msgid "Pipeline Aging"
+msgstr "Penuaan Pipeline"
+
+msgid "Source Quality"
+msgstr "Kualitas Sumber"
+
+msgid "Document Expiry Aging"
+msgstr "Penuaan Kedaluwarsa Dokumen"
+
+msgid "Overdue and upcoming horilla_documents expiry buckets (90-day horizon)."
+msgstr "Bucket kedaluwarsa horilla_documents yang jatuh tempo dan akan datang (horizon 90 hari)."
+
+msgid "Headcount Bridge"
+msgstr "Jembatan Jumlah Karyawan"
+
+msgid "Opening headcount + joiners − leavers = closing bridge for the period."
+msgstr "Jumlah karyawan awal + pendatang − keluar = jembatan akhir periode."
+
+#| msgid "shift-request-view"
+msgid "Exit Analysis"
+msgstr "Analisis Keluar"
+
+msgid "New-Hire 90-Day Attrition"
+msgstr "Pengurangan Karyawan Baru 90 Hari"
+
+msgid "Share of period joiners who exit within 90 days of joining."
+msgstr "Proporsi pendatang periode yang keluar dalam 90 hari sejak bergabung."
+
+msgid "Unscheduled Absence"
+msgstr "Absensi Tidak Terjadwal"
+
+msgid "Quality of Hire (90-day retention)"
+msgstr "Kualitas Perekrutan (retensi 90 hari)"
+
+#| msgid "settings"
+msgid "Payroll Readiness"
+msgstr "Kesiapan Payroll"
+
+msgid "Loan & Advance Ledger"
+msgstr "Buku Besar Pinjaman & Uang Muka"
+
+#| msgid "recruitment"
+msgid "Reimbursement Register"
+msgstr "Register Penggantian Biaya"
+
+msgid "With ≥1 report"
+msgstr "Dengan ≥1 laporan"
+
+msgid "Avg span"
+msgstr "Rata-rata rentang"
+
+#| msgid "department-update"
+msgid "Direct reports / manager"
+msgstr "Bawahan langsung / manajer"
+
+#| msgid "department-update"
+msgid "Manager ratio"
+msgstr "Rasio manajer"
+
+msgid "Managers / active headcount"
+msgstr "Manajer / jumlah karyawan aktif"
+
+#| msgid "recruitment"
+msgid "Active headcount"
+msgstr "Jumlah karyawan aktif"
+
+#| msgid "department-update"
+msgid "Direct reports by manager"
+msgstr "Bawahan langsung per manajer"
+
+#| msgid "employee"
+msgid "Direct reports"
+msgstr "Bawahan langsung"
+
+msgid "No open candidates in pipeline."
+msgstr "Tidak ada kandidat terbuka dalam pipeline."
+
+#| msgid "attendance"
+msgid "Open candidates"
+msgstr "Kandidat terbuka"
+
+msgid "Stale 31+ days"
+msgstr "Tidak aktif 31+ hari"
+
+msgid "Aging risk"
+msgstr "Risiko penuaan"
+
+msgid "Avg age (days)"
+msgstr "Rata-rata usia (hari)"
+
+#| msgid "onboarding"
+msgid "Sample listed"
+msgstr "Sampel terdaftar"
+
+msgid "Age since application"
+msgstr "Usia sejak lamaran"
+
+msgid "Avg age since application by stage"
+msgstr "Rata-rata usia sejak lamaran per tahap"

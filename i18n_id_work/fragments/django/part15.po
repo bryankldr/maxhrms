@@ -1,0 +1,1742 @@
+msgid "Avg days"
+msgstr "Rata-rata hari"
+
+msgid "Age (days)"
+msgstr "Usia (hari)"
+
+msgid "Unspecified / other"
+msgstr "Tidak ditentukan / lainnya"
+
+#| msgid "attendance"
+msgid "No candidates in period."
+msgstr "Tidak ada kandidat pada periode ini."
+
+msgid "Sources"
+msgstr "Sumber"
+
+msgid "Mutually exclusive"
+msgstr "Saling eksklusif"
+
+msgid "Best source"
+msgstr "Sumber terbaik"
+
+msgid "In period (no double-count)"
+msgstr "Dalam periode (tanpa hitungan ganda)"
+
+#| msgid "recruitment"
+msgid "Hire rate by source"
+msgstr "Tingkat perekrutan per sumber"
+
+#| msgid "requested"
+msgid "% hired"
+msgstr "% direkrut"
+
+#| msgid "type-view"
+msgid "Hire rate"
+msgstr "Tingkat perekrutan"
+
+msgid "No documents expiring in the next 90 days."
+msgstr "Tidak ada dokumen yang kedaluwarsa dalam 90 hari ke depan."
+
+msgid "0–30 days"
+msgstr "0–30 hari"
+
+msgid "31–60 days"
+msgstr "31–60 hari"
+
+msgid "61–90 days"
+msgstr "61–90 hari"
+
+msgid "Items tracked"
+msgstr "Item yang dilacak"
+
+msgid "≤90 days / overdue"
+msgstr "≤90 hari / terlambat"
+
+#| msgid "shift-request-view"
+msgid "Due ≤30 days"
+msgstr "Jatuh tempo ≤30 hari"
+
+msgid "Listed below"
+msgstr "Terdaftar di bawah"
+
+#, python-format
+msgid "Sample — %(shown)s of %(total)s"
+msgstr "Contoh — %(shown)s dari %(total)s"
+
+#| msgid "onboarding"
+msgid "Complete list"
+msgstr "Daftar lengkap"
+
+#| msgid "type-view"
+msgid "Expiry buckets"
+msgstr "Kategori kedaluwarsa"
+
+#| msgid "type-update"
+msgid "Bucket"
+msgstr "Kategori"
+
+#| msgid "recruitment"
+msgid "OT Concentration"
+msgstr "Konsentrasi Lembur"
+
+msgid "No overtime recorded in period."
+msgstr "Tidak ada lembur tercatat pada periode ini."
+
+#| msgid "department-update"
+msgid "OT Hours by Department"
+msgstr "Jam Lembur per Departemen"
+
+#| msgid "tours"
+msgid "OT Hours"
+msgstr "Jam Lembur"
+
+msgid "Share"
+msgstr "Porsi"
+
+msgid "Top OT hours (named — confidential)"
+msgstr "Jam lembur terbanyak (bernama — rahasia)"
+
+#| msgid "key-result-creation"
+msgid "Total OT hours"
+msgstr "Total jam lembur"
+
+msgid "Top 5 share"
+msgstr "Porsi 5 besar"
+
+#| msgid "recruitment"
+msgid "Concentration risk"
+msgstr "Risiko konsentrasi"
+
+#| msgid "Top 10 departments"
+msgid "Top 10 share"
+msgstr "Porsi 10 besar"
+
+#| msgid "employee"
+msgid "Employees with OT"
+msgstr "Karyawan dengan lembur"
+
+msgid "Names hidden unless include_names + change_attendance"
+msgstr "Nama disembunyikan kecuali include_names + change_attendance"
+
+#| msgid "view-payslip"
+msgid "Period payslips"
+msgstr "Slip gaji periode"
+
+msgid "Gross (employer cost proxy)"
+msgstr "Bruto (proxy biaya pemberi kerja)"
+
+msgid "≈ gross until employer contribs modeled"
+msgstr "≈ bruto hingga kontribusi pemberi kerja dimodelkan"
+
+#| msgid "employee"
+msgid "Labor Cost Trend"
+msgstr "Tren Biaya Tenaga Kerja"
+
+#| msgid "department-update"
+msgid "Gross by Department"
+msgstr "Bruto per Departemen"
+
+msgid "Gross (unsplit)"
+msgstr "Bruto (belum dipecah)"
+
+#| msgid "update-deduction"
+msgid "Deductions (unsplit)"
+msgstr "Potongan (belum dipecah)"
+
+#| msgid "view-allowance"
+msgid "Allowances total"
+msgstr "Total tunjangan"
+
+msgid "Unsplit gross — pay_head_data missing structured lists"
+msgstr "Bruto belum dipecah — pay_head_data tidak memiliki daftar terstruktur"
+
+#| msgid "view-payslip"
+msgid "From payslip heads"
+msgstr "Dari komponen slip gaji"
+
+#| msgid "update-deduction"
+msgid "Deductions total"
+msgstr "Total potongan"
+
+msgid "Unsplit deduction field — not componentized"
+msgstr "Field potongan belum dipecah — tidak dipecah menjadi komponen"
+
+#| msgid "view-allowance"
+msgid "Allowance components"
+msgstr "Komponen tunjangan"
+
+msgid "Unsplit fallback"
+msgstr "Fallback belum dipecah"
+
+#| msgid "update-deduction"
+msgid "Deduction components"
+msgstr "Komponen potongan"
+
+#| msgid "view-allowance"
+msgid "Top Allowances"
+msgstr "Tunjangan Teratas"
+
+msgid "Top Deductions"
+msgstr "Potongan Teratas"
+
+msgid "Cost per head (proxy)"
+msgstr "Biaya per karyawan (proxy)"
+
+msgid "Gross / active headcount — not hours-based FTE"
+msgstr "Bruto / jumlah karyawan aktif — bukan FTE berbasis jam"
+
+msgid "Avg net pay"
+msgstr "Rata-rata gaji bersih"
+
+#| msgid "view-payslip"
+msgid "Per payslip"
+msgstr "Per slip gaji"
+
+#| msgid "key-result-creation"
+msgid "Total gross"
+msgstr "Total bruto"
+
+#| msgid "department-update"
+msgid "Cost per Head by Department"
+msgstr "Biaya per Karyawan per Departemen"
+
+msgid "Cost / head"
+msgstr "Biaya / karyawan"
+
+msgid "Avg Net"
+msgstr "Rata-rata Bersih"
+
+msgid "Cost / Head"
+msgstr "Biaya / Karyawan"
+
+msgid "Gross total"
+msgstr "Total bruto"
+
+msgid "Shown rows"
+msgstr "Baris yang ditampilkan"
+
+msgid "Capped for display"
+msgstr "Dibatasi untuk tampilan"
+
+msgid "Badge"
+msgstr "Lencana"
+
+msgid "Missing dimension value."
+msgstr "Nilai dimensi tidak ada."
+
+#, python-format
+#| msgid "employee"
+msgid "Payslips · %(dept)s"
+msgstr "Slip gaji · %(dept)s"
+
+#, python-format
+#| msgid "employee"
+msgid "Payslips · %(emp)s"
+msgstr "Slip gaji · %(emp)s"
+
+#, python-format
+msgid "Payslips · status %(s)s"
+msgstr "Slip gaji · status %(s)s"
+
+msgid "Unsupported dimension."
+msgstr "Dimensi tidak didukung."
+
+msgid "Payroll app is not installed."
+msgstr "Aplikasi payroll tidak terinstal."
+
+#| msgid "employee"
+msgid "No active employees in scope."
+msgstr "Tidak ada karyawan aktif dalam cakupan."
+
+#| msgid "employee"
+msgid "No bank details"
+msgstr "Tidak ada detail bank"
+
+#| msgid "recruitment"
+msgid "Cannot be paid"
+msgstr "Tidak dapat dibayar"
+
+msgid "Missing bank details or an active contract"
+msgstr "Detail bank atau kontrak aktif tidak ada"
+
+msgid "Missing bank details"
+msgstr "Detail bank tidak ada"
+
+#| msgid "employee"
+msgid "No EmployeeBankDetails record"
+msgstr "Tidak ada catatan EmployeeBankDetails"
+
+msgid "No contract in 'active' status"
+msgstr "Tidak ada kontrak berstatus 'aktif'"
+
+msgid "Ready to pay"
+msgstr "Siap dibayar"
+
+#, python-format
+msgid "%(ready)s of %(total)s active employees"
+msgstr "%(ready)s dari %(total)s karyawan aktif"
+
+msgid "Ready"
+msgstr "Siap"
+
+msgid "Blocker"
+msgstr "Penghambat"
+
+#| msgid "type-update"
+msgid "Running"
+msgstr "Berjalan"
+
+msgid "Outstanding balance"
+msgstr "Saldo terutang"
+
+msgid "Unrecovered principal at period end"
+msgstr "Pokok yang belum dikembalikan pada akhir periode"
+
+#| msgid "update-deduction"
+msgid "Total issued"
+msgstr "Total yang diterbitkan"
+
+msgid "Principal advanced to date"
+msgstr "Pokok yang telah dicairkan hingga saat ini"
+
+#| msgid "view-allowance"
+msgid "Running accounts"
+msgstr "Akun berjalan"
+
+#| msgid "recruitment"
+msgid "Not yet settled"
+msgstr "Belum diselesaikan"
+
+#| msgid "view-allowance"
+msgid "Accounts"
+msgstr "Akun"
+
+#| msgid "create-allowance"
+msgid "Outstanding by Type"
+msgstr "Terutang per Jenis"
+
+#| msgid "work-records"
+msgid "Recovered"
+msgstr "Telah dipulihkan"
+
+#| msgid "user-request-view"
+msgid "Pending amount"
+msgstr "Jumlah tertunda"
+
+msgid "Claims still in 'requested'"
+msgstr "Klaim masih berstatus 'requested'"
+
+#| msgid "attendance"
+msgid "Claims"
+msgstr "Klaim"
+
+msgid "Raised in period (by created date)"
+msgstr "Diajukan dalam periode (berdasarkan tanggal dibuat)"
+
+#| msgid "key-result-creation"
+msgid "Total claimed"
+msgstr "Total yang diklaim"
+
+msgid "Approval date not stored; ageing uses created date"
+msgstr "Tanggal persetujuan tidak disimpan; usia klaim menggunakan tanggal dibuat"
+
+msgid "Claim Amount by Status"
+msgstr "Jumlah Klaim per Status"
+
+msgid "Raised"
+msgstr "Diajukan"
+
+#| msgid "attendance"
+msgid "Hired / candidates"
+msgstr "Direkrut / kandidat"
+
+msgid "Stage snapshot — not sequential conversion"
+msgstr "Snapshot tahapan — bukan konversi berurutan"
+
+#| msgid "job-position-view"
+msgid "Open requisitions"
+msgstr "Rekrutmen terbuka"
+
+#| msgid "attendance-view"
+msgid "Candidates by Stage (snapshot)"
+msgstr "Kandidat per Tahapan (snapshot)"
+
+msgid "Source Mix"
+msgstr "Komposisi Sumber"
+
+#, python-format
+msgid "Source: %(s)s"
+msgstr "Sumber: %(s)s"
+
+msgid "Avg days to hire"
+msgstr "Rata-rata hari hingga direkrut"
+
+msgid "Application → joining (candidate-weighted)"
+msgstr "Lamaran → bergabung (terbobot kandidat)"
+
+msgid "Median days to hire"
+msgstr "Median hari hingga direkrut"
+
+msgid "Application → joining"
+msgstr "Lamaran → bergabung"
+
+#| msgid "type-view"
+msgid "Hires measured"
+msgstr "Perekrutan yang diukur"
+
+msgid "With joining_date + created_at"
+msgstr "Dengan joining_date + created_at"
+
+msgid "Oldest open (days)"
+msgstr "Terbuka terlama (hari)"
+
+msgid "Avg Days to Hire"
+msgstr "Rata-rata Hari hingga Direkrut"
+
+msgid "Avg Days"
+msgstr "Rata-rata Hari"
+
+msgid "Open Age (days)"
+msgstr "Usia Terbuka (hari)"
+
+msgid "Offers touched"
+msgstr "Penawaran yang diproses"
+
+msgid "Sent or decided"
+msgstr "Terkirim atau diputuskan"
+
+msgid "Accepted / joined"
+msgstr "Diterima / bergabung"
+
+#| msgid "attendance-view"
+msgid "Acceptance rate"
+msgstr "Tingkat penerimaan"
+
+msgid "Accepted÷sent"
+msgstr "Diterima÷terkirim"
+
+#| msgid "onboarding"
+msgid "Onboarding app is not installed."
+msgstr "Aplikasi onboarding tidak terinstal."
+
+msgid "Onboardees (period)"
+msgstr "Peserta onboarding (periode)"
+
+#| msgid "onboarding"
+msgid "start_onboard candidates in period"
+msgstr "kandidat start_onboard dalam periode"
+
+#| msgid "shift-request-view"
+msgid "Task completion"
+msgstr "Penyelesaian tugas"
+
+msgid "Tasks for period onboardees only"
+msgstr "Tugas hanya untuk peserta onboarding periode"
+
+#| msgid "task-all"
+msgid "Total tasks"
+msgstr "Total tugas"
+
+msgid "Scoped to period"
+msgstr "Dibatasi ke periode"
+
+#| msgid "department-update"
+msgid "Stages tracked"
+msgstr "Tahapan yang dilacak"
+
+#| msgid "attendance-view"
+msgid "Candidates by Onboarding Stage"
+msgstr "Kandidat per Tahap Onboarding"
+
+#| msgid "type-update"
+msgid "Status / Stage"
+msgstr "Status / Tahap"
+
+msgid "In period (org-scoped)"
+msgstr "Dalam periode (cakupan organisasi)"
+
+msgid "On track"
+msgstr "Sesuai rencana"
+
+msgid "Behind / at risk"
+msgstr "Tertinggal / berisiko"
+
+#| msgid "objective-creation"
+msgid "Needs attention"
+msgstr "Perlu perhatian"
+
+#| msgid "objective-list-view"
+msgid "Objective progress bands"
+msgstr "Kategori kemajuan objektif"
+
+#| msgid "type-update"
+msgid "Status / Band"
+msgstr "Status / Kategori"
+
+msgid "No hires with joining dates in the selected period."
+msgstr "Tidak ada perekrutan dengan tanggal bergabung pada periode yang dipilih."
+
+msgid "Early exit"
+msgstr "Keluar lebih awal"
+
+#| msgid "rotating-shift-update"
+msgid "Retained 90d+"
+msgstr "Bertahan 90h+"
+
+#| msgid "attendance"
+msgid "90-day retention"
+msgstr "Retensi 90 hari"
+
+msgid "No exit within 90 days of joining"
+msgstr "Tidak ada keluar dalam 90 hari setelah bergabung"
+
+#| msgid "type-update"
+msgid "With joining_date"
+msgstr "Dengan joining_date"
+
+msgid "Retained"
+msgstr "Bertahan"
+
+msgid "Early exits"
+msgstr "Keluar lebih awal"
+
+msgid "≤ 90 days"
+msgstr "≤ 90 hari"
+
+msgid "90-day outcomes"
+msgstr "Hasil 90 hari"
+
+msgid "Outcome"
+msgstr "Hasil"
+
+msgid "Exit"
+msgstr "Keluar"
+
+#, python-format
+#| msgid "attendance-view"
+msgid "Candidates · stage %(s)s"
+msgstr "Kandidat · tahap %(s)s"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Candidates · source %(s)s"
+msgstr "Kandidat · sumber %(s)s"
+
+#| msgid "Present Today"
+msgid "Present employee-days"
+msgstr "Hari-karyawan hadir"
+
+#| msgid "employee"
+msgid "Unique employee × day"
+msgstr "Karyawan unik × hari"
+
+msgid "Late comes"
+msgstr "Keterlambatan datang"
+
+#| msgid "tours"
+msgid "OT hours"
+msgstr "Jam lembur"
+
+#| msgid "shift-request-view"
+msgid "Sum of overtime"
+msgstr "Total lembur"
+
+#| msgid "attendance-view"
+msgid "Attendance Records by Department"
+msgstr "Catatan Kehadiran per Departemen"
+
+msgid "Latest month rate"
+msgstr "Tingkat bulan terbaru"
+
+msgid "Unscheduled absence / calendar expected days"
+msgstr "Absensi tidak terjadwal / hari kerja kalender yang diharapkan"
+
+msgid "6-month avg"
+msgstr "Rata-rata 6 bulan"
+
+msgid "Average rate"
+msgstr "Tingkat rata-rata"
+
+msgid "Denominator base"
+msgstr "Basis penyebut"
+
+msgid "Absent days (latest)"
+msgstr "Hari absen (terbaru)"
+
+#| msgid "type-view"
+msgid "After subtracting approved leave"
+msgstr "Setelah dikurangi cuti yang disetujui"
+
+#| msgid "attendance"
+msgid "Absenteeism Trend"
+msgstr "Tren Absensi"
+
+#| msgid "recruitment"
+msgid "Rate %"
+msgstr "Tingkat %"
+
+#| msgid "recruitment"
+msgid "Unscheduled Absent Days"
+msgstr "Hari Absen Tidak Terjadwal"
+
+#| msgid "user-request-view"
+msgid "Approved Leave Days"
+msgstr "Hari Cuti yang Disetujui"
+
+#| msgid "type-view"
+msgid "Expected Days"
+msgstr "Hari yang Diharapkan"
+
+#| msgid "user-request-view"
+msgid "Approved OT hours"
+msgstr "Jam Lembur yang Disetujui"
+
+#| msgid "user-request-view"
+msgid "Approved overtime"
+msgstr "Lembur yang disetujui"
+
+msgid "With OT"
+msgstr "Dengan lembur"
+
+#| msgid "employee"
+msgid "OT concentrated in the top 5 employees"
+msgstr "Lembur terkonsentrasi pada 5 karyawan teratas"
+
+#| msgid "employee"
+msgid "OT concentrated in the top 10 employees"
+msgstr "Lembur terkonsentrasi pada 10 karyawan teratas"
+
+msgid "Period used / entitlement"
+msgstr "Pemakaian periode / hak"
+
+msgid "Planner ratio — period approved days ÷ current entitlement snapshot"
+msgstr "Rasio perencana — hari disetujui periode ÷ snapshot hak saat ini"
+
+msgid "Days used (period)"
+msgstr "Hari terpakai (periode)"
+
+#| msgid "user-request-view"
+msgid "Approved leave in period"
+msgstr "Cuti disetujui dalam periode"
+
+msgid "Entitlement snapshot"
+msgstr "Snapshot hak"
+
+msgid "Current total_leave_days (not period accrual)"
+msgstr "total_leave_days saat ini (bukan akrual periode)"
+
+msgid "Used vs entitlement by type"
+msgstr "Terpakai vs hak per jenis"
+
+msgid "Used (period)"
+msgstr "Terpakai (periode)"
+
+msgid "Open balance"
+msgstr "Saldo tersedia"
+
+#| msgid "update-deduction"
+msgid "Ratio %"
+msgstr "Rasio %"
+
+msgid "Open balance (days)"
+msgstr "Saldo tersedia (hari)"
+
+msgid "Available + carry forward — not currency liability"
+msgstr "Tersedia + dibawa ke depan — bukan liabilitas mata uang"
+
+msgid "With balances"
+msgstr "Dengan saldo"
+
+#| msgid "employee"
+msgid "Employees with leave"
+msgstr "Karyawan dengan cuti"
+
+#| msgid "assign-view"
+msgid "Liability by Leave Type"
+msgstr "Liabilitas per Jenis Cuti"
+
+#| msgid "recruitment"
+msgid "Open Days"
+msgstr "Hari Tersedia"
+
+#, python-format
+msgid "Dept: %(d)s"
+msgstr "Dept: %(d)s"
+
+#| msgid "employee"
+msgid "Unscheduled absence rate"
+msgstr "Tingkat absensi tidak terjadwal"
+
+#| msgid "Present Today"
+msgid "Absent days"
+msgstr "Hari absen"
+
+msgid "Expected − present − approved leave"
+msgstr "Diharapkan − hadir − cuti disetujui"
+
+msgid "Expected days"
+msgstr "Hari yang diharapkan"
+
+msgid "Calendar working days × headcount"
+msgstr "Hari kerja kalender × jumlah karyawan"
+
+#| msgid "user-request-view"
+msgid "Approved leave days"
+msgstr "Hari cuti yang disetujui"
+
+#| msgid "update-deduction"
+msgid "Excluded from unscheduled"
+msgstr "Dikecualikan dari tidak terjadwal"
+
+msgid "Monthly rate (present-gap proxy)"
+msgstr "Tingkat bulanan (proxy selisih hadir)"
+
+#, python-format
+msgid "Open balance · %(type)s"
+msgstr "Saldo tersedia · %(type)s"
+
+#| msgid "recruitment"
+msgid "Open leave balance"
+msgstr "Saldo cuti tersedia"
+
+msgid "Carried forward"
+msgstr "Dibawa ke depan"
+
+msgid "Open days"
+msgstr "Hari tersedia"
+
+#, python-format
+#| msgid "department-update"
+msgid "Overtime · %(dept)s"
+msgstr "Lembur · %(dept)s"
+
+#| msgid "view-allowance"
+msgid "Headcount"
+msgstr "Jumlah karyawan"
+
+#| msgid "employee"
+msgid "Active employees"
+msgstr "Karyawan aktif"
+
+msgid "FTE (proxy)"
+msgstr "FTE (proxy)"
+
+#| msgid "employee"
+msgid "From employee type"
+msgstr "Dari jenis karyawan"
+
+msgid "With active staff"
+msgstr "Dengan staf aktif"
+
+#| msgid "job-position-view"
+msgid "Job positions"
+msgstr "Posisi pekerjaan"
+
+msgid "Top roles shown in table"
+msgstr "Peran teratas yang ditampilkan dalam tabel"
+
+#| msgid "department-update"
+msgid "Headcount by Department"
+msgstr "Jumlah Karyawan per Departemen"
+
+#| msgid "employee"
+msgid "By Employee Type"
+msgstr "Per Jenis Karyawan"
+
+msgid "Dimension"
+msgstr "Dimensi"
+
+#| msgid "employee"
+msgid "No active employees."
+msgstr "Tidak ada karyawan aktif."
+
+msgid "Under 25"
+msgstr "Di bawah 25"
+
+msgid "25–34"
+msgstr "25–34"
+
+msgid "35–44"
+msgstr "35–44"
+
+msgid "45–54"
+msgstr "45–54"
+
+msgid "55+"
+msgstr "55+"
+
+msgid "Leadership gender"
+msgstr "Jenis kelamin kepemimpinan"
+
+msgid "Male %"
+msgstr "Pria %"
+
+msgid "Representation"
+msgstr "Representasi"
+
+msgid "Female %"
+msgstr "Wanita %"
+
+msgid "Other / unspecified %"
+msgstr "Lainnya / tidak ditentukan %"
+
+#| msgid "configuration"
+msgid "Gender Distribution"
+msgstr "Distribusi Jenis Kelamin"
+
+msgid "Age Bands"
+msgstr "Kelompok Usia"
+
+msgid "%"
+msgstr "%"
+
+msgid "Age"
+msgstr "Usia"
+
+msgid "0–1 years"
+msgstr "0–1 tahun"
+
+msgid "1–3 years"
+msgstr "1–3 tahun"
+
+msgid "3–5 years"
+msgstr "3–5 tahun"
+
+msgid "5–10 years"
+msgstr "5–10 tahun"
+
+msgid "10+ years"
+msgstr "10+ tahun"
+
+msgid "Avg tenure (yrs)"
+msgstr "Rata-rata masa kerja (thn)"
+
+#| msgid "employee"
+msgid "Active employees with joining date"
+msgstr "Karyawan aktif dengan tanggal bergabung"
+
+#| msgid "type-update"
+msgid "With joining date"
+msgstr "Dengan tanggal bergabung"
+
+msgid "Included in calculation"
+msgstr "Termasuk dalam perhitungan"
+
+msgid "Under 1 year"
+msgstr "Di bawah 1 tahun"
+
+#| msgid "No new joiners"
+msgid "New joiners band"
+msgstr "Kelompok karyawan baru"
+
+msgid "Long-tenure cohort"
+msgstr "Kohort masa kerja panjang"
+
+msgid "Tenure Bands"
+msgstr "Kelompok Masa Kerja"
+
+msgid "Avg Tenure (yrs)"
+msgstr "Rata-rata Masa Kerja (thn)"
+
+msgid "Rolling 6 months"
+msgstr "6 bulan berjalan"
+
+msgid "Turnover rate (6m)"
+msgstr "Tingkat perputaran (6 bln)"
+
+msgid "Exits ÷ average month-end headcount"
+msgstr "Keluar ÷ rata-rata jumlah karyawan akhir bulan"
+
+msgid "Exits (6m)"
+msgstr "Keluar (6 bln)"
+
+msgid "Offboarding / resignation / inactive fallback"
+msgstr "Offboarding / pengunduran diri / fallback tidak aktif"
+
+msgid "Hires (6m)"
+msgstr "Direkrut (6 bln)"
+
+msgid "Joined in window"
+msgstr "Bergabung dalam rentang"
+
+msgid "First-year exits"
+msgstr "Keluar pada tahun pertama"
+
+msgid "Tenure ≤ 1 year at exit_date"
+msgstr "Masa kerja ≤ 1 tahun pada exit_date"
+
+msgid "Hires vs Exits"
+msgstr "Direkrut vs Keluar"
+
+#, python-format
+msgid "Dept exit: %(dept)s"
+msgstr "Keluar dept: %(dept)s"
+
+#| msgid "type-update"
+msgid "Joiner"
+msgstr "Karyawan baru"
+
+#| msgid "recruitment"
+msgid "Leaver"
+msgstr "Karyawan keluar"
+
+msgid "Joiners"
+msgstr "Karyawan baru"
+
+msgid "In selected period"
+msgstr "Dalam periode terpilih"
+
+#| msgid "recruitment"
+msgid "Leavers"
+msgstr "Karyawan keluar"
+
+msgid "Joiners − leavers"
+msgstr "Karyawan baru − karyawan keluar"
+
+msgid "Closing HC (proxy)"
+msgstr "Jumlah karyawan akhir (proxy)"
+
+msgid "Joined on/before period end (active filter)"
+msgstr "Bergabung pada/sebelum akhir periode (filter aktif)"
+
+msgid "Headcount Trend"
+msgstr "Tren Jumlah Karyawan"
+
+#| msgid "Department Headcount"
+msgid "Opening headcount"
+msgstr "Jumlah karyawan awal"
+
+msgid "Joined before period start"
+msgstr "Bergabung sebelum awal periode"
+
+msgid "(+) Joiners"
+msgstr "(+) Karyawan baru"
+
+msgid "date_joining in period"
+msgstr "date_joining dalam periode"
+
+#| msgid "recruitment"
+msgid "(−) Leavers"
+msgstr "(−) Karyawan keluar"
+
+msgid "Shared exit sources"
+msgstr "Sumber keluar bersama"
+
+msgid "Closing (bridge)"
+msgstr "Nilai akhir (bridge)"
+
+msgid "Opening + joiners − leavers"
+msgstr "Awal + karyawan baru − karyawan keluar"
+
+#| msgid "recruitment"
+msgid "Closing (active proxy)"
+msgstr "Nilai akhir (proxy aktif)"
+
+msgid "Joined on/before period end · active filter"
+msgstr "Bergabung pada/sebelum akhir periode · filter aktif"
+
+#, python-format
+msgid "Leaver source: %(s)s"
+msgstr "Sumber keluar: %(s)s"
+
+#| msgid "type-update"
+msgid "Opening"
+msgstr "Awal"
+
+#| msgid "user-request-view"
+msgid "Before period"
+msgstr "Sebelum periode"
+
+#| msgid "assign-view"
+msgid "Bridge steps"
+msgstr "Langkah bridge"
+
+msgid "Step"
+msgstr "Langkah"
+
+#| msgid "shift-request-view"
+msgid "No exits found in the selected period."
+msgstr "Tidak ada karyawan keluar pada periode yang dipilih."
+
+msgid "< 90 days"
+msgstr "< 90 hari"
+
+msgid "90 days – 1 year"
+msgstr "90 hari – 1 tahun"
+
+msgid "3+ years"
+msgstr "3+ tahun"
+
+msgid "Unknown tenure"
+msgstr "Masa kerja tidak diketahui"
+
+#| msgid "shift-request-view"
+msgid "Exit sources"
+msgstr "Sumber keluar"
+
+msgid "Top source"
+msgstr "Sumber teratas"
+
+msgid "With exits"
+msgstr "Dengan karyawan keluar"
+
+msgid "Exits by source"
+msgstr "Keluar per sumber"
+
+msgid "Tenure at exit"
+msgstr "Masa kerja saat keluar"
+
+msgid "Tenure (days)"
+msgstr "Masa kerja (hari)"
+
+#| msgid "shift-request-view"
+msgid "No joiners in the selected period."
+msgstr "Tidak ada karyawan baru pada periode yang dipilih."
+
+msgid "90-day attrition"
+msgstr "Attrisi 90 hari"
+
+msgid "Early exits ÷ period joiners"
+msgstr "Keluar lebih awal ÷ karyawan baru periode"
+
+#| msgid "No new joiners"
+msgid "Cohort joiners"
+msgstr "Karyawan baru kohort"
+
+msgid "Exit ≤ 90 days after joining"
+msgstr "Keluar ≤ 90 hari setelah bergabung"
+
+msgid "Retained past 90d (proxy)"
+msgstr "Bertahan lebih dari 90h (proxy)"
+
+#| msgid "candidates-view"
+msgid "No recorded early exit"
+msgstr "Tidak ada keluar lebih awal tercatat"
+
+msgid "Cohort outcomes"
+msgstr "Hasil kohort"
+
+msgid "No early exit"
+msgstr "Tidak ada keluar lebih awal"
+
+msgid "Days to exit"
+msgstr "Hari hingga keluar"
+
+#, python-format
+#| msgid "employee"
+msgid "Employees in %(dept)s"
+msgstr "Karyawan di %(dept)s"
+
+#, python-format
+#| msgid "employee"
+msgid "Employees · %(type)s"
+msgstr "Karyawan · %(type)s"
+
+#, python-format
+#| msgid "employee"
+msgid "Employees in %(loc)s"
+msgstr "Karyawan di %(loc)s"
+
+#, python-format
+#| msgid "employee"
+msgid "Employees · %(job)s"
+msgstr "Karyawan · %(job)s"
+
+#, python-format
+msgid "Exits · %(month)s"
+msgstr "Keluar · %(month)s"
+
+msgid "Exits · Rolling 6 months"
+msgstr "Keluar · 6 bulan berjalan"
+
+#, python-format
+msgid "Hires · %(month)s"
+msgstr "Direkrut · %(month)s"
+
+msgid "Exits in period"
+msgstr "Keluar dalam periode"
+
+#| msgid "user-request-view"
+msgid "Leavers in period"
+msgstr "Karyawan keluar dalam periode"
+
+msgid "Joiners in period"
+msgstr "Karyawan baru dalam periode"
+
+msgid "New hires who left within 90 days"
+msgstr "Karyawan baru yang keluar dalam 90 hari"
+
+msgid "Private"
+msgstr "Privat"
+
+#| msgid "employee"
+msgid "Template Name"
+msgstr "Nama Template"
+
+#| msgid "department-update"
+msgid "Field Arrangement"
+msgstr "Pengaturan Field"
+
+msgid "Visibility"
+msgstr "Visibilitas"
+
+msgid "Standard Report Layout"
+msgstr "Tata Letak Laporan Standar"
+
+msgid "Marks layouts seeded for standard enterprise reports."
+msgstr "Menandai tata letak yang di-seed untuk laporan enterprise standar."
+
+#| msgid "feedback-creation"
+msgid "Subscription Name"
+msgstr "Nama Langganan"
+
+msgid "Optional filter overrides (department_id, relative period)."
+msgstr "Penggantian filter opsional (department_id, periode relatif)."
+
+#| msgid "feedback-creation"
+msgid "Report Subscription"
+msgstr "Langganan Laporan"
+
+msgid "Report Favorite"
+msgstr "Favorit Laporan"
+
+msgid "Report Favorites"
+msgstr "Favorit Laporan"
+
+#| msgid "employee"
+msgid "View Name"
+msgstr "Nama Tampilan"
+
+#| msgid "employee"
+msgid "Report Saved View"
+msgstr "Tampilan Tersimpan Laporan"
+
+#| msgid "employee"
+msgid "Report Saved Views"
+msgstr "Tampilan Tersimpan Laporan"
+
+#| msgid "recruitment"
+msgid "Preset Name"
+msgstr "Nama Preset"
+
+msgid "period_preset, dates, and report-specific filter keys."
+msgstr "period_preset, tanggal, dan kunci filter khusus laporan."
+
+#| msgid "type-update"
+msgid "Report Filter Preset"
+msgstr "Preset Filter Laporan"
+
+msgid "Report Filter Presets"
+msgstr "Preset Filter Laporan"
+
+#| msgid "report"
+msgid "Report Run Log"
+msgstr "Log Eksekusi Laporan"
+
+#| msgid "reporting_manager"
+msgid "Report Run Logs"
+msgstr "Log Eksekusi Laporan"
+
+#| msgid "report"
+msgid "Report slug"
+msgstr "Slug laporan"
+
+msgid "Leave blank to apply to a whole domain (or all reports)."
+msgstr "Kosongkan untuk menerapkan ke seluruh domain (atau semua laporan)."
+
+msgid "Domain"
+msgstr "Domain"
+
+msgid "workforce, time_leave, payroll, talent, compliance — or blank."
+msgstr "workforce, time_leave, payroll, talent, compliance — atau kosong."
+
+msgid "Blank = any authenticated user (still subject to permission)."
+msgstr "Kosong = pengguna terautentikasi mana pun (tetap tunduk pada izin)."
+
+#| msgid "employee-permission-assign"
+msgid "Permission"
+msgstr "Izin"
+
+msgid "Optional Django permission codename, e.g. employee.view_employee."
+msgstr "Codename izin Django opsional, mis. employee.view_employee."
+
+#| msgid "company-create"
+msgid "Can subscribe"
+msgstr "Dapat berlangganan"
+
+#| msgid "dashboard"
+msgid "Report Access"
+msgstr "Akses Laporan"
+
+msgid "comparison period"
+msgstr "periode pembanding"
+
+#, python-format
+msgid "Compared with %(label)s (%(from)s → %(to)s)."
+msgstr "Dibandingkan dengan %(label)s (%(from)s → %(to)s)."
+
+#, python-format
+msgid "Key changes: %(changes)s."
+msgstr "Perubahan utama: %(changes)s."
+
+msgid "No material KPI movement versus the comparison period."
+msgstr "Tidak ada pergerakan KPI material dibandingkan periode pembanding."
+
+#, python-format
+msgid "%(title)s highlights — %(top)s."
+msgstr "Sorotan %(title)s — %(top)s."
+
+#| msgid "work-records"
+msgid "Workforce"
+msgstr "Tenaga Kerja"
+
+#| msgid "rotating-shift-update"
+msgid "Time & Leave"
+msgstr "Waktu & Cuti"
+
+msgid "Talent"
+msgstr "Talenta"
+
+#| msgid "company"
+msgid "Compliance"
+msgstr "Kepatuhan"
+
+msgid "report_slug, name and config are all required."
+msgstr "report_slug, name, dan config semuanya wajib."
+
+#| msgid "employee"
+msgid "Template saved."
+msgstr "Template tersimpan."
+
+#| msgid "department-update"
+msgid "Template deleted."
+msgstr "Template dihapus."
+
+#| msgid "feedback-creation"
+msgid "View name is required."
+msgstr "Nama tampilan wajib diisi."
+
+#| msgid "user-request-view"
+msgid "Invalid report list."
+msgstr "Daftar laporan tidak valid."
+
+msgid "You already have a saved view with that name."
+msgstr "Anda sudah memiliki tampilan tersimpan dengan nama tersebut."
+
+#| msgid "job-position-view"
+msgid "You do not have permission to view this report."
+msgstr "Anda tidak memiliki izin untuk melihat laporan ini."
+
+msgid "Your account has no email address for async export."
+msgstr "Akun Anda tidak memiliki alamat email untuk ekspor asinkron."
+
+#, python-format
+msgid "Export started. You will receive an email at %(email)s when ready."
+msgstr "Ekspor dimulai. Anda akan menerima email di %(email)s setelah selesai."
+
+msgid "This report does not support drill-down."
+msgstr "Laporan ini tidak mendukung drill-down."
+
+#, python-format
+msgid "Pin limit reached (%(n)s). Unpin a report first."
+msgstr "Batas pin tercapai (%(n)s). Lepaskan pin laporan terlebih dahulu."
+
+#| msgid "feedback-creation"
+msgid "Preset name is required."
+msgstr "Nama preset wajib diisi."
+
+#| msgid "user-request-view"
+msgid "Invalid filters."
+msgstr "Filter tidak valid."
+
+msgid "Select at least one report."
+msgstr "Pilih setidaknya satu laporan."
+
+#| msgid "user-request-view"
+msgid "Invalid frequency."
+msgstr "Frekuensi tidak valid."
+
+msgid "Subscription activated."
+msgstr "Langganan diaktifkan."
+
+#| msgid "feedback-creation"
+msgid "Subscription paused."
+msgstr "Langganan dijeda."
+
+#| msgid "mail-automations"
+msgid "Subscription deleted."
+msgstr "Langganan dihapus."
+
+#| msgid "job-position-view"
+msgid "You do not have permission to run this report."
+msgstr "Anda tidak memiliki izin untuk menjalankan laporan ini."
+
+#| msgid "recruitment"
+msgid "Report emailed."
+msgstr "Laporan dikirim via email."
+
+msgid "Could not send subscription."
+msgstr "Tidak dapat mengirim langganan."
+
+#| msgid "attendance-view"
+msgid "Page not found!"
+msgstr "Halaman tidak ditemukan!"
+
+msgid "Oops! The page you are looking for could not be found."
+msgstr "Oops! Halaman yang Anda cari tidak dapat ditemukan."
+
+#| msgid "department-update"
+msgid "Return to the main page"
+msgstr "Kembali ke halaman utama"
+
+msgid "Method Not Allowed!"
+msgstr "Metode Tidak Diizinkan!"
+
+msgid "Oops! The request method is not allowed."
+msgstr "Oops! Metode permintaan tidak diizinkan."
+
+msgid "Please make sure you are sending a proper request."
+msgstr "Pastikan Anda mengirim permintaan yang benar."
+
+msgid "Trying to connect..."
+msgstr "Mencoba terhubung..."
+
+msgid "KPIs span all companies you can access"
+msgstr "KPI mencakup semua perusahaan yang dapat Anda akses"
+
+#| msgid "shift-request-view"
+msgid "Active company scope"
+msgstr "Cakupan perusahaan aktif"
+
+msgid "Scope"
+msgstr "Cakupan"
+
+#| msgid "dashboard"
+msgid "Switch to My Dashboard"
+msgstr "Beralih ke Dasbor Saya"
+
+msgid "Department Headcount"
+msgstr "Jumlah Karyawan per Departemen"
+
+#| msgid "user-request-view"
+msgid "Unique approved leave requests by department"
+msgstr "Pengajuan cuti yang disetujui unik per departemen"
+
+#| msgid "leave-dashboard"
+msgid "Open Leave dashboard"
+msgstr "Buka dasbor Cuti"
+
+#| msgid "employee"
+msgid "Group gender by"
+msgstr "Kelompokkan jenis kelamin menurut"
+
+#| msgid "onboarding"
+msgid "Leave Type Breakdown"
+msgstr "Rincian Jenis Cuti"
+
+#| msgid "user-request-view"
+msgid "Approved vs pending by leave type"
+msgstr "Disetujui vs tertunda per jenis cuti"
+
+#| msgid "department-update"
+msgid "Recruitment Pipeline Trend"
+msgstr "Tren Pipeline Rekrutmen"
+
+msgid "All open recruitments — active candidates at each stage"
+msgstr "Semua rekrutmen terbuka — kandidat aktif di setiap tahap"
+
+#| msgid "pipeline"
+msgid "Shortlisting Timeline"
+msgstr "Linimasa Shortlisting"
+
+msgid "Shortlisted candidates by month, by job position"
+msgstr "Kandidat yang shortlist per bulan, per posisi pekerjaan"
+
+#| msgid "type-update"
+msgid "Open Tickets by Priority"
+msgstr "Tiket Terbuka per Prioritas"
+
+#| msgid "view-allowance"
+msgid "Closed tickets excluded"
+msgstr "Tiket tertutup dikecualikan"
+
+#| msgid "type-update"
+msgid "Open tickets"
+msgstr "Tiket terbuka"
+
+#| msgid "type-update"
+msgid "Overdue Tickets"
+msgstr "Tiket Terlambat"
+
+msgid "Open and past deadline, most overdue first"
+msgstr "Terbuka dan melewati tenggat, yang paling terlambat duluan"
+
+#| msgid "type-update"
+msgid "Open overdue tickets"
+msgstr "Tiket terbuka yang terlambat"
+
+msgid "Announcements still active, newest first"
+msgstr "Pengumuman yang masih aktif, terbaru duluan"
+
+#| msgid "assign-view"
+msgid "Not Expired"
+msgstr "Belum Kedaluwarsa"
+
+#| msgid "recruitment"
+msgid "New Announcement"
+msgstr "Pengumuman Baru"
+
+msgid "Birthdays & Anniversaries"
+msgstr "Ulang Tahun & Hari Jadi"
+
+msgid "Birthdays and work anniversaries this month, closest to today first"
+msgstr "Ulang tahun dan hari jadi kerja bulan ini, terdekat dari hari ini duluan"
+
+msgid "Pending Approvals"
+msgstr "Persetujuan Tertunda"
+
+#| msgid "shift-request-view"
+msgid "Waiting for approval"
+msgstr "Menunggu persetujuan"
+
+#| msgid "company"
+msgid "All Dates"
+msgstr "Semua Tanggal"
+
+#| msgid "attendance"
+msgid "Attendance & Overtime"
+msgstr "Kehadiran & Lembur"
+
+#| msgid "attendance-view"
+msgid "Leave Analytics"
+msgstr "Analitik Cuti"
+
+msgid "on week off"
+msgstr "pada hari libur"
+
+# Dashboard i18n — status/chart labels (auto-appended)
+#| msgid "Not Assigned"
+msgid "No Shift Assigned"
+msgstr "Tidak Ada Shift yang Ditugaskan"
+
+#| msgid "type-view"
+msgid "Expires"
+msgstr "Kedaluwarsa"
+
+#| msgid "attendance-view"
+msgid "No open tickets in this period"
+msgstr "Tidak ada tiket terbuka pada periode ini"
+
+msgid "priority"
+msgstr "prioritas"
+
+#| msgid "create-allowance"
+msgid "Unable to load tickets"
+msgstr "Tidak dapat memuat tiket"
+
+#| msgid "attendance-view"
+msgid "No overdue tickets in this period"
+msgstr "Tidak ada tiket terlambat pada periode ini"
+
+#| msgid "shift-request-view"
+msgid "d overdue"
+msgstr "h terlambat"
+
+#| msgid "employee"
+msgid "Active employees, by department"
+msgstr "Karyawan aktif, per departemen"
+
+#| msgid "shift-request-view"
+msgid "Total records"
+msgstr "Total catatan"
+
+msgid "leave types"
+msgstr "jenis cuti"
+
+msgid "No leave types"
+msgstr "Tidak ada jenis cuti"
+
+#| msgid "create-allowance"
+msgid "Unable to load attendance data"
+msgstr "Tidak dapat memuat data kehadiran"
+
+#| msgid "leave"
+msgid "leave(s)"
+msgstr "cuti"
+
+#| msgid "user-request-view"
+msgid "leave requests"
+msgstr "pengajuan cuti"
+
+#| msgid "job-position-view"
+msgid "more positions"
+msgstr "posisi lainnya"
+
+#| msgid "recruitment"
+msgid "more recruitments"
+msgstr "rekrutmen lainnya"
+
+#| msgid "recruitment"
+msgid "No active recruitments"
+msgstr "Tidak ada rekrutmen aktif"
+
+#| msgid "recruitment"
+msgid "All open recruitments"
+msgstr "Semua rekrutmen terbuka"
+
+msgid "Chart error"
+msgstr "Kesalahan grafik"
+
+#| msgid "update-deduction"
+msgid "Total shortlisted"
+msgstr "Total yang shortlist"
+
+#| msgid "job-position-view"
+msgid "job positions"
+msgstr "posisi pekerjaan"
+
+#| msgid "type-update"
+msgid "No shortlisting data"
+msgstr "Tidak ada data shortlisting"
+
+msgid "yr anniversary"
+msgstr "thn hari jadi"
+
+#| msgid "shift-request-view"
+msgid "None this month"
+msgstr "Tidak ada bulan ini"
+
+#| msgid "employee"
+msgid "Could not load"
+msgstr "Tidak dapat memuat"
+
+#| msgid "assign-view"
+msgid "hires"
+msgstr "perekrutan"
+
+msgid "exits"
+msgstr "keluar"
+
+#| msgid "recruitment"
+msgid "Select All Rows"
+msgstr "Pilih Semua Baris"
+
+msgid "Unselect All Rows"
+msgstr "Batalkan Pilihan Semua Baris"
+
+msgid "You Don't Have Permission"
+msgstr "Anda Tidak Memiliki Izin"
+
+msgid "You don't have permission to the feature"
+msgstr "Anda tidak memiliki izin untuk fitur ini"
+
+msgid "Setting Up Your Workspace"
+msgstr "Menyiapkan Ruang Kerja Anda"
+
+msgid "Loading demo database, please wait…"
+msgstr "Memuat database demo, harap tunggu…"
+
+msgid "Authenticate with your password to load demo database"
+msgstr "Autentikasi dengan kata sandi Anda untuk memuat database demo"
+
+#| msgid "onboarding"
+msgid "Dashboard Charts"
+msgstr "Grafik Dasbor"
+
+#| msgid "update-deduction"
+msgid "Quick Action"
+msgstr "Aksi Cepat"
+
+msgid "Type in your username or email to reset the password"
+msgstr "Ketik nama pengguna atau email Anda untuk mengatur ulang kata sandi"
+
+msgid "Send Link"
+msgstr "Kirim Tautan"
+
+msgid "Secure Sign-in"
+msgstr "Masuk Aman"
+
+msgid "Access Denied !"
+msgstr "Akses Ditolak !"
+
+msgid "Jan 03, 2023, at 11:13AM"
+msgstr "Jan 03, 2023, at 11:13AM"
+
+msgid "Jan 01, 2023, at 05:13PM"
+msgstr "Jan 01, 2023, at 05:13PM"
+
+msgid "Dec 31, 2022, at 02:00PM"
+msgstr "Dec 31, 2022, at 02:00PM"
+
+msgid "Dec 31, 2022, at 10:27AM"
+msgstr "Dec 31, 2022, at 10:27AM"
+
+#| msgid "employee"
+msgid "View all comments"
+msgstr "Lihat semua komentar"
+
+#| msgid "employee-permission-assign"
+msgid "Access denied"
+msgstr "Akses ditolak"
+
+#| msgid "dashboard"
+msgid "Access Denied"
+msgstr "Akses Ditolak"
+
+#| msgid "job-position-view"
+msgid "You don't have permission to view this page."
+msgstr "Anda tidak memiliki izin untuk melihat halaman ini."
+
+msgid "ago by"
+msgstr "lalu oleh"
+
+msgid "All caught up"
+msgstr "Semua sudah terbaca"
+
+msgid "All caught up!"
+msgstr "Semua sudah terbaca!"
+
+msgid "You have no new notifications at the moment."
+msgstr "Anda tidak memiliki notifikasi baru saat ini."
+
+msgid "Mark as read"
+msgstr "Tandai sebagai dibaca"
+
+msgid "View all notifications"
+msgstr "Lihat semua notifikasi"
+
+msgid "Registration Success - OpenHRMS Dashboard"
+msgstr "Pendaftaran Berhasil - Dasbor OpenHRMS"
+
+#| msgid "shift-request-view"
+msgid "Forget Password Mail Send Successfully"
+msgstr "Email Lupa Kata Sandi Berhasil Dikirim"
+
+#| msgid "recruitment"
+msgid "Return home"
+msgstr "Kembali ke beranda"
+
+#| msgid "settings"
+msgid "All\tSettings"
+msgstr "All\tPengaturan"
+
+#| msgid "settings"
+msgid "General Settings"
+msgstr "Pengaturan Umum"
+
+msgid "User Group"
+msgstr "Grup Pengguna"
+
+msgid "Date & Time Format"
+msgstr "Format Tanggal & Waktu"
+
+#| msgid "configuration"
+msgid "LDAP Configuration"
+msgstr "Konfigurasi LDAP"
+
+msgid "Base"
+msgstr "Basis"
+
+msgid "Candidate Rejection Reason"
+msgstr "Alasan Penolakan Kandidat"
+
+msgid "Attendance Break Point"
+msgstr "Titik Istirahat Kehadiran"
+
+msgid "Geo & Face Config"
+msgstr "Konfigurasi Geo & Wajah"
+
+msgid "Helpdesk"
+msgstr "Helpdesk"
+
+#| msgid "helpdesk"
+msgid "Helpdesk Tags"
+msgstr "Tag Helpdesk"
+
+#| msgid "configuration"
+msgid "WhatsApp Configuration"
+msgstr "Konfigurasi WhatsApp"
+
+msgid "WhatsApp Credentials"
+msgstr "Kredensial WhatsApp"
+
+msgid "Invalid File"
+msgstr "File Tidak Valid"
+
+msgid "Please upload a valid XLSX file."
+msgstr "Silakan unggah file XLSX yang valid."
+
+#| msgid "recruitment"
+msgid "Phone Number"
+msgstr "Nomor Telepon"
+
+#| msgid "recruitment"
+msgid "Phone Number ID"
+msgstr "ID Nomor Telepon"
+
+msgid "Business ID"
+msgstr "ID Bisnis"
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Are you sure you want to delete this credential?"
+msgstr "Apakah Anda yakin ingin menghapus kredensial ini?"
+
+#| msgid "recruitment"
+msgid "Send Test Message"
+msgstr "Kirim Pesan Uji"
+
+#| msgid "recruitment"
+msgid "Create whatsapp"
+msgstr "Buat whatsapp"
+
+#| msgid "settings"
+msgid "Update Credentials"
+msgstr "Perbarui Kredensial"
+
+#| msgid "shift-request-view"
+msgid "Credential updated successfully"
+msgstr "Kredensial berhasil diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Credential created successfully"
+msgstr "Kredensial berhasil dibuat"
+
+#| msgid "settings"
+msgid "Credential deleted."
+msgstr "Kredensial dihapus."
+
+#| msgid "shift-request-view"
+msgid "Message sent successfully"
+msgstr "Pesan berhasil dikirim"
+
+#| msgid "attendance-view"
+msgid "message not send"
+msgstr "pesan tidak terkirim"
+
+msgid "This token is used to connect webhook to the server"
+msgstr "Token ini digunakan untuk menghubungkan webhook ke server"
+
+msgid "App Secret"
+msgstr "App Secret"
+
+msgid "WhatsApp Integration"
+msgstr "Integrasi WhatsApp"
+
+msgid "Enable this to integrate WhatsApp to Horilla."
+msgstr "Aktifkan ini untuk mengintegrasikan WhatsApp ke Horilla."
+
+msgid "Create Message Template and Flows"
+msgstr "Buat Template Pesan dan Alur"
+
+msgid "Do you want to create Templates and Flows in whatsapp manager?"
+msgstr "Apakah Anda ingin membuat Template dan Alur di whatsapp manager?"
+
+msgid "Phone number"
+msgstr "Nomor telepon"
+
+#| msgid "shift-request-view"
+msgid "Message templates and flows created successfully."
+msgstr "Template pesan dan alur berhasil dibuat."

@@ -1,0 +1,2029 @@
+#| msgid "employee"
+msgid "Default Employee View"
+msgstr "Tampilan Karyawan Default"
+
+#| msgid "employee"
+msgid "Default Employee Detailed View"
+msgstr "Tampilan Detail Karyawan Default"
+
+msgid "You don't have access to the feature"
+msgstr "Anda tidak memiliki akses ke fitur ini"
+
+msgid "Employee"
+msgstr "Karyawan"
+
+msgid "Exclude Employees"
+msgstr "Kecualikan Karyawan"
+
+msgid "Permissions"
+msgstr "Izin"
+
+msgid "Job Position"
+msgstr "Jabatan"
+
+msgid "Department"
+msgstr "Departemen"
+
+msgid "Work Type"
+msgstr "Jenis Pekerjaan"
+
+msgid "Employee Type"
+msgstr "Jenis Karyawan"
+
+msgid "Job Role"
+msgstr "Peran Pekerjaan"
+
+msgid "Company"
+msgstr "Perusahaan"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Tags"
+msgstr "Tag"
+
+msgid "Groups"
+msgstr "Grup"
+
+msgid "Default Accessibility"
+msgstr "Aksesibilitas Default"
+
+msgid "Limit default view access to horilla feature"
+msgstr "Batasi akses tampilan default ke fitur horilla"
+
+msgid "Actions"
+msgstr "Aksi"
+
+msgid "Are you sure?"
+msgstr "Apakah Anda yakin?"
+
+msgid "You won't be able to revert this!"
+msgstr "Anda tidak akan dapat membatalkan ini!"
+
+#| msgid "type-update"
+msgid "Yes, Clear it"
+msgstr "Ya, Hapus"
+
+#| msgid "type-update"
+msgid "Clear Filter"
+msgstr "Hapus Filter"
+
+#| msgid "update-deduction"
+msgid "Restrict All"
+msgstr "Batasi Semua"
+
+msgid "feature"
+msgstr "fitur"
+
+#| msgid "attendance"
+msgid "Accessibility filter saved"
+msgstr "Filter aksesibilitas disimpan"
+
+msgid "All filter cleared"
+msgstr "Semua filter dihapus"
+
+msgid "Serial No."
+msgstr "No. Seri"
+
+msgid "Asset Name"
+msgstr "Nama Aset"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Available"
+msgstr "Tersedia"
+
+msgid "In Use"
+msgstr "Digunakan"
+
+msgid "Not Available"
+msgstr "Tidak Tersedia"
+
+msgid "Expired"
+msgstr "Kedaluwarsa"
+
+msgid "Assigned To"
+msgstr "Ditugaskan Kepada"
+
+msgid "Assets"
+msgstr "Aset"
+
+msgid "Asset Batch Number"
+msgstr "Nomor Batch Aset"
+
+#| msgid "recruitment"
+msgid "Create Batch Number"
+msgstr "Buat Nomor Batch"
+
+#| msgid "shift-request-view"
+msgid "Batch number not found."
+msgstr "Nomor batch tidak ditemukan."
+
+#| msgid "recruitment"
+msgid "Batch Number Update"
+msgstr "Perbarui Nomor Batch"
+
+#| msgid "shift-request-view"
+msgid "Batch number updated successfully."
+msgstr "Nomor batch berhasil diperbarui."
+
+msgid "Batch number created successfully."
+msgstr "Nomor batch berhasil dibuat."
+
+msgid "Details"
+msgstr "Detail"
+
+msgid "Asset"
+msgstr "Aset"
+
+#| msgid "asset-batch-view"
+msgid "Asset Category Creation"
+msgstr "Pembuatan Kategori Aset"
+
+#| msgid "asset-batch-view"
+msgid "Asset Category Update"
+msgstr "Perbarui Kategori Aset"
+
+msgid "Asset category updated successfully"
+msgstr "Kategori aset berhasil diperbarui"
+
+msgid "Asset category created successfully"
+msgstr "Kategori aset berhasil dibuat"
+
+#| msgid "asset-batch-view"
+msgid "Create Asset Category"
+msgstr "Buat Kategori Aset"
+
+#| msgid "type-update"
+msgid "Asset Creation"
+msgstr "Pembuatan Aset"
+
+#| msgid "asset-batch-view"
+msgid "Asset Update"
+msgstr "Perbarui Aset"
+
+#| msgid "shift-request-view"
+msgid "Asset updated successfully"
+msgstr "Aset berhasil diperbarui"
+
+msgid "Asset created successfully"
+msgstr "Aset berhasil dibuat"
+
+#| msgid "asset-batch-view"
+msgid "Asset Category Duplicate"
+msgstr "Duplikat Kategori Aset"
+
+msgid "Duplicate"
+msgstr "Duplikat"
+
+#| msgid "type-update"
+msgid "Asset Duplicate"
+msgstr "Duplikat Aset"
+
+msgid "Add Asset Report"
+msgstr "Tambah Laporan Aset"
+
+#| msgid "shift-request-view"
+msgid "Asset report added successfully."
+msgstr "Laporan aset berhasil ditambahkan."
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Batch Number"
+msgstr "Nomor Batch"
+
+#| msgid "recruitment"
+msgid "Create Category"
+msgstr "Buat Kategori"
+
+msgid "Import"
+msgstr "Impor"
+
+msgid "Export"
+msgstr "Ekspor"
+
+#| msgid "employee"
+msgid "Asset Item"
+msgstr "Item Aset"
+
+msgid "Assigned Date"
+msgstr "Tanggal Penugasan"
+
+msgid "Returned Date"
+msgstr "Tanggal Pengembalian"
+
+msgid "Return Status"
+msgstr "Status Pengembalian"
+
+#| msgid "employee"
+msgid "Asset History"
+msgstr "Riwayat Aset"
+
+#| msgid "employee"
+msgid "Asset Details"
+msgstr "Detail Aset"
+
+msgid "Allocated User"
+msgstr "Pengguna yang Dialokasikan"
+
+msgid "Returned Status"
+msgstr "Status Pengembalian"
+
+msgid "Allocated Date"
+msgstr "Tanggal Alokasi"
+
+msgid "Return Description"
+msgstr "Deskripsi Pengembalian"
+
+msgid "Assign Condition Images"
+msgstr "Gambar Kondisi Penugasan"
+
+msgid "Return Condition Images"
+msgstr "Gambar Kondisi Pengembalian"
+
+msgid "Asset Request"
+msgstr "Permintaan Aset"
+
+msgid "Request User"
+msgstr "Pengguna Pemohon"
+
+msgid "Asset Category"
+msgstr "Kategori Aset"
+
+msgid "Requested Date"
+msgstr "Tanggal Permintaan"
+
+#| msgid "type-view"
+msgid "Warranty Expiry Date"
+msgstr "Tanggal Kedaluwarsa Garansi"
+
+#| msgid "shift-request-view"
+msgid "Asset Request / Employee"
+msgstr "Permintaan Aset / Karyawan"
+
+#| msgid "shift-request-view"
+msgid "Asset Request / Asset Category"
+msgstr "Permintaan Aset / Kategori Aset"
+
+#| msgid "shift-request-view"
+msgid "Asset Request / Request Date"
+msgstr "Permintaan Aset / Tanggal Permintaan"
+
+#| msgid "user-request-view"
+msgid "Asset Request / Status"
+msgstr "Permintaan Aset / Status"
+
+#| msgid "asset-request-allocation-view"
+msgid "Asset Allocation / Employee"
+msgstr "Alokasi Aset / Karyawan"
+
+#| msgid "asset-request-allocation-view"
+msgid "Asset Allocation / Assigned Date"
+msgstr "Alokasi Aset / Tanggal Penugasan"
+
+#| msgid "asset-request-allocation-view"
+msgid "Asset Allocation / Return Date"
+msgstr "Alokasi Aset / Tanggal Pengembalian"
+
+msgid "Return Date"
+msgstr "Tanggal Pengembalian"
+
+#| msgid "requested"
+msgid "Requested By"
+msgstr "Diminta Oleh"
+
+msgid "Requested"
+msgstr "Diminta"
+
+msgid "In Progress"
+msgstr "Dalam Proses"
+
+msgid "Completed"
+msgstr "Selesai"
+
+msgid "Rejected"
+msgstr "Ditolak"
+
+msgid "Returned"
+msgstr "Dikembalikan"
+
+#| msgid "shift-request-view"
+msgid "Allocation deleted successfully"
+msgstr "Alokasi berhasil dihapus"
+
+#| msgid "shift-request-view"
+msgid "Asset request deleted successfully"
+msgstr "Permintaan aset berhasil dihapus"
+
+msgid "Asset Allocation"
+msgstr "Alokasi Aset"
+
+#| msgid "user-request-view"
+msgid "Service Request"
+msgstr "Permintaan Layanan"
+
+msgid "Request Date"
+msgstr "Tanggal Permintaan"
+
+#| msgid "employee"
+msgid "Asset Renewal"
+msgstr "Perpanjangan Aset"
+
+msgid "Batch No"
+msgstr "No. Batch"
+
+#| msgid "assign-view"
+msgid "Assigned by"
+msgstr "Ditugaskan oleh"
+
+msgid "Description"
+msgstr "Deskripsi"
+
+msgid "Asset Information"
+msgstr "Informasi Aset"
+
+msgid "Request Description"
+msgstr "Deskripsi Permintaan"
+
+#| msgid "employee"
+msgid "Service History"
+msgstr "Riwayat Layanan"
+
+#| msgid "user-request-view"
+msgid "Service Requests"
+msgstr "Permintaan Layanan"
+
+#| msgid "feedback-creation"
+msgid "Issue Description"
+msgstr "Deskripsi Masalah"
+
+msgid "Notes"
+msgstr "Catatan"
+
+#| msgid "shift-request-view"
+msgid "Service request not found."
+msgstr "Permintaan layanan tidak ditemukan."
+
+msgid "You don't have permission."
+msgstr "Anda tidak memiliki izin."
+
+#| msgid "rotating-shift-update"
+msgid "Service request updated."
+msgstr "Permintaan layanan diperbarui."
+
+#| msgid "shift-request-view"
+msgid "Your asset service request has been completed!"
+msgstr "Permintaan layanan aset Anda telah selesai!"
+
+#| msgid "shift-request-view"
+msgid "Your asset service request was rejected."
+msgstr "Permintaan layanan aset Anda ditolak."
+
+#| msgid "shift-request-view"
+msgid "Asset Request Created Successfully"
+msgstr "Permintaan Aset Berhasil Dibuat"
+
+#, python-format
+#| msgid "user-request-view"
+msgid "Service Request - %(asset)s"
+msgstr "Permintaan Layanan - %(asset)s"
+
+#| msgid "shift-request-view"
+msgid "Service request raised successfully."
+msgstr "Permintaan layanan berhasil diajukan."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Service request for %(asset_id)s raised by %(employee)s"
+msgstr "Permintaan layanan untuk %(asset_id)s diajukan oleh %(employee)s"
+
+#| msgid "employee"
+msgid "Asset allocation not found."
+msgstr "Alokasi aset tidak ditemukan."
+
+#| msgid "shift-request-view"
+msgid "Asset allocated Successfully"
+msgstr "Aset berhasil dialokasikan"
+
+#| msgid "shift-request-view"
+msgid "Asset request not found."
+msgstr "Permintaan aset tidak ditemukan."
+
+#| msgid "shift-request-view"
+msgid "Asset request approved successfully!."
+msgstr "Permintaan aset berhasil disetujui!."
+
+#| msgid "shift-request-view"
+msgid "Your asset request approved!"
+msgstr "Permintaan aset Anda disetujui!"
+
+msgid "Days Left"
+msgstr "Sisa Hari"
+
+#| msgid "recruitment"
+msgid "Reassign Asset"
+msgstr "Tugaskan Ulang Aset"
+
+#| msgid "shift-request-view"
+msgid "Asset reassigned successfully."
+msgstr "Aset berhasil ditugaskan ulang."
+
+msgid "Approved"
+msgstr "Disetujui"
+
+#| msgid "create-allowance"
+msgid "Select batch number..."
+msgstr "Pilih nomor batch..."
+
+#| msgid "recruitment"
+msgid "Select category..."
+msgstr "Pilih kategori..."
+
+msgid "Purchase Date"
+msgstr "Tanggal Pembelian"
+
+msgid "Created At"
+msgstr "Dibuat Pada"
+
+#| msgid "type-view"
+msgid "Asset Warranty Expiry Date"
+msgstr "Tanggal Kedaluwarsa Garansi Aset"
+
+#| msgid "department-update"
+msgid "Name or Badge ID"
+msgstr "Nama atau ID Lencana"
+
+#| msgid "employee"
+msgid "Search employee..."
+msgstr "Cari karyawan..."
+
+msgid "Asset Request Date"
+msgstr "Tanggal Permintaan Aset"
+
+msgid "e.g. John, PEP01, PEP02"
+msgstr "mis. John, PEP01, PEP02"
+
+msgid "Currently held"
+msgstr "Saat ini dipegang"
+
+#| msgid "employee"
+msgid "Search asset..."
+msgstr "Cari aset..."
+
+msgid "Asset Allocated Date"
+msgstr "Tanggal Alokasi Aset"
+
+#| msgid "type-view"
+msgid "Warranty Expiry Date From"
+msgstr "Tanggal Kedaluwarsa Garansi Dari"
+
+#| msgid "type-view"
+msgid "Warranty Expiry Date To"
+msgstr "Tanggal Kedaluwarsa Garansi Sampai"
+
+#| msgid "assign-view"
+msgid "Assigned Date From"
+msgstr "Tanggal Penugasan Dari"
+
+#| msgid "assign-view"
+msgid "Assigned Date To"
+msgstr "Tanggal Penugasan Sampai"
+
+#| msgid "employee"
+msgid "Asset Status"
+msgstr "Status Aset"
+
+msgid "All"
+msgstr "Semua"
+
+msgid "Cost"
+msgstr "Biaya"
+
+#| msgid "employee"
+msgid "---Choose Batch No.---"
+msgstr "---Pilih No. Batch---"
+
+#| msgid "create-allowance"
+msgid "Create new batch number"
+msgstr "Buat nomor batch baru"
+
+msgid "Requesting a laptop for software development purposes."
+msgstr "Meminta laptop untuk keperluan pengembangan perangkat lunak."
+
+#| msgid "configuration"
+msgid "Please select an asset item to assign."
+msgstr "Silakan pilih item aset untuk ditugaskan."
+
+msgid "The selected item does not belong to the chosen asset."
+msgstr "Item yang dipilih tidak termasuk dalam aset yang dipilih."
+
+msgid "on returns the laptop. However, it has suffered minor damage."
+msgstr "saat mengembalikan laptop. Namun, laptop tersebut mengalami kerusakan minor."
+
+msgid "This field is required."
+msgstr "Kolom ini wajib diisi."
+
+msgid "Return date cannot be in the future."
+msgstr "Tanggal pengembalian tidak boleh di masa depan."
+
+msgid "The laptop screen flickers and shuts down randomly."
+msgstr "Layar laptop berkedip dan mati secara acak."
+
+#| msgid "shift-request-view"
+msgid "There is already an open service request for this asset."
+msgstr "Sudah ada permintaan layanan yang belum selesai untuk aset ini."
+
+#| msgid "recruitment"
+msgid "Replacement Asset"
+msgstr "Aset Pengganti"
+
+msgid "Name"
+msgstr "Nama"
+
+#| msgid "asset-batch-view"
+msgid "Asset Categories"
+msgstr "Kategori Aset"
+
+#| msgid "employee"
+msgid "Enable Asset Fine"
+msgstr "Aktifkan Denda Aset"
+
+#| msgid "employee"
+msgid "Asset Batch"
+msgstr "Batch Aset"
+
+#| msgid "asset-batch-view"
+msgid "Asset Batches"
+msgstr "Batch Aset"
+
+msgid "Not-Available"
+msgstr "Tidak Tersedia"
+
+msgid "Quantity"
+msgstr "Jumlah"
+
+msgid "Notify Before (days)"
+msgstr "Beri Pemberitahuan Sebelumnya (hari)"
+
+msgid "An asset with this tracking ID already exists."
+msgstr "Aset dengan ID pelacakan ini sudah ada."
+
+msgid "Damaged"
+msgstr "Rusak"
+
+msgid "Lost"
+msgstr "Hilang"
+
+#| msgid "asset-batch-view"
+msgid "Asset Items"
+msgstr "Item Aset"
+
+#| msgid "recruitment"
+msgid "Asset Document"
+msgstr "Dokumen Aset"
+
+#| msgid "recruitment"
+msgid "Asset Documents"
+msgstr "Dokumen Aset"
+
+msgid "Minor damage"
+msgstr "Kerusakan minor"
+
+msgid "Major damage"
+msgstr "Kerusakan besar"
+
+msgid "Healthy"
+msgstr "Baik"
+
+msgid "Assigned By"
+msgstr "Ditugaskan Oleh"
+
+msgid "Return Condition"
+msgstr "Kondisi Pengembalian"
+
+#| msgid "asset-request-allocation-view"
+msgid "Asset Allocations"
+msgstr "Alokasi Aset"
+
+#| msgid "user-request-view"
+msgid "Service Requested"
+msgstr "Layanan Diminta"
+
+msgid "In use"
+msgstr "Digunakan"
+
+msgid "Allocated"
+msgstr "Dialokasikan"
+
+msgid "Send Mail"
+msgstr "Kirim Email"
+
+#| msgid "assign-view"
+msgid "Reassign"
+msgstr "Tugaskan Ulang"
+
+msgid "Requesting User"
+msgstr "Pengguna Pemohon"
+
+#| msgid "user-request-view"
+msgid "Asset Requests"
+msgstr "Permintaan Aset"
+
+msgid "Comment"
+msgstr "Komentar"
+
+#| msgid "type-update"
+msgid "Resolved By"
+msgstr "Diselesaikan Oleh"
+
+#| msgid "type-update"
+msgid "Resolved Date"
+msgstr "Tanggal Selesai"
+
+#| msgid "user-request-view"
+msgid "Asset Service Request"
+msgstr "Permintaan Layanan Aset"
+
+#| msgid "user-request-view"
+msgid "Asset Service Requests"
+msgstr "Permintaan Layanan Aset"
+
+msgid "Note"
+msgstr "Catatan"
+
+#| msgid "user-request-view"
+msgid "Service Request Note"
+msgstr "Catatan Permintaan Layanan"
+
+#| msgid "user-request-view"
+msgid "Service Request Notes"
+msgstr "Catatan Permintaan Layanan"
+
+#, python-format
+msgid "The Asset '%(asset_name)s' expires in %(notify_before)s days"
+msgstr "Aset '%(asset_name)s' kedaluwarsa dalam %(notify_before)s hari"
+
+#, python-format
+msgid "The document ' %(title)s ' expires in %(notify_before)s days"
+msgstr "Dokumen ' %(title)s ' kedaluwarsa dalam %(notify_before)s hari"
+
+msgid "Dashboard"
+msgstr "Dasbor"
+
+#| msgid "asset-request-allocation-view"
+msgid "Requests & Allocation"
+msgstr "Permintaan & Alokasi"
+
+#| msgid "user-request-view"
+msgid "Asset Rule"
+msgstr "Aturan Aset"
+
+msgid "Allow adding a fine for an employee when an asset is returned"
+msgstr "Izinkan menambahkan denda untuk karyawan ketika aset dikembalikan"
+
+msgid "Update"
+msgstr "Perbarui"
+
+#| msgid "create-deduction"
+msgid "create outline"
+msgstr "create outline"
+
+msgid "Do you want to delete this asset?"
+msgstr "Apakah Anda ingin menghapus aset ini?"
+
+msgid "Delete"
+msgstr "Hapus"
+
+msgid "trash outline"
+msgstr "trash outline"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Create"
+msgstr "Buat"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Import Assets"
+msgstr "Impor Aset"
+
+msgid "close outline"
+msgstr "close outline"
+
+msgid "Uploading..."
+msgstr "Mengunggah..."
+
+msgid "Don't refresh the page"
+msgstr "Jangan segarkan halaman"
+
+msgid "Upload a File"
+msgstr "Unggah File"
+
+msgid "Drag and drop files here"
+msgstr "Seret dan lepas file di sini"
+
+#| msgid "employee"
+msgid "Download Template"
+msgstr "Unduh Template"
+
+msgid "Upload"
+msgstr "Unggah"
+
+msgid "chevron back outline"
+msgstr "chevron back outline"
+
+msgid "chevron forward outline"
+msgstr "chevron forward outline"
+
+#| msgid "assign-view"
+msgid "available"
+msgstr "tersedia"
+
+msgid "by "
+msgstr "oleh "
+
+msgid "Reports"
+msgstr "Laporan"
+
+#| msgid "settings"
+msgid "Toggle Options"
+msgstr "Tampilkan Opsi"
+
+msgid "Edit"
+msgstr "Edit"
+
+#| msgid "assign-view"
+msgid "Available / Total"
+msgstr "Tersedia / Total"
+
+#| msgid "employee"
+msgid "Asset Report"
+msgstr "Laporan Aset"
+
+msgid "Page"
+msgstr "Halaman"
+
+msgid "of"
+msgstr "dari"
+
+msgid "First"
+msgstr "Pertama"
+
+msgid "Previous"
+msgstr "Sebelumnya"
+
+msgid "Next"
+msgstr "Berikutnya"
+
+msgid "Last"
+msgstr "Terakhir"
+
+msgid "Title"
+msgstr "Judul"
+
+#| msgid "employee"
+msgid "File"
+msgstr "File"
+
+msgid "Asset Return Form"
+msgstr "Formulir Pengembalian Aset"
+
+#| msgid "employee"
+msgid "Add Report"
+msgstr "Tambah Laporan"
+
+msgid "Add Fine"
+msgstr "Tambah Denda"
+
+msgid "Report added successfully."
+msgstr "Laporan berhasil ditambahkan."
+
+msgid "Assign asset before adding a report"
+msgstr "Tugaskan aset sebelum menambahkan laporan"
+
+#| msgid "dashboard"
+msgid "Asset Dashboard"
+msgstr "Dasbor Aset"
+
+msgid "Just now"
+msgstr "Baru saja"
+
+msgid "Toggle auto-refresh"
+msgstr "Alihkan penyegaran otomatis"
+
+msgid "Today"
+msgstr "Hari Ini"
+
+msgid "This Week"
+msgstr "Minggu Ini"
+
+msgid "Last Week"
+msgstr "Minggu Lalu"
+
+msgid "This Month"
+msgstr "Bulan Ini"
+
+msgid "Last Month"
+msgstr "Bulan Lalu"
+
+msgid "This Year"
+msgstr "Tahun Ini"
+
+msgid "From"
+msgstr "Dari"
+
+msgid "To"
+msgstr "Sampai"
+
+msgid "Customize"
+msgstr "Sesuaikan"
+
+msgid "In use, available, unavailable"
+msgstr "digunakan, tersedia, tidak tersedia"
+
+#| msgid "user-request-view"
+msgid "Request Status"
+msgstr "Status Permintaan"
+
+#| msgid "user-request-view"
+msgid "Asset requests"
+msgstr "Permintaan aset"
+
+#| msgid "asset-batch-view"
+msgid "Assets by Category"
+msgstr "Aset per Kategori"
+
+msgid "Share of in use, available and not available per category"
+msgstr "Proporsi digunakan, tersedia, dan tidak tersedia per kategori"
+
+#| msgid "type-update"
+msgid "Value by Category"
+msgstr "Nilai per Kategori"
+
+msgid "Total purchase cost"
+msgstr "Total biaya pembelian"
+
+#| msgid "department-update"
+msgid "Assets by Department"
+msgstr "Aset per Departemen"
+
+#| msgid "attendance-view"
+msgid "Allocated assets ranked by department"
+msgstr "Aset yang dialokasikan diurutkan berdasarkan departemen"
+
+#| msgid "employee"
+msgid "Asset Age"
+msgstr "Usia Aset"
+
+msgid "Fleet age distribution"
+msgstr "Distribusi usia armada"
+
+msgid "Expiring Soon"
+msgstr "Segera Kedaluwarsa"
+
+msgid "Assets expiring in the next 30 days"
+msgstr "Aset yang kedaluwarsa dalam 30 hari ke depan"
+
+#| msgid "attendance-view"
+msgid "Next 30 Days"
+msgstr "30 Hari ke Depan"
+
+#| msgid "onboarding"
+msgid "Loading..."
+msgstr "Memuat..."
+
+#| msgid "asset-request-allocation-view"
+msgid "Recent Allocations"
+msgstr "Alokasi Terbaru"
+
+#| msgid "asset-request-allocation-view"
+msgid "Assets allocated in this period"
+msgstr "Aset yang dialokasikan dalam periode ini"
+
+msgid "Customize Dashboard"
+msgstr "Sesuaikan Dasbor"
+
+msgid "Reset"
+msgstr "Atur Ulang"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "m ago"
+msgstr "m lalu"
+
+msgid "Auto-refresh ON (5 min)"
+msgstr "Penyegaran otomatis AKTIF (5 menit)"
+
+msgid "Auto-refresh OFF"
+msgstr "Penyegaran otomatis NONAKTIF"
+
+#| msgid "update-deduction"
+msgid "Total Assets"
+msgstr "Total Aset"
+
+#| msgid "user-request-view"
+msgid "Pending Requests"
+msgstr "Permintaan Tertunda"
+
+#| msgid "shift-request-view"
+msgid "Awaiting Approval"
+msgstr "Menunggu Persetujuan"
+
+msgid "Warranty Expiring Soon"
+msgstr "Garansi Segera Kedaluwarsa"
+
+msgid "Could not load KPIs"
+msgstr "Tidak dapat memuat KPI"
+
+#| msgid "asset"
+msgid "No assets"
+msgstr "Tidak ada aset"
+
+msgid "Could not load data"
+msgstr "Tidak dapat memuat data"
+
+#| msgid "user-request-view"
+msgid "No requests"
+msgstr "Tidak ada permintaan"
+
+msgid "Requests"
+msgstr "Permintaan"
+
+#| msgid "asset-batch-view"
+msgid "categories"
+msgstr "kategori"
+
+msgid "No data"
+msgstr "Tidak ada data"
+
+msgid "in use"
+msgstr "digunakan"
+
+#| msgid "assign-view"
+msgid "not available"
+msgstr "tidak tersedia"
+
+#| msgid "asset"
+msgid "assets"
+msgstr "aset"
+
+msgid "Value"
+msgstr "Nilai"
+
+#| msgid "department"
+msgid "departments"
+msgstr "departemen"
+
+#| msgid "update-deduction"
+msgid "No allocated assets"
+msgstr "Tidak ada aset yang dialokasikan"
+
+msgid "No purchase date data"
+msgstr "Tidak ada data tanggal pembelian"
+
+msgid "No assets expiring soon"
+msgstr "Tidak ada aset yang segera kedaluwarsa"
+
+#| msgid "asset-request-allocation-view"
+msgid "No recent allocations"
+msgstr "Tidak ada alokasi terbaru"
+
+#| msgid "attendance-view"
+msgid "Page not found. 404."
+msgstr "Halaman tidak ditemukan. 404."
+
+#| msgid "shift-request-view"
+msgid "No Records found."
+msgstr "Tidak ada rekaman ditemukan."
+
+msgid "There is no asset allocation at this moment."
+msgstr "Tidak ada alokasi aset saat ini."
+
+#| msgid "user-request-view"
+msgid "Approve request"
+msgstr "Setujui permintaan"
+
+msgid "Do you want to reject this request?"
+msgstr "Apakah Anda ingin menolak permintaan ini?"
+
+#| msgid "shift-request-view"
+msgid "No records available at the moment."
+msgstr "Tidak ada rekaman yang tersedia saat ini."
+
+#| msgid "user-request-view"
+msgid "Asset Rules"
+msgstr "Aturan Aset"
+
+msgid "Configure asset-related rules."
+msgstr "Konfigurasi aturan terkait aset."
+
+#| msgid "employee"
+msgid "Asset Fine"
+msgstr "Denda Aset"
+
+msgid "Allocated By"
+msgstr "Dialokasikan Oleh"
+
+msgid "Advanced"
+msgstr "Lanjutan"
+
+msgid "Return Date Greater Or Equal"
+msgstr "Tanggal Pengembalian Lebih Besar Atau Sama"
+
+msgid "Assign Date Greater Or Equal"
+msgstr "Tanggal Penugasan Lebih Besar Atau Sama"
+
+msgid "Return Date lesser Or Equal"
+msgstr "Tanggal Pengembalian Lebih Kecil Atau Sama"
+
+msgid "Assign Date Lesser Or Equal"
+msgstr "Tanggal Penugasan Lebih Kecil Atau Sama"
+
+msgid "Apply"
+msgstr "Terapkan"
+
+msgid "ellipsis vertical sharp"
+msgstr "ellipsis vertical sharp"
+
+#| msgid "rotating-shift-update"
+msgid "Returned date"
+msgstr "Tanggal pengembalian"
+
+#| msgid "candidates-view"
+msgid "No asset history available."
+msgstr "Tidak ada riwayat aset yang tersedia."
+
+msgid "Toggle Search"
+msgstr "Alihkan Pencarian"
+
+msgid "Search Input"
+msgstr "Input Pencarian"
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Group By"
+msgstr "Kelompokkan Berdasarkan"
+
+#| msgid "type-update"
+msgid "Fields"
+msgstr "Kolom"
+
+#| msgid "recruitment"
+msgid "Selected Assets"
+msgstr "Aset Terpilih"
+
+msgid "No Asset Batches have been created."
+msgstr "Belum ada Batch Aset yang dibuat."
+
+msgid "Do you want to delete this batch number ?"
+msgstr "Apakah Anda ingin menghapus nomor batch ini ?"
+
+msgid "Do you want to delete this category?"
+msgstr "Apakah Anda ingin menghapus kategori ini?"
+
+msgid "Search in :Asset"
+msgstr "Cari di :Asset"
+
+msgid "Search in :Asset Category"
+msgstr "Cari di :Asset Category"
+
+msgid "Purchase Cost"
+msgstr "Biaya Pembelian"
+
+msgid "Do you want to download template ?"
+msgstr "Apakah Anda ingin mengunduh template ?"
+
+#| msgid "attendance"
+msgid "No Asset Categories or Assets have been created."
+msgstr "Belum ada Kategori Aset atau Aset yang dibuat."
+
+msgid "Export Assets"
+msgstr "Ekspor Aset"
+
+msgid "Purchased Date"
+msgstr "Tanggal Pembelian"
+
+msgid "Select All"
+msgstr "Pilih Semua"
+
+#| msgid "rotating-shift-update"
+msgid "selected record(s) will be exported"
+msgstr "rekam terpilih akan diekspor"
+
+#| msgid "employee"
+msgid "View Items"
+msgstr "Lihat Item"
+
+msgid "Enter a page number and press Enter"
+msgstr "Masukkan nomor halaman lalu tekan Enter"
+
+#| msgid "work-records"
+msgid "Records"
+msgstr "Rekaman"
+
+#| msgid "shift-request-view"
+msgid "No filtered records found at the moment"
+msgstr "Tidak ada rekaman hasil filter saat ini"
+
+#| msgid "shift-request-view"
+msgid "No records available at the moment"
+msgstr "Tidak ada rekaman yang tersedia saat ini"
+
+#| msgid "update-deduction"
+msgid "Add filter"
+msgstr "Tambah filter"
+
+msgid "Excel columns"
+msgstr "Kolom Excel"
+
+#| msgid "employee"
+msgid "Export Asset History"
+msgstr "Ekspor Riwayat Aset"
+
+#| msgid "request-view"
+msgid "Request Service"
+msgstr "Minta Layanan"
+
+msgid "Return"
+msgstr "Kembalikan"
+
+msgid "Do you want to delete this Allocation?"
+msgstr "Apakah Anda ingin menghapus Alokasi ini?"
+
+msgid "Approve"
+msgstr "Setujui"
+
+msgid "Reject"
+msgstr "Tolak"
+
+msgid "Requested Employee"
+msgstr "Karyawan Pemohon"
+
+#| msgid "recruitment"
+msgid "Current Asset"
+msgstr "Aset Saat Ini"
+
+msgid "Add Note"
+msgstr "Tambah Catatan"
+
+#| msgid "assign-view"
+msgid "Add a note..."
+msgstr "Tambah catatan..."
+
+#, python-format
+#| msgid "employee"
+msgid "Resolved by %(employee)s on %(date)s"
+msgstr "Diselesaikan oleh %(employee)s pada %(date)s"
+
+#| msgid "shift-request-view"
+msgid "No service requests raised for this asset yet."
+msgstr "Belum ada permintaan layanan yang diajukan untuk aset ini."
+
+msgid "History"
+msgstr "Riwayat"
+
+msgid "Requested to return"
+msgstr "Diminta untuk dikembalikan"
+
+msgid "Are you sure you want to return this asset?"
+msgstr "Apakah Anda yakin ingin mengembalikan aset ini?"
+
+#| msgid "attendance"
+msgid "Return Request"
+msgstr "Permintaan Pengembalian"
+
+msgid "No assets have been assigned to you."
+msgstr "Tidak ada aset yang ditugaskan kepada Anda."
+
+#| msgid "configuration"
+msgid "Confirmation"
+msgstr "Konfirmasi"
+
+msgid "Do you want to reject this asset request?"
+msgstr "Apakah Anda ingin menolak permintaan aset ini?"
+
+#| msgid "shift-request-view"
+msgid "There are no asset request."
+msgstr "Tidak ada permintaan aset."
+
+msgid "There is no asset allocation has been created."
+msgstr "Belum ada alokasi aset yang dibuat."
+
+msgid "Create request"
+msgstr "Buat permintaan"
+
+msgid "add outline"
+msgstr "add outline"
+
+msgid "Create allocation"
+msgstr "Buat alokasi"
+
+#| msgid "type-update"
+msgid " Approve"
+msgstr " Setujui"
+
+msgid "Asset deleted successfully"
+msgstr "Aset berhasil dihapus"
+
+msgid "You cannot delete this asset."
+msgstr "Anda tidak dapat menghapus aset ini."
+
+#| msgid "employee"
+msgid "Asset category not found"
+msgstr "Kategori aset tidak ditemukan"
+
+msgid "Asset not found"
+msgstr "Aset tidak ditemukan"
+
+msgid "Asset Updated"
+msgstr "Aset Diperbarui"
+
+#| msgid "asset-batch-view"
+msgid "Asset items updated"
+msgstr "Item aset diperbarui"
+
+msgid "Asset is in use"
+msgstr "Aset sedang digunakan"
+
+msgid "Asset is used in allocation!."
+msgstr "Aset digunakan dalam alokasi!."
+
+msgid "Asset category deleted."
+msgstr "Kategori aset dihapus."
+
+msgid "Assets are located within this category."
+msgstr "Aset-ase berada dalam kategori ini."
+
+msgid "Asset request created!"
+msgstr "Permintaan aset dibuat!"
+
+#| msgid "recruitment"
+msgid "Asset request does not exist."
+msgstr "Permintaan aset tidak ada."
+
+#| msgid "shift-request-view"
+msgid "Your asset request has been approved!"
+msgstr "Permintaan aset Anda telah disetujui!"
+
+#| msgid "shift-request-view"
+msgid "Asset request approved successfully!"
+msgstr "Permintaan aset berhasil disetujui!"
+
+msgid "An error occurred: "
+msgstr "Terjadi kesalahan: "
+
+#| msgid "attendance"
+msgid "Asset request has been rejected."
+msgstr "Permintaan aset telah ditolak."
+
+#| msgid "shift-request-view"
+msgid "Your asset request rejected!"
+msgstr "Permintaan aset Anda ditolak!"
+
+msgid "Asset allocated successfully!."
+msgstr "Aset berhasil dialokasikan!."
+
+#| msgid "employee"
+msgid "Asset assignment not found."
+msgstr "Penugasan aset tidak ditemukan."
+
+#, python-brace-format
+msgid "Return request for {} initiated."
+msgstr "Permintaan pengembalian untuk {} dimulai."
+
+#| msgid "shift-request-view"
+msgid "Asset Returned Successfully..."
+msgstr "Aset Berhasil Dikembalikan..."
+
+msgid "Asset Return Successful!."
+msgstr "Pengembalian Aset Berhasil!."
+
+#| msgid "employee"
+msgid "Asset assignment not found"
+msgstr "Penugasan aset tidak ditemukan"
+
+msgid "Serial No. already exists. Each asset needs a unique Serial No."
+msgstr "No. Seri sudah ada. Setiap aset memerlukan No. Seri yang unik."
+
+#| msgid "employee"
+msgid "This record already exists."
+msgstr "Rekaman ini sudah ada."
+
+#| msgid "department-update"
+msgid "A required value is missing in this row."
+msgstr "Nilai wajib hilang di baris ini."
+
+msgid "A related Category or Batch number is invalid."
+msgstr "Kategori atau nomor Batch terkait tidak valid."
+
+#| msgid "configuration"
+msgid "Please select a file to upload."
+msgstr "Silakan pilih file untuk diunggah."
+
+#| msgid "type-view"
+msgid "Unsupported file type. Please upload a .csv or .xlsx file."
+msgstr "Jenis file tidak didukung. Silakan unggah file .csv atau .xlsx."
+
+msgid "These required headers are missing in the uploaded file: "
+msgstr "Header wajib berikut tidak ada di file yang diunggah: "
+
+msgid "You don't have access to export this data"
+msgstr "Anda tidak memiliki akses untuk mengekspor data ini"
+
+msgid "There are no assets to export."
+msgstr "Tidak ada aset untuk diekspor."
+
+msgid "This batch number is already in-use"
+msgstr "Nomor batch ini sudah digunakan"
+
+msgid "Batch updated successfully."
+msgstr "Batch berhasil diperbarui."
+
+msgid "Batch number in-use"
+msgstr "Nomor batch sedang digunakan"
+
+msgid "Batch number deleted"
+msgstr "Nomor batch dihapus"
+
+msgid "Batch number not found"
+msgstr "Nomor batch tidak ditemukan"
+
+msgid "You cannot delete this Batch number."
+msgstr "Anda tidak dapat menghapus Nomor Batch ini."
+
+msgid "asset"
+msgstr "aset"
+
+msgid "Oops!! No Asset found..."
+msgstr "Oops!! Tidak ada Aset ditemukan..."
+
+msgid "assets in use"
+msgstr "aset sedang digunakan"
+
+msgid "Employee not found."
+msgstr "Karyawan tidak ditemukan."
+
+#, python-brace-format
+#| msgid "user-request-view"
+msgid "Asset fine has been successfully {}."
+msgstr "Denda aset telah berhasil {}."
+
+msgid "enabled"
+msgstr "diaktifkan"
+
+msgid "disabled"
+msgstr "dinonaktifkan"
+
+#| msgid "assign-view"
+msgid "Note added."
+msgstr "Catatan ditambahkan."
+
+msgid "Attendance Date"
+msgstr "Tanggal Kehadiran"
+
+msgid "In Date"
+msgstr "Tanggal Masuk"
+
+msgid "Check In"
+msgstr "Check In"
+
+msgid "Check Out"
+msgstr "Check Out"
+
+msgid "Out Date"
+msgstr "Tanggal Keluar"
+
+#| msgid "configuration"
+msgid "Duration (HH:MM:SS)"
+msgstr "Durasi (HH:MM:SS)"
+
+msgid "Shift Day"
+msgstr "Hari Shift"
+
+msgid "Country"
+msgstr "Negara"
+
+msgid "Reporting Manager"
+msgstr "Manajer Pelapor"
+
+msgid "Employment Type"
+msgstr "Jenis Ketenagakerjaan"
+
+msgid "Check-in / Check-out Log"
+msgstr "Log Check-in / Check-out"
+
+msgid "Day"
+msgstr "Hari"
+
+msgid "Check In Date"
+msgstr "Tanggal Check In"
+
+msgid "Check Out Date"
+msgstr "Tanggal Check Out"
+
+#| msgid "configuration"
+msgid "Duration"
+msgstr "Durasi"
+
+msgid "Requested Attendances"
+msgstr "Kehadiran yang Diminta"
+
+msgid "All Attendances"
+msgstr "Semua Kehadiran"
+
+msgid "Date"
+msgstr "Tanggal"
+
+msgid "Check-In"
+msgstr "Check-In"
+
+msgid "Check-Out"
+msgstr "Check-Out"
+
+msgid "Min Hour"
+msgstr "Jam Minimum"
+
+msgid "At Work"
+msgstr "Sedang Bekerja"
+
+msgid "Overtime"
+msgstr "Lembur"
+
+#| msgid "approved"
+msgid "Approved By"
+msgstr "Disetujui Oleh"
+
+#| msgid "update-deduction"
+msgid "Bulk-Requests"
+msgstr "Permintaan Massal"
+
+#| msgid "assign-view"
+msgid "Not Validated"
+msgstr "Belum Divalidasi"
+
+msgid "Validated"
+msgstr "Divalidasi"
+
+msgid "Attendances"
+msgstr "Kehadiran"
+
+#| msgid "type-update"
+msgid "Bulk Approve"
+msgstr "Setujui Massal"
+
+#| msgid "update-deduction"
+msgid "Bulk Reject"
+msgstr "Tolak Massal"
+
+msgid "Activities"
+msgstr "Aktivitas"
+
+#| msgid "attendance"
+msgid "Attendance Request"
+msgstr "Permintaan Kehadiran"
+
+#| msgid "attendance"
+msgid "Update Attendance Request"
+msgstr "Perbarui Permintaan Kehadiran"
+
+#| msgid "attendance"
+msgid "New Attendance request created"
+msgstr "Permintaan kehadiran baru dibuat"
+
+#| msgid "attendance"
+msgid "New Attendance request updated"
+msgstr "Permintaan kehadiran baru diperbarui"
+
+msgid "Attendance update request created."
+msgstr "Permintaan pembaruan kehadiran dibuat."
+
+#| msgid "Biometric Attendance"
+msgid "Validate Attendances"
+msgstr "Validasi Kehadiran"
+
+#| msgid "attendance"
+msgid "Attendance Report"
+msgstr "Laporan Kehadiran"
+
+msgid "Pending Hour"
+msgstr "Jam Tertunda"
+
+#| msgid "attendance-view"
+msgid "Attendance To Validate"
+msgstr "Kehadiran untuk Divalidasi"
+
+#| msgid "attendance"
+msgid " OT Attendances"
+msgstr " Kehadiran Lembur"
+
+#| msgid "Biometric Attendance"
+msgid " Validated Attendances"
+msgstr " Kehadiran Tervalidasi"
+
+msgid "Validate"
+msgstr "Validasi"
+
+msgid "Approve OT"
+msgstr "Setujui Lembur"
+
+msgid "Add Attendances"
+msgstr "Tambah Kehadiran"
+
+#| msgid "attendance"
+msgid "Attendance Added"
+msgstr "Kehadiran Ditambahkan"
+
+msgid "Edit Attendance"
+msgstr "Edit Kehadiran"
+
+#| msgid "attendance-view"
+msgid "Attendance Updated"
+msgstr "Kehadiran Diperbarui"
+
+msgid "Leave Type"
+msgstr "Jenis Cuti"
+
+msgid "Minus Days"
+msgstr "Pengurangan Hari"
+
+msgid "Deducted From CFD"
+msgstr "Dipotong Dari CFD"
+
+msgid "Penalty amount"
+msgstr "Jumlah denda"
+
+msgid "Penalty Type"
+msgstr "Jenis Denda"
+
+#| msgid "type-update"
+msgid "Applied For"
+msgstr "Diterapkan Untuk"
+
+msgid "Are you sure you want to delete this penalty?"
+msgstr "Apakah Anda yakin ingin menghapus denda ini?"
+
+msgid "Attendance"
+msgstr "Kehadiran"
+
+msgid "Penalty Account"
+msgstr "Rekening Denda"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Online"
+msgstr "Online"
+
+#| msgid "shift"
+msgid "Shifts"
+msgstr "Shift"
+
+#| msgid "assign-view"
+msgid "Auto Validate From"
+msgstr "Validasi Otomatis Dari"
+
+msgid "Auto Validate Till"
+msgstr "Validasi Otomatis Sampai"
+
+msgid "Min Hour To Approve OT"
+msgstr "Jam Minimum untuk Menyetujui Lembur"
+
+msgid "OT Cut-Off/Day"
+msgstr "Batas Lembur/Hari"
+
+#| msgid "type-update"
+msgid "Auto Approve OT"
+msgstr "Setujui Lembur Otomatis"
+
+msgid "Break Point Condition"
+msgstr "Kondisi Break Point"
+
+#| msgid "create-allowance"
+msgid "Create Attendance condition"
+msgstr "Buat kondisi kehadiran"
+
+#| msgid "create-allowance"
+msgid "Update Attendance condition"
+msgstr "Perbarui kondisi kehadiran"
+
+msgid "Attendance Break-point settings updated."
+msgstr "Pengaturan break-point kehadiran diperbarui."
+
+msgid "Attendance Break-point settings created."
+msgstr "Pengaturan break-point kehadiran dibuat."
+
+msgid "Check in/Check out"
+msgstr "Check in/Check out"
+
+msgid "Enable Check In/Check out"
+msgstr "Aktifkan Check In/Check out"
+
+msgid "Worked Hours"
+msgstr "Jam Kerja"
+
+#| msgid "work-records"
+msgid "Work Status"
+msgstr "Status Kerja"
+
+#| msgid "employee"
+msgid "Allowed Time"
+msgstr "Waktu yang Diizinkan"
+
+msgid "Applicable on clock-in"
+msgstr "Berlaku saat clock-in"
+
+msgid "Applicable on clock-out"
+msgstr "Berlaku saat clock-out"
+
+#| msgid "assign-view"
+msgid "Assigned Shifts"
+msgstr "Shift yang Ditugaskan"
+
+#| msgid "settings"
+msgid "Default"
+msgstr "Default"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Default Grace Time"
+msgstr "Waktu Toleransi Default"
+
+msgid "Grace Time"
+msgstr "Waktu Toleransi"
+
+msgid "Create grace time"
+msgstr "Buat waktu toleransi"
+
+msgid "Update grace time"
+msgstr "Perbarui waktu toleransi"
+
+msgid "Grace time updated successfully."
+msgstr "Waktu toleransi berhasil diperbarui."
+
+msgid "Grace time created successfully."
+msgstr "Waktu toleransi berhasil dibuat."
+
+msgid "Month"
+msgstr "Bulan"
+
+msgid "Year"
+msgstr "Tahun"
+
+msgid "Hours to Validate"
+msgstr "Jam untuk Divalidasi"
+
+msgid "Pending Hours"
+msgstr "Jam Tertunda"
+
+msgid "Overtime Hours"
+msgstr "Jam Lembur"
+
+msgid "Not Approved OT Hours"
+msgstr "Jam Lembur Belum Disetujui"
+
+msgid "Hours Balance"
+msgstr "Saldo Jam"
+
+#| msgid "shift-request-view"
+msgid "Over time"
+msgstr "Lembur"
+
+#| msgid "onboarding"
+msgid "Hour account update"
+msgstr "Perbarui akun jam"
+
+#| msgid "attendance-view"
+msgid "Attendance account updated"
+msgstr "Akun kehadiran diperbarui"
+
+#| msgid "attendance-view"
+msgid "Attendance account added"
+msgstr "Akun kehadiran ditambahkan"
+
+msgid "IPs"
+msgstr "IP"
+
+msgid "Type"
+msgstr "Jenis"
+
+msgid "Penalties"
+msgstr "Denda"
+
+msgid "Minimum Hour"
+msgstr "Jam Minimum"
+
+msgid "Late Arrival & Early Departure"
+msgstr "Terlambat Datang & Pulang Awal"
+
+#| msgid "type-view"
+msgid "Chen-in Date"
+msgstr "Tanggal Check-in"
+
+msgid "Check-out Date"
+msgstr "Tanggal Check-out"
+
+#| msgid "attendance-view"
+msgid "Attendance Validated"
+msgstr "Kehadiran Tervalidasi"
+
+#| msgid "attendance-view"
+msgid "Attendance Day"
+msgstr "Hari Kehadiran"
+
+msgid "Approved Request"
+msgstr "Permintaan Disetujui"
+
+msgid "My Attendances"
+msgstr "Kehadiran Saya"
+
+#| msgid "type-view"
+msgid "Check-in Date"
+msgstr "Tanggal Check-in"
+
+msgid "On Time"
+msgstr "Tepat Waktu"
+
+msgid "Late Arrival"
+msgstr "Terlambat Datang"
+
+msgid "Early Departure"
+msgstr "Pulang Awal"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Maret"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "August"
+msgstr "Agustus"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "November"
+msgstr "November"
+
+msgid "December"
+msgstr "Desember"
+
+msgid "Work Location"
+msgstr "Lokasi Kerja"
+
+msgid "Validated?"
+msgstr "Divalidasi?"
+
+msgid "Any"
+msgstr "Semua"
+
+msgid "Yes"
+msgstr "Ya"
+
+msgid "No"
+msgstr "Tidak"
+
+msgid "OT Approved?"
+msgstr "Lembur Disetujui?"
+
+msgid "Select department..."
+msgstr "Pilih departemen..."
+
+#| msgid "company"
+msgid "Select company..."
+msgstr "Pilih perusahaan..."
+
+#| msgid "job-position-view"
+msgid "Select job position..."
+msgstr "Pilih jabatan..."
+
+#| msgid "recruitment"
+msgid "Select shift..."
+msgstr "Pilih shift..."
+
+msgid "Select work type..."
+msgstr "Pilih jenis pekerjaan..."
+
+msgid "Clock In"
+msgstr "Clock In"
+
+msgid "Clock Out"
+msgstr "Clock Out"
+
+msgid "At Work Greater or Equal"
+msgstr "Sedang Bekerja Lebih Besar Atau Sama"
+
+msgid "At Work Lesser or Equal"
+msgstr "Sedang Bekerja Lebih Kecil Atau Sama"
+
+msgid "OT Greater or Equal"
+msgstr "Lembur Lebih Besar Atau Sama"
+
+msgid "OT Lesser or Equal"
+msgstr "Lembur Lebih Kecil Atau Sama"
+
+#| msgid "type-update"
+msgid "In Datetime"
+msgstr "Tanggal Waktu Masuk"
+
+#| msgid "attendance"
+msgid "Out Datetime"
+msgstr "Tanggal Waktu Keluar"
+
+msgid "Requested?"
+msgstr "Diminta?"
+
+#| msgid "user-request-view"
+msgid "Approved Request?"
+msgstr "Permintaan Disetujui?"
+
+#| msgid "type-update"
+msgid "On Time?"
+msgstr "Tepat Waktu?"
+
+msgid "Pending Hour Greater or Equal"
+msgstr "Jam Tertunda Lebih Besar Atau Sama"
+
+msgid "Pending Hour Lesser or Equal"
+msgstr "Jam Tertunda Lebih Kecil Atau Sama"
+
+#| msgid "Present Today"
+msgid "Present On"
+msgstr "Hadir Pada"
+
+#| msgid "Present Today"
+msgid "Present From"
+msgstr "Hadir Dari"
+
+#| msgid "Present Today"
+msgid "Present To"
+msgstr "Hadir Sampai"
+
+msgid "Checked In On"
+msgstr "Check In Pada"
+
+#| msgid "update-deduction"
+msgid "Not Present On"
+msgstr "Tidak Hadir Pada"
+
+msgid "Expected to Check In"
+msgstr "Diharapkan Check In"
+
+#| msgid "attendance-view"
+msgid "Attendance Status"
+msgstr "Status Kehadiran"
+
+#, python-format
+#| msgid "recruitment"
+msgid "Create %(label)s"
+msgstr "Buat %(label)s"
+
+#| msgid "Biometric Attendance"
+msgid "Batch Attendance"
+msgstr "Kehadiran Massal"
+
+msgid "Employees"
+msgstr "Karyawan"
+
+msgid "This field is required"
+msgstr "Kolom ini wajib diisi"
+
+msgid "Employee not chosen"
+msgstr "Karyawan belum dipilih"
+
+msgid "Minimum Worked Hours to Auto Approve"
+msgstr "Jam Kerja Minimum untuk Persetujuan Otomatis"
+
+msgid "Maximum Worked Hours to Auto Approve"
+msgstr "Jam Kerja Maksimum untuk Persetujuan Otomatis"
+
+msgid "Minimum Hour to Approve Overtime"
+msgstr "Jam Minimum untuk Menyetujui Lembur"
+
+msgid "Maximum Allowed Overtime Per Day"
+msgstr "Lembur Maksimum yang Diizinkan Per Hari"
+
+msgid "Leave empty to apply to every shift that has no condition of its own."
+msgstr "Kosongkan untuk berlaku pada setiap shift yang tidak memiliki kondisi sendiri."
+
+msgid "Minimum hours cannot be greater than the maximum hours."
+msgstr "Jam minimum tidak boleh lebih besar dari jam maksimum."
+
+#| msgid "employee"
+msgid "A condition for all shifts already exists."
+msgstr "Kondisi untuk semua shift sudah ada."
+
+#, python-format
+msgid "%(shifts)s already has a condition."
+msgstr "%(shifts)s sudah memiliki kondisi."
+
+#| msgid "recruitment"
+msgid "Create Bulk"
+msgstr "Buat Massal"
+
+#| msgid "employee"
+msgid "Employee work info not found"
+msgstr "Informasi kerja karyawan tidak ditemukan"
+
+msgid "Allcocate this grace time for Check-In Attendance"
+msgstr "Alokasikan waktu toleransi ini untuk Kehadiran Check-In"
+
+msgid "From Date"
+msgstr "Dari Tanggal"
+
+msgid "To Date"
+msgstr "Sampai Tanggal"
+
+msgid "To date should be after from date"
+msgstr "Tanggal akhir harus setelah tanggal awal"
+
+#| msgid "create-allowance"
+msgid "Create attendance batch"
+msgstr "Buat batch kehadiran"
+
+#| msgid "create-allowance"
+msgid "Update attendance batch"
+msgstr "Perbarui batch kehadiran"
+
+msgid "Calendar Month (1st To Last Day)"
+msgstr "Bulan Kalender (1 sampai Hari Terakhir)"
+
+msgid "Cycle Starting On The Last Day Of Each Month"
+msgstr "Siklus Dimulai pada Hari Terakhir Setiap Bulan"
+
+#, python-format
+msgid "Cycle Starting On The %(day)s Of Each Month"
+msgstr "Siklus Dimulai pada Tanggal %(day)s Setiap Bulan"
+
+msgid "Last Day"
+msgstr "Hari Terakhir"
+
+#| msgid "Present Today"
+msgid "Previous Month"
+msgstr "Bulan Sebelumnya"
+
+msgid "The Whole Of Last Month"
+msgstr "Seluruh Bulan Lalu"
+
+msgid "Pay Period (From Payroll)"
+msgstr "Periode Gaji (Dari Payroll)"
+
+msgid "Month Cycle"
+msgstr "Siklus Bulan"
+
+msgid "Check-In Restricted: You are outside the permitted work location."
+msgstr "Check-In Dibatasi: Anda berada di luar lokasi kerja yang diizinkan."
+
+msgid "Invalid format, it should be HH:MM:SS format"
+msgstr "Format tidak valid, harus dalam format HH:MM:SS"
+
+msgid "Invalid format, it should be HH:MM format"
+msgstr "Format tidak valid, harus dalam format HH:MM"
+
+msgid "Invalid time"
+msgstr "Waktu tidak valid"
+
+msgid "Invalid time, excepted MM:SS"
+msgstr "Waktu tidak valid, seharusnya MM:SS"
+
+msgid "Invalid format"
+msgstr "Format tidak valid"
+
+msgid "Check date format."
+msgstr "Periksa format tanggal."
+
+msgid "You cannot choose a future date."
+msgstr "Anda tidak dapat memilih tanggal di masa depan."
+
+msgid "Invalid format, it should be MM:SS format"
+msgstr "Format tidak valid, harus dalam format MM:SS"
+
+msgid "Invalid format,  excepted MM:SS"
+msgstr "Format tidak valid,  seharusnya MM:SS"

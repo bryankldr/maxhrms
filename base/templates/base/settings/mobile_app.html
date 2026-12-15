@@ -1,0 +1,64 @@
+{% extends 'settings.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block settings %}
+    <div class="mb-4">
+        <h4 class="text-base font-semibold text-[#333]">{% trans "Mobile App" %}</h4>
+        <p class="text-xs text-gray-500 mt-1">
+            {% trans "Upload the Android APK that mobile browsers are offered to download from the login page." %}
+        </p>
+    </div>
+
+    <div class="border border-[#ebebeb] rounded-md overflow-hidden mb-5">
+        <h5 class="text-sm font-semibold bg-[#f3f3f3] px-4 py-3 text-[#333]">
+            {% trans "Android Package" %}
+        </h5>
+        <div class="p-4">
+            {% if config.has_apk %}
+                <div class="mb-4 p-3 rounded-md bg-[#f8f9fa] border border-[#ebebeb]">
+                    <p class="text-sm text-[#333]">
+                        {% trans "Current package" %}:
+                        <span class="font-semibold">{{ config.apk_file.name|slice:"-60:" }}</span>
+                        {% if config.version_label %}
+                            <span class="text-xs text-gray-500">({{ config.version_label }})</span>
+                        {% endif %}
+                    </p>
+                    <p class="text-xs text-gray-500 mt-1">
+                        {{ config.apk_file.size|filesizeformat }} ·
+                        <a href="{% url 'mobile-app-apk-download' %}" class="text-primary-600 hover:underline">
+                            {% trans "Download APK" %}
+                        </a>
+                    </p>
+                </div>
+            {% else %}
+                <p class="text-xs text-gray-500 mb-4">
+                    {% trans "No APK uploaded yet. The download offer on the login page stays hidden until a package is uploaded." %}
+                </p>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data" class="myform">
+                {% csrf_token %}
+                <div class="grid grid-cols-12 gap-4">
+                    <div class="col-span-12 md:col-span-6">
+                        <label class="oh-label">{% trans "APK File" %}</label>
+                        {{ form.apk_file }}
+                        {% if form.apk_file.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ form.apk_file.errors }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <label class="oh-label">{% trans "Version" %}</label>
+                        {{ form.version_label }}
+                        <p class="text-xs text-gray-500 mt-1">
+                            {% trans "Optional label shown in settings, e.g. 1.0.0" %}
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="oh-btn oh-btn--secondary">{% trans "Save" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock settings %}

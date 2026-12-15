@@ -1,0 +1,939 @@
+[
+ {
+  "id": 20,
+  "title": "Pengaturan Jabatan Kerja",
+  "description": "Cara membuat jabatan kerja (job role) di dalam posisi jabatan.",
+  "steps": [
+   {
+    "id": 141,
+    "seq": 1,
+    "title": "Jabatan Kerja",
+    "description": "Jabatan Kerja adalah tingkat spesialisasi atau senioritas di dalam sebuah posisi. Contoh: posisi 'Software Engineer' dapat memiliki jabatan Junior Engineer, Senior Engineer, dan Tech Lead."
+   },
+   {
+    "id": 142,
+    "seq": 2,
+    "title": "Buat jabatan kerja",
+    "description": "Klik Create. Pilih posisi jabatan tempat jabatan ini berada, lalu beri nama jabatan tersebut. Langkah ini opsional — lewati jika organisasi Anda tidak menggunakan tingkat senioritas."
+   },
+   {
+    "id": 143,
+    "seq": 3,
+    "title": "Daftar jabatan kerja",
+    "description": "Jabatan Kerja akan muncul di sini. Jabatan ini tampil di profil karyawan dan dapat digunakan untuk memfilter laporan."
+   },
+   {
+    "id": 144,
+    "seq": 4,
+    "title": "Selanjutnya — Jenis Pekerjaan",
+    "description": "Struktur organisasi sudah lengkap. Sekarang klik Work Type di menu kiri untuk menentukan bagaimana karyawan dipekerjakan (Full Time, Part Time, Kontrak, dll.)."
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "title": "Pengaturan Jenis Pekerjaan",
+  "description": "Cara mengonfigurasi jenis pekerjaan — full-time, part-time, kontrak, dan lainnya.",
+  "steps": [
+   {
+    "id": 145,
+    "seq": 1,
+    "title": "Jenis Pekerjaan",
+    "description": "Jenis Pekerjaan menentukan bagaimana seorang karyawan dipekerjakan: Full Time, Part Time, Kontrak, Freelance, dan sebagainya. Setiap profil karyawan harus memiliki satu."
+   },
+   {
+    "id": 146,
+    "seq": 2,
+    "title": "Buat jenis pekerjaan",
+    "description": "Klik Create dan beri nama. Tambahkan satu untuk setiap skema yang digunakan perusahaan Anda (mis. Full Time, Part Time, Kontrak)."
+   },
+   {
+    "id": 147,
+    "seq": 3,
+    "title": "Daftar jenis pekerjaan",
+    "description": "Semua jenis pekerjaan muncul di sini. Anda dapat mengedit atau menghapusnya kapan saja."
+   },
+   {
+    "id": 148,
+    "seq": 4,
+    "title": "Selanjutnya — Jenis Karyawan",
+    "description": "Jenis Pekerjaan sudah selesai. Klik Employee Type di menu kiri untuk menentukan kategori status kepegawaian (Permanen, Probasi, Magang, dll.)."
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "title": "Pengaturan Jenis Karyawan",
+  "description": "Cara mengonfigurasi jenis karyawan — permanen, probasi, magang, dan lainnya.",
+  "steps": [
+   {
+    "id": 149,
+    "seq": 1,
+    "title": "Jenis Karyawan",
+    "description": "Jenis Karyawan menggambarkan status kepegawaian seorang karyawan: Permanen, Probasi, Magang, Kontraktor, dan sebagainya. Setiap profil karyawan harus memiliki satu."
+   },
+   {
+    "id": 150,
+    "seq": 2,
+    "title": "Buat jenis karyawan",
+    "description": "Klik Create dan beri nama. Buat satu untuk setiap status yang digunakan kebijakan HR Anda — misalnya: Permanen, Probasi 3 Bulan, Probasi 6 Bulan, Magang."
+   },
+   {
+    "id": 151,
+    "seq": 3,
+    "title": "Daftar jenis karyawan",
+    "description": "Semua jenis karyawan muncul di sini. Jenis ini juga dapat digunakan untuk menerapkan kebijakan cuti yang berbeda — misalnya karyawan probasi mungkin tidak memenuhi syarat untuk jenis cuti tertentu."
+   },
+   {
+    "id": 152,
+    "seq": 4,
+    "title": "Langkah terakhir — Shift",
+    "description": "Hampir selesai! Klik Employee Shift di menu kiri untuk mengatur jadwal kerja yang diikuti karyawan Anda."
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "title": "Pengaturan Shift",
+  "description": "Cara membuat shift kerja dan menugaskannya kepada karyawan.",
+  "steps": [
+   {
+    "id": 153,
+    "seq": 1,
+    "title": "Shift Kerja",
+    "description": "Shift menentukan kapan karyawan Anda bekerja — misalnya Pagi (9 pagi–5 sore), Sore (2 sore–10 malam), atau Malam (10 malam–6 pagi). Setiap karyawan harus ditugaskan ke sebuah shift."
+   },
+   {
+    "id": 154,
+    "seq": 2,
+    "title": "Buat shift",
+    "description": "Klik Create. Beri nama, atur waktu mulai dan waktu selesai, serta konfigurasikan masa toleransi keterlambatan. Ulangi untuk setiap jadwal di organisasi Anda."
+   },
+   {
+    "id": 155,
+    "seq": 3,
+    "title": "Daftar shift",
+    "description": "Shift akan muncul di sini. Setiap shift juga dapat memiliki jadwal per hari, sehingga setengah hari Jumat atau jam kerja akhir pekan yang berbeda didukung sepenuhnya."
+   },
+   {
+    "id": 156,
+    "seq": 4,
+    "title": "Anda siap!",
+    "description": "Perusahaan ✓  Departemen ✓  Posisi Jabatan ✓  Jabatan Kerja ✓  Jenis Pekerjaan ✓  Jenis Karyawan ✓  Shift ✓ — lanjut ke modul Employee sekarang untuk menambahkan karyawan pertama Anda."
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "title": "Dasbor Rekrutmen",
+  "description": "Tur berpemandu dasbor rekrutmen — KPI, pipeline, grafik, dan jadwal wawancara.",
+  "steps": [
+   {
+    "id": 157,
+    "seq": 1,
+    "title": "Dasbor Rekrutmen",
+    "description": "Dasbor ini memberi Anda gambaran real-time seluruh operasional rekrutmen Anda — lowongan, kandidat, kesehatan pipeline, dan jadwal wawancara, semuanya di satu tempat."
+   },
+   {
+    "id": 158,
+    "seq": 2,
+    "title": "Kartu KPI",
+    "description": "Total lowongan, rekrutmen yang sedang berjalan, kandidat yang direkrut, tingkat konversi, dan tingkat penerimaan tawaran — metrik rekrutmen utama Anda yang diperbarui langsung."
+   },
+   {
+    "id": 159,
+    "seq": 3,
+    "title": "Funnel Konversi Tahap",
+    "description": "Lihat berapa banyak kandidat yang bergerak melalui setiap tahap rekrutmen dan di mana penurunan terjadi. Klik batang untuk melihat detail kandidat pada tahap tersebut."
+   },
+   {
+    "id": 160,
+    "seq": 4,
+    "title": "Kandidat per Tahap",
+    "description": "Rincian semua kandidat aktif di seluruh tahap pipeline Anda — Initial, Test, Interview, Hired, dan Cancelled."
+   },
+   {
+    "id": 161,
+    "seq": 5,
+    "title": "Status Surat Penawaran",
+    "description": "Lacak berapa banyak surat penawaran yang masih menunggu, diterima, atau ditolak di seluruh kandidat sekaligus."
+   },
+   {
+    "id": 162,
+    "seq": 6,
+    "title": "Sumber Perekrutan",
+    "description": "Pahami dari mana kandidat yang berhasil Anda dapatkan — formulir lamaran, referensi, internal, atau sumber lainnya."
+   },
+   {
+    "id": 163,
+    "seq": 7,
+    "title": "Tabel Pipeline Perekrutan",
+    "description": "Rincian lengkap setiap rekrutmen aktif — menampilkan jumlah kandidat per tahap sehingga Anda dapat langsung melihat hambatan."
+   },
+   {
+    "id": 164,
+    "seq": 8,
+    "title": "Panel Wawancara",
+    "description": "Semua wawancara yang dijadwalkan dalam periode terpilih tercantum di sini — nama kandidat, tahap, dan waktu, sekaligus terlihat."
+   },
+   {
+    "id": 165,
+    "seq": 9,
+    "title": "Filter berdasarkan Periode",
+    "description": "Gunakan pemilih periode untuk berfokus pada bulan ini, bulan lalu, kuartal, atau rentang tanggal kustom apa pun. Semua grafik dan KPI diperbarui seketika."
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "title": "Survei Rekrutmen",
+  "description": "Tur berpemandu templat survei, bank pertanyaan, dan bagaimana survei ditautkan ke rekrutmen.",
+  "steps": [
+   {
+    "id": 166,
+    "seq": 1,
+    "title": "Templat Survei",
+    "description": "Halaman Templat Survei memungkinkan Anda membangun bank pertanyaan yang dapat digunakan kembali dan grup templat yang dikirim ke kandidat selama rekrutmen. Atur pertanyaan Anda ke dalam templat bernama — misalnya Technical Screen atau Culture Fit — dan tetapkan ke pipeline rekrutmen mana pun."
+   },
+   {
+    "id": 167,
+    "seq": 2,
+    "title": "Ikhtisar Tab",
+    "description": "Halaman ini dibagi menjadi dua tab: Templates mengelompokkan pertanyaan Anda di bawah judul bernama, dan Questions menampung pertanyaan individual yang dapat digunakan kembali yang membentuk templat tersebut."
+   },
+   {
+    "id": 168,
+    "seq": 3,
+    "title": "Tab Templates",
+    "description": "Tab Templates mencantumkan semua grup templat bernama Anda. Setiap accordion grup menunjukkan pertanyaan apa saja yang termasuk dan jumlahnya. Klik grup untuk membukanya dan melihat pertanyaannya."
+   },
+   {
+    "id": 169,
+    "seq": 4,
+    "title": "Buat Grup Templat",
+    "description": "Klik tombol + di tab Templates untuk membuat grup templat baru. Beri judul — ini menjadi nama grup yang akan Anda tetapkan ke pipeline rekrutmen."
+   },
+   {
+    "id": 170,
+    "seq": 5,
+    "title": "Grup Templat",
+    "description": "Setiap baris accordion adalah satu grup templat. Baris ini menampilkan nama grup dan jumlah pertanyaan yang dilampirkan. Buka untuk meninjau pertanyaan individual di dalamnya."
+   },
+   {
+    "id": 171,
+    "seq": 6,
+    "title": "Aksi Templat",
+    "description": "Klik tombol ellipsis (⋮) pada grup templat mana pun untuk mengakses aksinya — Pratinjau survei lengkap seperti yang dilihat kandidat, Tambah Pertanyaan dari bank pertanyaan Anda, Edit nama grup, atau Hapus grup sepenuhnya."
+   },
+   {
+    "id": 172,
+    "seq": 7,
+    "title": "Tab Questions",
+    "description": "Tab Questions adalah bank pertanyaan Anda yang dapat digunakan kembali. Setiap kartu adalah satu pertanyaan — teks, pilihan ganda, penilaian, atau unggah berkas — yang dapat ditambahkan ke grup templat mana pun."
+   },
+   {
+    "id": 173,
+    "seq": 8,
+    "title": "Buat Pertanyaan",
+    "description": "Klik tombol + di tab Questions untuk membuat pertanyaan individual baru. Atur teks pertanyaan, pilih jenis jawaban, dan secara opsional tandai sebagai wajib. Setelah disimpan, pertanyaan muncul di bank dan siap ditambahkan ke templat."
+   },
+   {
+    "id": 174,
+    "seq": 9,
+    "title": "Pencarian",
+    "description": "Gunakan kotak pencarian untuk memfilter pertanyaan berdasarkan nama. Daftar diperbarui saat Anda mengetik — berguna ketika bank pertanyaan Anda membesar dan Anda perlu menemukan pertanyaan tertentu dengan cepat."
+   },
+   {
+    "id": 175,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar pertanyaan berdasarkan jenis jawaban atau rekrutmen. Gunakan ini untuk meninjau semua pertanyaan dari jenis tertentu atau melihat pertanyaan mana yang tertaut ke pipeline rekrutmen tertentu."
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "title": "Kandidat",
+  "description": "Tur berpemandu daftar kandidat — pencarian, filter, tampilan, dan pengelolaan kandidat.",
+  "steps": [
+   {
+    "id": 176,
+    "seq": 1,
+    "title": "Kandidat",
+    "description": "Halaman Kandidat adalah tampilan terpadu semua pelamar di seluruh rekrutmen aktif Anda. Cari, filter, kelompokkan, dan kelola kandidat — terlepas dari pipeline atau tahap mana yang sedang mereka tempati."
+   },
+   {
+    "id": 177,
+    "seq": 2,
+    "title": "Daftar Kandidat",
+    "description": "Area utama mencantumkan semua kandidat beserta nama, email, telepon, peringkat, rekrutmen, dan posisi jabatan mereka. Klik baris mana pun untuk membuka profil kandidat lengkap — resume, riwayat wawancara, respons survei, dan status surat penawaran."
+   },
+   {
+    "id": 178,
+    "seq": 3,
+    "title": "Buat Kandidat",
+    "description": "Klik Create untuk menambahkan kandidat baru secara manual. Isi detail pribadinya, tetapkan rekrutmen dan tahap awal, dan kandidat langsung muncul di pipeline."
+   },
+   {
+    "id": 179,
+    "seq": 4,
+    "title": "Menu Aksi",
+    "description": "Menu Actions menyediakan operasi massal — Ekspor data kandidat ke spreadsheet, kirim Bulk Mail, buat Document Request, Arsipkan atau Batal Arsip kandidat terpilih, dan Hapus secara massal. Pilih kandidat menggunakan kotak centang terlebih dahulu."
+   },
+   {
+    "id": 180,
+    "seq": 5,
+    "title": "Tampilan Daftar & Kartu",
+    "description": "Beralih antara tampilan Daftar untuk tabel terperinci dan tampilan Kartu untuk grid visual. Gunakan ikon toggle di samping kotak pencarian untuk mengubah tata letak. Tampilan terakhir yang Anda gunakan akan diingat."
+   },
+   {
+    "id": 181,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter kandidat berdasarkan nama. Daftar diperbarui saat Anda mengetik — berguna ketika Anda memiliki basis kandidat yang besar dan perlu menemukan seseorang dengan cepat."
+   },
+   {
+    "id": 182,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan rekrutmen, tahap, status rekrut, sumber, departemen, posisi jabatan, negara, dan lainnya. Anda juga dapat menggunakan Group By di dalam filter untuk mengatur hasil berdasarkan rekrutmen, tahap, atau kolom lain."
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "title": "Wawancara Terjadwal",
+  "description": "Tur berpemandu daftar wawancara terjadwal — status, filter, penjadwalan, dan pengelolaan wawancara.",
+  "steps": [
+   {
+    "id": 183,
+    "seq": 1,
+    "title": "Wawancara Terjadwal",
+    "description": "Halaman Wawancara Terjadwal mencantumkan setiap wawancara di seluruh rekrutmen di satu tempat. Setiap baris menampilkan kandidat, pewawancara yang ditugaskan, tanggal, waktu, dan status langsung — Upcoming, Interview Today, Completed, atau Expired — yang dihitung secara otomatis."
+   },
+   {
+    "id": 184,
+    "seq": 2,
+    "title": "Daftar Wawancara",
+    "description": "Setiap baris menampilkan nama kandidat, pewawancara, tanggal dan waktu terjadwal, deskripsi, dan status saat ini. Klik baris mana pun untuk membuka detail wawancara lengkap — perbarui hasilnya, tambahkan catatan, atau jadwalkan ulang dari sana."
+   },
+   {
+    "id": 185,
+    "seq": 3,
+    "title": "Jadwalkan Wawancara",
+    "description": "Klik Create untuk menjadwalkan wawancara baru. Pilih kandidat, tugaskan satu atau lebih pewawancara, atur tanggal dan waktu, serta tambahkan deskripsi atau agenda. Wawancara langsung muncul di daftar."
+   },
+   {
+    "id": 186,
+    "seq": 4,
+    "title": "Tampilkan/Persembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Interviewer, Interview Time, Description, atau Status — sehingga Anda dapat berfokus pada data yang Anda butuhkan."
+   },
+   {
+    "id": 187,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter wawancara berdasarkan nama kandidat atau pewawancara. Daftar diperbarui saat Anda mengetik — praktis untuk menemukan wawancara tertentu dalam jadwal yang padat."
+   },
+   {
+    "id": 188,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan kandidat, pewawancara, rentang tanggal wawancara, atau status. Gunakan filter tanggal untuk melihat semua wawancara hari ini atau minggu ini sekaligus."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "title": "Rekrutmen",
+  "description": "Tur berpemandu daftar rekrutmen — membuat, mengelola, dan membagikan proses rekrutmen.",
+  "steps": [
+   {
+    "id": 189,
+    "seq": 1,
+    "title": "Rekrutmen",
+    "description": "Halaman Rekrutmen mencantumkan semua proses rekrutmen Anda. Setiap baris adalah satu rekrutmen — menampilkan judul, manajer yang ditugaskan, posisi jabatan yang dibuka, target lowongan, total perekrutan hingga saat ini, tanggal mulai dan berakhir, serta apakah rekrutmen tersebut terbuka atau ditutup."
+   },
+   {
+    "id": 190,
+    "seq": 2,
+    "title": "Daftar Rekrutmen",
+    "description": "Setiap baris mewakili satu proses rekrutmen. Klik baris untuk membuka panel detailnya — di mana Anda dapat melihat catatan lengkap, mengedit pengaturan, atau mengakses pipeline untuk lowongan tersebut. Tepi kiri berwarna menunjukkan apakah rekrutmen terbuka atau ditutup."
+   },
+   {
+    "id": 191,
+    "seq": 3,
+    "title": "Buat Rekrutmen",
+    "description": "Klik Create untuk memulai proses rekrutmen baru. Atur judul, tetapkan manajer rekrutmen, tambahkan posisi jabatan, tentukan jumlah lowongan, lampirkan templat survei, dan atur tanggal mulai dan berakhir."
+   },
+   {
+    "id": 192,
+    "seq": 4,
+    "title": "Tampilkan/Persembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Managers, Open Jobs, Vacancy, Total Hires, Start Date, atau End Date — sehingga Anda dapat menyesuaikan tampilan sesuai kebutuhan."
+   },
+   {
+    "id": 193,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter rekrutmen berdasarkan judul. Daftar diperbarui saat Anda mengetik — membantu ketika Anda mengelola banyak posisi terbuka dan tertutup serta perlu menemukan satu dengan cepat."
+   },
+   {
+    "id": 194,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan posisi jabatan, departemen, perusahaan, status terbuka atau ditutup, serta rentang tanggal mulai atau berakhir. Gunakan filter closed untuk meninjau data rekrutmen historis."
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "title": "Tahap",
+  "description": "Tur berpemandu tahap rekrutmen — jenis, pengelompokan berdasarkan rekrutmen, pembuatan dan pengelolaan langkah pipeline.",
+  "steps": [
+   {
+    "id": 195,
+    "seq": 1,
+    "title": "Tahap",
+    "description": "Tahap menentukan langkah-langkah yang dilalui kandidat dalam pipeline rekrutmen — Initial, Test, Interview, Hired, dan Cancelled. Halaman ini mencantumkan semua tahap aktif beserta rekrutmen, manajer yang ditugaskan, dan jenisnya. Urutan di sini menentukan urutan kolom pada papan kanban pipeline."
+   },
+   {
+    "id": 196,
+    "seq": 2,
+    "title": "Daftar Tahap",
+    "description": "Setiap baris menampilkan tahap beserta judul, manajer tahap yang ditugaskan, dan jenisnya. Klik baris mana pun untuk membuka panel detail di mana Anda dapat mengedit nama tahap, menugaskan ulang manajer, mengubah jenis, atau menghapusnya."
+   },
+   {
+    "id": 197,
+    "seq": 3,
+    "title": "Buat Tahap",
+    "description": "Klik Create untuk menambahkan tahap baru. Beri judul, pilih jenis tahap — Initial, Test, Interview, Hired, atau Cancelled — tugaskan manajer tahap, dan tautkan ke rekrutmen. Tahap langsung muncul di pipeline rekrutmen tersebut."
+   },
+   {
+    "id": 198,
+    "seq": 4,
+    "title": "Tampilkan/Persembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Title, Managers, atau Type — untuk berfokus pada informasi yang Anda butuhkan."
+   },
+   {
+    "id": 199,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter tahap berdasarkan nama. Daftar diperbarui saat Anda mengetik — berguna ketika Anda memiliki banyak tahap di beberapa rekrutmen dan perlu menemukan satu dengan cepat."
+   },
+   {
+    "id": 200,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan rekrutmen, jenis tahap (Initial, Test, Interview, Hired, Cancelled), atau manajer tahap. Gunakan opsi Group By di dalam filter untuk mengatur tahap di bawah rekrutmennya."
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "title": "Skill Zone",
+  "description": "Tur berpemandu Skill Zone — talent pool untuk menyimpan kandidat kuat untuk rekrutmen di masa depan.",
+  "steps": [
+   {
+    "id": 201,
+    "seq": 1,
+    "title": "Skill Zone",
+    "description": "Skill Zone adalah talent pool — tempat menyimpan kandidat kuat yang tidak direkrut kali ini tetapi layak dipertimbangkan untuk lowongan di masa depan. Dikelompokkan berdasarkan keterampilan atau peran, bukan berdasarkan rekrutmen."
+   },
+   {
+    "id": 202,
+    "seq": 2,
+    "title": "Grup Skill Zone",
+    "description": "Setiap skill zone adalah grup bernama — misalnya 'Python Developers' atau 'Sales Talent'. Klik baris grup mana pun untuk membukanya dan melihat kandidat yang tersimpan di dalamnya."
+   },
+   {
+    "id": 203,
+    "seq": 3,
+    "title": "Kandidat di Dalam Skill Zone",
+    "description": "Baris yang diperluas menampilkan nama setiap kandidat, alasan penambahan, tanggal ditambahkan, dan tautan ke resume mereka. Klik baris kandidat untuk membuka profil lengkap mereka."
+   },
+   {
+    "id": 204,
+    "seq": 4,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 432,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   },
+   {
+    "id": 205,
+    "seq": 6,
+    "title": "Buat Skill Zone",
+    "description": "Klik Create untuk menambahkan grup skill zone baru — beri judul dan deskripsi yang mencerminkan kumpulan keterampilan atau peran yang ingin Anda kumpulkan kandidatnya."
+   },
+   {
+    "id": 206,
+    "seq": 7,
+    "title": "Tambahkan Kandidat ke Skill Zone",
+    "description": "Gunakan ikon person+ pada baris skill zone mana pun untuk menambahkan kandidat ke pool tersebut. Anda juga dapat menambahkan kandidat langsung dari pipeline saat menolak atau mengarsipkan mereka."
+   },
+   {
+    "id": 207,
+    "seq": 8,
+    "title": "Edit & Arsipkan Skill Zone",
+    "description": "Gunakan ikon edit untuk mengganti nama skill zone, ikon arsip untuk menyembunyikannya tanpa menghapus, dan ikon tempat sampah untuk menghapusnya secara permanen."
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "title": "Pipeline Onboarding",
+  "description": "Tur berpemandu pipeline onboarding — tahap, kartu kandidat, tugas, dan konversi menjadi karyawan.",
+  "steps": [
+   {
+    "id": 208,
+    "seq": 1,
+    "title": "Pipeline Onboarding",
+    "description": "Pipeline Onboarding memandu karyawan baru dari penerimaan tawaran hingga menjadi karyawan yang sepenuhnya aktif. Setiap rekrutmen aktif muncul sebagai tab, dan di dalam setiap tab kandidat bergerak melalui tahap onboarding yang dapat disesuaikan yang direpresentasikan sebagai kolom."
+   },
+   {
+    "id": 209,
+    "seq": 2,
+    "title": "Papan Pipeline",
+    "description": "Papan pipeline menampilkan semua rekrutmen onboarding aktif sebagai tab. Beralih antara tampilan List dan Card (kanban) menggunakan tombol toggle untuk mengubah cara kolom tahap ditampilkan."
+   },
+   {
+    "id": 210,
+    "seq": 3,
+    "title": "Tab Rekrutmen",
+    "description": "Setiap tab mewakili satu rekrutmen aktif yang kandidatnya sedang dalam proses onboarding. Klik tab untuk berfokus pada pipeline tersebut — kolom tahap onboarding dan kartu kandidatnya dimuat di bawah. Badge menampilkan berapa banyak tahap yang dimiliki rekrutmen tersebut."
+   },
+   {
+    "id": 211,
+    "seq": 4,
+    "title": "Aksi Tahap",
+    "description": "Klik ellipsis (⋮) pada tab rekrutmen mana pun untuk mengakses manajemen tahap — Add Stage untuk membuat langkah onboarding baru, atau Manage Stage Order untuk mengubah urutan kolom di pipeline."
+   },
+   {
+    "id": 212,
+    "seq": 5,
+    "title": "Kolom Tahap",
+    "description": "Setiap kolom adalah satu tahap onboarding — seperti Document Signing, Equipment Setup, atau Induction. Di tampilan list, klik header untuk melipat atau membuka tahap. Di tampilan kartu, kartu kandidat menampilkan progres tugas dan tanggal bergabung sekaligus."
+   },
+   {
+    "id": 213,
+    "seq": 6,
+    "title": "Tampilan List & Kartu",
+    "description": "Gunakan toggle tampilan untuk beralih antara tampilan List — tabel kandidat per tahap — dan tampilan Card — papan kanban tempat Anda dapat menyeret kandidat antar tahap. Kedua tampilan diperbarui secara real time."
+   },
+   {
+    "id": 214,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter kandidat di seluruh tahap onboarding berdasarkan nama. Pipeline diperbarui saat Anda mengetik — berguna saat mengelola kelompok besar karyawan baru."
+   },
+   {
+    "id": 215,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit pipeline berdasarkan rekrutmen, departemen, tanggal bergabung, atau tahap onboarding. Gunakan ini untuk berfokus pada karyawan baru tim tertentu atau meninjau kandidat pada tahap tertentu."
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "title": "Kandidat yang Direkrut",
+  "description": "Tur berpemandu daftar kandidat yang direkrut dalam onboarding — tautan portal, tanggal bergabung, surat penawaran, dan konversi menjadi karyawan.",
+  "steps": [
+   {
+    "id": 223,
+    "seq": 1,
+    "title": "Kandidat yang Direkrut",
+    "description": "Halaman Kandidat yang Direkrut mencantumkan setiap kandidat yang telah ditandai sebagai direkrut dan saat ini sedang menjalani onboarding. Dari sini Anda dapat mengelola tanggal bergabung, masa probation, akses portal, dan surat penawaran mereka — semuanya di satu tempat."
+   },
+   {
+    "id": 224,
+    "seq": 2,
+    "title": "Daftar Kandidat",
+    "description": "Setiap baris menampilkan kandidat yang direkrut beserta nama, email, tanggal bergabung, tanggal akhir probation, posisi jabatan, rekrutmen, dan status surat penawaran. Klik baris mana pun untuk membuka profil onboarding lengkap kandidat."
+   },
+   {
+    "id": 225,
+    "seq": 3,
+    "title": "Buat Kandidat yang Direkrut",
+    "description": "Klik Create untuk menambahkan kandidat yang direkrut ke daftar onboarding secara manual. Atur detail pribadinya, tetapkan rekrutmen dan tanggal bergabung agar mereka langsung muncul di pipeline."
+   },
+   {
+    "id": 226,
+    "seq": 4,
+    "title": "Kirim Tautan Portal",
+    "description": "Klik ikon tautan portal pada baris kandidat mana pun untuk mengirimkan tautan portal self-service onboarding mereka. Mereka dapat masuk untuk menyelesaikan tugas, mengunggah dokumen, dan melacak progres onboarding sendiri tanpa melibatkan HR untuk setiap langkah."
+   },
+   {
+    "id": 227,
+    "seq": 5,
+    "title": "Mulai Onboarding",
+    "description": "Setiap baris kandidat memiliki dua ikon aksi — ikon + (Start Onboarding) menambahkan kandidat ke pipeline onboarding sehingga tugas dan tahap dapat ditugaskan. Setelah ditambahkan, ikon berubah menjadi warna teal yang menunjukkan bahwa mereka sudah ada di pipeline."
+   },
+   {
+    "id": 228,
+    "seq": 6,
+    "title": "Tampilkan/Persembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Email, Joining Date, Probation End, Offer Letter, dan lainnya — untuk berfokus pada data yang relevan dengan alur kerja Anda."
+   },
+   {
+    "id": 229,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter kandidat yang direkrut berdasarkan nama. Daftar diperbarui saat Anda mengetik — berguna saat mengelola kelompok onboarding yang besar dan perlu menemukan seseorang dengan cepat."
+   },
+   {
+    "id": 230,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan rekrutmen, posisi jabatan, rentang tanggal bergabung, masa probation, status portal terkirim, atau status surat penawaran. Gunakan Group By untuk mengatur kandidat berdasarkan rekrutmen atau departemen."
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "title": "Profil Karyawan",
+  "description": "Tur berpemandu profil karyawan Anda — foto, tab, cuti, kehadiran, dokumen, dan penggajian.",
+  "steps": [
+   {
+    "id": 231,
+    "seq": 1,
+    "title": "Profil Karyawan Anda",
+    "description": "Ini adalah profil karyawan pribadi Anda — satu tempat di mana Anda dapat melihat dan mengelola semua informasi kerja, saldo cuti, catatan kehadiran, dokumen, dan lainnya."
+   },
+   {
+    "id": 232,
+    "seq": 2,
+    "title": "Foto Profil & Info Dasar",
+    "description": "Foto profil, nama, email, telepon, dan gender Anda ditampilkan di bagian atas. Informasi ini diambil dari catatan karyawan Anda dan terlihat oleh manajer serta HR Anda."
+   },
+   {
+    "id": 233,
+    "seq": 3,
+    "title": "Tab Profil",
+    "description": "Gunakan tab untuk menavigasi antar bagian profil Anda — About, Work Type & Shift, Attendance, Leave, Payroll, Documents, Performance, dan lainnya."
+   },
+   {
+    "id": 234,
+    "seq": 4,
+    "title": "Tab About",
+    "description": "Tab About menampilkan detail pribadi, informasi kerja, kontak darurat, dan detail rekening bank Anda. Klik kolom mana pun untuk mengeditnya secara langsung jika Anda memiliki izin."
+   },
+   {
+    "id": 235,
+    "seq": 5,
+    "title": "Menu Aksi",
+    "description": "Klik ikon gear untuk mengakses aksi profil — atur ulang kata sandi Anda, blokir atau buka blokir akses akun, dan aksi admin lainnya tergantung pada izin Anda."
+   },
+   {
+    "id": 236,
+    "seq": 6,
+    "title": "Cuti & Kehadiran",
+    "description": "Beralih ke tab Leave untuk melihat saldo cuti, riwayat permintaan, dan persetujuan Anda. Tab Attendance menampilkan catatan check-in/out Anda beserta penanda keterlambatan atau pulang lebih awal."
+   },
+   {
+    "id": 237,
+    "seq": 7,
+    "title": "Dokumen & Penggajian",
+    "description": "Tab Documents menampung berkas yang Anda unggah dan dokumen yang dibagikan HR. Tab Payroll menampilkan slip gaji, tunjangan, potongan, dan poin bonus Anda — semuanya di satu tempat."
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "title": "Permintaan Dokumen",
+  "description": "Tur berpemandu permintaan dokumen — mengajukan permintaan, melacak unggahan, serta menyetujui atau menolak dokumen yang diajukan.",
+  "steps": [
+   {
+    "id": 238,
+    "seq": 1,
+    "title": "Permintaan Dokumen",
+    "description": "Halaman ini mengelola permintaan dokumen yang diajukan untuk karyawan. HR atau manajer dapat meminta dokumen tertentu dari karyawan dan melacak apakah dokumen telah diunggah, disetujui, atau ditolak."
+   },
+   {
+    "id": 239,
+    "seq": 2,
+    "title": "Pipeline Permintaan",
+    "description": "Permintaan dokumen dikelompokkan berdasarkan jenis permintaan. Setiap grup menampilkan berapa banyak dokumen yang telah diunggah dibandingkan total yang diminta. Klik header grup untuk membukanya dan melihat catatan karyawan individual."
+   },
+   {
+    "id": 240,
+    "seq": 3,
+    "title": "Header Grup Permintaan",
+    "description": "Setiap header menampilkan nama permintaan dokumen dan progres unggahan. Klik header untuk membuka atau melipat baris karyawan di bawahnya. Tombol ellipsis (⋮) di kanan memungkinkan Anda Edit atau Hapus permintaan tersebut."
+   },
+   {
+    "id": 241,
+    "seq": 4,
+    "title": "Edit atau Hapus Permintaan",
+    "description": "Klik ellipsis (⋮) pada grup permintaan untuk Edit judul dan deskripsinya, atau Hapus permintaan sepenuhnya. Menghapus permintaan akan menghapus semua catatan dokumen karyawan terkait."
+   },
+   {
+    "id": 242,
+    "seq": 5,
+    "title": "Buat Permintaan Dokumen",
+    "description": "Klik Create untuk mengajukan permintaan dokumen baru. Tentukan jenis dokumen dan tambahkan deskripsi tentang apa yang perlu diunggah karyawan. Permintaan langsung muncul sebagai grup baru di pipeline."
+   },
+   {
+    "id": 243,
+    "seq": 6,
+    "title": "Setujui atau Tolak Massal",
+    "description": "Klik Actions untuk menyetujui atau menolak secara massal banyak unggahan dokumen yang dipilih sekaligus. Pilih baris karyawan menggunakan kotak centangnya terlebih dahulu, lalu pilih Bulk Approve atau Bulk Reject dari menu."
+   },
+   {
+    "id": 244,
+    "seq": 7,
+    "title": "Setujui & Tolak Unggahan Individual",
+    "description": "Setelah karyawan mengunggah dokumen, buka grup permintaan mereka untuk melihat barisnya. Centang hijau berarti disetujui, tanda peringatan merah berarti ditolak, ikon berkas berarti sudah diunggah tetapi belum ditinjau. Gunakan tombol approve atau reject pada baris untuk memprosesnya."
+   },
+   {
+    "id": 245,
+    "seq": 8,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter permintaan dokumen berdasarkan nama karyawan. Pipeline diperbarui saat Anda mengetik — berguna saat mengelola permintaan di seluruh tenaga kerja yang besar."
+   },
+   {
+    "id": 246,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit permintaan berdasarkan departemen, posisi jabatan, status dokumen, atau jenis permintaan. Gunakan ini untuk berfokus pada unggahan yang tertunda atau dokumen yang menunggu persetujuan."
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "title": "Permintaan Shift",
+  "description": "Tur berpemandu permintaan shift — membuat, menyetujui, menolak, dan melacak permintaan perubahan shift karyawan.",
+  "steps": [
+   {
+    "id": 247,
+    "seq": 1,
+    "title": "Permintaan Shift",
+    "description": "Halaman ini mengelola permintaan karyawan untuk mengubah shift kerja yang ditugaskan. Manajer dapat meninjau, menyetujui, atau menolak permintaan, dan karyawan dapat melacak status pengajuan mereka sendiri."
+   },
+   {
+    "id": 248,
+    "seq": 2,
+    "title": "Tab Permintaan Shift",
+    "description": "Tab Permintaan Shift mencantumkan semua permintaan yang diajukan karyawan untuk mengubah shift yang ditugaskan. Setiap baris menampilkan karyawan, shift saat ini, shift yang diminta, rentang tanggal, dan status persetujuan saat ini."
+   },
+   {
+    "id": 249,
+    "seq": 3,
+    "title": "Tab Shift yang Dialokasikan",
+    "description": "Tab Permintaan Shift yang Dialokasikan menampilkan alokasi shift yang langsung ditugaskan manajer kepada karyawan — tanpa memerlukan permintaan yang diajukan oleh karyawan."
+   },
+   {
+    "id": 250,
+    "seq": 4,
+    "title": "Daftar Permintaan",
+    "description": "Setiap baris menampilkan nama karyawan, shift saat ini, shift yang mereka minta, rentang tanggal yang diminta, dan status persetujuan saat ini — Requested (oranye), Approved (hijau), atau Canceled (merah)."
+   },
+   {
+    "id": 251,
+    "seq": 5,
+    "title": "Buat Permintaan Shift",
+    "description": "Klik Create untuk mengajukan permintaan shift baru. Pilih karyawan, shift yang mereka minta, dan tanggal mulai perubahan harus berlaku."
+   },
+   {
+    "id": 252,
+    "seq": 6,
+    "title": "Aksi",
+    "description": "Klik Actions untuk menyetujui permintaan secara massal, menolak permintaan secara massal, mengekspor daftar ke spreadsheet, atau menghapus catatan terpilih. Pilih baris menggunakan kotak centangnya terlebih dahulu."
+   },
+   {
+    "id": 253,
+    "seq": 7,
+    "title": "Tampilkan/Persembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Requested Shift, Current Shift, Requested Date, Requested Till, Status, Description, dan lainnya."
+   },
+   {
+    "id": 254,
+    "seq": 8,
+    "title": "Setujui & Tolak",
+    "description": "Klik ikon approve atau reject pada baris permintaan mana pun untuk memprosesnya secara individual. Permintaan yang disetujui akan memperbarui shift karyawan secara otomatis. Permintaan yang ditolak akan memberi tahu karyawan dengan alasan jika ada."
+   },
+   {
+    "id": 255,
+    "seq": 9,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter permintaan shift berdasarkan nama karyawan. Daftar diperbarui saat Anda mengetik — berguna saat mengelola banyak permintaan yang tertunda."
+   },
+   {
+    "id": 256,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan karyawan, shift, departemen, rentang tanggal, atau status persetujuan. Gunakan Group By untuk mengatur permintaan berdasarkan karyawan, shift yang diminta, atau shift saat ini."
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "title": "Permintaan Jenis Pekerjaan",
+  "description": "Tur berpemandu permintaan jenis pekerjaan — membuat, menyetujui, menolak, dan melacak permintaan perubahan jenis pekerjaan karyawan.",
+  "steps": [
+   {
+    "id": 257,
+    "seq": 1,
+    "title": "Permintaan Jenis Pekerjaan",
+    "description": "Halaman ini mengelola permintaan dari karyawan untuk mengubah jenis pekerjaan yang ditugaskan — misalnya beralih dari on-site ke remote atau part-time. Manajer dapat meninjau serta menyetujui atau menolak setiap permintaan."
+   },
+   {
+    "id": 258,
+    "seq": 2,
+    "title": "Daftar Permintaan",
+    "description": "Setiap baris menampilkan nama karyawan, jenis pekerjaan saat ini, jenis pekerjaan yang mereka minta, rentang tanggal, dan status persetujuan saat ini — Requested (oranye), Approved (hijau), atau Rejected (merah)."
+   },
+   {
+    "id": 259,
+    "seq": 3,
+    "title": "Buat Permintaan Jenis Pekerjaan",
+    "description": "Klik Create untuk mengajukan permintaan jenis pekerjaan baru. Pilih karyawan, pilih jenis pekerjaan yang diminta, dan atur tanggal mulai perubahan harus berlaku."
+   },
+   {
+    "id": 260,
+    "seq": 4,
+    "title": "Aksi",
+    "description": "Klik Actions untuk menyetujui permintaan secara massal, menolak permintaan secara massal, mengekspor daftar ke spreadsheet, atau menghapus catatan terpilih. Pilih baris menggunakan kotak centangnya terlebih dahulu."
+   },
+   {
+    "id": 261,
+    "seq": 5,
+    "title": "Tampilkan/Persembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Requested Work Type, Current Work Type, Requested Date, Requested Till, Status, dan Description."
+   },
+   {
+    "id": 262,
+    "seq": 6,
+    "title": "Setujui & Tolak",
+    "description": "Gunakan aksi approve atau reject pada baris permintaan untuk memprosesnya secara individual. Permintaan yang disetujui akan memperbarui jenis pekerjaan karyawan secara otomatis mulai tanggal efektif."
+   },
+   {
+    "id": 263,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter permintaan jenis pekerjaan berdasarkan nama karyawan. Daftar diperbarui saat Anda mengetik — berguna saat mengelola banyak permintaan yang tertunda."
+   },
+   {
+    "id": 264,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan karyawan, jenis pekerjaan, departemen, rentang tanggal, atau status persetujuan. Gunakan Group By untuk mengatur permintaan berdasarkan karyawan, jenis pekerjaan, atau departemen."
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "title": "Penugasan Shift Rotasi",
+  "description": "Tur berpemandu penugasan shift rotasi — menugaskan, mengedit, mengarsipkan, dan melacak rotasi shift otomatis untuk karyawan.",
+  "steps": [
+   {
+    "id": 265,
+    "seq": 1,
+    "title": "Penugasan Shift Rotasi",
+    "description": "Halaman ini mengelola penugasan shift rotasi untuk karyawan. Shift rotasi secara otomatis mengubah karyawan melalui urutan shift — misalnya bergantian antara pagi dan sore — berdasarkan jadwal yang Anda tetapkan."
+   },
+   {
+    "id": 266,
+    "seq": 2,
+    "title": "Daftar Penugasan",
+    "description": "Setiap baris menampilkan penugasan shift rotasi aktif karyawan — judul shift, jadwal rotasi (harian, mingguan, atau bulanan), tanggal mulai, shift saat ini, dan tanggal peralihan otomatis berikutnya."
+   },
+   {
+    "id": 267,
+    "seq": 3,
+    "title": "Tugaskan Shift Rotasi",
+    "description": "Klik Assign untuk menautkan shift rotasi ke satu atau lebih karyawan. Pilih pola shift rotasi, atur tanggal mulai, dan sistem akan menangani semua rotasi di masa depan secara otomatis."
+   },
+   {
+    "id": 268,
+    "seq": 4,
+    "title": "Aksi",
+    "description": "Klik Actions untuk mengarsipkan, membatalkan arsip, atau menghapus penugasan terpilih secara massal. Gunakan Import untuk mengunggah penugasan massal dari spreadsheet, atau Export untuk mengunduh daftar saat ini."
+   },
+   {
+    "id": 269,
+    "seq": 5,
+    "title": "Tampilkan/Persembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Rotating Shift, Based On, Start Date, Current Shift, Next Switch, dan Next Shift."
+   },
+   {
+    "id": 270,
+    "seq": 6,
+    "title": "Aksi Baris",
+    "description": "Setiap baris memiliki ikon aksi untuk mengedit penugasan, menduplikasinya untuk karyawan lain, atau mengarsipkannya untuk menonaktifkan rotasi tanpa kehilangan riwayat. Penugasan yang diarsipkan dapat dipulihkan dari menu Actions."
+   },
+   {
+    "id": 271,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter penugasan berdasarkan nama karyawan. Daftar diperbarui saat Anda mengetik — berguna saat mengelola shift rotasi di seluruh tenaga kerja yang besar."
+   },
+   {
+    "id": 272,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan karyawan, shift rotasi, departemen, jabatan kerja, atau manajer pelapor. Gunakan Group By untuk menyusun ulang tabel berdasarkan shift, departemen, atau kolom lain."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "title": "Penugasan Jenis Pekerjaan Rotasi",
+  "description": "Tur berpemandu penugasan jenis pekerjaan rotasi — menugaskan, mengedit, mengarsipkan, dan melacak rotasi jenis pekerjaan otomatis untuk karyawan.",
+  "steps": [
+   {
+    "id": 273,
+    "seq": 1,
+    "title": "Penugasan Jenis Pekerjaan Rotasi",
+    "description": "Halaman ini mengelola penugasan jenis pekerjaan rotasi untuk karyawan. Jenis pekerjaan rotasi secara otomatis mengubah karyawan melalui urutan jenis pekerjaan — misalnya bergantian antara on-site dan remote — berdasarkan jadwal yang Anda tetapkan."
+   },
+   {
+    "id": 274,
+    "seq": 2,
+    "title": "Daftar Penugasan",
+    "description": "Setiap baris menampilkan penugasan jenis pekerjaan rotasi aktif karyawan — judul jenis pekerjaan, jadwal rotasi (harian, mingguan, atau bulanan), tanggal mulai, jenis pekerjaan saat ini, dan tanggal peralihan otomatis berikutnya."
+   },
+   {
+    "id": 275,
+    "seq": 3,
+    "title": "Tugaskan Jenis Pekerjaan Rotasi",
+    "description": "Klik Assign untuk menautkan jenis pekerjaan rotasi ke satu atau lebih karyawan. Pilih pola rotasi dan atur tanggal mulai — sistem menangani semua peralihan di masa depan secara otomatis."
+   },
+   {
+    "id": 276,
+    "seq": 4,
+    "title": "Aksi",
+    "description": "Klik Actions untuk mengarsipkan, membatalkan arsip, atau menghapus penugasan terpilih secara massal. Gunakan Import untuk mengunggah penugasan massal dari spreadsheet, atau Export untuk mengunduh daftar saat ini."
+   },
+   {
+    "id": 277,
+    "seq": 5,
+    "title": "Tampilkan/Persembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Rotating Work Type, Based On, Start Date, Current Work Type, Next Switch, dan Next Work Type."
+   },
+   {
+    "id": 278,
+    "seq": 6,
+    "title": "Aksi Baris",
+    "description": "Setiap baris memiliki ikon aksi untuk mengedit penugasan, menduplikasinya untuk karyawan lain, atau mengarsipkannya untuk menonaktifkan rotasi tanpa kehilangan riwayat. Penugasan yang diarsipkan dapat dipulihkan dari menu Actions."
+   },
+   {
+    "id": 279,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter penugasan berdasarkan nama karyawan. Daftar diperbarui saat Anda mengetik — berguna saat mengelola jenis pekerjaan rotasi di seluruh tenaga kerja yang besar."
+   },
+   {
+    "id": 280,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan karyawan, jenis pekerjaan rotasi, departemen, jabatan kerja, atau manajer pelapor. Gunakan Group By untuk menyusun ulang tabel berdasarkan jenis pekerjaan, departemen, atau kolom lain."
+   }
+  ]
+ }
+]

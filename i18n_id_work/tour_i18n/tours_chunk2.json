@@ -1,0 +1,939 @@
+[
+ {
+  "id": 20,
+  "title": "Job Role Setup",
+  "description": "How to create job roles within job positions.",
+  "steps": [
+   {
+    "id": 141,
+    "seq": 1,
+    "title": "Job Roles",
+    "description": "Job Roles are the specialisation or seniority level within a position. Example: the 'Software Engineer' position could have roles Junior Engineer, Senior Engineer and Tech Lead."
+   },
+   {
+    "id": 142,
+    "seq": 2,
+    "title": "Create a job role",
+    "description": "Click Create. Select the job position this role belongs to, then name the role. This step is optional — skip it if your organisation does not use seniority levels."
+   },
+   {
+    "id": 143,
+    "seq": 3,
+    "title": "Roles list",
+    "description": "Job Roles appear here. They show on employee profiles and can be used to filter reports."
+   },
+   {
+    "id": 144,
+    "seq": 4,
+    "title": "Next — Work Types",
+    "description": "Organisation structure is complete. Now click Work Type in the left menu to define how employees are engaged (Full Time, Part Time, Contract, etc.)."
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "title": "Work Type Setup",
+  "description": "How to configure work types — full-time, part-time, contract and so on.",
+  "steps": [
+   {
+    "id": 145,
+    "seq": 1,
+    "title": "Work Types",
+    "description": "Work Types define how an employee is engaged: Full Time, Part Time, Contract, Freelance, and so on. Every employee profile must have one."
+   },
+   {
+    "id": 146,
+    "seq": 2,
+    "title": "Create a work type",
+    "description": "Click Create and give it a name. Add one for each arrangement your company uses (e.g. Full Time, Part Time, Contract)."
+   },
+   {
+    "id": 147,
+    "seq": 3,
+    "title": "Work types list",
+    "description": "All work types appear here. You can edit or delete them at any time."
+   },
+   {
+    "id": 148,
+    "seq": 4,
+    "title": "Next — Employee Types",
+    "description": "Work Types are done. Click Employee Type in the left menu to define employment status categories (Permanent, Probation, Intern, etc.)."
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "title": "Employee Type Setup",
+  "description": "How to configure employee types — permanent, probation, intern and so on.",
+  "steps": [
+   {
+    "id": 149,
+    "seq": 1,
+    "title": "Employee Types",
+    "description": "Employee Types describe an employee's employment status: Permanent, Probation, Intern, Contractor, and so on. Every employee profile must have one."
+   },
+   {
+    "id": 150,
+    "seq": 2,
+    "title": "Create an employee type",
+    "description": "Click Create and give it a name. Create one for each status your HR policy uses — for example: Permanent, 3-Month Probation, 6-Month Probation, Intern."
+   },
+   {
+    "id": 151,
+    "seq": 3,
+    "title": "Employee types list",
+    "description": "All employee types appear here. They can also be used to apply different leave policies — probationary employees, for instance, may not be eligible for certain leave types."
+   },
+   {
+    "id": 152,
+    "seq": 4,
+    "title": "Last step — Shifts",
+    "description": "Almost there! Click Employee Shift in the left menu to set up the working schedules your employees follow."
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "title": "Shift Setup",
+  "description": "How to create work shifts and assign them to employees.",
+  "steps": [
+   {
+    "id": 153,
+    "seq": 1,
+    "title": "Work Shifts",
+    "description": "Shifts define when your employees work — for example, Morning (9 AM–5 PM), Evening (2 PM–10 PM) or Night (10 PM–6 AM). Every employee must be assigned a shift."
+   },
+   {
+    "id": 154,
+    "seq": 2,
+    "title": "Create a shift",
+    "description": "Click Create. Give it a name, set the start time and end time, and configure grace periods for late arrivals. Repeat for every schedule in your organisation."
+   },
+   {
+    "id": 155,
+    "seq": 3,
+    "title": "Shifts list",
+    "description": "Shifts appear here. Each shift can also have a per-day schedule, so Friday half-days or different weekend hours are fully supported."
+   },
+   {
+    "id": 156,
+    "seq": 4,
+    "title": "You are ready!",
+    "description": "Company ✓  Departments ✓  Job Positions ✓  Job Roles ✓  Work Types ✓  Employee Types ✓  Shifts ✓ — head to the Employee module now to add your first employee."
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "title": "Recruitment Dashboard",
+  "description": "A guided tour of the recruitment dashboard — KPIs, pipeline, charts and interview schedule.",
+  "steps": [
+   {
+    "id": 157,
+    "seq": 1,
+    "title": "Recruitment Dashboard",
+    "description": "This dashboard gives you a real-time view of your entire hiring operation — vacancies, candidates, pipeline health and interview schedule all in one place."
+   },
+   {
+    "id": 158,
+    "seq": 2,
+    "title": "KPI Cards",
+    "description": "Total vacancies, ongoing recruitments, candidates hired, conversion rate and offer acceptance rate — your key hiring metrics updated live."
+   },
+   {
+    "id": 159,
+    "seq": 3,
+    "title": "Stage Conversion Funnel",
+    "description": "See how many candidates move through each hiring stage and where drop-offs happen. Click a bar to drill into that stage's candidates."
+   },
+   {
+    "id": 160,
+    "seq": 4,
+    "title": "Candidates by Stage",
+    "description": "A breakdown of all active candidates across your pipeline stages — Initial, Test, Interview, Hired and Cancelled."
+   },
+   {
+    "id": 161,
+    "seq": 5,
+    "title": "Offer Letter Status",
+    "description": "Track how many offer letters are pending, accepted or rejected across all candidates at a glance."
+   },
+   {
+    "id": 162,
+    "seq": 6,
+    "title": "Source of Hire",
+    "description": "Understand where your successful candidates come from — application form, referrals, internal or other sources."
+   },
+   {
+    "id": 163,
+    "seq": 7,
+    "title": "Hiring Pipeline Table",
+    "description": "A full breakdown of every active recruitment — showing candidate counts per stage so you can spot bottlenecks instantly."
+   },
+   {
+    "id": 164,
+    "seq": 8,
+    "title": "Interviews Panel",
+    "description": "All interviews scheduled within the selected period are listed here — candidate name, stage and time at a glance."
+   },
+   {
+    "id": 165,
+    "seq": 9,
+    "title": "Filter by Period",
+    "description": "Use the period picker to focus on this month, last month, the quarter, or any custom date range. All charts and KPIs update instantly."
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "title": "Recruitment Survey",
+  "description": "A guided tour of survey templates, question banks and how surveys are linked to recruitments.",
+  "steps": [
+   {
+    "id": 166,
+    "seq": 1,
+    "title": "Survey Templates",
+    "description": "The Survey Templates page lets you build reusable question banks and template groups that are sent to candidates during recruitment. Organise your questions into named templates — for example, Technical Screen or Culture Fit — and assign them to any recruitment pipeline."
+   },
+   {
+    "id": 167,
+    "seq": 2,
+    "title": "Tabs Overview",
+    "description": "The page is split into two tabs: Templates groups your questions under named headings, and Questions holds the individual reusable questions that make up those templates."
+   },
+   {
+    "id": 168,
+    "seq": 3,
+    "title": "Templates Tab",
+    "description": "The Templates tab lists all your named template groups. Each group accordion shows which questions belong to it and how many. Click a group to expand it and see its questions."
+   },
+   {
+    "id": 169,
+    "seq": 4,
+    "title": "Create Template Group",
+    "description": "Click the + button in the Templates tab to create a new template group. Give it a title — this becomes the group name that you'll assign to a recruitment pipeline."
+   },
+   {
+    "id": 170,
+    "seq": 5,
+    "title": "Template Group",
+    "description": "Each accordion row is one template group. It shows the group name and the count of questions attached to it. Expand it to review the individual questions inside."
+   },
+   {
+    "id": 171,
+    "seq": 6,
+    "title": "Template Actions",
+    "description": "Click the ellipsis (⋮) button on any template group to access its actions — Preview the full survey as a candidate would see it, Add Questions from your question bank, Edit the group name, or Delete the group entirely."
+   },
+   {
+    "id": 172,
+    "seq": 7,
+    "title": "Questions Tab",
+    "description": "The Questions tab is your reusable question bank. Each card is one question — text, multiple choice, rating or file upload — that can be added to any template group."
+   },
+   {
+    "id": 173,
+    "seq": 8,
+    "title": "Create Question",
+    "description": "Click the + button in the Questions tab to create a new individual question. Set the question text, choose the answer type and optionally mark it as required. Once saved it appears in the bank ready to be added to templates."
+   },
+   {
+    "id": 174,
+    "seq": 9,
+    "title": "Search",
+    "description": "Use the search box to filter questions by name. The list updates as you type — handy when your question bank grows large and you need to locate a specific question quickly."
+   },
+   {
+    "id": 175,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Click Filter to narrow the question list by answer type or recruitment. Use this to review all questions of a particular type or to see which questions are linked to a specific recruitment pipeline."
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "title": "Candidates",
+  "description": "A guided tour of the candidate list — searching, filtering, views and managing candidates.",
+  "steps": [
+   {
+    "id": 176,
+    "seq": 1,
+    "title": "Candidates",
+    "description": "The Candidates page is a consolidated view of every applicant across all your active recruitments. Search, filter, group and manage candidates — regardless of which pipeline or stage they are currently in."
+   },
+   {
+    "id": 177,
+    "seq": 2,
+    "title": "Candidates List",
+    "description": "The main area lists all candidates with their name, email, phone, rating, recruitment and job position. Click any row to open the full candidate profile — resume, interview history, survey responses and offer letter status."
+   },
+   {
+    "id": 178,
+    "seq": 3,
+    "title": "Create Candidate",
+    "description": "Click Create to manually add a new candidate. Fill in their personal details, assign a recruitment and starting stage, and the candidate appears in the pipeline immediately."
+   },
+   {
+    "id": 179,
+    "seq": 4,
+    "title": "Actions Menu",
+    "description": "The Actions menu provides bulk operations — Export candidate data to a spreadsheet, send Bulk Mail, create a Document Request, Archive or Un-archive selected candidates, and Delete in bulk. Select candidates using the checkboxes first."
+   },
+   {
+    "id": 180,
+    "seq": 5,
+    "title": "List & Card Views",
+    "description": "Switch between List view for a detailed table and Card view for a visual grid. Use the toggle icons next to the search bar to change the layout. Your last-used view is remembered."
+   },
+   {
+    "id": 181,
+    "seq": 6,
+    "title": "Search",
+    "description": "Type in the search box to filter candidates by name. The list updates as you type — useful when you have a large candidate pool and need to locate someone quickly."
+   },
+   {
+    "id": 182,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by recruitment, stage, hired status, source, department, job position, country and more. You can also use Group By inside the filter to organise results by recruitment, stage or other fields."
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "title": "Scheduled Interviews",
+  "description": "A guided tour of the scheduled interviews list — statuses, filtering, scheduling and managing interviews.",
+  "steps": [
+   {
+    "id": 183,
+    "seq": 1,
+    "title": "Scheduled Interviews",
+    "description": "The Scheduled Interviews page lists every interview across all recruitments in one place. Each row shows the candidate, assigned interviewers, date, time and a live status — Upcoming, Interview Today, Completed or Expired — calculated automatically."
+   },
+   {
+    "id": 184,
+    "seq": 2,
+    "title": "Interview List",
+    "description": "Each row shows the candidate name, interviewer(s), scheduled date and time, description and current status. Click any row to open the full interview detail — update the outcome, add notes or reschedule from there."
+   },
+   {
+    "id": 185,
+    "seq": 3,
+    "title": "Schedule an Interview",
+    "description": "Click Create to schedule a new interview. Select the candidate, assign one or more interviewers, set the date and time, and add a description or agenda. The interview appears in the list immediately."
+   },
+   {
+    "id": 186,
+    "seq": 4,
+    "title": "Toggle Columns",
+    "description": "Click the column settings button at the top-right of the table to show or hide columns — Interviewer, Interview Time, Description or Status — so you can focus on the data you need."
+   },
+   {
+    "id": 187,
+    "seq": 5,
+    "title": "Search",
+    "description": "Type in the search box to filter interviews by candidate name or interviewer. The list updates as you type — handy for finding a specific interview in a busy schedule."
+   },
+   {
+    "id": 188,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by candidate, interviewer, interview date range or status. Use date filters to see all interviews due today or this week at a glance."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "title": "Recruitment",
+  "description": "A guided tour of the recruitment list — creating, managing and sharing recruitment drives.",
+  "steps": [
+   {
+    "id": 189,
+    "seq": 1,
+    "title": "Recruitment",
+    "description": "The Recruitment page lists all your hiring drives. Each row is one recruitment — showing its title, assigned managers, open job positions, vacancy target, total hires to date, start and end dates, and whether it is open or closed."
+   },
+   {
+    "id": 190,
+    "seq": 2,
+    "title": "Recruitment List",
+    "description": "Each row represents one recruitment drive. Click a row to open its detail panel — where you can view the full record, edit settings, or access the pipeline for that job opening. A coloured left border indicates whether it is open or closed."
+   },
+   {
+    "id": 191,
+    "seq": 3,
+    "title": "Create Recruitment",
+    "description": "Click Create to start a new recruitment drive. Set the title, assign recruitment managers, add job positions, define the vacancy count, attach survey templates, and set the start and end dates."
+   },
+   {
+    "id": 192,
+    "seq": 4,
+    "title": "Toggle Columns",
+    "description": "Click the column settings button at the top-right of the table to show or hide columns — Managers, Open Jobs, Vacancy, Total Hires, Start Date or End Date — so you can tailor the view to what you need."
+   },
+   {
+    "id": 193,
+    "seq": 5,
+    "title": "Search",
+    "description": "Type in the search box to filter recruitments by title. The list updates as you type — helpful when you manage many open and closed positions and need to locate one quickly."
+   },
+   {
+    "id": 194,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by job position, department, company, open or closed status, and start or end date range. Use the closed filter to review historical recruitment data."
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "title": "Stages",
+  "description": "A guided tour of recruitment stages — types, grouping by recruitment, creating and managing pipeline steps.",
+  "steps": [
+   {
+    "id": 195,
+    "seq": 1,
+    "title": "Stages",
+    "description": "Stages define the steps candidates move through in a recruitment pipeline — Initial, Test, Interview, Hired and Cancelled. This page lists all active stages with their recruitment, assigned managers and type. The order here determines the column sequence in the pipeline kanban board."
+   },
+   {
+    "id": 196,
+    "seq": 2,
+    "title": "Stages List",
+    "description": "Each row shows a stage with its title, assigned stage managers and type. Click any row to open the detail panel where you can edit the stage name, reassign managers, change its type or delete it."
+   },
+   {
+    "id": 197,
+    "seq": 3,
+    "title": "Create Stage",
+    "description": "Click Create to add a new stage. Give it a title, select the stage type — Initial, Test, Interview, Hired or Cancelled — assign stage managers and link it to a recruitment. The stage appears immediately in that recruitment's pipeline."
+   },
+   {
+    "id": 198,
+    "seq": 4,
+    "title": "Toggle Columns",
+    "description": "Click the column settings button at the top-right of the table to show or hide columns — Title, Managers or Type — to focus on the information you need."
+   },
+   {
+    "id": 199,
+    "seq": 5,
+    "title": "Search",
+    "description": "Type in the search box to filter stages by name. The list updates as you type — useful when you have many stages across several recruitments and need to find one quickly."
+   },
+   {
+    "id": 200,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by recruitment, stage type (Initial, Test, Interview, Hired, Cancelled) or stage manager. Use the Group By option inside the filter to organise stages under their recruitment."
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "title": "Skill Zone",
+  "description": "A guided tour of Skill Zone — talent pools for storing strong candidates for future recruitments.",
+  "steps": [
+   {
+    "id": 201,
+    "seq": 1,
+    "title": "Skill Zone",
+    "description": "Skill Zone is a talent pool — a place to park strong candidates who were not hired this time but should be considered for future openings. Organised by skill or role, not by recruitment."
+   },
+   {
+    "id": 202,
+    "seq": 2,
+    "title": "Skill Zone Groups",
+    "description": "Each skill zone is a named group — for example 'Python Developers' or 'Sales Talent'. Click any group row to expand it and see the candidates stored inside."
+   },
+   {
+    "id": 203,
+    "seq": 3,
+    "title": "Candidates Inside a Skill Zone",
+    "description": "Expanded rows show each candidate's name, reason for adding them, date added and a link to their resume. Click a candidate row to open their full profile."
+   },
+   {
+    "id": 204,
+    "seq": 4,
+    "title": "Search",
+    "description": "Use the search bar to quickly find records by employee name or keyword. The list updates as you type."
+   },
+   {
+    "id": 432,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Click the Filter button to open the filter panel. Use the available fields to narrow results by date range, department, status or other criteria, then click Apply to update the list."
+   },
+   {
+    "id": 205,
+    "seq": 6,
+    "title": "Create a Skill Zone",
+    "description": "Click Create to add a new skill zone group — give it a title and description that reflects the skill set or role you want to pool candidates for."
+   },
+   {
+    "id": 206,
+    "seq": 7,
+    "title": "Add Candidates to a Skill Zone",
+    "description": "Use the person+ icon on any skill zone row to add a candidate to that pool. You can also add candidates directly from the pipeline when rejecting or archiving them."
+   },
+   {
+    "id": 207,
+    "seq": 8,
+    "title": "Edit & Archive Skill Zones",
+    "description": "Use the edit icon to rename a skill zone, the archive icon to hide it without deleting, and the trash icon to permanently remove it."
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "title": "Onboarding Pipeline",
+  "description": "A guided tour of the onboarding pipeline — stages, candidate cards, tasks and converting to employee.",
+  "steps": [
+   {
+    "id": 208,
+    "seq": 1,
+    "title": "Onboarding Pipeline",
+    "description": "The Onboarding Pipeline guides new hires from offer acceptance through to becoming a fully active employee. Each active recruitment appears as a tab, and within each tab candidates move through customisable onboarding stages represented as columns."
+   },
+   {
+    "id": 209,
+    "seq": 2,
+    "title": "Pipeline Board",
+    "description": "The pipeline board shows all active onboarding recruitments as tabs. Switch between List view and Card (kanban) view using the toggle buttons to change how the stage columns are displayed."
+   },
+   {
+    "id": 210,
+    "seq": 3,
+    "title": "Recruitment Tabs",
+    "description": "Each tab represents one active recruitment whose candidates are being onboarded. Click a tab to focus on that pipeline — its onboarding stage columns and candidate cards load below. The badge shows how many stages that recruitment has."
+   },
+   {
+    "id": 211,
+    "seq": 4,
+    "title": "Stage Actions",
+    "description": "Click the ellipsis (⋮) on any recruitment tab to access stage management — Add Stage to create a new onboarding step, or Manage Stage Order to resequence the columns in the pipeline."
+   },
+   {
+    "id": 212,
+    "seq": 5,
+    "title": "Stage Column",
+    "description": "Each column is one onboarding stage — such as Document Signing, Equipment Setup or Induction. In list view click the header to collapse or expand the stage. In card view, candidate cards show task progress and joining date at a glance."
+   },
+   {
+    "id": 213,
+    "seq": 6,
+    "title": "List & Card Views",
+    "description": "Use the view toggle to switch between List view — a table of candidates per stage — and Card view — a kanban board where you can drag candidates between stages. Both views update in real time."
+   },
+   {
+    "id": 214,
+    "seq": 7,
+    "title": "Search",
+    "description": "Type in the search box to filter candidates across all onboarding stages by name. The pipeline updates as you type — useful when managing a large cohort of new joiners."
+   },
+   {
+    "id": 215,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow the pipeline by recruitment, department, joining date or onboarding stage. Use this to focus on a specific team's new joiners or to review candidates at a particular stage."
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "title": "Hired Candidates",
+  "description": "A guided tour of the onboarding hired candidates list — portal links, joining dates, offer letters and converting to employee.",
+  "steps": [
+   {
+    "id": 223,
+    "seq": 1,
+    "title": "Hired Candidates",
+    "description": "The Hired Candidates page lists every candidate who has been marked as hired and is currently going through onboarding. From here you can manage their joining date, probation period, portal access and offer letter — all in one place."
+   },
+   {
+    "id": 224,
+    "seq": 2,
+    "title": "Candidates List",
+    "description": "Each row shows a hired candidate with their name, email, joining date, probation end date, job position, recruitment and offer letter status. Click any row to open the candidate's full onboarding profile."
+   },
+   {
+    "id": 225,
+    "seq": 3,
+    "title": "Create Hired Candidate",
+    "description": "Click Create to manually add a hired candidate to the onboarding list. Set their personal details, assign a recruitment and joining date so they appear in the pipeline immediately."
+   },
+   {
+    "id": 226,
+    "seq": 4,
+    "title": "Send Portal Link",
+    "description": "Click the portal link icon on any candidate row to send them their onboarding self-service portal link. They can log in to complete tasks, upload documents and track their own onboarding progress without involving HR for every step."
+   },
+   {
+    "id": 227,
+    "seq": 5,
+    "title": "Start Onboarding",
+    "description": "Each candidate row has two action icons — the + (Start Onboarding) icon adds the candidate to the onboarding pipeline so tasks and stages can be assigned. Once added, the icon changes to a teal colour indicating they are already in the pipeline."
+   },
+   {
+    "id": 228,
+    "seq": 6,
+    "title": "Toggle Columns",
+    "description": "Click the column settings button at the top-right of the table to show or hide columns — Email, Joining Date, Probation End, Offer Letter and more — to focus on the data relevant to your workflow."
+   },
+   {
+    "id": 229,
+    "seq": 7,
+    "title": "Search",
+    "description": "Type in the search box to filter hired candidates by name. The list updates as you type — useful when managing a large onboarding cohort and need to locate someone quickly."
+   },
+   {
+    "id": 230,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by recruitment, job position, joining date range, probation period, portal sent status or offer letter status. Use Group By to organise candidates by recruitment or department."
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "title": "Employee Profile",
+  "description": "A guided tour of your employee profile — photo, tabs, leave, attendance, documents and payroll.",
+  "steps": [
+   {
+    "id": 231,
+    "seq": 1,
+    "title": "Your Employee Profile",
+    "description": "This is your personal employee profile — a single place where you can view and manage all your work information, leave balances, attendance records, documents and more."
+   },
+   {
+    "id": 232,
+    "seq": 2,
+    "title": "Profile Photo & Basic Info",
+    "description": "Your profile photo, name, email, phone and gender are shown at the top. This information is pulled from your employee record and is visible to your manager and HR."
+   },
+   {
+    "id": 233,
+    "seq": 3,
+    "title": "Profile Tabs",
+    "description": "Use the tabs to navigate between different sections of your profile — About, Work Type & Shift, Attendance, Leave, Payroll, Documents, Performance and more."
+   },
+   {
+    "id": 234,
+    "seq": 4,
+    "title": "About Tab",
+    "description": "The About tab shows your personal details, work information, emergency contacts and bank account details. Click any field to edit it inline if you have permission."
+   },
+   {
+    "id": 235,
+    "seq": 5,
+    "title": "Actions Menu",
+    "description": "Click the gear icon to access profile actions — reset your password, block or unblock account access, and other admin actions depending on your permissions."
+   },
+   {
+    "id": 236,
+    "seq": 6,
+    "title": "Leave & Attendance",
+    "description": "Switch to the Leave tab to see your leave balances, request history and approvals. The Attendance tab shows your check-in/out records and any late or early-out flags."
+   },
+   {
+    "id": 237,
+    "seq": 7,
+    "title": "Documents & Payroll",
+    "description": "The Documents tab holds your uploaded files and HR-shared documents. The Payroll tab shows your payslips, allowances, deductions and bonus points — all in one place."
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "title": "Document Requests",
+  "description": "A guided tour of document requests — raising requests, tracking uploads, and approving or rejecting submitted documents.",
+  "steps": [
+   {
+    "id": 238,
+    "seq": 1,
+    "title": "Document Requests",
+    "description": "This page manages document requests raised for employees. HR or managers can request specific documents from employees and track whether they have been uploaded, approved or rejected."
+   },
+   {
+    "id": 239,
+    "seq": 2,
+    "title": "Requests Pipeline",
+    "description": "Document requests are grouped by request type. Each group shows how many documents have been uploaded versus the total requested. Click a group header to expand it and see individual employee records."
+   },
+   {
+    "id": 240,
+    "seq": 3,
+    "title": "Request Group Header",
+    "description": "Each header shows the document request name and upload progress. Click the header to expand or collapse the employee rows below it. The ellipsis (⋮) button on the right lets you Edit or Delete the request."
+   },
+   {
+    "id": 241,
+    "seq": 4,
+    "title": "Edit or Delete a Request",
+    "description": "Click the ellipsis (⋮) on a request group to Edit its title and description, or Delete the request entirely. Deleting a request removes all associated employee document records."
+   },
+   {
+    "id": 242,
+    "seq": 5,
+    "title": "Create Document Request",
+    "description": "Click Create to raise a new document request. Specify the document type and add a description of what employees need to upload. The request appears as a new group in the pipeline immediately."
+   },
+   {
+    "id": 243,
+    "seq": 6,
+    "title": "Bulk Approve or Reject",
+    "description": "Click Actions to bulk approve or bulk reject multiple selected document uploads at once. Select employee rows using their checkboxes first, then choose Bulk Approve or Bulk Reject from the menu."
+   },
+   {
+    "id": 244,
+    "seq": 7,
+    "title": "Approve & Reject Individual Uploads",
+    "description": "Once an employee uploads a document, expand their request group to see the row. A green tick means approved, red alert means rejected, a file icon means uploaded but not yet reviewed. Use the approve or reject buttons on the row to action it."
+   },
+   {
+    "id": 245,
+    "seq": 8,
+    "title": "Search",
+    "description": "Type in the search box to filter document requests by employee name. The pipeline updates as you type — useful when managing requests across a large workforce."
+   },
+   {
+    "id": 246,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Click Filter to narrow the requests by department, job position, document status or request type. Use this to focus on pending uploads or documents awaiting approval."
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "title": "Shift Requests",
+  "description": "A guided tour of shift requests — creating, approving, rejecting and tracking employee shift change requests.",
+  "steps": [
+   {
+    "id": 247,
+    "seq": 1,
+    "title": "Shift Requests",
+    "description": "This page manages employee requests to change their assigned work shift. Managers can review, approve or reject requests, and employees can track the status of their own submissions."
+   },
+   {
+    "id": 248,
+    "seq": 2,
+    "title": "Shift Requests Tab",
+    "description": "The Shift Requests tab lists all employee-raised requests to change their assigned shift. Each row shows the employee, their current shift, the requested shift, the date range and the current approval status."
+   },
+   {
+    "id": 249,
+    "seq": 3,
+    "title": "Allocated Shifts Tab",
+    "description": "The Allocated Shift Requests tab shows shift allocations that a manager has directly assigned to employees — without requiring a request to be raised by the employee."
+   },
+   {
+    "id": 250,
+    "seq": 4,
+    "title": "Requests List",
+    "description": "Each row shows the employee name, their current shift, the shift they have requested, the requested date range, and the current approval status — Requested (orange), Approved (green) or Canceled (red)."
+   },
+   {
+    "id": 251,
+    "seq": 5,
+    "title": "Create Shift Request",
+    "description": "Click Create to raise a new shift request. Select the employee, the shift they are requesting, and the date from which the change should apply."
+   },
+   {
+    "id": 252,
+    "seq": 6,
+    "title": "Actions",
+    "description": "Click Actions to bulk approve requests, bulk reject requests, export the list to a spreadsheet, or delete selected records. Select rows using their checkboxes first."
+   },
+   {
+    "id": 253,
+    "seq": 7,
+    "title": "Toggle Columns",
+    "description": "Click the column settings button at the top-right of the table to show or hide columns — Requested Shift, Current Shift, Requested Date, Requested Till, Status, Description and more."
+   },
+   {
+    "id": 254,
+    "seq": 8,
+    "title": "Approve & Reject",
+    "description": "Click the approve or reject icon on any request row to action it individually. Approved requests update the employee's shift automatically. Rejected requests notify the employee with a reason if one is provided."
+   },
+   {
+    "id": 255,
+    "seq": 9,
+    "title": "Search",
+    "description": "Type in the search box to filter shift requests by employee name. The list updates as you type — useful when managing a large number of pending requests."
+   },
+   {
+    "id": 256,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by employee, shift, department, date range or approval status. Use Group By to organise requests by employee, requested shift or current shift."
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "title": "Work Type Requests",
+  "description": "A guided tour of work type requests — creating, approving, rejecting and tracking employee work type change requests.",
+  "steps": [
+   {
+    "id": 257,
+    "seq": 1,
+    "title": "Work Type Requests",
+    "description": "This page manages requests from employees to change their assigned work type — for example switching from on-site to remote or part-time. Managers can review and approve or reject each request."
+   },
+   {
+    "id": 258,
+    "seq": 2,
+    "title": "Requests List",
+    "description": "Each row shows the employee name, their current work type, the work type they have requested, the date range, and the current approval status — Requested (orange), Approved (green) or Rejected (red)."
+   },
+   {
+    "id": 259,
+    "seq": 3,
+    "title": "Create Work Type Request",
+    "description": "Click Create to raise a new work type request. Select the employee, choose the requested work type, and set the date from which the change should take effect."
+   },
+   {
+    "id": 260,
+    "seq": 4,
+    "title": "Actions",
+    "description": "Click Actions to bulk approve requests, bulk reject requests, export the list to a spreadsheet, or delete selected records. Select rows using their checkboxes first."
+   },
+   {
+    "id": 261,
+    "seq": 5,
+    "title": "Toggle Columns",
+    "description": "Click the column settings button at the top-right of the table to show or hide columns — Requested Work Type, Current Work Type, Requested Date, Requested Till, Status and Description."
+   },
+   {
+    "id": 262,
+    "seq": 6,
+    "title": "Approve & Reject",
+    "description": "Use the approve or reject action on a request row to action it individually. Approved requests automatically update the employee's work type from the effective date."
+   },
+   {
+    "id": 263,
+    "seq": 7,
+    "title": "Search",
+    "description": "Type in the search box to filter work type requests by employee name. The list updates as you type — useful when managing a large number of pending requests."
+   },
+   {
+    "id": 264,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by employee, work type, department, date range or approval status. Use Group By to organise requests by employee, work type or department."
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "title": "Rotating Shift Assign",
+  "description": "A guided tour of rotating shift assignments — assigning, editing, archiving and tracking automatic shift rotations for employees.",
+  "steps": [
+   {
+    "id": 265,
+    "seq": 1,
+    "title": "Rotating Shift Assign",
+    "description": "This page manages rotating shift assignments for employees. A rotating shift automatically cycles an employee through a sequence of shifts — for example alternating between morning and evening — based on a schedule you define."
+   },
+   {
+    "id": 266,
+    "seq": 2,
+    "title": "Assignments List",
+    "description": "Each row shows an employee's active rotating shift assignment — the shift title, the rotation schedule (daily, weekly or monthly), the start date, their current shift and the date of the next automatic switch."
+   },
+   {
+    "id": 267,
+    "seq": 3,
+    "title": "Assign Rotating Shift",
+    "description": "Click Assign to link a rotating shift to one or more employees. Choose the rotating shift pattern, set the start date and the system will handle all future rotations automatically."
+   },
+   {
+    "id": 268,
+    "seq": 4,
+    "title": "Actions",
+    "description": "Click Actions to bulk archive, un-archive or delete selected assignments. Use Import to bulk-upload assignments from a spreadsheet, or Export to download the current list."
+   },
+   {
+    "id": 269,
+    "seq": 5,
+    "title": "Toggle Columns",
+    "description": "Click the column settings button at the top-right of the table to show or hide columns — Rotating Shift, Based On, Start Date, Current Shift, Next Switch and Next Shift."
+   },
+   {
+    "id": 270,
+    "seq": 6,
+    "title": "Row Actions",
+    "description": "Each row has action icons to edit the assignment, duplicate it for another employee, or archive it to deactivate the rotation without losing history. Archived assignments can be restored from the Actions menu."
+   },
+   {
+    "id": 271,
+    "seq": 7,
+    "title": "Search",
+    "description": "Type in the search box to filter assignments by employee name. The list updates as you type — useful when managing rotating shifts across a large workforce."
+   },
+   {
+    "id": 272,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by employee, rotating shift, department, job role or reporting manager. Use Group By to reorganise the table by shift, department or any other field."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "title": "Rotating Work Type Assign",
+  "description": "A guided tour of rotating work type assignments — assigning, editing, archiving and tracking automatic work type rotations for employees.",
+  "steps": [
+   {
+    "id": 273,
+    "seq": 1,
+    "title": "Rotating Work Type Assign",
+    "description": "This page manages rotating work type assignments for employees. A rotating work type automatically cycles an employee through a sequence of work types — for example alternating between on-site and remote — based on a schedule you define."
+   },
+   {
+    "id": 274,
+    "seq": 2,
+    "title": "Assignments List",
+    "description": "Each row shows an employee's active rotating work type assignment — the work type title, the rotation schedule (daily, weekly or monthly), the start date, their current work type and the date of the next automatic switch."
+   },
+   {
+    "id": 275,
+    "seq": 3,
+    "title": "Assign Rotating Work Type",
+    "description": "Click Assign to link a rotating work type to one or more employees. Choose the rotation pattern and set the start date — the system handles all future switches automatically."
+   },
+   {
+    "id": 276,
+    "seq": 4,
+    "title": "Actions",
+    "description": "Click Actions to bulk archive, un-archive or delete selected assignments. Use Import to bulk-upload assignments from a spreadsheet, or Export to download the current list."
+   },
+   {
+    "id": 277,
+    "seq": 5,
+    "title": "Toggle Columns",
+    "description": "Click the column settings button at the top-right of the table to show or hide columns — Rotating Work Type, Based On, Start Date, Current Work Type, Next Switch and Next Work Type."
+   },
+   {
+    "id": 278,
+    "seq": 6,
+    "title": "Row Actions",
+    "description": "Each row has action icons to edit the assignment, duplicate it for another employee, or archive it to deactivate the rotation without losing history. Archived assignments can be restored from the Actions menu."
+   },
+   {
+    "id": 279,
+    "seq": 7,
+    "title": "Search",
+    "description": "Type in the search box to filter assignments by employee name. The list updates as you type — useful when managing rotating work types across a large workforce."
+   },
+   {
+    "id": 280,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by employee, rotating work type, department, job role or reporting manager. Use Group By to reorganise the table by work type, department or any other field."
+   }
+  ]
+ }
+]

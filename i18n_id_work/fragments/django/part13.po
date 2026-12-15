@@ -1,0 +1,2102 @@
+msgid "Contract status updated"
+msgstr "Status kontrak diperbarui"
+
+#| msgid "candidates-view"
+msgid "No contracts selected."
+msgstr "Tidak ada kontrak yang dipilih."
+
+msgid "The employee filing status has been updated successfully."
+msgstr "Status berkas karyawan telah berhasil diperbarui."
+
+msgid "You selected the wrong option for filing status."
+msgstr "Anda memilih opsi yang salah untuk status berkas."
+
+#| msgid "user-request-view"
+msgid "Only a draft contract can be deleted."
+msgstr "Hanya kontrak draf yang dapat dihapus."
+
+msgid "Contract deleted"
+msgstr "Kontrak dihapus"
+
+msgid "You cannot delete this contract."
+msgstr "Anda tidak dapat menghapus kontrak ini."
+
+msgid "Payroll settings updated."
+msgstr "Pengaturan penggajian diperbarui."
+
+msgid "There was an error updating the currency."
+msgstr "Terjadi kesalahan saat memperbarui mata uang."
+
+msgid "Payslip not found."
+msgstr "Slip gaji tidak ditemukan."
+
+msgid "Payslip status updated"
+msgstr "Status slip gaji diperbarui"
+
+#| msgid "user-request-view"
+msgid "A paid payslip cannot be deleted."
+msgstr "Slip gaji yang sudah dibayar tidak dapat dihapus."
+
+msgid "Payslip deleted"
+msgstr "Slip gaji dihapus"
+
+msgid "No payslips generated for this month."
+msgstr "Tidak ada slip gaji yang dibuat untuk bulan ini."
+
+msgid "No contracts ending this month"
+msgstr "Tidak ada kontrak yang berakhir bulan ini"
+
+#, python-brace-format
+#| msgid "user-request-view"
+msgid "{payslip} is paid and cannot be deleted."
+msgstr "{payslip} sudah dibayar dan tidak dapat dihapus."
+
+#, python-brace-format
+msgid "{employee} {period} payslip deleted."
+msgstr "Slip gaji {employee} {period} dihapus."
+
+#, python-brace-format
+msgid "You cannot delete {payslip}"
+msgstr "Anda tidak dapat menghapus {payslip}"
+
+msgid "No IDs provided for deletion."
+msgstr "Tidak ada ID yang diberikan untuk dihapus."
+
+#, python-brace-format
+#| msgid "user-request-view"
+msgid "{contract} is not a draft and cannot be deleted."
+msgstr "{contract} bukan draf dan tidak dapat dihapus."
+
+#, python-brace-format
+msgid "{name} deleted."
+msgstr "{name} dihapus."
+
+#, python-brace-format
+msgid "You cannot delete {contract}"
+msgstr "Anda tidak dapat menghapus {contract}"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(employee)s's reimbursement request has received a comment."
+msgstr "Permintaan penggantian biaya %(employee)s telah menerima komentar."
+
+#| msgid "shift-request-view"
+msgid "Your reimbursement request has received a comment."
+msgstr "Permintaan penggantian biaya Anda telah menerima komentar."
+
+msgid "No file IDs provided for deletion."
+msgstr "Tidak ada ID file yang diberikan untuk dihapus."
+
+#| msgid "department-update"
+msgid "required parameter is missing"
+msgstr "parameter wajib tidak ada"
+
+msgid "The initial notice period has been successfully updated."
+msgstr "Periode pemberitahuan awal telah berhasil diperbarui."
+
+#| msgid "company-create"
+msgid "created"
+msgstr "dibuat"
+
+msgid "Invalid request. Missing required parameters."
+msgstr "Permintaan tidak valid. Parameter wajib tidak ada."
+
+#| msgid "user-request-view"
+msgid "Payslip auto generate setting not found."
+msgstr "Pengaturan pembuatan otomatis slip gaji tidak ditemukan."
+
+msgid "Auto payslip generate activated successfully."
+msgstr "Pembuatan slip gaji otomatis berhasil diaktifkan."
+
+msgid "Auto payslip generate deactivated successfully."
+msgstr "Pembuatan slip gaji otomatis berhasil dinonaktifkan."
+
+msgid "Active 'Payslip auto generate' cannot delete."
+msgstr "'Pembuatan otomatis slip gaji' yang aktif tidak dapat dihapus."
+
+msgid "Performance"
+msgstr "Kinerja"
+
+#| msgid "employee"
+msgid "Employee Objectives"
+msgstr "Tujuan Karyawan"
+
+msgid "Objective"
+msgstr "Tujuan"
+
+#| msgid "employee"
+msgid "Employee Key Results"
+msgstr "Hasil Kunci Karyawan"
+
+msgid "Due On"
+msgstr "Jatuh Tempo"
+
+msgid "At Risk"
+msgstr "Berisiko"
+
+msgid "Not Started"
+msgstr "Belum Dimulai"
+
+msgid "Behind"
+msgstr "Tertinggal"
+
+msgid "On Track"
+msgstr "Sesuai Rencana"
+
+msgid "Question Template"
+msgstr "Template Pertanyaan"
+
+#| msgid "update-deduction"
+msgid "Cyclic Feedback"
+msgstr "Feedback Siklus"
+
+msgid "Self Feedback"
+msgstr "Feedback Diri Sendiri"
+
+msgid "Requested Feedback"
+msgstr "Feedback yang Diminta"
+
+#| msgid "feedback-answer-get"
+msgid "Feedbacks to Review"
+msgstr "Feedback untuk Ditinjau"
+
+#| msgid "update-deduction"
+msgid "Bulk feedback"
+msgstr "Feedback massal"
+
+msgid "Feedbacks"
+msgstr "Feedback"
+
+#| msgid "shift-request-view"
+msgid "Feedback Updated Successfully"
+msgstr "Feedback Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Feedback Created Successfully"
+msgstr "Feedback Berhasil Dibuat"
+
+msgid "You received anonymous feedback!"
+msgstr "Anda menerima feedback anonim!"
+
+msgid "Update Feedback"
+msgstr "Perbarui Feedback"
+
+#| msgid "shift-request-view"
+msgid "Feedback updated successfully!"
+msgstr "Feedback berhasil diperbarui!"
+
+msgid "Progress Type"
+msgstr "Jenis Kemajuan"
+
+msgid "Create Key result"
+msgstr "Buat Hasil Kunci"
+
+msgid "Update Key result"
+msgstr "Perbarui Hasil Kunci"
+
+#| msgid "shift-request-view"
+msgid "Ket result  deleted successfully!"
+msgstr "Hasil kunci berhasil dihapus!"
+
+#| msgid "shift-request-view"
+msgid "Key result not found"
+msgstr "Hasil kunci tidak ditemukan"
+
+msgid "MoM"
+msgstr "MoM"
+
+#| msgid "employee"
+msgid "Answerable employees"
+msgstr "Karyawan yang dapat menjawab"
+
+msgid "Minutes of Meeting"
+msgstr "Notulen Rapat"
+
+#| msgid "settings"
+msgid "Update Meeting"
+msgstr "Perbarui Rapat"
+
+msgid "Meeting added successfully"
+msgstr "Rapat berhasil ditambahkan"
+
+#, python-format
+msgid "You have been added as a manager for the meeting %(title)s"
+msgstr "Anda telah ditambahkan sebagai manajer untuk rapat %(title)s"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "You have been added to the meeting %(title)s"
+msgstr "Anda telah ditambahkan ke rapat %(title)s"
+
+#, python-format
+msgid "You have been added as an answerable employee for the meeting %(title)s"
+msgstr "Anda telah ditambahkan sebagai karyawan yang dapat menjawab untuk rapat %(title)s"
+
+#| msgid "employee"
+msgid "Add Response"
+msgstr "Tambahkan Tanggapan"
+
+#| msgid "configuration"
+msgid "Meeting not found."
+msgstr "Rapat tidak ditemukan."
+
+#| msgid "shift-request-view"
+msgid "Response added successfully"
+msgstr "Tanggapan berhasil ditambahkan"
+
+#| msgid "configuration"
+msgid "Duration Unit"
+msgstr "Satuan Durasi"
+
+#| msgid "create-allowance"
+msgid "All Objectives"
+msgstr "Semua Tujuan"
+
+#| msgid "create-allowance"
+msgid "My Objectives"
+msgstr "Tujuan Saya"
+
+#| msgid "objective-list-view"
+msgid "Objective Templates"
+msgstr "Template Tujuan"
+
+#| msgid "employee"
+msgid "Create Employee Objective"
+msgstr "Buat Tujuan Karyawan"
+
+msgid "Update Employee Objective"
+msgstr "Perbarui Tujuan Karyawan"
+
+msgid "Employee objective Updated successfully"
+msgstr "Tujuan karyawan berhasil diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Employee objective created successfully"
+msgstr "Tujuan karyawan berhasil dibuat"
+
+#| msgid "shift-request-view"
+msgid "Objective created successfully"
+msgstr "Tujuan berhasil dibuat"
+
+#| msgid "shift-request-view"
+msgid "Objective updated successfully"
+msgstr "Tujuan berhasil diperbarui"
+
+msgid "Update Objective"
+msgstr "Perbarui Tujuan"
+
+msgid "You got an OKR!"
+msgstr "Ada OKR untuk Anda!"
+
+#| msgid "create-allowance"
+msgid "Create Objective Template"
+msgstr "Buat Template Tujuan"
+
+#| msgid "shift-request-view"
+msgid "Objective template created successfully"
+msgstr "Template tujuan berhasil dibuat"
+
+#| msgid "shift-request-view"
+msgid "Objective template updated successfully"
+msgstr "Template tujuan berhasil diperbarui"
+
+msgid "You don't have permission to perform this action"
+msgstr "Anda tidak memiliki izin untuk melakukan tindakan ini"
+
+#| msgid "department-update"
+msgid "Objective ID is missing"
+msgstr "ID Tujuan tidak ada"
+
+#| msgid "create-allowance"
+msgid "Invalid Objective"
+msgstr "Tujuan tidak valid"
+
+#| msgid "employee"
+msgid "Employee objective not found."
+msgstr "Tujuan karyawan tidak ditemukan."
+
+#| msgid "shift-request-view"
+msgid "Key result updated sucessfully."
+msgstr "Hasil kunci berhasil diperbarui."
+
+#| msgid "rotating-shift-update"
+msgid "Your Key Result updated."
+msgstr "Hasil Kunci Anda diperbarui."
+
+msgid "Key result assigned sucessfully."
+msgstr "Hasil kunci berhasil ditugaskan."
+
+#| msgid "key-result-creation"
+msgid "You got a Key Result!"
+msgstr "Ada Hasil Kunci untuk Anda!"
+
+msgid "Are you sure you want to delete\tthis Key result?"
+msgstr "Apakah Anda yakin ingin menghapus\thasil kunci ini?"
+
+msgid "Review Periods"
+msgstr "Periode Peninjauan"
+
+msgid "Create Period"
+msgstr "Buat Periode"
+
+msgid "Update Period"
+msgstr "Perbarui Periode"
+
+#| msgid "shift-request-view"
+msgid "Period Updated Successfully"
+msgstr "Periode Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Period Created Successfully"
+msgstr "Periode Berhasil Dibuat"
+
+#| msgid "update-deduction"
+msgid "Total Questions"
+msgstr "Total Pertanyaan"
+
+msgid "Question Templates"
+msgstr "Template Pertanyaan"
+
+#| msgid "employee"
+msgid "Add Question Template"
+msgstr "Tambahkan Template Pertanyaan"
+
+#| msgid "employee"
+msgid "Edit Question Template"
+msgstr "Edit Template Pertanyaan"
+
+#| msgid "shift-request-view"
+msgid "Question Template Updated Successfully"
+msgstr "Template Pertanyaan Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Question Template Created Successfully"
+msgstr "Template Pertanyaan Berhasil Dibuat"
+
+msgid "Add Question"
+msgstr "Tambahkan Pertanyaan"
+
+msgid "Question template does not exist"
+msgstr "Template pertanyaan tidak ada"
+
+msgid "Question template is used in feedback."
+msgstr "Template pertanyaan digunakan dalam feedback."
+
+#| msgid "job-position-view"
+msgid "Update Question"
+msgstr "Perbarui Pertanyaan"
+
+msgid "Question updated successfully."
+msgstr "Pertanyaan berhasil diperbarui."
+
+msgid "Question created successfully."
+msgstr "Pertanyaan berhasil dibuat."
+
+msgid "Bonus Point Settings"
+msgstr "Pengaturan Poin Bonus"
+
+#| msgid "job-position-view"
+msgid "Create Bonus Point Setting"
+msgstr "Buat Pengaturan Poin Bonus"
+
+msgid "Bonus Point Setting"
+msgstr "Pengaturan Poin Bonus"
+
+msgid "Applicable For"
+msgstr "Berlaku Untuk"
+
+#| msgid "bonus-point-setting"
+msgid "Bonus For"
+msgstr "Bonus Untuk"
+
+#| msgid "employee"
+msgid "Points"
+msgstr "Poin"
+
+#| msgid "employee-bonus-point"
+msgid "Employee Bonus Point "
+msgstr "Poin Bonus Karyawan "
+
+#| msgid "employee"
+msgid "Create Employee Bonus Point "
+msgstr "Buat Poin Bonus Karyawan "
+
+#| msgid "attendance"
+msgid "Share Feedback request "
+msgstr "Bagikan Permintaan Feedback "
+
+#| msgid "attendance"
+msgid "Bulk Feedback request "
+msgstr "Permintaan Feedback Massal "
+
+#| msgid "key-result-creation"
+msgid "Select key result..."
+msgstr "Pilih hasil kunci..."
+
+msgid "Due Today"
+msgstr "Jatuh Tempo Hari Ini"
+
+msgid "Due This Week"
+msgstr "Jatuh Tempo Minggu Ini"
+
+msgid "Due This Month"
+msgstr "Jatuh Tempo Bulan Ini"
+
+msgid "Due Next Month"
+msgstr "Jatuh Tempo Bulan Depan"
+
+#| msgid "employee"
+msgid "Select question template..."
+msgstr "Pilih template pertanyaan..."
+
+msgid "The start date must be before the end date."
+msgstr "Tanggal mulai harus sebelum tanggal berakhir."
+
+msgid "Key result"
+msgstr "Hasil kunci"
+
+msgid "Managers is a required field"
+msgstr "Manajer adalah kolom wajib"
+
+#| msgid "employee"
+msgid "Assign employees and start date"
+msgstr "Tetapkan karyawan dan tanggal mulai"
+
+msgid "Enter a title"
+msgstr "Masukkan judul"
+
+msgid "Enter a description"
+msgstr "Masukkan deskripsi"
+
+msgid "Current value cannot be greater than target value"
+msgstr "Nilai saat ini tidak boleh lebih besar dari nilai target"
+
+msgid "Target value cannot be less than current value"
+msgstr "Nilai target tidak boleh kurang dari nilai saat ini"
+
+msgid "Start date should be after Objective start date"
+msgstr "Tanggal mulai harus setelah tanggal mulai Tujuan"
+
+msgid "End date should be below Objective end date"
+msgstr "Tanggal berakhir harus sebelum tanggal berakhir Tujuan"
+
+#| msgid "employee"
+msgid "Employee Objective not found"
+msgstr "Tujuan Karyawan tidak ditemukan"
+
+msgid "Target value should be greater than zero"
+msgstr "Nilai target harus lebih besar dari nol"
+
+msgid "For Developer"
+msgstr "For Developer"
+
+msgid "Enter question"
+msgstr "Masukkan pertanyaan"
+
+#, python-format
+#| msgid "recruitment"
+msgid "Option %s"
+msgstr "Opsi %s"
+
+msgid "Add a comment..."
+msgstr "Tambahkan komentar..."
+
+msgid "Question template is required when answer employees are choosed"
+msgstr "Template pertanyaan wajib diisi saat karyawan penjawab dipilih"
+
+msgid "For Objective and Key Result, 'Applicable For' must be 'Owner'."
+msgstr "Untuk Tujuan dan Hasil Kunci, 'Berlaku Untuk' harus 'Pemilik'."
+
+msgid "For Objective and Key Result, 'Bonus For' must be 'Closing'."
+msgstr "Untuk Tujuan dan Hasil Kunci, 'Bonus Untuk' harus 'Penutupan'."
+
+msgid "For Task and Project, 'Applicable For' must be 'Members' or 'Managers'."
+msgstr "Untuk Tugas dan Proyek, 'Berlaku Untuk' harus 'Anggota' atau 'Manajer'."
+
+msgid "Bonus point must be greater than zero"
+msgstr "Poin bonus harus lebih besar dari nol"
+
+msgid "Point should be greater than zero."
+msgstr "Poin harus lebih besar dari nol."
+
+msgid "You can only give bonus points to employees you manage."
+msgstr "Anda hanya dapat memberikan poin bonus kepada karyawan yang Anda kelola."
+
+#| msgid "employee"
+msgid "Other employees"
+msgstr "Karyawan lain"
+
+msgid "Employees need to sent feedback request."
+msgstr "Karyawan perlu mengirim permintaan feedback."
+
+msgid "Include all subordinates"
+msgstr "Sertakan semua bawahan"
+
+msgid "Include all colleagues"
+msgstr "Sertakan semua rekan kerja"
+
+#| msgid "key-result-creation"
+msgid "Include all keyresults"
+msgstr "Sertakan semua hasil kunci"
+
+#| msgid "shift-request-view"
+msgid "Include all keyresults assigned to the employee."
+msgstr "Sertakan semua hasil kunci yang ditugaskan kepada karyawan."
+
+msgid "Review Period Name"
+msgstr "Nama Periode Peninjauan"
+
+msgid "Percentage"
+msgstr "Persentase"
+
+msgid "In Days"
+msgstr "Dalam Hari"
+
+msgid "Months"
+msgstr "Bulan"
+
+msgid "Years"
+msgstr "Tahun"
+
+#| msgid "employee-bulk-update"
+msgid "Self employee progress update"
+msgstr "Pembaruan progres karyawan sendiri"
+
+msgid "The target value can't be zero."
+msgstr "Nilai target tidak boleh nol."
+
+msgid "The start value can't be greater than current value or target value."
+msgstr "Nilai awal tidak boleh lebih besar dari nilai saat ini atau nilai target."
+
+msgid "Text"
+msgstr "Teks"
+
+msgid "Boolean"
+msgstr "Boolean"
+
+msgid "Multi-choices"
+msgstr "Pilihan ganda"
+
+msgid "Likert"
+msgstr "Likert"
+
+msgid "Employees working on the same department."
+msgstr "Karyawan yang bekerja di departemen yang sama."
+
+#| msgid "shift-request-view"
+msgid "Employees for whom the feedback requester is the reporting manager"
+msgstr "Karyawan yang manajer laporannya adalah peminta feedback"
+
+msgid "Cycle Period"
+msgstr "Periode Siklus"
+
+#, python-format
+msgid "Over due by %(days)s days"
+msgstr "Terlambat %(days)s hari"
+
+#, python-format
+msgid "Due in %(days)s days"
+msgstr "Jatuh tempo dalam %(days)s hari"
+
+#| msgid "employee"
+msgid "Answerable Employees"
+msgstr "Karyawan yang Dapat Menjawab"
+
+#| msgid "recruitment"
+msgid "Project"
+msgstr "Proyek"
+
+msgid "Completing"
+msgstr "Menyelesaikan"
+
+msgid "Closing"
+msgstr "Penutupan"
+
+msgid "Completion Date"
+msgstr "Tanggal Penyelesaian"
+
+msgid "Field 1"
+msgstr "Kolom 1"
+
+msgid "Field 2"
+msgstr "Kolom 2"
+
+#| msgid "update-deduction"
+msgid "360 Feedback"
+msgstr "Feedback 360"
+
+msgid "Feedback Subject"
+msgstr "Subjek Feedback"
+
+#| msgid "feedback-creation"
+msgid "Feedback Description"
+msgstr "Deskripsi Feedback"
+
+msgid "Do you want to delete the bonus point ?"
+msgstr "Apakah Anda ingin menghapus poin bonus ?"
+
+msgid "Do you want to delete the bonus point setting?"
+msgstr "Apakah Anda ingin menghapus pengaturan poin bonus?"
+
+msgid "Already Answered"
+msgstr "Sudah Dijawab"
+
+msgid "Can't delete the feedback it's already answered."
+msgstr "Tidak dapat menghapus feedback karena sudah dijawab."
+
+#| msgid "onboarding"
+msgid "In Offboarding?"
+msgstr "Dalam Offboarding?"
+
+msgid "Quick Filters"
+msgstr "Filter Cepat"
+
+msgid "Are you sure you want to delete this Key result?"
+msgstr "Apakah Anda yakin ingin menghapus hasil kunci ini?"
+
+msgid "due"
+msgstr "jatuh tempo"
+
+msgid "in"
+msgstr "dalam"
+
+#| msgid "employee"
+msgid "Employee Key Result"
+msgstr "Hasil Kunci Karyawan"
+
+#| msgid "settings"
+msgid "Meeting"
+msgstr "Rapat"
+
+msgid "Date greater than or equal"
+msgstr "Tanggal lebih besar dari atau sama dengan"
+
+msgid "Date less than or equal"
+msgstr "Tanggal lebih kecil dari atau sama dengan"
+
+#| msgid "settings"
+msgid "Minutes Of Meeting"
+msgstr "Notulen Rapat"
+
+#| msgid "user-request-view"
+msgid "Do you want to Unarchive this Employee objective?"
+msgstr "Apakah Anda ingin membatalkan arsip tujuan karyawan ini?"
+
+#| msgid "user-request-view"
+msgid "Do you want to archive this Employee objective?"
+msgstr "Apakah Anda ingin mengarsipkan tujuan karyawan ini?"
+
+#| msgid "user-request-view"
+msgid "Do you Want to delete this employee objective?"
+msgstr "Apakah Anda ingin menghapus tujuan karyawan ini?"
+
+msgid "Are you sure want to remove this key result?"
+msgstr "Apakah Anda yakin ingin menghapus hasil kunci ini?"
+
+msgid "Key results"
+msgstr "Hasil kunci"
+
+#| msgid "company"
+msgid "No managers"
+msgstr "Tidak ada manajer"
+
+msgid "Create and manage reusable objective templates for performance cycles."
+msgstr "Buat dan kelola template tujuan yang dapat digunakan kembali untuk siklus kinerja."
+
+msgid "Configure review periods that define key result tracking timelines."
+msgstr "Konfigurasikan periode peninjauan yang menentukan linimasa pelacakan hasil kunci."
+
+msgid "Do you want to delete the question?"
+msgstr "Apakah Anda ingin menghapus pertanyaan?"
+
+msgid "Do you want to delete this question template?"
+msgstr "Apakah Anda ingin menghapus template pertanyaan ini?"
+
+msgid "Define question templates used in 360 feedback and review meetings."
+msgstr "Definisikan template pertanyaan yang digunakan dalam feedback 360 dan rapat peninjauan."
+
+msgid "Owner: "
+msgstr "Pemilik: "
+
+msgid "."
+msgstr "."
+
+msgid "Start date: "
+msgstr "Tanggal mulai: "
+
+msgid "Due on: "
+msgstr "Jatuh tempo: "
+
+#| msgid "employee"
+msgid "Answered employees: "
+msgstr "Karyawan yang menjawab: "
+
+#| msgid "employee"
+msgid "Employees not answered yet: "
+msgstr "Karyawan yang belum menjawab: "
+
+msgid "Cyclic feedback period: "
+msgstr "Periode feedback siklus: "
+
+msgid "Next feedback on: "
+msgstr "Feedback berikutnya pada: "
+
+msgid "Link copied"
+msgstr "Tautan disalin"
+
+#| msgid "update-deduction"
+msgid "Bulk Feedback"
+msgstr "Feedback Massal"
+
+msgid "No Feedbacks are available."
+msgstr "Tidak ada feedback yang tersedia."
+
+#| msgid "feedback-answer-get"
+msgid "Feedbacks to review"
+msgstr "Feedback untuk ditinjau"
+
+msgid "There are no Feedbacks available."
+msgstr "Tidak ada feedback yang tersedia."
+
+msgid "There are no Feedback requests available."
+msgstr "Tidak ada permintaan feedback yang tersedia."
+
+msgid "Create At"
+msgstr "Dibuat Pada"
+
+msgid "There are no anonymous feedbacks available."
+msgstr "Tidak ada feedback anonim yang tersedia."
+
+#| msgid "type-update"
+msgid "Start Date Range"
+msgstr "Rentang Tanggal Mulai"
+
+#| msgid "type-update"
+msgid "End Date Range"
+msgstr "Rentang Tanggal Berakhir"
+
+msgid "Review Cycle"
+msgstr "Siklus Peninjauan"
+
+#| msgid "action-type"
+msgid "Question type"
+msgstr "Tipe pertanyaan"
+
+#| msgid "recruitment"
+msgid "Option a"
+msgstr "Opsi a"
+
+#| msgid "recruitment"
+msgid "Option b"
+msgstr "Opsi b"
+
+#| msgid "recruitment"
+msgid "Option c"
+msgstr "Opsi c"
+
+#| msgid "recruitment"
+msgid "Option d"
+msgstr "Opsi d"
+
+msgid "Hide Questions"
+msgstr "Sembunyikan Pertanyaan"
+
+msgid "Show Questions"
+msgstr "Tampilkan Pertanyaan"
+
+msgid "Show Options"
+msgstr "Tampilkan Opsi"
+
+msgid "Hide Options"
+msgstr "Sembunyikan Opsi"
+
+msgid "Option"
+msgstr "Opsi"
+
+msgid "Add A Question"
+msgstr "Tambahkan Pertanyaan"
+
+#| msgid "recruitment"
+msgid "Option #3"
+msgstr "Opsi #3"
+
+#| msgid "recruitment"
+msgid "Option #4"
+msgstr "Opsi #4"
+
+msgid "Total Question"
+msgstr "Total Pertanyaan"
+
+msgid "No Question templates are available."
+msgstr "Tidak ada template pertanyaan yang tersedia."
+
+msgid "Questions not answered yet."
+msgstr "Pertanyaan belum dijawab."
+
+msgid "Meeting Questions & Answer"
+msgstr "Pertanyaan & Jawaban Rapat"
+
+msgid " Reveal"
+msgstr " Tampilkan"
+
+msgid " Collapse"
+msgstr " Ciutkan"
+
+msgid "Are you sure to remove this employee?"
+msgstr "Apakah Anda yakin ingin menghapus karyawan ini?"
+
+msgid "Are you sure to remove this manager?"
+msgstr "Apakah Anda yakin ingin menghapus manajer ini?"
+
+msgid "There is no meetings has been created."
+msgstr "Belum ada rapat yang dibuat."
+
+msgid "Minutes of Meeting (MoM)"
+msgstr "Notulen Rapat (MoM)"
+
+msgid "Response"
+msgstr "Tanggapan"
+
+msgid "Create Key Result"
+msgstr "Buat Hasil Kunci"
+
+msgid "Select All Objectives"
+msgstr "Pilih Semua Tujuan"
+
+msgid "Unselect All Objectives"
+msgstr "Batalkan Pilihan Semua Tujuan"
+
+msgid "Self Objective"
+msgstr "Tujuan Sendiri"
+
+msgid "All Objective"
+msgstr "Semua Tujuan"
+
+msgid "Do you want un-archive this OKR ?"
+msgstr "Apakah Anda ingin membatalkan arsip OKR ini ?"
+
+msgid "Do you want archive this OKR ?"
+msgstr "Apakah Anda ingin mengarsipkan OKR ini ?"
+
+msgid "Do you want Delete this OKR ?"
+msgstr "Apakah Anda ingin Menghapus OKR ini ?"
+
+msgid "There are no Objectives available."
+msgstr "Tidak ada Tujuan yang tersedia."
+
+msgid "Do you want delete this OKR ?"
+msgstr "Apakah Anda ingin menghapus OKR ini ?"
+
+#| msgid "type-view"
+msgid "type"
+msgstr "tipe"
+
+msgid "Add Key Results"
+msgstr "Tambahkan Hasil Kunci"
+
+msgid "Key Results Type"
+msgstr "Tipe Hasil Kunci"
+
+msgid "Update Key Results"
+msgstr "Perbarui Hasil Kunci"
+
+msgid " Days"
+msgstr " Hari"
+
+#| msgid "shift-request-view"
+msgid "There are currently no key results to consider."
+msgstr "Saat ini tidak ada hasil kunci yang dapat dipertimbangkan."
+
+msgid "No valid key result assigned!"
+msgstr "Tidak ada hasil kunci valid yang ditugaskan!"
+
+#| msgid "create-allowance"
+msgid "Create Objective"
+msgstr "Buat Tujuan"
+
+#| msgid "create-allowance"
+msgid "Created Objective"
+msgstr "Tujuan Dibuat"
+
+msgid "Managers:"
+msgstr "Manajer:"
+
+#| msgid "configuration"
+msgid "Duration:"
+msgstr "Durasi:"
+
+#| msgid "feedback-creation"
+msgid "Description:"
+msgstr "Deskripsi:"
+
+#| msgid "create-allowance"
+msgid "Create Objectives"
+msgstr "Buat Tujuan"
+
+msgid "Are you sure want to remove this manager?"
+msgstr "Apakah Anda yakin ingin menghapus manajer ini?"
+
+msgid "Are you sure want to remove this assignee?"
+msgstr "Apakah Anda yakin ingin menghapus penerima tugas ini?"
+
+msgid "None."
+msgstr "Tidak ada."
+
+msgid "No time periods have been created."
+msgstr "Belum ada periode waktu yang dibuat."
+
+#| msgid "onboarding"
+msgid "Performance Dashboard"
+msgstr "Dasbor Kinerja"
+
+#| msgid "create-allowance"
+msgid "Active objectives"
+msgstr "Tujuan aktif"
+
+#| msgid "update-deduction"
+msgid "360° feedback cycles"
+msgstr "Siklus feedback 360°"
+
+#| msgid "department-update"
+msgid "Department Performance"
+msgstr "Kinerja Departemen"
+
+msgid "Avg objective progress by department"
+msgstr "Rata-rata kemajuan tujuan per departemen"
+
+msgid "OKR Progress Overview"
+msgstr "Ikhtisar Kemajuan OKR"
+
+msgid "Top objectives with key result breakdown"
+msgstr "Tujuan teratas dengan rincian hasil kunci"
+
+msgid "Top Performers"
+msgstr "Kinerja Terbaik"
+
+#| msgid "employee"
+msgid "Employees with objectives in this period"
+msgstr "Karyawan dengan tujuan pada periode ini"
+
+#| msgid "settings"
+msgid "Upcoming Meetings"
+msgstr "Rapat Mendatang"
+
+#| msgid "configuration"
+msgid "Meetings in the next 14 days"
+msgstr "Rapat dalam 14 hari ke depan"
+
+msgid "Next 14 days"
+msgstr "14 Hari Ke Depan"
+
+#| msgid "assign-view"
+msgid "Open Assignments"
+msgstr "Tugas Terbuka"
+
+msgid "Average progress across all employee key results,"
+msgstr "Rata-rata kemajuan seluruh hasil kunci karyawan,"
+
+msgid "Avg Progress"
+msgstr "Rata-rata Kemajuan"
+
+#| msgid "key-result-creation"
+msgid "Total Key Result Progress"
+msgstr "Total Kemajuan Hasil Kunci"
+
+#| msgid "key-result-creation"
+msgid "Total Key Results"
+msgstr "Total Hasil Kunci"
+
+#| msgid "objective-creation"
+msgid "Objectives Need Attention"
+msgstr "Tujuan Perlu Perhatian"
+
+#| msgid "request-view"
+msgid "All Reviewed"
+msgstr "Semua Sudah Ditinjau"
+
+#| msgid "create-allowance"
+msgid "No objectives"
+msgstr "Tidak ada tujuan"
+
+#| msgid "filing-status-view"
+msgid "statuses"
+msgstr "status"
+
+#| msgid "key-result-creation"
+msgid "No key results"
+msgstr "Tidak ada hasil kunci"
+
+#| msgid "update-deduction"
+msgid "No feedback"
+msgstr "Tidak ada feedback"
+
+#| msgid "objective-creation"
+msgid "Needs Attention"
+msgstr "Perlu Perhatian"
+
+#| msgid "onboarding"
+msgid "completed"
+msgstr "selesai"
+
+#| msgid "settings"
+msgid "No upcoming meetings"
+msgstr "Tidak ada rapat mendatang"
+
+#| msgid "attendance-view"
+msgid "attendees"
+msgstr "peserta"
+
+msgid "Objective created"
+msgstr "Tujuan dibuat"
+
+#, python-format
+msgid "Objective %(objective)s Updated"
+msgstr "Tujuan %(objective)s Diperbarui"
+
+#, python-format
+msgid "Key result %(key_result)s created successfully"
+msgstr "Hasil kunci %(key_result)s berhasil dibuat"
+
+#, python-format
+msgid "Key result %(key_result)s updated successfully"
+msgstr "Hasil kunci %(key_result)s berhasil diperbarui"
+
+msgid "No Key Result found matching the query."
+msgstr "Tidak ada Hasil Kunci yang cocok dengan kueri."
+
+#| msgid "shift-request-view"
+msgid "Key result unarchived successfully"
+msgstr "Hasil kunci berhasil dibatalkan arsipnya"
+
+#| msgid "shift-request-view"
+msgid "Key result archived successfully"
+msgstr "Hasil kunci berhasil diarsipkan"
+
+#, python-format
+msgid "Objective %(objective)s deleted"
+msgstr "Tujuan %(objective)s dihapus"
+
+#, python-format
+msgid "You can't delete objective %(objective)s,related entries exists"
+msgstr "Anda tidak dapat menghapus tujuan %(objective)s, ada entri terkait"
+
+msgid "No Objective found matching the query."
+msgstr "Tidak ada Tujuan yang cocok dengan kueri."
+
+#| msgid "shift-request-view"
+msgid "Manager removed successfully."
+msgstr "Manajer berhasil dihapus."
+
+#| msgid "shift-request-view"
+msgid "Key result removed successfully."
+msgstr "Hasil kunci berhasil dihapus."
+
+#| msgid "shift-request-view"
+msgid "Assignee removed successfully."
+msgstr "Penerima tugas berhasil dihapus."
+
+msgid "Objective not found."
+msgstr "Tujuan tidak ditemukan."
+
+#, python-format
+msgid "Objective %(objective)s status updated"
+msgstr "Status tujuan %(objective)s diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Key result not found."
+msgstr "Hasil kunci tidak ditemukan."
+
+msgid "Status has been updated"
+msgstr "Status telah diperbarui"
+
+#, python-format
+msgid "Current value of %(employee_key_result)s updated"
+msgstr "Nilai saat ini dari %(employee_key_result)s diperbarui"
+
+msgid "Current value is greater than target value"
+msgstr "Nilai saat ini lebih besar dari nilai target"
+
+msgid "Error occurred during current value updation"
+msgstr "Terjadi kesalahan saat memperbarui nilai saat ini"
+
+msgid "Objective un-archived successfully!."
+msgstr "Tujuan berhasil dibatalkan arsipnya!."
+
+msgid "Objective archived successfully!."
+msgstr "Tujuan berhasil diarsipkan!."
+
+msgid "No Employee Objective found matching the query."
+msgstr "Tidak ada Tujuan Karyawan yang cocok dengan kueri."
+
+msgid "Objective deleted successfully!."
+msgstr "Tujuan berhasil dihapus!."
+
+msgid "The status of the objective is the same as selected."
+msgstr "Status tujuan sama dengan yang dipilih."
+
+#| msgid "user-request-view"
+msgid "Invalid parameters"
+msgstr "Parameter tidak valid"
+
+msgid "Key result created"
+msgstr "Hasil kunci dibuat"
+
+msgid "Key results created"
+msgstr "Hasil kunci dibuat"
+
+msgid "Key result updated"
+msgstr "Hasil kunci diperbarui"
+
+msgid "You have been requested to provide feedback!"
+msgstr "Anda diminta untuk memberikan feedback!"
+
+msgid "Feedback created successfully."
+msgstr "Feedback berhasil dibuat."
+
+msgid "Ongoing feedback is not editable!."
+msgstr "Feedback yang sedang berlangsung tidak dapat diedit!."
+
+msgid "Feedback updated successfully!."
+msgstr "Feedback berhasil diperbarui!."
+
+#| msgid "shift-request-view"
+msgid "No Feedback found matching the query."
+msgstr "Tidak ada Feedback yang cocok dengan kueri."
+
+#, python-format
+msgid "No %(class_name)s found matching the query."
+msgstr "Tidak ada %(class_name)s yang cocok dengan kueri."
+
+#| msgid "feedback-creation"
+msgid "Feedback not started yet"
+msgstr "Feedback belum dimulai"
+
+#| msgid "feedback-creation"
+msgid "Feedback is due/closed"
+msgstr "Feedback jatuh tempo/ditutup"
+
+msgid "You are not allowed to answer"
+msgstr "Anda tidak diizinkan untuk menjawab"
+
+msgid "Feedback already answered"
+msgstr "Feedback sudah dijawab"
+
+#, python-format
+msgid "Feedback %(review_cycle)s has been answered successfully!."
+msgstr "Feedback %(review_cycle)s berhasil dijawab!."
+
+#, python-format
+msgid "Feedback %(review_cycle)s deleted successfully!"
+msgstr "Feedback %(review_cycle)s berhasil dihapus!"
+
+#, python-format
+msgid "You can't delete feedback %(review_cycle)s with status %(status)s"
+msgstr "Anda tidak dapat menghapus feedback %(review_cycle)s dengan status %(status)s"
+
+msgid "Feedback is already started"
+msgstr "Feedback sudah dimulai"
+
+#, python-format
+msgid "Feedback status updated to  %(status)s"
+msgstr "Status feedback diperbarui menjadi  %(status)s"
+
+#, python-format
+msgid "Error occurred during status update to %(status)s"
+msgstr "Terjadi kesalahan saat memperbarui status menjadi %(status)s"
+
+msgid "Feedback un-archived successfully!."
+msgstr "Feedback berhasil dibatalkan arsipnya!."
+
+msgid "Feedback archived successfully!."
+msgstr "Feedback berhasil diarsipkan!."
+
+msgid "Error occurred during question creation!"
+msgstr "Terjadi kesalahan saat membuat pertanyaan!"
+
+#| msgid "shift-request-view"
+msgid "No Question Template found matching the query."
+msgstr "Tidak ada Template Pertanyaan yang cocok dengan kueri."
+
+msgid "Question deleted successfully!"
+msgstr "Pertanyaan berhasil dihapus!"
+
+msgid "Question not found."
+msgstr "Pertanyaan tidak ditemukan."
+
+msgid "Failed to delete question: Question template is in use."
+msgstr "Gagal menghapus pertanyaan: Template pertanyaan sedang digunakan."
+
+msgid "Related entries exist."
+msgstr "Ada entri terkait."
+
+#| msgid "shift-request-view"
+msgid "Question template created successfully!"
+msgstr "Template pertanyaan berhasil dibuat!"
+
+msgid "Question template updated"
+msgstr "Template pertanyaan diperbarui"
+
+msgid "This template is using in a feedback"
+msgstr "Template ini digunakan dalam feedback"
+
+msgid "The question template is deleted successfully !."
+msgstr "Template pertanyaan berhasil dihapus !."
+
+msgid "question template not found."
+msgstr "template pertanyaan tidak ditemukan."
+
+msgid "Period creation was Successful "
+msgstr "Pembuatan periode berhasil "
+
+msgid "Period updated  Successfully. "
+msgstr "Periode berhasil diperbarui. "
+
+msgid "Period deleted successfully."
+msgstr "Periode berhasil dihapus."
+
+msgid "Period not found."
+msgstr "Periode tidak ditemukan."
+
+#, python-format
+msgid "%(employee)s's %(objective)s deleted"
+msgstr "%(objective)s milik %(employee)s dihapus"
+
+#, python-format
+msgid "You can't delete objective %(objective)s with status %(status)s"
+msgstr "Anda tidak dapat menghapus tujuan %(objective)s dengan status %(status)s"
+
+msgid "Feedback not found."
+msgstr "Feedback tidak ditemukan."
+
+#| msgid "onboarding"
+msgid "Deleted"
+msgstr "Dihapus"
+
+#, python-brace-format
+msgid "{feedback} is {message}"
+msgstr "{feedback} adalah {message}"
+
+msgid "You are don't have permissions."
+msgstr "Anda tidak memiliki izin."
+
+msgid "No Anonymous Feedback found matching the query."
+msgstr "Tidak ada Feedback Anonim yang cocok dengan kueri."
+
+msgid "Feedback deleted successfully!"
+msgstr "Feedback berhasil dihapus!"
+
+msgid "Failed to delete feedback: Feedback template is in use."
+msgstr "Gagal menghapus feedback: Template feedback sedang digunakan."
+
+msgid "Key result Updated sucessfully."
+msgstr "Hasil kunci berhasil diperbarui."
+
+msgid "No Employee Key Result found matching the query."
+msgstr "Tidak ada Hasil Kunci Karyawan yang cocok dengan kueri."
+
+#, python-brace-format
+msgid "Key result status changed to {}."
+msgstr "Status hasil kunci diubah menjadi {}."
+
+#| msgid "type-update"
+msgid "Value updated"
+msgstr "Nilai diperbarui"
+
+msgid "You don't have permission to update the current value"
+msgstr "Anda tidak memiliki izin untuk memperbarui nilai saat ini"
+
+#| msgid "shift-request-view"
+msgid "No Meetings found matching the query."
+msgstr "Tidak ada Rapat yang cocok dengan kueri."
+
+msgid "Meeting unarchived successfully"
+msgstr "Rapat berhasil dibatalkan arsipnya"
+
+#| msgid "shift-request-view"
+msgid "Meeting archived successfully"
+msgstr "Rapat berhasil diarsipkan"
+
+msgid "Manager has been successfully removed from the meeting."
+msgstr "Manajer telah berhasil dihapus dari rapat."
+
+msgid "Employee has been successfully removed from the meeting."
+msgstr "Karyawan telah berhasil dihapus dari rapat."
+
+#| msgid "multiple-approval-condition"
+msgid "Minutes of Meeting (MoM) have been created successfully"
+msgstr "Notulen Rapat (MoM) berhasil dibuat"
+
+#, python-format
+msgid "Questions for meeting %(meeting)s has been answered successfully!."
+msgstr "Pertanyaan untuk rapat %(meeting)s berhasil dijawab!."
+
+#| msgid "job-position-view"
+msgid "Bonus Point Setting deleted"
+msgstr "Pengaturan Poin Bonus dihapus"
+
+#| msgid "shift-request-view"
+msgid "No Bonus Point Setting found matching the query."
+msgstr "Tidak ada Pengaturan Poin Bonus yang cocok dengan kueri."
+
+#| msgid "shift-request-view"
+msgid "Bonus point setting activated successfully."
+msgstr "Pengaturan poin bonus berhasil diaktifkan."
+
+#| msgid "shift-request-view"
+msgid "Bonus point setting deactivated successfully."
+msgstr "Pengaturan poin bonus berhasil dinonaktifkan."
+
+msgid "No of Tasks"
+msgstr "Jumlah Tugas"
+
+#| msgid "create-allowance"
+msgid "Create Project Stage"
+msgstr "Buat Tahap Proyek"
+
+msgid "Something went wrong!"
+msgstr "Terjadi kesalahan!"
+
+#| msgid "department-update"
+msgid "Update Project Stage"
+msgstr "Perbarui Tahap Proyek"
+
+msgid "New project stage created"
+msgstr "Tahap proyek baru dibuat"
+
+msgid "New project created"
+msgstr "Proyek baru dibuat"
+
+#| msgid "recruitment"
+msgid "Projects"
+msgstr "Proyek"
+
+msgid "To Do"
+msgstr "Yang Harus Dilakukan"
+
+msgid "Please create a project first."
+msgstr "Silakan buat proyek terlebih dahulu."
+
+#| msgid "employee"
+msgid "Project not found."
+msgstr "Proyek tidak ditemukan."
+
+#| msgid "recruitment"
+msgid "Select Stage"
+msgstr "Pilih Tahap"
+
+#| msgid "company-create"
+msgid "New Task created"
+msgstr "Tugas baru dibuat"
+
+#| msgid "employee"
+msgid "Task Details"
+msgstr "Detail Tugas"
+
+#| msgid "objective-list-view"
+msgid "archive_status"
+msgstr "status_arsip"
+
+#| msgid "rotating-shift-update"
+msgid "My Timesheets"
+msgstr "Lembar Waktu Saya"
+
+#| msgid "rotating-shift-update"
+msgid "All Timesheets"
+msgstr "Semua Lembar Waktu"
+
+msgid "Update Timesheet"
+msgstr "Perbarui Lembar Waktu"
+
+#| msgid "company-create"
+msgid "New timesheet created"
+msgstr "Lembar waktu baru dibuat"
+
+msgid "Time Spent"
+msgstr "Waktu yang Dihabiskan"
+
+#| msgid "project"
+msgid "No project"
+msgstr "Tidak ada proyek"
+
+#| msgid "attendance-view"
+msgid "Project stage not found"
+msgstr "Tahap proyek tidak ditemukan"
+
+msgid "Start From"
+msgstr "Mulai Dari"
+
+#| msgid "type-update"
+msgid "End From"
+msgstr "Berakhir Dari"
+
+msgid "End Till"
+msgstr "Berakhir Sampai"
+
+#| msgid "task-all"
+msgid "Open tasks only"
+msgstr "Hanya tugas terbuka"
+
+#| msgid "update-deduction"
+msgid "Active From"
+msgstr "Aktif Dari"
+
+#| msgid "create-allowance"
+msgid "Active Till"
+msgstr "Aktif Sampai"
+
+#| msgid "recruitment"
+msgid "Select project..."
+msgstr "Pilih proyek..."
+
+#| msgid "recruitment"
+msgid "Select stage..."
+msgstr "Pilih tahap..."
+
+#, python-brace-format
+#| msgid "job-position-view"
+msgid "You do not have access to company '{}'."
+msgstr "Anda tidak memiliki akses ke perusahaan '{}'."
+
+#| msgid "feedback-creation"
+msgid "Title is a required field."
+msgstr "Judul adalah kolom wajib."
+
+msgid "Title cannot exceed 200 characters."
+msgstr "Judul tidak boleh melebihi 200 karakter."
+
+msgid "Status is a required field."
+msgstr "Status adalah kolom wajib."
+
+#, python-brace-format
+msgid "{} not available in Project status"
+msgstr "{} tidak tersedia dalam status Proyek"
+
+#| msgid "feedback-creation"
+msgid "Start Date is a required field."
+msgstr "Tanggal Mulai adalah kolom wajib."
+
+msgid "End date must be greater than Start date"
+msgstr "Tanggal berakhir harus lebih besar dari tanggal mulai"
+
+#| msgid "feedback-creation"
+msgid "Description is a required field."
+msgstr "Deskripsi adalah kolom wajib."
+
+#| msgid "department-update"
+msgid "Project Managers"
+msgstr "Manajer Proyek"
+
+#| msgid "recruitment"
+msgid "Project File"
+msgstr "File Proyek"
+
+msgid "Are you sure you want to delete this project?"
+msgstr "Apakah Anda yakin ingin menghapus proyek ini?"
+
+#| msgid "stage-view"
+msgid "End stage"
+msgstr "Tahap akhir"
+
+msgid "Project Stage"
+msgstr "Tahap Proyek"
+
+#| msgid "recruitment"
+msgid "Project Stages"
+msgstr "Tahap Proyek"
+
+#| msgid "department-update"
+msgid "Task Members"
+msgstr "Anggota Tugas"
+
+#| msgid "update-deduction"
+msgid "Allocated Hours"
+msgstr "Jam yang Dialokasikan"
+
+#| msgid "onboarding"
+msgid "Task File"
+msgstr "File Tugas"
+
+msgid "The task end date must be between the project's start and end dates."
+msgstr "Tanggal berakhir tugas harus berada di antara tanggal mulai dan berakhir proyek."
+
+#| msgid "shift-request-view"
+msgid "Overdue by 1 day"
+msgstr "Terlambat 1 hari"
+
+#, python-format
+msgid "Overdue by %(days)d days"
+msgstr "Terlambat %(days)d hari"
+
+msgid "Due tomorrow"
+msgstr "Jatuh tempo besok"
+
+#, python-format
+msgid "Due in %(days)d days"
+msgstr "Jatuh tempo dalam %(days)d hari"
+
+#| msgid "recruitment"
+msgid "Project Name"
+msgstr "Nama Proyek"
+
+msgid "Stage Name"
+msgstr "Nama Tahap"
+
+#| msgid "employee"
+msgid "Timesheet Progress"
+msgstr "Kemajuan Lembar Waktu"
+
+msgid "hrs"
+msgstr "jam"
+
+msgid "Are you sure you want to delete this task?"
+msgstr "Apakah Anda yakin ingin menghapus tugas ini?"
+
+msgid "Hours Spent"
+msgstr "Jam yang Dihabiskan"
+
+#| msgid "employee"
+msgid "Employee not included in this task"
+msgstr "Karyawan tidak termasuk dalam tugas ini"
+
+msgid "Employee not included in this project"
+msgstr "Karyawan tidak termasuk dalam proyek ini"
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to delete this timesheet?"
+msgstr "Apakah Anda yakin ingin menghapus lembar waktu ini?"
+
+msgid "Do you want to archive this project?"
+msgstr "Apakah Anda ingin mengarsipkan proyek ini?"
+
+msgid "Do you want to un archive this project?"
+msgstr "Apakah Anda ingin membatalkan arsip proyek ini?"
+
+#| msgid "recruitment"
+msgid "Project:"
+msgstr "Proyek:"
+
+msgid "Start date:"
+msgstr "Tanggal mulai:"
+
+#| msgid "candidate-view"
+msgid "End date:"
+msgstr "Tanggal berakhir:"
+
+msgid "Do you really want to archive all the selected projects?"
+msgstr "Apakah Anda benar-benar ingin mengarsipkan semua proyek yang dipilih?"
+
+msgid "Do you really want to unarchive all the selected projects?"
+msgstr "Apakah Anda benar-benar ingin membatalkan arsip semua proyek yang dipilih?"
+
+msgid "Do you really want to delete all the selected projects?"
+msgstr "Apakah Anda benar-benar ingin menghapus semua proyek yang dipilih?"
+
+msgid "Due date"
+msgstr "Tanggal jatuh tempo"
+
+msgid " Add"
+msgstr " Tambah"
+
+#| msgid "project-dashboard-view"
+msgid "Project Dashboard"
+msgstr "Dasbor Proyek"
+
+#| msgid "create-allowance"
+msgid "Active tasks breakdown"
+msgstr "Rincian tugas aktif"
+
+#| msgid "recruitment"
+msgid "Top Active Projects"
+msgstr "Proyek Aktif Teratas"
+
+msgid "In progress — by task count"
+msgstr "Sedang berjalan — berdasarkan jumlah tugas"
+
+#| msgid "recruitment"
+msgid "Project Timesheet"
+msgstr "Lembar Waktu Proyek"
+
+msgid "Hours logged per project"
+msgstr "Jam yang dicatat per proyek"
+
+msgid "Top Contributors"
+msgstr "Kontributor Teratas"
+
+#| msgid "shift-request-view"
+msgid "Employees who completed tasks in this period"
+msgstr "Karyawan yang menyelesaikan tugas pada periode ini"
+
+#| msgid "employee"
+msgid "Task Deadlines"
+msgstr "Batas Waktu Tugas"
+
+msgid "Tasks due soon or overdue"
+msgstr "Tugas yang segera jatuh tempo atau terlambat"
+
+msgid "Next 14 days & overdue"
+msgstr "14 hari ke depan & terlambat"
+
+#| msgid "project"
+msgid "projects"
+msgstr "proyek"
+
+#| msgid "employee"
+msgid "Today's Tasks"
+msgstr "Tugas Hari Ini"
+
+#| msgid "type-view"
+msgid "Nearing Deadline"
+msgstr "Mendekati Batas Waktu"
+
+#| msgid "attendance-view"
+msgid "Next 14 Days"
+msgstr "14 Hari Ke Depan"
+
+#| msgid "type-update"
+msgid "Overdue Tasks"
+msgstr "Tugas Terlambat"
+
+#| msgid "candidate-view"
+msgid "Past End Date"
+msgstr "Melewati Tanggal Berakhir"
+
+#| msgid "employee"
+msgid "Projects Ending Soon"
+msgstr "Proyek yang Segera Berakhir"
+
+#| msgid "attendance-view"
+msgid "No tasks in this period"
+msgstr "Tidak ada tugas pada periode ini"
+
+#| msgid "attendance-view"
+msgid "No timesheet entries in this period"
+msgstr "Tidak ada entri lembar waktu pada periode ini"
+
+#| msgid "attendance-view"
+msgid "No in-progress projects in this period"
+msgstr "Tidak ada proyek yang sedang berjalan pada periode ini"
+
+#| msgid "shift-request-view"
+msgid "No completed tasks in this period"
+msgstr "Tidak ada tugas yang selesai pada periode ini"
+
+msgid "No upcoming deadlines"
+msgstr "Tidak ada batas waktu mendatang"
+
+msgid "Import Project"
+msgstr "Impor Proyek"
+
+#| msgid "department-update"
+msgid "Project manager"
+msgstr "Manajer proyek"
+
+msgid "Do you want to delete this employee?"
+msgstr "Apakah Anda ingin menghapus karyawan ini?"
+
+#| msgid "shift-request-view"
+msgid "There are currently no available projects; please create a new one."
+msgstr "Saat ini tidak ada proyek yang tersedia; silakan buat yang baru."
+
+#| msgid "department-update"
+msgid "Project Manager"
+msgstr "Manajer Proyek"
+
+#| msgid "recruitment"
+msgid "Importing projects..."
+msgstr "Mengimpor proyek..."
+
+#| msgid "recruitment"
+msgid "Create a new Stage"
+msgstr "Buat Tahap baru"
+
+#| msgid "department-update"
+msgid "Old Stage"
+msgstr "Tahap Lama"
+
+#| msgid "department-update"
+msgid "Task manager"
+msgstr "Manajer tugas"
+
+#| msgid "department-update"
+msgid "Task members"
+msgstr "Anggota tugas"
+
+msgid " Time sheet"
+msgstr " Lembar waktu"
+
+#| msgid "department-update"
+msgid "Managers: "
+msgstr "Manajer: "
+
+msgid " Are you sure you want to delete this stage?"
+msgstr " Apakah Anda yakin ingin menghapus tahap ini?"
+
+msgid "Empty"
+msgstr "Kosong"
+
+#| msgid "recruitment"
+msgid "Create task"
+msgstr "Buat tugas"
+
+#| msgid "shift-request-view"
+msgid "There are currently no available timesheets; please create a new one."
+msgstr "Saat ini tidak ada lembar waktu yang tersedia; silakan buat yang baru."
+
+msgid "Do you want to delete this candidate?"
+msgstr "Apakah Anda ingin menghapus kandidat ini?"
+
+#| msgid "shift-request-view"
+msgid "There are currently no available tasks; please create a new one."
+msgstr "Saat ini tidak ada tugas yang tersedia; silakan buat yang baru."
+
+#| msgid "employee"
+msgid " Task"
+msgstr " Tugas"
+
+#| msgid "recruitment"
+msgid "Create a new task"
+msgstr "Buat tugas baru"
+
+#| msgid "employee"
+msgid "Timesheet Details"
+msgstr "Detail Lembar Waktu"
+
+#| msgid "type-update"
+msgid "Project updated"
+msgstr "Proyek diperbarui"
+
+msgid "Invalid status or missing data."
+msgstr "Status tidak valid atau data tidak ada."
+
+#| msgid "recruitment"
+msgid "The specified project does not exist."
+msgstr "Proyek yang ditentukan tidak ada."
+
+#, python-format
+#| msgid "onboarding"
+msgid "%(created_count)s projects imported."
+msgstr "%(created_count)s proyek diimpor."
+
+msgid "Could not retrieve project IDs."
+msgstr "Tidak dapat mengambil ID proyek."
+
+msgid "Invalid value for 'is_active'. Use 'true' or 'false'."
+msgstr "Nilai tidak valid untuk 'is_active'. Gunakan 'true' atau 'false'."
+
+msgid "No project IDs were provided."
+msgstr "Tidak ada ID proyek yang diberikan."
+
+#, python-brace-format
+#| msgid "shift-request-view"
+msgid "{count} project(s) deleted successfully."
+msgstr "{count} proyek berhasil dihapus."
+
+#, python-format
+msgid "Permission denied or skipped for: %(projects)s."
+msgstr "Izin ditolak atau dilewati untuk: %(projects)s."
+
+#| msgid "shift-request-view"
+msgid "The task has been created successfully!"
+msgstr "Tugas berhasil dibuat!"
+
+#| msgid "company-create"
+msgid "New task created"
+msgstr "Tugas baru dibuat"
+
+#| msgid "onboarding"
+msgid "Task updated"
+msgstr "Tugas diperbarui"
+
+#| msgid "shift-request-view"
+msgid "The task has been deleted successfully."
+msgstr "Tugas berhasil dihapus."
+
+msgid "Cannot update stage. Task has already expired."
+msgstr "Tidak dapat memperbarui tahap. Tugas sudah kedaluwarsa."
+
+#| msgid "shift-request-view"
+msgid "Task stage has been updated successfully"
+msgstr "Tahap tugas berhasil diperbarui"
+
+msgid "Timesheet created"
+msgstr "Lembar waktu dibuat"
+
+#| msgid "shift-request-view"
+msgid "Timesheet not found"
+msgstr "Lembar waktu tidak ditemukan"
+
+#| msgid "rotating-shift-update"
+msgid "Timesheet updated"
+msgstr "Lembar waktu diperbarui"
+
+msgid "Cannot update status. Task has already expired."
+msgstr "Tidak dapat memperbarui status. Tugas sudah kedaluwarsa."
+
+#| msgid "user-request-view"
+msgid "Task stage has been successfully updated."
+msgstr "Tahap tugas berhasil diperbarui."
+
+#| msgid "shift-request-view"
+msgid "Tasks order has been successfully updated."
+msgstr "Urutan tugas berhasil diperbarui."
+
+#| msgid "shift-request-view"
+msgid "Task status has been updated successfully"
+msgstr "Status tugas berhasil diperbarui"
+
+msgid "Task updated successfully"
+msgstr "Tugas berhasil diperbarui"
+
+msgid "Missing required parameter: ids"
+msgstr "Parameter wajib tidak ada: ids"
+
+#, python-format
+msgid "You cannot delete %(task)s."
+msgstr "Anda tidak dapat menghapus %(task)s."
+
+#, python-brace-format
+msgid "{} tasks."
+msgstr "{} tugas."
+
+msgid "Project stage updated successfully"
+msgstr "Tahap proyek berhasil diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Stage deleted successfully"
+msgstr "Tahap berhasil dihapus"
+
+msgid "Can't Delete. This stage contain some tasks"
+msgstr "Tidak dapat Menghapus. Tahap ini berisi beberapa tugas"
+
+msgid "Missing required parameters: project_id"
+msgstr "Parameter wajib tidak ada: project_id"
+
+msgid "Missing required parameters: sequence"
+msgstr "Parameter wajib tidak ada: sequence"
+
+msgid "The project stage sequence has been successfully updated."
+msgstr "Urutan tahap proyek berhasil diperbarui."
+
+msgid "Time sheet created"
+msgstr "Lembar waktu dibuat"
+
+#| msgid "rotating-shift-update"
+msgid "Time sheet updated"
+msgstr "Lembar waktu diperbarui"
+
+#| msgid "employee"
+msgid "Timesheet not found."
+msgstr "Lembar waktu tidak ditemukan."
+
+#| msgid "shift-request-view"
+msgid "The timesheet has been deleted successfully."
+msgstr "Lembar waktu berhasil dihapus."
+
+msgid "Missing required parameters: project_id."
+msgstr "Parameter wajib tidak ada: project_id."
+
+msgid "Missing required parameters"
+msgstr "Parameter wajib tidak ada"
+
+#| msgid "user-request-view"
+msgid "Invalid selection"
+msgstr "Pilihan tidak valid"
+
+#| msgid "recruitment"
+msgid "Timesheet doesn't exist."
+msgstr "Lembar waktu tidak ada."
+
+msgid "No ids provided."
+msgstr "Tidak ada ID yang diberikan."
+
+#, python-format
+msgid "%(timesheet)s deleted."
+msgstr "%(timesheet)s dihapus."
+
+#, python-format
+msgid "You cannot delete %(timesheet)s."
+msgstr "Anda tidak dapat menghapus %(timesheet)s."
+
+msgid "Shortlisted"
+msgstr "Masuk Daftar Pendek"
+
+msgid "View candidate self tracking"
+msgstr "Lihat pelacakan mandiri kandidat"
+
+#| msgid "employee"
+msgid "Convert to Employee"
+msgstr "Ubah menjadi Karyawan"
+
+#| msgid "offboarding"
+msgid "Add to Talent Pool"
+msgstr "Tambahkan ke Talent Pool"
+
+#| msgid "employee"
+msgid "Add to Rejected"
+msgstr "Tambahkan ke Ditolak"
+
+msgid "Edit Rejected Candidate"
+msgstr "Edit Kandidat Ditolak"
+
+#| msgid "company"
+msgid "Remove Rejection"
+msgstr "Hapus Penolakan"
+
+msgid "Survey"
+msgstr "Survei"
+
+msgid "Rejection Reasons"
+msgstr "Alasan Penolakan"
+
+msgid "Are you sure want to delete this reason?"
+msgstr "Apakah Anda yakin ingin menghapus alasan ini?"
+
+#| msgid "create-allowance"
+msgid "Create reject reason"
+msgstr "Buat alasan penolakan"
+
+#| msgid "candidate-reject-reasons"
+msgid "Update reject reason"
+msgstr "Perbarui alasan penolakan"
+
+#| msgid "shift-request-view"
+msgid "Reject reason updated successfully."
+msgstr "Alasan penolakan berhasil diperbarui."
+
+#| msgid "shift-request-view"
+msgid "Reject reason created successfully."
+msgstr "Alasan penolakan berhasil dibuat."
+
+#| msgid "type-view"
+msgid "Hired Date"
+msgstr "Tanggal Diterima"
+
+#| msgid "employee"
+msgid "Scheduled Interview"
+msgstr "Wawancara Terjadwal"
+
+msgid "Initial"
+msgstr "Awal"
+
+#| msgid "type-update"
+msgid "Date joining"
+msgstr "Tanggal bergabung"
+
+#| msgid "recruitment"
+msgid "Reject reason"
+msgstr "Alasan penolakan"
+
+#| msgid "recruitment"
+msgid "Create document request"
+msgstr "Buat permintaan dokumen"
+
+msgid "Talent pool"
+msgstr "Talent Pool"
+
+#| msgid "type-view"
+msgid "Interview Table"
+msgstr "Tabel Wawancara"
+
+#| msgid "create-allowance"
+msgid "Create Talent Pool"
+msgstr "Buat Talent Pool"
+
+#| msgid "shift-request-view"
+msgid "Talent Pool created successfully"
+msgstr "Talent Pool berhasil dibuat"
+
+#| msgid "attendance"
+msgid "No. of Candidates"
+msgstr "Jumlah Kandidat"
+
+#| msgid "type-view"
+msgid "Interview Time"
+msgstr "Waktu Wawancara"
+
+#| msgid "shift-request-view"
+msgid "Interview Updated Successfully"
+msgstr "Wawancara Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Interview Scheduled successfully."
+msgstr "Wawancara berhasil dijadwalkan."
+
+msgid "Resume Shortlisting"
+msgstr "Penyaringan Resume"
+
+#| msgid "department-update"
+msgid "No recruitment found matching the query."
+msgstr "Tidak ada rekrutmen yang cocok dengan kueri."
+
+#| msgid "recruitment"
+msgid "Reject Candidate"
+msgstr "Tolak Kandidat"
+
+#| msgid "cancelled"
+msgid "Vacancy is filled"
+msgstr "Lowongan terisi"
+
+#| msgid "pipeline"
+msgid "Pipeline"
+msgstr "Pipeline"
+
+msgid "Recruitment Managers"
+msgstr "Manajer Rekrutmen"
+
+#| msgid "job-position-view"
+msgid "Survey Questions"
+msgstr "Pertanyaan Survei"
+
+#| msgid "job-position-view"
+msgid "Update Survey Questions"
+msgstr "Perbarui Pertanyaan Survei"
+
+#| msgid "rotating-shift-update"
+msgid "Survey question updated."
+msgstr "Pertanyaan survei diperbarui."
+
+msgid "New survey question created."
+msgstr "Pertanyaan survei baru dibuat."
+
+#| msgid "job-position-view"
+msgid "Duplicate Survey Questions"
+msgstr "Duplikat Pertanyaan Survei"
+
+#| msgid "employee"
+msgid "Template saved"
+msgstr "Template disimpan"
+
+#| msgid "employee"
+msgid " Survey Template"
+msgstr " Template Survei"
+
+msgid "Open Positions"
+msgstr "Posisi Terbuka"
+
+msgid "Vaccancy"
+msgstr "Lowongan"
+
+msgid "Total Hires"
+msgstr "Total Perekrutan"
+
+msgid "Survey Templates"
+msgstr "Template Survei"
+
+msgid "Optional Profile Image?"
+msgstr "Foto Profil Opsional?"
+
+msgid "Optional Resume?"
+msgstr "Resume Opsional?"
+
+#| msgid "employee"
+msgid "---Choose Job Position---"
+msgstr "---Pilih Posisi Pekerjaan---"
+
+msgid "The pipeline could not be read."
+msgstr "Pipeline tidak dapat dibaca."
+
+msgid "Every stage needs a name."
+msgstr "Setiap tahap memerlukan nama."
+
+msgid "Stage names can be at most 50 characters."
+msgstr "Nama tahap maksimal 50 karakter."

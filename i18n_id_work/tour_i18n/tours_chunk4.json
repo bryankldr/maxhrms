@@ -1,0 +1,987 @@
+[
+ {
+  "id": 59,
+  "title": "Loan / Advanced Salary",
+  "description": "A guided tour of the Loan / Advanced Salary page — issuing loans, salary advances and fines, and tracking automatic payroll deductions.",
+  "steps": [
+   {
+    "id": 416,
+    "seq": 1,
+    "title": "Loan / Advanced Salary",
+    "description": "This page manages employee financial assistance — loans repaid in instalments, advance salary payments drawn against future earnings, and fines applied for policy violations. All three are tracked here and automatically factored into payroll deductions."
+   },
+   {
+    "id": 417,
+    "seq": 2,
+    "title": "Loan Tab",
+    "description": "The Loan tab shows all active and completed employee loans. Each record shows the employee name, the loan amount, the number of instalments, the amount repaid so far and the outstanding balance."
+   },
+   {
+    "id": 418,
+    "seq": 3,
+    "title": "Advanced Salary Tab",
+    "description": "The Advanced Salary tab shows salary advance requests — where an employee has drawn part of their future salary early. The advance is automatically deducted from the next payslip or spread across multiple pay periods."
+   },
+   {
+    "id": 419,
+    "seq": 4,
+    "title": "Fine Tab",
+    "description": "The Fine tab records penalty deductions applied to employees — for example for attendance violations, policy breaches or disciplinary actions. Fines are deducted from the employee's payslip in the configured period."
+   },
+   {
+    "id": 420,
+    "seq": 5,
+    "title": "Records List",
+    "description": "Each row in the active tab shows the employee, the amount, the instalment schedule and the current repayment status. Click any row to open the full detail view including the complete repayment history."
+   },
+   {
+    "id": 421,
+    "seq": 6,
+    "title": "Create a Loan or Advance",
+    "description": "Click Create to issue a new loan or advance salary. Select the employee, set the total amount, configure the number of instalments and the start date. The system will automatically schedule deductions across the specified payroll periods."
+   },
+   {
+    "id": 422,
+    "seq": 7,
+    "title": "Automatic Payroll Deduction",
+    "description": "Once a loan or advance is created, the instalment amounts are automatically deducted from the employee's payslip each period until the balance is cleared. No manual adjustments are needed — payroll handles it automatically."
+   },
+   {
+    "id": 423,
+    "seq": 8,
+    "title": "Search",
+    "description": "Use the search bar to quickly find records by employee name or keyword. The list updates as you type."
+   },
+   {
+    "id": 444,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Click the Filter button to open the filter panel. Use the available fields to narrow results by date range, department, status or other criteria, then click Apply to update the list."
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "title": "Reimbursements",
+  "description": "A guided tour of the Reimbursements page — submitting, approving and processing expense reimbursements, leave encashments and bonus encashments.",
+  "steps": [
+   {
+    "id": 424,
+    "seq": 1,
+    "title": "Reimbursements",
+    "description": "This page manages employee reimbursements and encashments — expenses employees have paid out of pocket that the company reimburses, as well as leave and bonus encashments. All approved amounts are included automatically in the next payslip."
+   },
+   {
+    "id": 425,
+    "seq": 2,
+    "title": "Reimbursements Tab",
+    "description": "The Reimbursements tab shows all expense reimbursement requests — such as travel, medical or equipment claims. Each row shows the employee, the amount claimed, the type of reimbursement and the current approval status."
+   },
+   {
+    "id": 426,
+    "seq": 3,
+    "title": "Leave Encashments Tab",
+    "description": "The Leave Encashments tab shows requests to convert unused leave days into cash. Employees can encash eligible leave balances based on your organisation's encashment policy."
+   },
+   {
+    "id": 427,
+    "seq": 4,
+    "title": "Bonus Encashments Tab",
+    "description": "The Bonus Encashments tab shows requests to encash accrued bonus points or entitlements. Once approved, the encashed amount is added to the employee's payslip."
+   },
+   {
+    "id": 428,
+    "seq": 5,
+    "title": "Requests List",
+    "description": "Each row in the active tab shows the employee, the amount requested, the request date and the approval status. Click any row to open the full detail view including attached receipts or supporting documents."
+   },
+   {
+    "id": 429,
+    "seq": 6,
+    "title": "Create a Request",
+    "description": "Click Create to submit a new reimbursement request. Select the employee, choose the reimbursement type, enter the amount, attach any supporting receipts, and submit for manager approval."
+   },
+   {
+    "id": 430,
+    "seq": 7,
+    "title": "Approve & Payslip Integration",
+    "description": "Approved reimbursements are automatically added to the employee's next payslip as a non-taxable addition. No manual payroll entry is needed — once approved, the amount flows into the next payroll run."
+   },
+   {
+    "id": 431,
+    "seq": 8,
+    "title": "Search",
+    "description": "Use the search bar to quickly find records by employee name or keyword. The list updates as you type."
+   },
+   {
+    "id": 445,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Click the Filter button to open the filter panel. Use the available fields to narrow results by date range, department, status or other criteria, then click Apply to update the list."
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "title": "Objectives",
+  "description": "A guided tour of the Objectives page — creating objectives, adding Key Results, tracking progress and managing OKRs across your organisation.",
+  "steps": [
+   {
+    "id": 446,
+    "seq": 1,
+    "title": "Objectives",
+    "description": "The Objectives page is where your organisation's OKRs (Objectives and Key Results) are managed. Each objective sets a high-level goal, and Key Results define measurable outcomes that track progress toward it."
+   },
+   {
+    "id": 447,
+    "seq": 2,
+    "title": "Assigned Objectives Tab",
+    "description": "The Assigned Objectives tab shows all objectives you have been assigned to as an employee or assignee. Use this tab to track your own goals and update the progress of your Key Results."
+   },
+   {
+    "id": 448,
+    "seq": 3,
+    "title": "All Objectives Tab",
+    "description": "The All Objectives tab lists every objective in the organisation — including those you manage. Managers and admins use this tab to create new objectives, review team progress and manage assignees."
+   },
+   {
+    "id": 449,
+    "seq": 4,
+    "title": "Objectives List",
+    "description": "Each row shows one objective — its title, assigned managers, the number of Key Results, the list of assignees, the duration and a short description. Click any row to expand it and view the Key Results underneath."
+   },
+   {
+    "id": 450,
+    "seq": 5,
+    "title": "Progress Bar",
+    "description": "The progress bar on each objective row shows the overall completion percentage, calculated automatically from the progress of all linked Key Results. As employees update their Key Result values, the bar updates in real time."
+   },
+   {
+    "id": 451,
+    "seq": 6,
+    "title": "Create Objective",
+    "description": "Click Create to define a new objective. Set the title, add a description, assign managers and employees, set the start and end dates, and add Key Results that will measure success."
+   },
+   {
+    "id": 452,
+    "seq": 7,
+    "title": "Add Key Results",
+    "description": "Click the + button on any objective row to add a Key Result to it. Each Key Result has a title, a target value, a unit of measurement (number, percentage, currency) and start and end dates. Progress is updated by entering the current value."
+   },
+   {
+    "id": 453,
+    "seq": 8,
+    "title": "Row Actions",
+    "description": "Each objective row has action buttons — View (eye icon) to open the full detail, Activity (newspaper icon) to see the change log, and the three-dot menu to Edit, Archive or Delete the objective."
+   },
+   {
+    "id": 454,
+    "seq": 9,
+    "title": "Search",
+    "description": "Use the search bar to quickly find objectives by title. The list updates as you type."
+   },
+   {
+    "id": 455,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Click Filter to narrow objectives by assignee, key result, date range, status or progress percentage. A second section lets you filter by Key Result dates and due status."
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "title": "Objective Templates",
+  "description": "A guided tour of the Objective Templates page — creating reusable objective blueprints with predefined Key Results that can be applied to any employee.",
+  "steps": [
+   {
+    "id": 456,
+    "seq": 1,
+    "title": "Objective Templates",
+    "description": "Objective Templates are reusable objective blueprints. Instead of creating the same objective structure from scratch each quarter, you define it once as a template — with predefined Key Results, durations and descriptions — and then apply it to create live objectives for any employee."
+   },
+   {
+    "id": 457,
+    "seq": 2,
+    "title": "Templates List",
+    "description": "Each row shows one template — its title, the managers assigned to it, the Key Results it contains, the assignees and the duration. Click any row to open the full template detail."
+   },
+   {
+    "id": 458,
+    "seq": 3,
+    "title": "Create Template",
+    "description": "Click Create to define a new objective template. Set the title, add a description, attach default Key Results with target values and units, and save. The template can then be reused to quickly spin up objectives for any team member."
+   },
+   {
+    "id": 459,
+    "seq": 4,
+    "title": "Applying a Template",
+    "description": "To use a template, open it and assign it to an employee. The system creates a live objective with all the predefined Key Results already linked — saving time when onboarding new team members or running recurring goal cycles."
+   },
+   {
+    "id": 460,
+    "seq": 5,
+    "title": "Edit & Delete",
+    "description": "Click the three-dot menu on any template row to Edit or Delete it. Editing a template does not affect objectives that were already created from it — changes apply only to future use of the template."
+   },
+   {
+    "id": 461,
+    "seq": 6,
+    "title": "Search",
+    "description": "Use the search bar to quickly find templates by title. The list updates as you type."
+   },
+   {
+    "id": 462,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Click Filter to narrow templates by assignee, key result, date range, status or progress percentage."
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "title": "Feedbacks",
+  "description": "A guided tour of the Feedbacks page — creating 360-degree review cycles, tracking feedback status, and managing self, requested and anonymous feedback.",
+  "steps": [
+   {
+    "id": 463,
+    "seq": 1,
+    "title": "Feedbacks",
+    "description": "The Feedbacks page is the hub for 360-degree performance reviews. Employees can see their own feedback, managers can review feedback given to their team, and anonymous feedback lets peers share candid insights without attribution."
+   },
+   {
+    "id": 464,
+    "seq": 2,
+    "title": "Self Feedback Tab",
+    "description": "The Self Feedback tab shows all feedback cycles assigned to you as the employee being reviewed. Each row shows the review title, status and due date. Click a row to open the full feedback detail and see the questions and answers."
+   },
+   {
+    "id": 465,
+    "seq": 3,
+    "title": "Requested Feedback Tab",
+    "description": "The Requested Feedback tab shows feedback requests where you have been asked to give input — as a manager, colleague, subordinate or other reviewer. Click any row to open the feedback form and submit your response."
+   },
+   {
+    "id": 466,
+    "seq": 4,
+    "title": "Feedbacks to Review Tab",
+    "description": "The Feedbacks to Review tab is available to managers and admins. It shows all feedback cycles across your direct reports so you can monitor progress, check completion and take action on overdue or at-risk reviews."
+   },
+   {
+    "id": 467,
+    "seq": 5,
+    "title": "Anonymous Feedback Tab",
+    "description": "The Anonymous Feedback tab shows feedback submitted without revealing the reviewer's identity. Use the Add Anonymous button to create an anonymous feedback entry for any employee."
+   },
+   {
+    "id": 468,
+    "seq": 6,
+    "title": "Feedback List",
+    "description": "Each row shows the employee under review, the review cycle title, the current status (On Track, Behind, At Risk, Closed), the start date and the due date. Click any row to open the full feedback detail."
+   },
+   {
+    "id": 469,
+    "seq": 7,
+    "title": "Feedback Status",
+    "description": "Each feedback row has a coloured left border and a status dot — green for On Track, orange for Behind, red for At Risk, blue for Closed and grey for Not Started. Click any status dot in the list header to filter by that status instantly."
+   },
+   {
+    "id": 470,
+    "seq": 8,
+    "title": "Create Feedback",
+    "description": "Click Create to set up a new feedback cycle. Select the employee, choose the review period, assign managers, colleagues and subordinates as reviewers, and pick the question template. Once created, the system notifies all reviewers."
+   },
+   {
+    "id": 471,
+    "seq": 9,
+    "title": "Actions",
+    "description": "Use the Actions menu to Archive or Un-Archive selected feedback cycles, create Bulk Feedback for multiple employees at once, or Delete selected entries."
+   },
+   {
+    "id": 472,
+    "seq": 10,
+    "title": "Search",
+    "description": "Use the search bar to quickly find feedback cycles by employee name or review title. The list updates as you type."
+   },
+   {
+    "id": 473,
+    "seq": 11,
+    "title": "Filter",
+    "description": "Click Filter to narrow feedback cycles by employee, status, date range, reviewer or other criteria."
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "title": "Meetings",
+  "description": "A guided tour of the Meetings page — scheduling meetings, recording Minutes of Meeting and tracking manager-employee conversations.",
+  "steps": [
+   {
+    "id": 474,
+    "seq": 1,
+    "title": "Meetings",
+    "description": "The Meetings page is where one-on-one and group meetings between managers and employees are tracked. Each meeting record stores the agenda, the attendees, the date and the Minutes of Meeting (MoM) — creating a written record of what was discussed and agreed."
+   },
+   {
+    "id": 475,
+    "seq": 2,
+    "title": "Meetings List",
+    "description": "Each row shows one meeting — the title, the employees invited, the managers involved, the meeting date and a MoM (Minutes of Meeting) indicator. Click any row to open the full meeting detail in a modal."
+   },
+   {
+    "id": 476,
+    "seq": 3,
+    "title": "Create Meeting",
+    "description": "Click Create to schedule a new meeting. Set the title, select the manager and employees, pick the date, add an agenda, and optionally attach a question template for structured discussion. After the meeting, you can fill in the MoM directly from the detail view."
+   },
+   {
+    "id": 477,
+    "seq": 4,
+    "title": "Minutes of Meeting (MoM)",
+    "description": "The MoM column shows whether minutes have been recorded for each meeting. After a meeting, open the detail view and fill in what was discussed, any decisions taken and action items assigned. MoM entries become a searchable log of your team conversations."
+   },
+   {
+    "id": 478,
+    "seq": 5,
+    "title": "Meeting Detail",
+    "description": "Click any meeting row to open the full detail — attendees, agenda, date, MoM notes and any linked question-and-answer responses. Managers can edit or update the record directly from this view."
+   },
+   {
+    "id": 479,
+    "seq": 6,
+    "title": "Search",
+    "description": "Use the search bar to quickly find meetings by title or employee name. The list updates as you type."
+   },
+   {
+    "id": 480,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Click Filter to narrow the meeting list by employee, manager, date range or active status."
+   }
+  ]
+ },
+ {
+  "id": 65,
+  "title": "Key Results",
+  "description": "A guided tour of the Key Results page — creating measurable outcomes, understanding progress types and linking Key Results to Objectives.",
+  "steps": [
+   {
+    "id": 481,
+    "seq": 1,
+    "title": "Key Results",
+    "description": "The Key Results page lists all Key Results defined in the system — the measurable outcomes that determine whether an Objective has been achieved. Each Key Result has a progress type, a target value and a duration, and tracks actual progress as employees update their current values."
+   },
+   {
+    "id": 482,
+    "seq": 2,
+    "title": "Key Results List",
+    "description": "Each row shows a Key Result — its title, the progress type (percentage, number or currency), the target value, the duration and a description. Click any row to open the full detail view with progress history and linked objectives."
+   },
+   {
+    "id": 483,
+    "seq": 3,
+    "title": "Create Key Result",
+    "description": "Click Create to define a new Key Result. Set the title, choose a progress type (percentage, number or currency), enter the target value, add a description and set the start and end dates. The Key Result can then be linked to one or more Objectives."
+   },
+   {
+    "id": 484,
+    "seq": 4,
+    "title": "Progress Types",
+    "description": "Key Results support three progress types — Percentage (0–100%), Number (any numeric target such as units sold or tickets closed) and Currency (a monetary target such as revenue or cost savings). Choose the type that best represents the outcome you are measuring."
+   },
+   {
+    "id": 485,
+    "seq": 5,
+    "title": "List & Card Views",
+    "description": "Use the view toggle buttons to switch between List view and Card view. Card view gives a compact visual overview of each Key Result with its key settings and progress at a glance."
+   },
+   {
+    "id": 486,
+    "seq": 6,
+    "title": "Search",
+    "description": "Use the search bar to quickly find Key Results by title or description. The list updates as you type."
+   },
+   {
+    "id": 487,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Click Filter to narrow Key Results by progress type, target value range, duration or active status."
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "title": "Employee Bonus Points",
+  "description": "A guided tour of the Employee Bonus Points page — awarding points to employees, understanding how points are tracked and how they can be encashed through payroll.",
+  "steps": [
+   {
+    "id": 488,
+    "seq": 1,
+    "title": "Employee Bonus Points",
+    "description": "The Employee Bonus Points page tracks bonus points awarded to employees — a recognition and performance incentive system. Points can be awarded based on objectives achieved, feedback received or any custom criteria, and can later be encashed through the Reimbursements module."
+   },
+   {
+    "id": 489,
+    "seq": 2,
+    "title": "Bonus Points List",
+    "description": "Each row shows an employee's bonus point entry — the employee name, the number of bonus points awarded and what the points are based on (the reason or criteria). Click any row to edit or delete the entry."
+   },
+   {
+    "id": 490,
+    "seq": 3,
+    "title": "Award Bonus Points",
+    "description": "Click Create to award bonus points to an employee. Select the employee, enter the number of points and specify what the points are based on — for example an achieved objective, a completed feedback cycle or a custom award."
+   },
+   {
+    "id": 491,
+    "seq": 4,
+    "title": "Points Encashment",
+    "description": "Accumulated bonus points can be encashed into a monetary payment via the Reimbursements module. Once an employee requests encashment, the equivalent amount is added to their next payslip automatically."
+   },
+   {
+    "id": 492,
+    "seq": 5,
+    "title": "Search",
+    "description": "Use the search bar to quickly find bonus point records by employee name. The list updates as you type."
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "title": "Period",
+  "description": "A guided tour of the Period page — creating and managing time periods used to scope OKR cycles, objectives and performance reviews.",
+  "steps": [
+   {
+    "id": 493,
+    "seq": 1,
+    "title": "Period",
+    "description": "The Period page defines the time windows used for OKR and performance review cycles — for example Q1 2024, H1 2025 or Annual 2024. Each period has a start and end date. Objectives, Key Results and feedback cycles are scoped to these periods so progress can be tracked within a defined timeframe."
+   },
+   {
+    "id": 494,
+    "seq": 2,
+    "title": "Periods List",
+    "description": "Each row shows a defined period — its name, start date and end date. Click any row to open the full period detail where you can view all objectives linked to it."
+   },
+   {
+    "id": 495,
+    "seq": 3,
+    "title": "Create Period",
+    "description": "Click Create to define a new performance period. Give it a descriptive name (e.g. Q2 2025), set the start and end dates, and save. Objectives and Key Results can then be scoped to this period when they are created."
+   },
+   {
+    "id": 496,
+    "seq": 4,
+    "title": "Edit & Delete",
+    "description": "Click any period row to view its detail. Use the Edit action to update the name or dates, or Delete to remove it. Deleting a period does not delete the objectives linked to it — they simply lose their period association."
+   },
+   {
+    "id": 497,
+    "seq": 5,
+    "title": "Search",
+    "description": "Use the search bar to quickly find periods by name. The list updates as you type."
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "title": "Question Template",
+  "description": "A guided tour of the Question Template page — creating reusable review question sets that can be attached to feedback cycles and meetings.",
+  "steps": [
+   {
+    "id": 498,
+    "seq": 1,
+    "title": "Question Template",
+    "description": "Question Templates are reusable sets of review questions used in Feedback and Meeting cycles. Instead of typing questions from scratch each time, you define a template once and attach it to any feedback cycle or meeting — keeping your review process consistent across the organisation."
+   },
+   {
+    "id": 499,
+    "seq": 2,
+    "title": "Templates List",
+    "description": "Each row shows a question template — its title and the total number of questions it contains. Click any row to open the template detail page where you can view, add or edit individual questions."
+   },
+   {
+    "id": 500,
+    "seq": 3,
+    "title": "Create Template",
+    "description": "Click Create to define a new question template. Give it a descriptive title and save. You can then open the template to add questions — each question can be a text response, a rating, a yes/no or a multiple-choice answer type."
+   },
+   {
+    "id": 501,
+    "seq": 4,
+    "title": "Adding Questions",
+    "description": "Click any template row to open its detail page. From there you can add, edit or reorder questions. Each question has a type — short text, long text, rating scale, yes/no or multiple choice — and can be marked as required."
+   },
+   {
+    "id": 502,
+    "seq": 5,
+    "title": "Using Templates",
+    "description": "Once created, question templates can be attached to Feedback cycles or Meetings. When a reviewer opens their assigned feedback or meeting, the questions from the template appear automatically for them to answer."
+   },
+   {
+    "id": 503,
+    "seq": 6,
+    "title": "Search",
+    "description": "Use the search bar to quickly find question templates by title. The list updates as you type."
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "title": "Exit Process",
+  "description": "A guided tour of the Exit Process page — setting up offboarding pipelines, managing stages, assigning employees and tracking tasks through to final clearance.",
+  "steps": [
+   {
+    "id": 504,
+    "seq": 1,
+    "title": "Exit Process",
+    "description": "The Exit Process page manages employee offboarding through a structured pipeline. Each pipeline you define represents a specific offboarding workflow — for example an IT department offboarding or a permanent exit — with custom stages that employees move through from their last day to clearance."
+   },
+   {
+    "id": 505,
+    "seq": 2,
+    "title": "Pipeline View",
+    "description": "The pipeline area shows all active offboarding workflows as tabs. Select a tab to see the stages within that pipeline and the employees currently at each stage. Use the list view for a compact table layout or switch to card view for a visual Kanban board."
+   },
+   {
+    "id": 506,
+    "seq": 3,
+    "title": "Pipeline Tabs",
+    "description": "Each tab at the top represents one offboarding pipeline — for example IT Offboarding or Full Exit. Click a tab to load its stages and see the employees currently moving through that pipeline."
+   },
+   {
+    "id": 507,
+    "seq": 4,
+    "title": "Pipeline Actions",
+    "description": "Each pipeline tab has an Actions menu. Use it to add a new stage to the pipeline, manage the stage order, update the pipeline settings or delete it."
+   },
+   {
+    "id": 508,
+    "seq": 5,
+    "title": "Create Offboarding Pipeline",
+    "description": "Click Create to define a new offboarding pipeline. Give it a title, set the responsible managers and configure whether it is active. Once created, you can add stages to it and start assigning employees who are going through that offboarding process."
+   },
+   {
+    "id": 509,
+    "seq": 6,
+    "title": "Pipeline Stages",
+    "description": "Each pipeline is divided into stages — sequential steps an employee moves through during offboarding, such as Notice Period, Documentation, Asset Return and Final Clearance. You can add, reorder and edit stages from the stage's Actions menu. Stages are displayed as columns in card view or as grouped sections in list view."
+   },
+   {
+    "id": 510,
+    "seq": 7,
+    "title": "Adding Employees",
+    "description": "To start an employee's offboarding, click Add Employee on the relevant pipeline stage. Select the employee and set their last working day and notice period end date. The employee record then appears in that stage and moves forward as the offboarding progresses."
+   },
+   {
+    "id": 511,
+    "seq": 8,
+    "title": "Employee Tasks & Notes",
+    "description": "Each employee in the pipeline can be assigned tasks — specific actions they or HR must complete before moving to the next stage, such as returning equipment or signing documents. You can also add notes and send emails directly from the employee's offboarding card."
+   },
+   {
+    "id": 512,
+    "seq": 9,
+    "title": "List & Card Views",
+    "description": "Use the view toggle to switch between List view (a compact table of employees grouped by stage) and Card view (a visual Kanban board with drag-and-drop stage movement). Both views show the same data — choose the layout that suits your workflow."
+   },
+   {
+    "id": 513,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Click Filter to narrow the pipeline view by offboarding pipeline, stage, employee, department, job position or notice period dates. Filters are combined — you can stack multiple criteria to focus on exactly the employees you need."
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "title": "Asset Category",
+  "description": "A guided tour of the Asset Category page — organising assets into categories, adding assets within each category and managing inventory by type.",
+  "steps": [
+   {
+    "id": 514,
+    "seq": 1,
+    "title": "Asset Category",
+    "description": "The Asset Category page organises your company's assets into logical groups — for example Laptops, Furniture, Vehicles or IT Equipment. Each category acts as a container for individual assets, making it easy to track inventory, run reports and manage assignments by type."
+   },
+   {
+    "id": 515,
+    "seq": 2,
+    "title": "Category List",
+    "description": "Each row represents one asset category. The badge shows how many assets are in that category. Click any row to expand it and see the individual assets within — their tracking IDs, status, assigned employee and purchase details."
+   },
+   {
+    "id": 516,
+    "seq": 3,
+    "title": "Create Category",
+    "description": "Click Create to add a new asset category. Provide a name and an optional description. Once the category exists, you can start adding individual assets to it."
+   },
+   {
+    "id": 517,
+    "seq": 4,
+    "title": "Assets within a Category",
+    "description": "Click any category row to expand it and view all assets in that group. Each asset entry shows the tracking ID, status (In Use, Available, Broken, etc.), the assigned employee and the purchase date. Click an asset row to open its full detail view."
+   },
+   {
+    "id": 518,
+    "seq": 5,
+    "title": "Category Actions",
+    "description": "Each category row has an Actions menu — use it to Add an Asset to that category, Edit the category name or description, Duplicate the category structure or Delete it. Deleting a category does not delete the assets inside — they will need to be reassigned."
+   },
+   {
+    "id": 519,
+    "seq": 6,
+    "title": "Search",
+    "description": "Use the search bar to quickly find a category or asset by name or tracking ID. The list updates as you type."
+   },
+   {
+    "id": 520,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by category name, asset name, tracking ID, purchase date, purchase cost, batch number, category or status. You can also import assets in bulk or export the full asset list from the Import and Export options next to the Create button."
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "title": "Asset Batch Number",
+  "description": "A guided tour of the Asset Batch Number page — creating lot numbers, linking assets to a batch and viewing batch details.",
+  "steps": [
+   {
+    "id": 521,
+    "seq": 1,
+    "title": "Asset Batch Number",
+    "description": "The Asset Batch Number page manages asset lot numbers — unique identifiers used to group assets that were purchased or received together. Tracking assets by batch makes it easy to manage warranties, returns and audits for an entire purchase group at once."
+   },
+   {
+    "id": 522,
+    "seq": 2,
+    "title": "Batch List",
+    "description": "Each row shows one asset batch — the lot number, the number of assets linked to that batch and an optional description. Click any row to open the batch detail view showing all assets belonging to that lot."
+   },
+   {
+    "id": 523,
+    "seq": 3,
+    "title": "Create Batch Number",
+    "description": "Click Create to define a new asset batch. Enter a unique lot number and an optional description. Once created, assets can be assigned to this batch when they are added to the system."
+   },
+   {
+    "id": 524,
+    "seq": 4,
+    "title": "Batch Detail",
+    "description": "Click any batch row to open its detail view. You can see all assets belonging to that lot — their names, categories, statuses and assigned employees. Use this view to manage warranties or returns for an entire purchase group."
+   },
+   {
+    "id": 525,
+    "seq": 5,
+    "title": "Search",
+    "description": "Use the search bar to quickly find a batch by lot number or description. The list updates as you type."
+   }
+  ]
+ },
+ {
+  "id": 72,
+  "title": "Asset",
+  "description": "A guided tour of the Asset page — viewing assigned assets, raising requests, managing allocations and processing returns.",
+  "steps": [
+   {
+    "id": 526,
+    "seq": 1,
+    "title": "Asset",
+    "description": "The Asset page is the central hub for tracking asset assignments, requests and allocations across the organisation. Employees can view assets assigned to them and raise requests here, while managers can manage all allocations and approvals."
+   },
+   {
+    "id": 527,
+    "seq": 2,
+    "title": "Asset Tab",
+    "description": "The Asset tab shows all assets currently assigned to you. Each row displays the asset name, category, tracking ID, batch number, assigned date and current status. Click any row to view the full asset detail including description and assigned-by information."
+   },
+   {
+    "id": 528,
+    "seq": 3,
+    "title": "Asset Request Tab",
+    "description": "The Asset Request tab lists all asset requests — yours as an employee, and requests from your subordinates as a manager. Managers can approve or reject requests directly from this tab. Use the Create Request action in the tab menu to raise a new asset request."
+   },
+   {
+    "id": 529,
+    "seq": 4,
+    "title": "Asset Allocation Tab",
+    "description": "The Asset Allocation tab shows all allocation records — which assets have been assigned to which employees, on what date and with what expected return date. Managers can create new allocations, renew existing ones or process returns from the tab actions menu."
+   },
+   {
+    "id": 530,
+    "seq": 5,
+    "title": "Records List",
+    "description": "The records list updates when you switch tabs — showing your assets, requests or allocations depending on the active tab. Click any row to open a detailed view of that asset, request or allocation record."
+   },
+   {
+    "id": 531,
+    "seq": 6,
+    "title": "Tab Actions",
+    "description": "Each tab has an Actions menu for operations relevant to that tab — Create Request on the Asset Request tab, and Create Allocation or Asset Renewal on the Asset Allocation tab. Click the Actions button next to the active tab to see the available options."
+   },
+   {
+    "id": 532,
+    "seq": 7,
+    "title": "Search",
+    "description": "Use the search bar to quickly find an asset, request or allocation by employee name, asset name or tracking ID. The list updates as you type."
+   },
+   {
+    "id": 533,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by asset category, employee, department, assigned date, return date or request status. Filters apply to the currently active tab."
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "title": "Asset History",
+  "description": "A guided tour of the Asset History page — reviewing the full audit trail of asset assignments, returns and statuses across the organisation.",
+  "steps": [
+   {
+    "id": 534,
+    "seq": 1,
+    "title": "Asset History",
+    "description": "The Asset History page provides a complete audit trail of all asset assignments across the organisation — showing which assets were assigned to which employees, when they were assigned, when they were returned and the return status. It is the go-to view for tracking an asset's lifecycle."
+   },
+   {
+    "id": 535,
+    "seq": 2,
+    "title": "History List",
+    "description": "Each row shows one assignment record — the asset name, the employee it was assigned to, the assigned date, the returned date and the return status (returned, damaged or still active). Click any row to open the full assignment detail."
+   },
+   {
+    "id": 536,
+    "seq": 3,
+    "title": "Assignment Detail",
+    "description": "Clicking a row opens the asset assignment detail — showing the tracking ID, batch number, assigned date, return status, assigned-by employee and asset description. Use this to investigate the complete history of a specific asset or assignment."
+   },
+   {
+    "id": 537,
+    "seq": 4,
+    "title": "Search",
+    "description": "Use the search bar to quickly find history records by asset name or employee name. The list updates as you type."
+   },
+   {
+    "id": 538,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Click Filter to narrow history records by asset, employee, department, assigned date range, returned date range or return status. Combine filters to pinpoint specific assignment events."
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "title": "FAQ Categories",
+  "description": "A guided tour of the FAQ Categories page — creating categories, adding questions, managing content and helping employees find answers quickly.",
+  "steps": [
+   {
+    "id": 539,
+    "seq": 1,
+    "title": "FAQ Categories",
+    "description": "The FAQ Categories page organises your company's Frequently Asked Questions into topic-based groups. Employees can search and browse FAQs here to find answers without raising a support ticket. Admins manage the categories and the questions within each one."
+   },
+   {
+    "id": 540,
+    "seq": 2,
+    "title": "Category Cards",
+    "description": "Each card represents one FAQ category — showing its title and the questions it contains. Click a category card to expand it and read the FAQs within that topic. Categories keep related questions grouped so employees can browse by subject."
+   },
+   {
+    "id": 541,
+    "seq": 3,
+    "title": "Create Category",
+    "description": "Click Create to add a new FAQ category. Give it a clear title that describes the topic — for example Payroll, Leave Policy or IT Support. Once created, you can add individual FAQ questions to it."
+   },
+   {
+    "id": 542,
+    "seq": 4,
+    "title": "Adding FAQs",
+    "description": "Click View FAQs on any category card to open that category and manage its questions. Use the Add FAQ button inside to create a new question and rich-text answer. You can add as many FAQs as needed within a category."
+   },
+   {
+    "id": 543,
+    "seq": 5,
+    "title": "Category Actions",
+    "description": "Each category card has an actions menu — click the ellipsis icon on the card to Edit the category title or Delete it. Deleting a category removes all the FAQs within it, so make sure to reassign or note any important content before deleting."
+   },
+   {
+    "id": 544,
+    "seq": 6,
+    "title": "Search",
+    "description": "Use the search bar to find FAQs by keyword across all categories. As you type, matching questions are suggested — select one to jump directly to the answer. This is the fastest way for employees to self-serve answers."
+   }
+  ]
+ },
+ {
+  "id": 75,
+  "title": "Tickets",
+  "description": "A guided tour of the Tickets helpdesk board — raising tickets, tracking status through the pipeline, managing assignments and using filters to stay on top of open requests.",
+  "steps": [
+   {
+    "id": 545,
+    "seq": 1,
+    "title": "Tickets",
+    "description": "The Tickets page is a kanban-style helpdesk board where employees raise support requests and managers track their resolution. Tickets are organised into status columns — New, In Progress, Resolved and so on — so the whole team can see what is open, what is being worked on and what is done."
+   },
+   {
+    "id": 546,
+    "seq": 2,
+    "title": "Ticket Pipeline",
+    "description": "The pipeline board shows tickets as cards arranged in status columns. Drag a ticket card from one column to another to update its status instantly. Click any card to open the full ticket detail — including the description, attachments, assigned agent and activity log."
+   },
+   {
+    "id": 547,
+    "seq": 3,
+    "title": "My Tickets",
+    "description": "The My Tickets tab shows only the tickets you have raised. Use this tab to track the status of your own support requests and to follow up on tickets that are waiting for a response from you."
+   },
+   {
+    "id": 548,
+    "seq": 4,
+    "title": "Suggested Tickets",
+    "description": "The Suggested Tickets tab surfaces tickets that are relevant to you based on your role, department or expertise — tickets you can help resolve even if they were not assigned to you directly."
+   },
+   {
+    "id": 549,
+    "seq": 5,
+    "title": "All Tickets",
+    "description": "The All Tickets tab gives managers and helpdesk administrators a full view of every ticket in the system regardless of who raised it or who it is assigned to. Use this tab to monitor overall workload, reassign tickets and ensure nothing falls through the cracks."
+   },
+   {
+    "id": 550,
+    "seq": 6,
+    "title": "Create Ticket",
+    "description": "Click Create to raise a new support ticket. Fill in the title, select the ticket type and priority, add a description and optionally attach files. The ticket appears on the board immediately in the New column and is visible to the relevant team."
+   },
+   {
+    "id": 551,
+    "seq": 7,
+    "title": "Ticket Actions",
+    "description": "The Actions menu lets managers perform bulk operations on selected tickets — Archive closed tickets to keep the board clean, Unarchive tickets that need to be reopened, or Delete tickets that were created in error."
+   },
+   {
+    "id": 552,
+    "seq": 8,
+    "title": "List & Card Views",
+    "description": "Toggle between the kanban Card view and the tabular List view using the view switcher. The card view is ideal for visualising workflow across statuses; the list view is better for sorting and scanning many tickets at once."
+   },
+   {
+    "id": 553,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Click Filter to narrow tickets by status, priority, ticket type, assigned agent, department, raised-by employee or date range. Combine filters to focus on exactly the tickets you need to review."
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "title": "Projects",
+  "description": "A guided tour of the Projects page — creating projects, managing tasks and milestones, tracking progress and using filters to stay on top of your team's work.",
+  "steps": [
+   {
+    "id": 554,
+    "seq": 1,
+    "title": "Projects",
+    "description": "The Projects page is the central hub for managing work across the organisation. Project managers can create projects, assign team members, set milestones and track progress — while team members can see the projects they are part of and monitor their tasks."
+   },
+   {
+    "id": 555,
+    "seq": 2,
+    "title": "Projects List",
+    "description": "Each row or card represents one project — showing the project name, assigned managers, members, start and end dates, and current status. Click any project to open its detail page where you can manage tasks, milestones, members and activity."
+   },
+   {
+    "id": 556,
+    "seq": 3,
+    "title": "Create Project",
+    "description": "Click Create to start a new project. Enter the project name, description, select managers and members, set the start and end dates and choose the initial status. Once created, the project appears in the list and you can begin adding tasks and milestones."
+   },
+   {
+    "id": 557,
+    "seq": 4,
+    "title": "Project Detail",
+    "description": "Clicking a project opens its detail page. Here you can manage the project's tasks, set milestones, review the activity log, update members and track overall completion percentage. All project work — assignment, progress updates and comments — happens inside the detail view."
+   },
+   {
+    "id": 558,
+    "seq": 5,
+    "title": "Project Actions",
+    "description": "The Actions menu provides bulk and data operations — Import projects from a file, Export the list, Archive completed or inactive projects to keep the view clean, Un-archive projects that need to be reactivated, or Delete projects that are no longer needed."
+   },
+   {
+    "id": 559,
+    "seq": 6,
+    "title": "List & Card Views",
+    "description": "Switch between the tabular List view and the visual Card view using the view toggle. The list view is best for scanning many projects and sorting by date or status; the card view gives a more visual overview of each project at a glance."
+   },
+   {
+    "id": 560,
+    "seq": 7,
+    "title": "Search",
+    "description": "Use the search bar to find a project by name. The list updates as you type, making it quick to locate a specific project when you have many active ones."
+   },
+   {
+    "id": 561,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow the projects list by manager, team member, status, active state or date range. Combine filters to focus on the projects most relevant to you — for example, all active projects you manage that end this quarter."
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "title": "Tasks",
+  "description": "A guided tour of the Tasks page — creating and tracking tasks across all projects, managing status and assignments, and using filters to focus on the work that matters most.",
+  "steps": [
+   {
+    "id": 562,
+    "seq": 1,
+    "title": "Tasks",
+    "description": "The Tasks page gives you a consolidated view of all tasks across every project you are part of. You can create standalone tasks, track progress by status, and filter across projects, stages and team members — all without having to open individual project pages."
+   },
+   {
+    "id": 563,
+    "seq": 2,
+    "title": "Tasks List",
+    "description": "Each row shows one task — the task title, the project it belongs to, its current stage, assigned members, priority, due date and completion status. A colour indicator shows whether the task is To Do, In Progress, Completed or Expired at a glance."
+   },
+   {
+    "id": 564,
+    "seq": 3,
+    "title": "Create Task",
+    "description": "Click Create to add a new task. Fill in the title, select the project and stage, assign team members, set the priority and due date, and add a description. Once saved, the task appears in the list and is visible to all assigned members."
+   },
+   {
+    "id": 565,
+    "seq": 4,
+    "title": "Task Detail",
+    "description": "Click any task row to open its detail view. Here you can update the status, reassign members, add subtasks, log comments and track the activity history for that task. The detail view is where the day-to-day work on a task is recorded."
+   },
+   {
+    "id": 566,
+    "seq": 5,
+    "title": "Task Actions",
+    "description": "The Actions menu provides bulk operations on selected tasks — Archive tasks that are complete but need to be retained for reference, Un-archive tasks that need to be brought back into active view, or Delete tasks that are no longer relevant."
+   },
+   {
+    "id": 567,
+    "seq": 6,
+    "title": "List & Card Views",
+    "description": "Toggle between the tabular List view and the visual Card view. The list view is better for sorting and scanning many tasks; the card view presents each task as a visual tile, making it easier to get a quick overview of workload across the team."
+   },
+   {
+    "id": 568,
+    "seq": 7,
+    "title": "Search",
+    "description": "Use the search bar to find tasks by title. The list updates as you type, making it easy to locate a specific task across all your projects without scrolling."
+   },
+   {
+    "id": 569,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow tasks by project, stage, status, priority, assigned member or due date range. Use the Group By option to reorganise the list by project, stage or status for a structured view of workload distribution."
+   }
+  ]
+ }
+]

@@ -1,0 +1,2035 @@
+msgid "Probation Till"
+msgstr "Masa Percobaan Hingga"
+
+msgid "Select All Candidates"
+msgstr "Pilih Semua Kandidat"
+
+msgid "Unselect All Candidates"
+msgstr "Batalkan Pilihan Semua Kandidat"
+
+msgid "Export Candidates"
+msgstr "Ekspor Kandidat"
+
+msgid "Added In Rejected Candidates"
+msgstr "Ditambahkan ke Kandidat yang Ditolak"
+
+msgid " Do you want to delete this record"
+msgstr " Apakah Anda ingin menghapus catatan ini"
+
+msgid "Offer letter status :"
+msgstr "Status surat penawaran :"
+
+msgid "At present, There are no Candidates onboarding."
+msgstr "Saat ini, tidak ada Kandidat yang dalam proses onboarding."
+
+#| msgid "view-onboarding-dashboard"
+msgid "Onboarding Dashboard"
+msgstr "Dasbor Onboarding"
+
+#| msgid "candidate-update"
+msgid "All candidates"
+msgstr "Semua kandidat"
+
+#| msgid "job-position-view"
+msgid "By Job Position"
+msgstr "Menurut Posisi Pekerjaan"
+
+#| msgid "attendance-view"
+msgid "Candidates per position"
+msgstr "Kandidat per posisi"
+
+#| msgid "attendance-view"
+msgid "Candidates in Final Stage"
+msgstr "Kandidat di Tahap Akhir"
+
+#| msgid "recruitment"
+msgid "By job position — active recruitments"
+msgstr "Menurut posisi pekerjaan — rekrutmen aktif"
+
+#| msgid "onboarding"
+msgid "Managing Tasks"
+msgstr "Mengelola Tugas"
+
+#| msgid "assign-view"
+msgid "Tasks assigned to you"
+msgstr "Tugas yang ditugaskan kepada Anda"
+
+#| msgid "attendance-view"
+msgid "Candidate Rate In Final Stage"
+msgstr "Tingkat Kandidat di Tahap Akhir"
+
+msgid "Finished"
+msgstr "Selesai"
+
+msgid "Stucked Tasks"
+msgstr "Tugas yang Terjebak"
+
+#| msgid "onboarding"
+msgid "Portal Incomplete"
+msgstr "Portal Belum Lengkap"
+
+#| msgid "attendance"
+msgid "No candidates"
+msgstr "Tidak ada kandidat"
+
+#| msgid "onboarding"
+msgid "No pending tasks"
+msgstr "Tidak ada tugas tertunda"
+
+msgid "done"
+msgstr "selesai"
+
+msgid "candidates in this task"
+msgstr "kandidat dalam tugas ini"
+
+#| msgid "shift-request-view"
+msgid "No onboarding record found."
+msgstr "Tidak ada catatan onboarding yang ditemukan."
+
+msgid "This employee was not onboarded through a recruitment candidate."
+msgstr "Karyawan ini tidak di-onboard melalui kandidat rekrutmen."
+
+msgid "Start Date From"
+msgstr "Tanggal Mulai Dari"
+
+msgid "Till End Date"
+msgstr "Sampai Tanggal Akhir"
+
+msgid "Send Portal  / Start onboarding"
+msgstr "Kirim Portal  / Mulai onboarding"
+
+msgid "Do you want to delete this stage?"
+msgstr "Apakah Anda ingin menghapus tahap ini?"
+
+#, python-format
+msgid "Hello %(instance_name)s, Congratulations on your selection!"
+msgstr "Halo %(instance_name)s, Selamat atas keberhasilan seleksi Anda!"
+
+#| msgid "type-update"
+msgid "Bulk stage change"
+msgstr "Perubahan tahap massal"
+
+#| msgid "type-update"
+msgid "Bulk Stage Change"
+msgstr "Perubahan Tahap Massal"
+
+msgid "Portal Status"
+msgstr "Status Portal"
+
+msgid "Bulk Change Task"
+msgstr "Perubahan Tugas Massal"
+
+msgid "Send mail"
+msgstr "Kirim email"
+
+msgid "Candidates stage updated successfully."
+msgstr "Tahap kandidat berhasil diperbarui."
+
+msgid "Candidate task stage updated successfully."
+msgstr "Tahap tugas kandidat berhasil diperbarui."
+
+msgid "At present, There are no closed recruitments."
+msgstr "Saat ini, tidak ada rekrutmen yang ditutup."
+
+msgid "At present, There is no ongoing recruitment."
+msgstr "Saat ini, tidak ada rekrutmen yang sedang berlangsung."
+
+msgid " Close"
+msgstr " Tutup"
+
+msgid "eye outline"
+msgstr "ikon mata"
+
+msgid "Onboarding portal stage"
+msgstr "Tahap portal onboarding"
+
+msgid "Stages"
+msgstr "Tahap"
+
+msgid "New stage created successfully.."
+msgstr "Tahap baru berhasil dibuat.."
+
+msgid "Stage is updated successfully.."
+msgstr "Tahap berhasil diperbarui.."
+
+msgid "Recruitment not found."
+msgstr "Rekrutmen tidak ditemukan."
+
+msgid "The stage deleted successfully..."
+msgstr "Tahap berhasil dihapus..."
+
+msgid "Stage not found."
+msgstr "Tahap tidak ditemukan."
+
+msgid "There are candidates in this stage..."
+msgstr "Ada kandidat dalam tahap ini..."
+
+msgid "New task created successfully..."
+msgstr "Tugas baru berhasil dibuat..."
+
+msgid "The task deleted successfully..."
+msgstr "Tugas berhasil dihapus..."
+
+msgid "Task not found."
+msgstr "Tugas tidak ditemukan."
+
+msgid "New candidate created successfully.."
+msgstr "Kandidat baru berhasil dibuat.."
+
+msgid "Candidate not found."
+msgstr "Kandidat tidak ditemukan."
+
+msgid "Candidate detail is updated successfully.."
+msgstr "Detail kandidat berhasil diperbarui.."
+
+msgid "Candidate deleted successfully.."
+msgstr "Kandidat berhasil dihapus.."
+
+#, python-brace-format
+msgid "You cannot delete this candidate. The candidate is included in the {}"
+msgstr "Anda tidak dapat menghapus kandidat ini. Kandidat termasuk dalam {}"
+
+#, python-format
+msgid "%(recruitment)s has no stage.."
+msgstr "%(recruitment)s tidak memiliki tahap.."
+
+#| msgid "attendance"
+msgid "Please choose candidates"
+msgstr "Silakan pilih kandidat"
+
+#, python-format
+#| msgid "user-request-view"
+msgid "%(candidate)s has already been converted to employee."
+msgstr "%(candidate)s sudah diubah menjadi karyawan."
+
+#, python-format
+#| msgid "attendance-view"
+msgid "%(candidate)s added to onboarding"
+msgstr "%(candidate)s ditambahkan ke onboarding"
+
+#| msgid "shift-request-view"
+msgid "Portal link sent to the candidate"
+msgstr "Tautan portal dikirim ke kandidat"
+
+#, python-format
+msgid "Mail not sent to %(candidate_name)s"
+msgstr "Email tidak terkirim ke %(candidate_name)s"
+
+msgid "User with email-id already exists.."
+msgstr "Pengguna dengan email-id sudah ada.."
+
+msgid "Account created successfully.."
+msgstr "Akun berhasil dibuat.."
+
+msgid "Profile picture updated successfully.."
+msgstr "Foto profil berhasil diperbarui.."
+
+msgid "Please create your account first before continuing employee creation."
+msgstr "Silakan buat akun Anda terlebih dahulu sebelum melanjutkan pembuatan karyawan."
+
+msgid "Employee with email id already exists."
+msgstr "Karyawan dengan email id sudah ada."
+
+#| msgid "employee"
+msgid "Employee already exists.."
+msgstr "Karyawan sudah ada.."
+
+msgid "Employee personal details created successfully.."
+msgstr "Data pribadi karyawan berhasil dibuat.."
+
+#| msgid "onboarding"
+msgid "Onboarding portal not found."
+msgstr "Portal onboarding tidak ditemukan."
+
+msgid "Employee bank details created successfully.."
+msgstr "Data bank karyawan berhasil dibuat.."
+
+msgid "Candidate onboarding task updated"
+msgstr "Tugas onboarding kandidat diperbarui"
+
+#| msgid "employee"
+msgid "Object not found."
+msgstr "Objek tidak ditemukan."
+
+#, python-format
+#| msgid "attendance-view"
+msgid "The stage of %(candidate_id)s was updated to %(onboarding_stage_id)s."
+msgstr "Tahap %(candidate_id)s diperbarui menjadi %(onboarding_stage_id)s."
+
+msgid "Candidate onboarding stage updated"
+msgstr "Tahap onboarding kandidat diperbarui"
+
+#| msgid "candidate-view"
+msgid "Missing candidate ID."
+msgstr "ID kandidat tidak ada."
+
+msgid "Missing date of joining."
+msgstr "Tanggal bergabung tidak ada."
+
+#, python-brace-format
+#| msgid "shift-request-view"
+msgid "{candidate}'s Date of joining updated successfully"
+msgstr "Tanggal bergabung {candidate} berhasil diperbarui"
+
+msgid "No candidates started onboarding...."
+msgstr "Tidak ada kandidat yang memulai onboarding...."
+
+msgid "Missing required parameter: sequenceData."
+msgstr "Parameter wajib tidak ada: sequenceData."
+
+msgid "Candidate sequence updated"
+msgstr "Urutan kandidat diperbarui"
+
+msgid "Stage sequence updated"
+msgstr "Urutan tahap diperbarui"
+
+msgid "The stage title has been updated successfully"
+msgstr "Judul tahap berhasil diperbarui"
+
+#| msgid "type-update"
+msgid "Probation end date updated"
+msgstr "Tanggal akhir masa percobaan diperbarui"
+
+msgid "Task ID or status is missing"
+msgstr "ID tugas atau status tidak ada"
+
+#| msgid "attendance-view"
+msgid "Candidate task not found"
+msgstr "Tugas kandidat tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "Task status updated successfully."
+msgstr "Status tugas berhasil diperbarui."
+
+#| msgid "attendance-view"
+msgid "candidate or status is missing"
+msgstr "kandidat atau status tidak ada"
+
+msgid "Please Pass valid status"
+msgstr "Silakan berikan status yang valid"
+
+#| msgid "shift-request-view"
+msgid "Status of offer letter updated successfully"
+msgstr "Status surat penawaran berhasil diperbarui"
+
+#| msgid "candidate-reject-reasons"
+msgid "Candidate reject reason saved"
+msgstr "Alasan penolakan kandidat disimpan"
+
+msgid "Candidate removed from rejected list"
+msgstr "Kandidat dihapus dari daftar yang ditolak"
+
+#| msgid "attendance-view"
+msgid "Candidate is not in rejected list"
+msgstr "Kandidat tidak ada dalam daftar yang ditolak"
+
+msgid "No offer letters selected for status update."
+msgstr "Tidak ada surat penawaran yang dipilih untuk pembaruan status."
+
+#| msgid "shift-request-view"
+msgid "offer letter status updated successfully"
+msgstr "status surat penawaran berhasil diperbarui"
+
+#, python-brace-format
+msgid "Status already in {} status"
+msgstr "Status sudah dalam status {}"
+
+#| msgid "attendance-view"
+msgid "Candidate doesnot exist"
+msgstr "Kandidat tidak ada"
+
+#| msgid "shift-request-view"
+msgid "No candidates selected for deletion."
+msgstr "Tidak ada kandidat yang dipilih untuk dihapus."
+
+#| msgid "shift-request-view"
+msgid "candidate deleted successfully"
+msgstr "kandidat berhasil dihapus"
+
+msgid "Token Expire"
+msgstr "Token Kedaluwarsa"
+
+msgid "Primary"
+msgstr "Utama"
+
+msgid "Client ID"
+msgstr "ID Klien"
+
+msgid "Client Secret"
+msgstr "Rahasia Klien"
+
+msgid "Tenant ID"
+msgstr "ID Tenant"
+
+msgid "Expired⚠️"
+msgstr "Kedaluwarsa⚠️"
+
+msgid "Refresh Token"
+msgstr "Token Penyegaran"
+
+msgid "Not configured outlook"
+msgstr "Outlook belum dikonfigurasi"
+
+msgid "Token not refreshed, Login required"
+msgstr "Token tidak disegarkan, login diperlukan"
+
+#| msgid "shift-request-view"
+msgid "Token refreshed successfully"
+msgstr "Token berhasil disegarkan"
+
+#| msgid "attendance-view"
+msgid "Mail not sent"
+msgstr "Email tidak terkirim"
+
+msgid "Mail sent"
+msgstr "Email terkirim"
+
+msgid "Outlook authentication required/expired"
+msgstr "Autentikasi Outlook diperlukan/kedaluwarsa"
+
+msgid "Tax"
+msgstr "Pajak"
+
+msgid "One Time deduction"
+msgstr "Potongan Sekali"
+
+msgid "Has Maximum Limit"
+msgstr "Memiliki Batas Maksimum"
+
+msgid "Deduction Eligibility"
+msgstr "Kelayakan Potongan"
+
+msgid "One Time Allowance"
+msgstr "Tunjangan Sekali"
+
+msgid "Allowance Eligibility"
+msgstr "Kelayakan Tunjangan"
+
+#| msgid "create-allowance"
+msgid "Create Allowance"
+msgstr "Buat Tunjangan"
+
+msgid "Allowance updated."
+msgstr "Tunjangan diperbarui."
+
+msgid "Allowance created."
+msgstr "Tunjangan dibuat."
+
+#| msgid "configuration"
+msgid "Calculation"
+msgstr "Perhitungan"
+
+#| msgid "job-position-view"
+msgid "Applied To"
+msgstr "Diterapkan Pada"
+
+msgid "Non Taxable"
+msgstr "Tidak Dikenakan Pajak"
+
+msgid "Not Fixed"
+msgstr "Tidak Tetap"
+
+msgid "Add from library"
+msgstr "Tambahkan dari pustaka"
+
+#| msgid "recruitment"
+msgid "Asset fine is not enabled."
+msgstr "Denda aset tidak diaktifkan."
+
+msgid "Asset fine added"
+msgstr "Denda aset ditambahkan"
+
+#| msgid "update-deduction"
+msgid "Components"
+msgstr "Komponen"
+
+msgid "Contracts"
+msgstr "Kontrak"
+
+msgid "Total Net Pay"
+msgstr "Total Gaji Bersih"
+
+#| msgid "type-view"
+msgid "Ending Date"
+msgstr "Tanggal Berakhir"
+
+#| msgid "create-deduction"
+msgid "Create Deduction"
+msgstr "Buat Potongan"
+
+msgid "Deduction updated."
+msgstr "Potongan diperbarui."
+
+msgid "Deduction created."
+msgstr "Potongan dibuat."
+
+#| msgid "recruitment"
+msgid "Create Filing Status"
+msgstr "Buat Status Pelaporan"
+
+#| msgid "rotating-shift-assign"
+msgid "Update Filing Status"
+msgstr "Perbarui Status Pelaporan"
+
+#| msgid "shift-request-view"
+msgid "Filing Status Updated Successfully"
+msgstr "Status Pelaporan Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Filing StatusCreated Successfully"
+msgstr "Status Pelaporan Berhasil Dibuat"
+
+#| msgid "employee"
+msgid "Tax Brackets"
+msgstr "Braket Pajak"
+
+#| msgid "employee"
+msgid "Create Tax Bracket"
+msgstr "Buat Braket Pajak"
+
+#| msgid "type-update"
+msgid "Update Tax Bracket"
+msgstr "Perbarui Braket Pajak"
+
+msgid "The maximum income will be infinite"
+msgstr "Pendapatan maksimum akan tak terbatas"
+
+msgid "The tax bracket has been updated successfully."
+msgstr "Braket pajak berhasil diperbarui."
+
+msgid "The tax bracket was created successfully."
+msgstr "Braket pajak berhasil dibuat."
+
+msgid "Load a country's tax rules"
+msgstr "Muat aturan pajak suatu negara"
+
+msgid "Tax Rate (%)"
+msgstr "Tarif Pajak (%)"
+
+msgid "Min. Income"
+msgstr "Pendapatan Min."
+
+msgid "Max. Income"
+msgstr "Pendapatan Maks."
+
+msgid "Salary Advance"
+msgstr "Uang Muka Gaji"
+
+msgid "Fine"
+msgstr "Denda"
+
+msgid "Provided Date"
+msgstr "Tanggal Diberikan"
+
+msgid "Installment Start Date"
+msgstr "Tanggal Mulai Angsuran"
+
+msgid "Total Installments"
+msgstr "Total Angsuran"
+
+msgid "Progress Bar"
+msgstr "Bilah Progres"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(title)s Updated Successfully"
+msgstr "%(title)s Berhasil Diperbarui"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "New %(title)s Created Successfully"
+msgstr "%(title)s Baru Berhasil Dibuat"
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to delete this pay period?"
+msgstr "Apakah Anda yakin ingin menghapus periode gaji ini?"
+
+#| msgid "recruitment"
+msgid "Period Runs"
+msgstr "Periode Berjalan"
+
+msgid "Pay Day"
+msgstr "Hari Gaji"
+
+msgid "Auto Generate Payslips"
+msgstr "Buat Slip Gaji Otomatis"
+
+msgid "Generate Payslips"
+msgstr "Buat Slip Gaji"
+
+msgid "Generate payslips now for the last completed period?"
+msgstr "Buat slip gaji sekarang untuk periode terakhir yang selesai?"
+
+msgid "Pay Period & Payslip Automation"
+msgstr "Otomasi Periode Gaji & Slip Gaji"
+
+#| msgid "candidate-view"
+msgid "Pay date"
+msgstr "Tanggal gaji"
+
+msgid "Gross"
+msgstr "Bruto"
+
+msgid "Pay Slip Batch"
+msgstr "Batch Slip Gaji"
+
+#| msgid "employee"
+msgid "Payslip Report"
+msgstr "Laporan Slip Gaji"
+
+#| msgid "recruitment"
+msgid "Send Via Mail"
+msgstr "Kirim via Email"
+
+msgid "Create Payslip"
+msgstr "Buat Slip Gaji"
+
+msgid "Payslip Saved"
+msgstr "Slip Gaji Disimpan"
+
+#| msgid "user-request-view"
+msgid "Payslip has been generated for you."
+msgstr "Slip gaji telah dibuat untuk Anda."
+
+msgid "Payroll"
+msgstr "Penggajian"
+
+msgid "Are you sure you want to delete this payslip auto generate?"
+msgstr "Apakah Anda yakin ingin menghapus pengaturan pembuatan slip gaji otomatis ini?"
+
+msgid "Payslip creation date"
+msgstr "Tanggal pembuatan slip gaji"
+
+msgid "Payslip Automation"
+msgstr "Otomasi Slip Gaji"
+
+#| msgid "create-allowance"
+msgid "Create Auto Payslip Generate"
+msgstr "Buat Pengaturan Slip Gaji Otomatis"
+
+#| msgid "create-allowance"
+msgid "Update Auto Payslip Generate"
+msgstr "Perbarui Pengaturan Slip Gaji Otomatis"
+
+msgid "Payslip auto generate not found."
+msgstr "Pengaturan slip gaji otomatis tidak ditemukan."
+
+#| msgid "user-request-view"
+msgid "Active 'Payslip auto generate' cannot be deleted."
+msgstr "'Slip gaji otomatis' yang aktif tidak dapat dihapus."
+
+msgid "Payslips"
+msgstr "Slip Gaji"
+
+#| msgid "recruitment"
+msgid "Bonus Encashments"
+msgstr "Penukaran Bonus"
+
+#| msgid "recruitment"
+msgid "Leave Encashments"
+msgstr "Penukaran Cuti"
+
+#| msgid "view-allowance"
+msgid "Allowance On"
+msgstr "Tunjangan Pada"
+
+#| msgid "recruitment"
+msgid "Created On"
+msgstr "Dibuat Pada"
+
+msgid "Available days to encash"
+msgstr "Hari tersedia untuk ditukar"
+
+msgid "Carryforward to encash"
+msgstr "Hari dibawa ke depan untuk ditukar"
+
+msgid "Bonus to encash"
+msgstr "Bonus untuk ditukar"
+
+#| msgid "shift-request-view"
+msgid "Sorry, Leave Encashment is not enabled."
+msgstr "Maaf, Penukaran Cuti tidak diaktifkan."
+
+#| msgid "recruitment"
+msgid "Leave Encashment"
+msgstr "Penukaran Cuti"
+
+msgid "Bonus Encashment"
+msgstr "Penukaran Bonus"
+
+#| msgid "recruitment"
+msgid "Reimbursement / Encashment"
+msgstr "Reimbursement / Penukaran"
+
+#, python-format
+#| msgid "create-allowance"
+msgid "Update %(title)s"
+msgstr "Perbarui %(title)s"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(title)s updated successfully"
+msgstr "%(title)s berhasil diperbarui"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(title)s created successfully"
+msgstr "%(title)s berhasil dibuat"
+
+#| msgid "view-allowance"
+msgid "Allowance created"
+msgstr "Tunjangan dibuat"
+
+#| msgid "type-update"
+msgid "Deduction created"
+msgstr "Potongan dibuat"
+
+#| msgid "create-allowance"
+msgid "Create Salary Structure"
+msgstr "Buat Struktur Gaji"
+
+#| msgid "rotating-shift-assign"
+msgid "Update Salary Structure"
+msgstr "Perbarui Struktur Gaji"
+
+#| msgid "shift-request-view"
+msgid "Salary structure updated successfully"
+msgstr "Struktur gaji berhasil diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Salary structure created successfully"
+msgstr "Struktur gaji berhasil dibuat"
+
+#, python-format
+msgid "%(title)s (copy)"
+msgstr "%(title)s (salinan)"
+
+#| msgid "type-update"
+msgid "Duplicate Salary Structure"
+msgstr "Duplikasi Struktur Gaji"
+
+#| msgid "shift-request-view"
+msgid "Salary structure duplicated successfully"
+msgstr "Struktur gaji berhasil diduplikasi"
+
+msgid "Structure"
+msgstr "Struktur"
+
+#| msgid "view-allowance"
+msgid "Duplicate Allowance"
+msgstr "Duplikasi Tunjangan"
+
+#| msgid "shift-request-view"
+msgid "Allowance duplicated successfully"
+msgstr "Tunjangan berhasil diduplikasi"
+
+#| msgid "update-deduction"
+msgid "Duplicate Deduction"
+msgstr "Duplikasi Potongan"
+
+#| msgid "shift-request-view"
+msgid "Deduction duplicated successfully"
+msgstr "Potongan berhasil diduplikasi"
+
+#| msgid "type-update"
+msgid "Earning"
+msgstr "Pendapatan"
+
+#| msgid "candidates-view"
+msgid "Not Taxable"
+msgstr "Tidak Dikenakan Pajak"
+
+#| msgid "create-deduction"
+msgid "Pre-Tax Deduction"
+msgstr "Potongan Pra-Pajak"
+
+msgid "Pre-Tax"
+msgstr "Pra-Pajak"
+
+msgid "Post-Tax"
+msgstr "Pasca-Pajak"
+
+msgid "Always Applied"
+msgstr "Selalu Diterapkan"
+
+msgid "Payslip Auto Generation"
+msgstr "Pembuatan Slip Gaji Otomatis"
+
+#| msgid "update-deduction"
+msgid "Component"
+msgstr "Komponen"
+
+#| msgid "leave"
+msgid "Applies"
+msgstr "Berlaku"
+
+#| msgid "individual"
+msgid "India"
+msgstr "India"
+
+msgid "50% of CTC. Marked as basic pay, for a CTC Down structure."
+msgstr "50% dari CTC. Ditandai sebagai gaji pokok, untuk struktur CTC Down."
+
+msgid "50% of basic pay."
+msgstr "50% dari gaji pokok."
+
+msgid "A percentage of basic pay, revised with inflation."
+msgstr "Persentase dari gaji pokok, direvisi mengikuti inflasi."
+
+msgid "A flat 1,600 a month, prorated by calendar days."
+msgstr "Tetap 1,600 per bulan, dihitung prorata berdasarkan hari kalender."
+
+msgid "Whatever is left of the CTC after every other earning."
+msgstr "Sisa CTC setelah semua pendapatan lainnya."
+
+msgid "12% of basic pay, before tax. The employer matches it."
+msgstr "12% dari gaji pokok, sebelum pajak. Pemberi kerja menandingi jumlah tersebut."
+
+msgid "0.75% of gross, only while gross is at or under 21,000."
+msgstr "0.75% dari bruto, hanya selama bruto di bawah atau sama dengan 21,000."
+
+msgid "A flat 200 a month, the same in every period."
+msgstr "Tetap 200 per bulan, sama di setiap periode."
+
+#| msgid "department-update"
+msgid "United States"
+msgstr "Amerika Serikat"
+
+msgid "5% of gross, before tax."
+msgstr "5% dari bruto, sebelum pajak."
+
+msgid "6.2% of gross, matched by the employer."
+msgstr "6.2% dari bruto, ditandingi oleh pemberi kerja."
+
+msgid "1.45% of gross, matched by the employer."
+msgstr "1.45% dari bruto, ditandingi oleh pemberi kerja."
+
+msgid "Gulf"
+msgstr "Teluk"
+
+msgid "25% of basic pay."
+msgstr "25% dari gaji pokok."
+
+msgid "10% of basic pay."
+msgstr "10% dari gaji pokok."
+
+msgid "9.75% of basic pay, with the employer paying 11.75%."
+msgstr "9.75% dari gaji pokok, dengan pemberi kerja membayar 11.75%."
+
+msgid "United Kingdom"
+msgstr "Inggris"
+
+msgid "5% of gross, with the employer adding 3%."
+msgstr "5% dari bruto, dengan pemberi kerja menambah 3%."
+
+#| msgid "create-allowance"
+msgid "Not generated"
+msgstr "Belum dibuat"
+
+#| msgid "type-update"
+msgid "Status (any of)"
+msgstr "Status (salah satu dari)"
+
+msgid "Payslip Batch"
+msgstr "Batch Slip Gaji"
+
+msgid "already has a pay period"
+msgstr "sudah memiliki periode gaji"
+
+#| msgid "attendance-view"
+msgid "On the last day of the period"
+msgstr "Pada hari terakhir periode"
+
+#| msgid "job-position-view"
+msgid "1 day after the period ends"
+msgstr "1 hari setelah periode berakhir"
+
+#, python-format
+msgid "%(days)s days after the period ends"
+msgstr "%(days)s hari setelah periode berakhir"
+
+#| msgid "onboarding"
+msgid "Last day"
+msgstr "Hari terakhir"
+
+#| msgid "company"
+msgid "Select a company"
+msgstr "Pilih perusahaan"
+
+msgid "This company already has a pay period."
+msgstr "Perusahaan ini sudah memiliki periode gaji."
+
+msgid "Choose when people are paid."
+msgstr "Pilih kapan karyawan dibayar."
+
+msgid "What this batch is called in the list. Suggested from the period."
+msgstr "Nama batch ini dalam daftar. Disarankan dari periode."
+
+#| msgid "recruitment"
+msgid "Period Start"
+msgstr "Awal Periode"
+
+#| msgid "recruitment"
+msgid "Period End"
+msgstr "Akhir Periode"
+
+msgid "Worked out from the start: as many days as the start's month has."
+msgstr "Dihitung dari tanggal mulai: sebanyak hari dalam bulan mulai."
+
+msgid "Include"
+msgstr "Sertakan"
+
+#| msgid "recruitment"
+msgid "Everyone with an active contract"
+msgstr "Semua yang memiliki kontrak aktif"
+
+#| msgid "employee"
+msgid "Specific employees"
+msgstr "Karyawan tertentu"
+
+msgid "A period that has not begun cannot be paid."
+msgstr "Periode yang belum dimulai tidak dapat dibayar."
+
+msgid "Choose at least one employee."
+msgstr "Pilih setidaknya satu karyawan."
+
+msgid "Auto from title, e.g. HRA"
+msgstr "Otomatis dari judul, mis. HRA"
+
+#, python-format
+msgid "The code %(code)s is already used by another component."
+msgstr "Kode %(code)s sudah digunakan oleh komponen lain."
+
+#| msgid "company"
+msgid "Select a component..."
+msgstr "Pilih komponen..."
+
+msgid "CTC Down structure"
+msgstr "Struktur CTC Down"
+
+#| msgid "recruitment"
+msgid "currently set"
+msgstr "saat ini diatur"
+
+#| msgid "job-position-view"
+msgid "All Job Positions"
+msgstr "Semua Posisi Pekerjaan"
+
+#| msgid "work-records"
+msgid "All Job Roles"
+msgstr "Semua Peran Pekerjaan"
+
+#| msgid "department"
+msgid "Search By Name, Code Or Department"
+msgstr "Cari Berdasarkan Nama, Kode, atau Departemen"
+
+#| msgid "update-deduction"
+msgid "Exceptions"
+msgstr "Pengecualian"
+
+#| msgid "employee"
+msgid "Tax Treatment By Employee"
+msgstr "Perlakuan Pajak per Karyawan"
+
+#, python-format
+msgid "Standard: %(standard)s"
+msgstr "Standar: %(standard)s"
+
+#| msgid "recruitment"
+msgid "Overtime Slabs"
+msgstr "Braket Lembur"
+
+msgid "Multiplier Of Hourly Wage"
+msgstr "Pengali Upah Per Jam"
+
+msgid "Bands"
+msgstr "Rentang"
+
+msgid "Until"
+msgstr "Sampai"
+
+#| msgid "assign-view"
+msgid "Hrs"
+msgstr "Jam"
+
+msgid "Open-Ended"
+msgstr "Tanpa Batas Akhir"
+
+msgid "No Upper End"
+msgstr "Tanpa Batas Atas"
+
+msgid "Wage"
+msgstr "Upah"
+
+#| msgid "assign-view"
+msgid "Add Band"
+msgstr "Tambah Rentang"
+
+msgid "Pays"
+msgstr "Membayar"
+
+msgid "Then"
+msgstr "Kemudian"
+
+msgid "Of The Hourly Wage."
+msgstr "Dari Upah Per Jam."
+
+msgid "Every Band Needs A Number In Each Box."
+msgstr "Setiap rentang memerlukan angka di setiap kolom."
+
+msgid "Each Band Must End After It Starts, And Cannot Be Negative."
+msgstr "Setiap rentang harus berakhir setelah dimulai, dan tidak boleh negatif."
+
+msgid "Add At Least One Band For Overtime Slabs."
+msgstr "Tambahkan setidaknya satu rentang untuk braket lembur."
+
+msgid "The First Band Must Start At Hour 0."
+msgstr "Rentang pertama harus dimulai pada jam ke-0."
+
+msgid "Bands Must Follow On From Each Other, With No Gap Or Overlap."
+msgstr "Rentang harus berurutan tanpa celah atau tumpang tindih."
+
+msgid "Leave The Last Band's To Hour Empty, So It Covers Every Hour After."
+msgstr "Kosongkan jam akhir pada rentang terakhir agar mencakup semua jam berikutnya."
+
+msgid "Choose At Least One To Apply It To."
+msgstr "Pilih setidaknya satu untuk menerapkannya."
+
+msgid "Rate must be greater than 0"
+msgstr "Tarif harus lebih besar dari 0"
+
+msgid "Rate must be less than 100"
+msgstr "Tarif harus kurang dari 100"
+
+msgid "Loans & Salary Advances"
+msgstr "Pinjaman & Uang Muka Gaji"
+
+msgid "Installment start date should be greater than or equal to provided date"
+msgstr "Tanggal mulai angsuran harus lebih besar atau sama dengan tanggal diberikan"
+
+msgid "Installments needs to be a positive integer"
+msgstr "Jumlah angsuran harus bilangan bulat positif"
+
+#| msgid "view-allowance"
+msgid "Fine Amount"
+msgstr "Jumlah Denda"
+
+#| msgid "type-view"
+msgid "Fine Date"
+msgstr "Tanggal Denda"
+
+msgid "Value can't be negative."
+msgstr "Nilai tidak boleh negatif."
+
+msgid "Not enough carryforward days to redeem"
+msgstr "Hari dibawa ke depan tidak cukup untuk ditukar"
+
+msgid "Not enough available days to redeem"
+msgstr "Hari tersedia tidak cukup untuk ditukar"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "You have a new reimbursement request to approve for %(employee)s."
+msgstr "Anda memiliki permintaan reimbursement baru untuk disetujui untuk %(employee)s."
+
+msgid "Basics"
+msgstr "Dasar"
+
+msgid "Name it and say what kind of component it is."
+msgstr "Beri nama dan jelaskan jenis komponennya."
+
+msgid "How much, and any ceiling on it."
+msgstr "Jumlahnya, dan batas maksimumnya jika ada."
+
+#| msgid "job-position-view"
+msgid "Applies to"
+msgstr "Berlaku untuk"
+
+msgid "Which employees, and in which periods."
+msgstr "Karyawan mana, dan pada periode mana."
+
+#| msgid "update-deduction"
+msgid "What this component is"
+msgstr "Apa komponen ini"
+
+msgid "How much"
+msgstr "Berapa jumlahnya"
+
+msgid "Either a set amount, or worked out from something else."
+msgstr "Baik jumlah tetap, maupun dihitung dari hal lain."
+
+msgid "Who gets it"
+msgstr "Siapa yang menerimanya"
+
+msgid "When it applies"
+msgstr "Kapan berlaku"
+
+msgid "Leave these alone to pay it every period."
+msgstr "Biarkan kosong agar dibayar setiap periode."
+
+msgid "Applies when"
+msgstr "Berlaku ketika"
+
+#| msgid "date-settings"
+msgid "Other settings"
+msgstr "Pengaturan lain"
+
+msgid "Percentage of"
+msgstr "Persentase dari"
+
+msgid "Work out with a formula"
+msgstr "Hitung dengan formula"
+
+#| msgid "recruitment"
+msgid "A rate per unit worked"
+msgstr "Tarif per unit kerja"
+
+msgid "A rate per"
+msgstr "Tarif per"
+
+#| msgid "create-deduction"
+msgid "Pre-tax deduction"
+msgstr "Potongan pra-pajak"
+
+#| msgid "shift-request-view"
+msgid "per month"
+msgstr "per bulan"
+
+msgid "per day"
+msgstr "per hari"
+
+#| msgid "tours"
+msgid "per hour"
+msgstr "per jam"
+
+msgid "Basic pay. Allowances are added on top of it to reach gross."
+msgstr "Gaji pokok. Tunjangan ditambahkan di atasnya untuk mencapai bruto."
+
+msgid "Read as basic pay."
+msgstr "Dibaca sebagai gaji pokok."
+
+msgid "Not counted: basic comes from the structure's Basic Pay earning."
+msgstr "Tidak dihitung: gaji pokok berasal dari pendapatan Gaji Pokok pada struktur."
+
+msgid "Only monthly pay is supported at the moment."
+msgstr "Saat ini hanya gaji bulanan yang didukung."
+
+msgid "Use a Python formula"
+msgstr "Gunakan formula Python"
+
+msgid "Set the maximum rebate, or clear the income limit."
+msgstr "Atur pengurangan maksimum, atau hapus batas pendapatan."
+
+msgid "Set the income limit, or clear the maximum rebate."
+msgstr "Atur batas pendapatan, atau hapus pengurangan maksimum."
+
+msgid "The first slab must start at 0."
+msgstr "Slab pertama harus dimulai dari 0."
+
+msgid "Only the highest slab may be left open-ended."
+msgstr "Hanya slab tertinggi yang boleh dibiarkan tanpa batas akhir."
+
+#, python-format
+msgid "This slab overlaps the one ending at %(end)s."
+msgstr "Slab ini tumpang tindih dengan yang berakhir pada %(end)s."
+
+msgid "Basic pay comes from each employee's contract wage."
+msgstr "Gaji pokok berasal dari upah kontrak masing-masing karyawan."
+
+#| msgid "employee"
+msgid "Employee is inactive"
+msgstr "Karyawan tidak aktif"
+
+msgid "Contract starts after this period"
+msgstr "Kontrak dimulai setelah periode ini"
+
+#| msgid "attendance-view"
+msgid "No contract in force in this period"
+msgstr "Tidak ada kontrak aktif pada periode ini"
+
+msgid "Already has a payslip for this period"
+msgstr "Sudah memiliki slip gaji untuk periode ini"
+
+#| msgid "monthly"
+msgid "monthly wage"
+msgstr "upah bulanan"
+
+msgid "daily wage"
+msgstr "upah harian"
+
+msgid "hourly wage"
+msgstr "upah per jam"
+
+msgid "wage"
+msgstr "upah"
+
+msgid "No salary structure. Only components targeted directly apply."
+msgstr "Tidak ada struktur gaji. Hanya komponen yang ditargetkan langsung yang berlaku."
+
+#| msgid "candidates-view"
+msgid "No attendance recorded in this period."
+msgstr "Tidak ada kehadiran yang tercatat pada periode ini."
+
+msgid "By calendar days"
+msgstr "Berdasarkan hari kalender"
+
+#| msgid "work-records"
+msgid "By working days"
+msgstr "Berdasarkan hari kerja"
+
+#| msgid "work-records"
+msgid "Per working day"
+msgstr "Per hari kerja"
+
+#| msgid "type-update"
+msgid "an unset rate"
+msgstr "tarif yang belum diatur"
+
+#| msgid "attendance-view"
+msgid "Slabs not set"
+msgstr "Slab belum diatur"
+
+msgid "of the hourly wage"
+msgstr "dari upah per jam"
+
+msgid "nothing chosen"
+msgstr "tidak ada yang dipilih"
+
+#| msgid "user-request-view"
+msgid "No formula yet"
+msgstr "Belum ada formula"
+
+#| msgid "view-allowance"
+msgid "Balance of CTC"
+msgstr "Sisa CTC"
+
+msgid "per child"
+msgstr "per anak"
+
+#| msgid "attendance-view"
+msgid "per day present"
+msgstr "per hari hadir"
+
+#| msgid "job-position-view"
+msgid "per shift day"
+msgstr "per hari shift"
+
+#| msgid "work-type-update"
+msgid "per work-type day"
+msgstr "per hari jenis kerja"
+
+#| msgid "user-request-view"
+msgid "per overtime hour"
+msgstr "per jam lembur"
+
+msgid "per week-off hour"
+msgstr "per jam hari libur mingguan"
+
+msgid "per holiday hour"
+msgstr "per jam hari libur"
+
+#| msgid "assign-view"
+msgid "Not configured"
+msgstr "Belum dikonfigurasi"
+
+msgid "Inherited"
+msgstr "Diwarisi"
+
+#| msgid "employee"
+msgid "Employer share only"
+msgstr "Hanya bagian pemberi kerja"
+
+msgid "—"
+msgstr "—"
+
+msgid "Set, but no figure"
+msgstr "Diatur, tetapi tanpa angka"
+
+msgid "Always"
+msgstr "Selalu"
+
+msgid "between"
+msgstr "antara"
+
+msgid "Except"
+msgstr "Kecuali"
+
+msgid "Added by hand on this payslip"
+msgstr "Ditambahkan manual pada slip gaji ini"
+
+#| msgid "view-allowance"
+msgid "Set amount"
+msgstr "Jumlah tetap"
+
+#| msgid "reporting_manager"
+msgid "For this period"
+msgstr "Untuk periode ini"
+
+#, python-format
+msgid "Prorated: %(how)s."
+msgstr "Prorata: %(how)s."
+
+#, python-format
+msgid "Applies when: %(rule)s."
+msgstr "Berlaku ketika: %(rule)s."
+
+#| msgid "view-contract"
+msgid "The contract wage"
+msgstr "Upah kontrak"
+
+msgid "Before loss of pay"
+msgstr "Sebelum potongan gaji"
+
+msgid "Less loss of pay"
+msgstr "Dikurangi potongan gaji"
+
+msgid "Changed by hand on this payslip."
+msgstr "Diubah manual pada slip gaji ini."
+
+#| msgid "create-allowance"
+msgid "Extra Pay, Outside The Salary Structure."
+msgstr "Pendapatan Tambahan, Di Luar Struktur Gaji."
+
+msgid "It Is Added On Top Of The CTC, So The Other Earnings Stay The Same."
+msgstr "Ditambahkan di atas CTC, sehingga pendapatan lainnya tetap sama."
+
+msgid "Counts toward taxable gross."
+msgstr "Dihitung dalam bruto kena pajak."
+
+#| msgid "candidates-view"
+msgid "Not taxable."
+msgstr "Tidak dikenakan pajak."
+
+msgid "Comes off basic pay."
+msgstr "Dipotong dari gaji pokok."
+
+msgid "Comes off gross pay."
+msgstr "Dipotong dari gaji bruto."
+
+msgid "Taken before income tax is worked out."
+msgstr "Dipotong sebelum pajak penghasilan dihitung."
+
+msgid "Taken after income tax."
+msgstr "Dipotong setelah pajak penghasilan."
+
+msgid "A tax charged alongside income tax."
+msgstr "Pajak yang dikenakan bersamaan dengan pajak penghasilan."
+
+#| msgid "recruitment"
+msgid "Comes off net pay."
+msgstr "Dipotong dari gaji bersih."
+
+#| msgid "attendance-view"
+msgid "Gross pay this period"
+msgstr "Gaji bruto periode ini"
+
+#| msgid "user-request-view"
+msgid "Taxable gross this period"
+msgstr "Bruto kena pajak periode ini"
+
+#| msgid "attendance-view"
+msgid "Basic pay this period"
+msgstr "Gaji pokok periode ini"
+
+msgid "Yearly income"
+msgstr "Pendapatan tahunan"
+
+msgid "Taxable yearly income"
+msgstr "Pendapatan tahunan kena pajak"
+
+msgid "Tax for the year"
+msgstr "Pajak untuk setahun"
+
+msgid "The full working is in the Tax Working panel."
+msgstr "Perhitungan lengkap ada di panel Perhitungan Pajak."
+
+msgid "Comes Out Of The Earnings, So It Is Not Part Of The CTC."
+msgstr "Berasal dari pendapatan, sehingga bukan bagian dari CTC."
+
+msgid "Loss Of Pay"
+msgstr "Potongan Gaji"
+
+msgid "Taken separately, not off basic pay"
+msgstr "Dipotong terpisah, bukan dari gaji pokok"
+
+msgid "Give the new line a name."
+msgstr "Beri nama pada baris baru."
+
+#, python-format
+msgid "%(title)s: %(problem)s"
+msgstr "%(title)s: %(problem)s"
+
+#, python-format
+msgid "%(title)s needs an amount, or a formula to work one out."
+msgstr "%(title)s memerlukan jumlah, atau formula untuk menghitungnya."
+
+msgid "Tax code is empty."
+msgstr "Kode pajak kosong."
+
+msgid "Only one earning may absorb the balance of the CTC."
+msgstr "Hanya satu pendapatan yang boleh menyerap sisa CTC."
+
+msgid "Value must be greater than zero"
+msgstr "Nilai harus lebih besar dari nol"
+
+msgid "Taxable Gross Pay"
+msgstr "Gaji Bruto Kena Pajak"
+
+msgid "Python Code"
+msgstr "Kode Python"
+
+#| msgid "update-deduction"
+msgid "Standard deduction"
+msgstr "Pengurangan standar"
+
+msgid "Subtracted from yearly income before tax is worked out. 0 for none."
+msgstr "Dikurangkan dari pendapatan tahunan sebelum pajak dihitung. 0 untuk tidak ada."
+
+msgid "Rebate income limit"
+msgstr "Batas pendapatan pengurangan"
+
+#| msgid "view-allowance"
+msgid "Maximum rebate"
+msgstr "Pengurangan maksimum"
+
+msgid "The most tax the rebate can cancel out. Tax never goes below zero."
+msgstr "Pajak maksimum yang dapat dibatalkan oleh pengurangan. Pajak tidak pernah di bawah nol."
+
+msgid "Cess / surcharge (%)"
+msgstr "Cess / surcharge (%)"
+
+msgid "Added on top of the computed tax, as a percentage of it."
+msgstr "Ditambahkan di atas pajak yang dihitung, sebagai persentase darinya."
+
+#, python-format
+msgid "Start from the employee's %(basis)s for the period, scaled to a year."
+msgstr "Mulai dari %(basis)s karyawan untuk periode tersebut, diskalakan ke setahun."
+
+#, python-format
+msgid "Subtract a standard deduction of %(amount)s."
+msgstr "Kurangkan pengurangan standar sebesar %(amount)s."
+
+msgid "Work out the tax with the Python formula."
+msgstr "Hitung pajak dengan formula Python."
+
+msgid "No slabs are configured yet, so the tax is 0."
+msgstr "Belum ada slab yang dikonfigurasi, sehingga pajak adalah 0."
+
+#, python-format
+msgid "Add %(percent)s%% cess on top of the tax still payable."
+msgstr "Tambahkan cess %(percent)s%% di atas pajak yang masih harus dibayar."
+
+msgid "Scale the yearly figure back down to this pay period."
+msgstr "Skalakan kembali angka tahunan ke periode gaji ini."
+
+#| msgid "filing-status-view"
+msgid "Filing Statuses"
+msgstr "Status Pelaporan"
+
+msgid "Commission"
+msgstr "Komisi"
+
+msgid "Contract Title."
+msgstr "Judul Kontrak."
+
+msgid "Pay Frequency"
+msgstr "Frekuensi Gaji"
+
+msgid "Hourly wage"
+msgstr "Upah per jam"
+
+msgid "Notice period in total days."
+msgstr "Masa pemberitahuan dalam total hari."
+
+msgid "Take Loss Of Pay Off Basic Pay"
+msgstr "Potong Gaji dari Gaji Pokok"
+
+msgid "Calculate Daily Leave Amount"
+msgstr "Hitung Jumlah Cuti Harian"
+
+msgid "Deduction For One Leave Amount"
+msgstr "Potongan Untuk Satu Jumlah Cuti"
+
+#| msgid "recruitment"
+msgid "Daily Leave Amount From"
+msgstr "Jumlah Cuti Harian Dari"
+
+msgid "Loss Of Pay Is Pre-Tax"
+msgstr "Potongan Gaji Bersifat Pra-Pajak"
+
+#| msgid "work-records"
+msgid "Working days in the month"
+msgstr "Hari kerja dalam sebulan"
+
+#| msgid "type-update"
+msgid "Calendar days in the month"
+msgstr "Hari kalender dalam sebulan"
+
+msgid "Daily Leave Amount Divided By"
+msgstr "Jumlah Cuti Harian Dibagi Dengan"
+
+msgid "From the structure"
+msgstr "Dari struktur"
+
+#| msgid "employee"
+msgid "Added to this employee"
+msgstr "Ditambahkan ke karyawan ini"
+
+msgid "Applies to all employees"
+msgstr "Berlaku untuk semua karyawan"
+
+msgid "Applies to their department, job position or job role"
+msgstr "Berlaku untuk departemen, posisi pekerjaan, atau peran pekerjaan mereka"
+
+#| msgid "configuration"
+msgid "Condition based"
+msgstr "Berdasarkan kondisi"
+
+msgid "When it happens"
+msgstr "Kapan terjadinya"
+
+msgid "Standard, always on"
+msgstr "Standar, selalu aktif"
+
+msgid "Via Structure"
+msgstr "Melalui Struktur"
+
+msgid "Outside The Structure"
+msgstr "Di Luar Struktur"
+
+msgid "End date must be greater than start date"
+msgstr "Tanggal akhir harus lebih besar dari tanggal mulai"
+
+msgid "An active contract already exists for this employee."
+msgstr "Kontrak aktif sudah ada untuk karyawan ini."
+
+msgid "A draft contract already exists for this employee."
+msgstr "Kontrak draf sudah ada untuk karyawan ini."
+
+msgid "Company Experience"
+msgstr "Pengalaman Perusahaan"
+
+msgid "Department on Contract"
+msgstr "Departemen pada Kontrak"
+
+msgid "The value must be like the data stored in the database"
+msgstr "Nilai harus sama dengan data yang tersimpan di database"
+
+#| msgid "company"
+msgid "Cost to company"
+msgstr "Biaya untuk perusahaan"
+
+#| msgid "view-allowance"
+msgid "Another component"
+msgstr "Komponen lain"
+
+#| msgid "key-result-creation"
+msgid "Taxable gross pay"
+msgstr "Gaji bruto kena pajak"
+
+msgid "Exclude the allowance"
+msgstr "Kecualikan tunjangan"
+
+msgid "Provide max amount"
+msgstr "Berikan jumlah maksimum"
+
+msgid "Percentage of Another Component"
+msgstr "Persentase dari Komponen Lain"
+
+#| msgid "type-update"
+msgid "Custom Formula"
+msgstr "Formula Kustom"
+
+#| msgid "shift-request-view"
+msgid "Regular Overtime"
+msgstr "Lembur Reguler"
+
+#| msgid "employee"
+msgid "Include All Employees"
+msgstr "Sertakan Semua Karyawan"
+
+msgid "Employees Specific"
+msgstr "Karyawan Tertentu"
+
+#| msgid "leave"
+msgid "Applies By"
+msgstr "Berlaku Berdasarkan"
+
+msgid "This is basic pay"
+msgstr "Ini adalah gaji pokok"
+
+msgid "Sequence"
+msgstr "Urutan"
+
+msgid "Code of the component this percentage is taken from."
+msgstr "Kode komponen yang menjadi dasar persentase ini."
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Expression over other components' codes, e.g. (BASIC + DA) * 0.12"
+msgstr "Ekspresi atas kode komponen lain, mis. (BASIC + DA) * 0.12"
+
+msgid "Flat Amount Per Hour"
+msgstr "Jumlah Tetap Per Jam"
+
+msgid "Multiplier Slabs On The Hourly Wage"
+msgstr "Slab Pengali Pada Upah Per Jam"
+
+#| msgid "shift-request-view"
+msgid "Overtime Pay"
+msgstr "Pembayaran Lembur"
+
+msgid "Prorate Half Days"
+msgstr "Prorata Setengah Hari"
+
+msgid "Has max limit for allowance"
+msgstr "Memiliki batas maksimum untuk tunjangan"
+
+msgid "This amount is"
+msgstr "Jumlah ini adalah"
+
+#| msgid "update-deduction"
+msgid "Which component"
+msgstr "Komponen mana"
+
+msgid "If"
+msgstr "Jika"
+
+msgid "If the 'Is fixed' field is disabled, the 'Based on' field is required."
+msgstr "Jika kolom 'Is fixed' dinonaktifkan, kolom 'Based on' wajib diisi."
+
+msgid "Rate must be specified for allowances based on basic pay."
+msgstr "Tarif harus ditentukan untuk tunjangan yang berdasarkan gaji pokok."
+
+msgid "If based on is shift, then shift must be filled."
+msgstr "Jika berdasarkan shift, maka shift harus diisi."
+
+msgid "If based on is work type, then work type must be filled."
+msgstr "Jika berdasarkan jenis kerja, maka jenis kerja harus diisi."
+
+msgid "The amount per children must be filled."
+msgstr "Jumlah per anak harus diisi."
+
+msgid "Amount should be greater than zero."
+msgstr "Jumlah harus lebih besar dari nol."
+
+#| msgid "tours"
+msgid "From Hour"
+msgstr "Dari Jam"
+
+#| msgid "tours"
+msgid "To Hour"
+msgstr "Sampai Jam"
+
+msgid "Leave Empty For The Last Band, Which Has No Upper End."
+msgstr "Kosongkan untuk rentang terakhir yang tidak memiliki batas atas."
+
+msgid "Multiplier"
+msgstr "Pengali"
+
+msgid "Exclude the deduction"
+msgstr "Kecualikan potongan"
+
+msgid "Employee rate"
+msgstr "Tarif karyawan"
+
+msgid "A percentage of the same figure"
+msgstr "Persentase dari angka yang sama"
+
+#| msgid "type-update"
+msgid "Custom formula"
+msgstr "Formula kustom"
+
+#| msgid "employee-permission-assign"
+msgid "Employer contribution"
+msgstr "Kontribusi pemberi kerja"
+
+#| msgid "employee"
+msgid "Employer formula"
+msgstr "Formula pemberi kerja"
+
+msgid "Expression over other components' codes, e.g. (BASIC + DA) * 0.0367"
+msgstr "Ekspresi atas kode komponen lain, mis. (BASIC + DA) * 0.0367"
+
+msgid "Has max limit for deduction"
+msgstr "Memiliki batas maksimum untuk potongan"
+
+msgid " Don't choose taxable gross pay when pretax is enabled."
+msgstr " Jangan pilih gaji bruto kena pajak ketika pra-pajak diaktifkan."
+
+msgid " Don't choose net pay when pretax is enabled."
+msgstr " Jangan pilih gaji bersih ketika pra-pajak diaktifkan."
+
+msgid " Don't choose net pay when the tax is enabled."
+msgstr " Jangan pilih gaji bersih ketika pajak diaktifkan."
+
+msgid "This fields required"
+msgstr "Kolom ini wajib diisi"
+
+msgid "Gross Up — the wage is basic pay, allowances add to it"
+msgstr "Gross Up — upah adalah gaji pokok, tunjangan menambahkannya"
+
+msgid "CTC Down — the wage is the gross, components divide it"
+msgstr "CTC Down — upah adalah bruto, komponen membaginya"
+
+msgid "Structure mode"
+msgstr "Mode struktur"
+
+msgid "Batch name"
+msgstr "Nama batch"
+
+msgid "The end date must be greater than or equal to the start date"
+msgstr "Tanggal akhir harus lebih besar atau sama dengan tanggal mulai"
+
+msgid "The end date cannot be in the future."
+msgstr "Tanggal akhir tidak boleh di masa depan."
+
+msgid "The start date cannot be in the future."
+msgstr "Tanggal mulai tidak boleh di masa depan."
+
+msgid "Employee ,start and end date must be unique"
+msgstr "Karyawan, tanggal mulai, dan tanggal akhir harus unik"
+
+msgid "The data must be in dictionary or querydict type"
+msgstr "Data harus bertipe dictionary atau querydict"
+
+msgid "Penalty / Fine"
+msgstr "Penalti / Denda"
+
+msgid "installment Amount"
+msgstr "Jumlah angsuran"
+
+msgid "Total installments"
+msgstr "Total angsuran"
+
+msgid "From the start date deduction will apply"
+msgstr "Potongan akan berlaku mulai tanggal mulai"
+
+#| msgid "recruitment"
+msgid "Installment start date"
+msgstr "Tanggal mulai angsuran"
+
+#| msgid "recruitment"
+msgid "Bonus Point Encashment"
+msgstr "Penukaran Poin Bonus"
+
+msgid "Available Days to encash"
+msgstr "Hari Tersedia untuk Ditukar"
+
+msgid "Available days"
+msgstr "Hari tersedia"
+
+msgid "Carry Forward Days to encash"
+msgstr "Hari Dibawa ke Depan untuk Ditukar"
+
+msgid "Carry forward days"
+msgstr "Hari dibawa ke depan"
+
+msgid "Bonus points to encash"
+msgstr "Poin bonus untuk ditukar"
+
+#| msgid "bonus-point-setting"
+msgid "Bonus points"
+msgstr "Poin bonus"
+
+#| msgid "recruitment"
+msgid "Reimbursement deleted"
+msgstr "Reimbursement dihapus"
+
+msgid "Notice period in days"
+msgstr "Masa pemberitahuan dalam hari"
+
+#| msgid "create-allowance"
+msgid "Payslip Generate Day"
+msgstr "Hari Pembuatan Slip Gaji"
+
+msgid "On this day of every month,Payslip will auto generate"
+msgstr "Pada hari ini setiap bulan, slip gaji akan dibuat otomatis"
+
+#| msgid "create-allowance"
+msgid "Auto Generate"
+msgstr "Buat Otomatis"
+
+msgid "Calendar month (1st to last day)"
+msgstr "Bulan kalender (tanggal 1 sampai terakhir)"
+
+msgid "Cycle starting on a chosen day"
+msgstr "Siklus dimulai pada hari yang dipilih"
+
+msgid "1st (calendar month)"
+msgstr "Tanggal 1 (bulan kalender)"
+
+#| msgid "recruitment"
+msgid "Pay On Day"
+msgstr "Bayar Pada Hari"
+
+msgid "Input Cut-off"
+msgstr "Batas Waktu Input"
+
+msgid "Generate Payslips Automatically"
+msgstr "Buat Slip Gaji Secara Otomatis"
+
+#| msgid "settings"
+msgid "Pay Period Settings"
+msgstr "Pengaturan Periode Gaji"
+
+#, python-format
+msgid "Generate payslips now for %(period)s"
+msgstr "Buat slip gaji sekarang untuk %(period)s"
+
+#| msgid "Offline"
+msgid "Off"
+msgstr "Mati"
+
+#, python-format
+msgid "Generates payslips for %(period)s on %(run)s."
+msgstr "Membuat slip gaji untuk %(period)s pada %(run)s."
+
+#| msgid "employee"
+msgid "A pay period for all companies already exists."
+msgstr "Periode gaji untuk semua perusahaan sudah ada."
+
+msgid "Cycle starting on the last day of each month"
+msgstr "Siklus dimulai pada hari terakhir setiap bulan"
+
+msgid " (or the last day if shorter)"
+msgstr " (atau hari terakhir jika lebih pendek)"
+
+#, python-format
+msgid "Cycle starting on the %(day)s of each month"
+msgstr "Siklus dimulai pada tanggal %(day)s setiap bulan"
+
+#| msgid "request-view"
+msgid "In review"
+msgstr "Dalam peninjauan"
+
+#| msgid "assign-view"
+msgid "Not started"
+msgstr "Belum dimulai"
+
+#| msgid "settings"
+msgid "Generating"
+msgstr "Membuat"
+
+#| msgid "recruitment"
+msgid "Period start"
+msgstr "Awal periode"
+
+#| msgid "recruitment"
+msgid "Period end"
+msgstr "Akhir periode"
+
+msgid "Flagged (net zero or capped)"
+msgstr "Ditandai (net nol atau dibatasi)"
+
+#| msgid "view-payroll-dashboard"
+msgid "Payroll Batch"
+msgstr "Batch Penggajian"
+
+#, python-format
+#| msgid "employee"
+msgid "It is already %(status)s."
+msgstr "Sudah berstatus %(status)s."
+
+#, python-format
+msgid "%(status)s is not a status."
+msgstr "%(status)s bukan merupakan status."
+
+msgid "A paid run cannot be changed. Correct it with another run."
+msgstr "Proses yang sudah dibayar tidak dapat diubah. Perbaiki dengan proses lain."
+
+#, python-format
+msgid "A run that is %(current)s cannot become %(wanted)s."
+msgstr "Proses yang berstatus %(current)s tidak dapat menjadi %(wanted)s."
+
+msgid "The batch has not finished generating."
+msgstr "Batch belum selesai dibuat."
+
+msgid "Queued"
+msgstr "Dalam antrean"
+
+#| msgid "settings"
+msgid "Payroll Batch Line"
+msgstr "Baris Batch Penggajian"
+
+#| msgid "settings"
+msgid "Payroll Batch Lines"
+msgstr "Baris-baris Batch Penggajian"
+
+msgid "Suffix"
+msgstr "Akhiran"
+
+msgid "Tax Rate"
+msgstr "Tarif Pajak"
+
+#, python-format
+msgid "%(floor)s and above"
+msgstr "%(floor)s ke atas"
+
+msgid "This tax bracket already exists"
+msgstr "Braket pajak ini sudah ada"
+
+msgid "Maximum income must be greater than minimum income."
+msgstr "Pendapatan maksimum harus lebih besar dari pendapatan minimum."
+
+msgid "Encashments & Reimbursements"
+msgstr "Penukaran & Reimbursement"
+
+#| msgid "recruitment"
+msgid "Encashment"
+msgstr "Penukaran"
+
+msgid "Configure leave and bonus point encashment rules"
+msgstr "Konfigurasi aturan penukaran cuti dan poin bonus"
+
+msgid "Monetary value credited per bonus point redeemed"
+msgstr "Nilai uang yang dikreditkan per poin bonus yang ditukar"
+
+#| msgid "configuration"
+msgid "Leave Unit Amount"
+msgstr "Jumlah per Unit Cuti"
+
+msgid "Monetary value credited per leave day encashed"
+msgstr "Nilai uang yang dikreditkan per hari cuti yang ditukar"
+
+msgid "What an employee is paid when a loan is granted."
+msgstr "Yang dibayarkan kepada karyawan saat pinjaman diberikan."
+
+msgid "Each instalment taken back from an employee's pay."
+msgstr "Setiap angsuran yang dipotong dari gaji karyawan."
+
+msgid "What an employee is paid when salary is advanced."
+msgstr "Yang dibayarkan kepada karyawan saat gaji dimajukan."
+
+msgid "Each instalment of an advance taken back from pay."
+msgstr "Setiap angsuran uang muka yang dipotong dari gaji."
+
+msgid "A penalty charged to an employee, taken in instalments."
+msgstr "Penalti yang dibebankan kepada karyawan, diambil dalam bentuk angsuran."
+
+#| msgid "late-come-early-out-view"
+msgid "A late-come, early-out or leave penalty."
+msgstr "Penalti keterlambatan, pulang cepat, atau cuti."
+
+msgid "An approved expense paid back to an employee."
+msgstr "Pengeluaran yang disetujui dan dibayar kembali kepada karyawan."
+
+#| msgid "recruitment"
+msgid "Unused leave days paid out."
+msgstr "Hari cuti yang tidak digunakan dibayarkan."
+
+#| msgid "bonus-point-setting"
+msgid "Bonus points paid out."
+msgstr "Poin bonus dibayarkan."
+
+#| msgid "create-allowance"
+msgid "Generic"
+msgstr "Umum"
+
+msgid "Amount Per Attendance"
+msgstr "Jumlah per Kehadiran"
+
+msgid "Amount Per"
+msgstr "Jumlah per"
+
+msgid "Amount Per One Hour"
+msgstr "Jumlah per Satu Jam"
+
+msgid "For working days on a month"
+msgstr "Untuk hari kerja dalam sebulan"
+
+msgid "Employer Rate :"
+msgstr "Tarif Pemberi Kerja :"
+
+msgid "Employee Rate :"
+msgstr "Tarif Karyawan :"
+
+msgid "Based"
+msgstr "Berdasarkan"
+
+#| msgid "user-request-view"
+msgid "Only a draft contract can be deleted"
+msgstr "Hanya kontrak draf yang dapat dihapus"
+
+msgid "Pay"
+msgstr "Gaji"
+
+msgid "Terms"
+msgstr "Ketentuan"
+
+msgid "Seq"
+msgstr "Urut"
+
+#| msgid "create-allowance"
+msgid "generated"
+msgstr "dibuat"
+
+#| msgid "shift-request-view"
+msgid "No component reaches this employee yet."
+msgstr "Belum ada komponen yang mencapai karyawan ini."
+
+msgid "Export Contracts"
+msgstr "Ekspor Kontrak"
+
+msgid "Contract Start Date From"
+msgstr "Tanggal Mulai Kontrak Dari"
+
+msgid "Contract Start Date Till"
+msgstr "Tanggal Mulai Kontrak Sampai"
+
+msgid "Contract End Date From"
+msgstr "Tanggal Akhir Kontrak Dari"
+
+msgid "Contract End Date Till"
+msgstr "Tanggal Akhir Kontrak Sampai"
+
+#| msgid "configuration"
+msgid "Contract wage at most"
+msgstr "Upah kontrak paling banyak"
+
+#| msgid "configuration"
+msgid "Contract wage at least"
+msgstr "Upah kontrak paling sedikit"
+
+msgid "How this works out tax"
+msgstr "Bagaimana ini menghitung pajak"
+
+msgid "Edit slabs, adjustments & preview"
+msgstr "Edit slab, penyesuaian & pratinjau"
+
+#, python-format
+msgid "Tax Rate (%%)"
+msgstr "Tarif Pajak (%%)"
+
+msgid "No tax brackets added"
+msgstr "Belum ada braket pajak yang ditambahkan"
+
+msgid "out of"
+msgstr "dari"
+
+#| msgid "recruitment"
+msgid "installments"
+msgstr "angsuran"
+
+msgid "Loan Filter"
+msgstr "Filter Pinjaman"
+
+msgid "Configure allowances for your company."
+msgstr "Konfigurasi tunjangan untuk perusahaan Anda."
+
+msgid "Nothing Is Applied Always Yet."
+msgstr "Belum Ada yang Selalu Diterapkan."
+
+#| msgid "shift-request-view"
+msgid "No Matches."
+msgstr "Tidak Ada Kecocokan."
+
+msgid "Configure deductions for your company."
+msgstr "Konfigurasi potongan untuk perusahaan Anda."
+
+msgid "Configure reusable salary structures for your company."
+msgstr "Konfigurasi struktur gaji yang dapat digunakan kembali untuk perusahaan Anda."
+
+msgid "Do you want to sent the payslip by mail?"
+msgstr "Apakah Anda ingin mengirim slip gaji melalui email?"

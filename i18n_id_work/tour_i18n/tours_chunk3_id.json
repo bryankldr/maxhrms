@@ -1,0 +1,1011 @@
+[
+ {
+  "id": 40,
+  "title": "Perencana Roster",
+  "description": "Tur berpemandu Perencana Roster — menjadwalkan shift pada grid, menerbitkan roster, dan mengimpor jadwal massal.",
+  "steps": [
+   {
+    "id": 281,
+    "seq": 1,
+    "title": "Perencana Roster",
+    "description": "Perencana Roster memungkinkan Anda menjadwalkan shift karyawan dalam rentang tanggal pada grid visual. Anda dapat menetapkan shift ke karyawan tertentu untuk setiap hari, lalu menerbitkan jadwal agar karyawan dapat melihatnya."
+   },
+   {
+    "id": 282,
+    "seq": 2,
+    "title": "Filter Berdasarkan Departemen & Rentang Tanggal",
+    "description": "Gunakan dropdown departemen dan pemilih tanggal untuk mengontrol departemen karyawan serta periode yang ditampilkan pada grid. Klik tombol pencarian untuk memuat ulang roster sesuai filter yang dipilih."
+   },
+   {
+    "id": 283,
+    "seq": 3,
+    "title": "Grid Roster",
+    "description": "Grid menampilkan satu baris per karyawan dan satu kolom per hari dalam rentang tanggal yang dipilih. Setiap sel dapat menampung penetapan shift. Kolom hari ini disorot untuk referensi cepat."
+   },
+   {
+    "id": 284,
+    "seq": 4,
+    "title": "Menetapkan Shift",
+    "description": "Klik sel kosong mana pun pada grid untuk menetapkan shift bagi karyawan tersebut pada hari itu. Klik penetapan yang sudah ada untuk mengedit atau menghapusnya. Sel dapat menampung beberapa shift jika diperlukan."
+   },
+   {
+    "id": 285,
+    "seq": 5,
+    "title": "Menerbitkan Roster",
+    "description": "Klik Publish untuk membuat shift yang dijadwalkan terlihat oleh karyawan. Anda dapat menerbitkan untuk semua karyawan atau memilih karyawan tertentu. Karyawan dapat melihat roster yang diterbitkan dari dasbor mereka sendiri."
+   },
+   {
+    "id": 286,
+    "seq": 6,
+    "title": "Impor Roster",
+    "description": "Klik Import untuk mengunggah spreadsheet roster yang sudah terisi — berguna untuk menjadwalkan tim besar secara massal. Unduh templatnya terlebih dahulu dari dialog impor untuk memastikan format yang benar."
+   },
+   {
+    "id": 287,
+    "seq": 7,
+    "title": "Pilih & Terbitkan Massal",
+    "description": "Gunakan tombol Select pada grid untuk memilih beberapa karyawan sekaligus, lalu gunakan Publish untuk menerbitkan roster hanya untuk karyawan tersebut — praktis saat Anda hanya perlu memberi tahu sebagian tim Anda."
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "title": "Tindakan Disiplin",
+  "description": "Tur berpemandu tindakan disiplin — mencatat, meninjau, dan mengelola tindakan disiplin formal bagi karyawan.",
+  "steps": [
+   {
+    "id": 288,
+    "seq": 1,
+    "title": "Tindakan Disiplin",
+    "description": "Halaman ini mencatat dan mengelola tindakan disiplin yang diambil terhadap karyawan — peringatan, penangguhan, pemutusan hubungan kerja, dan tindakan formal lainnya. Setiap catatan terhubung ke karyawan dan mencakup jenis tindakan, tanggal, serta detail pendukung."
+   },
+   {
+    "id": 289,
+    "seq": 2,
+    "title": "Daftar Tindakan",
+    "description": "Setiap baris menampilkan nama karyawan, jenis tindakan disiplin yang diambil, tanggal tindakan, apakah login diblokir, lampiran apa pun, dan deskripsi. Klik baris mana pun untuk membuka tampilan detail lengkap."
+   },
+   {
+    "id": 290,
+    "seq": 3,
+    "title": "Buat Tindakan Disiplin",
+    "description": "Klik Create untuk mencatat tindakan disiplin baru. Pilih karyawan, tentukan jenis tindakan, atur tanggalnya, secara opsional blokir loginnya, dan lampirkan dokumen pendukung seperti surat peringatan."
+   },
+   {
+    "id": 291,
+    "seq": 4,
+    "title": "Tampilkan/Sembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Action Taken, Login Block, Action Date, Attachments, dan Description."
+   },
+   {
+    "id": 292,
+    "seq": 5,
+    "title": "Aksi Baris",
+    "description": "Setiap baris memiliki ikon aksi untuk mengedit catatan, menduplikasinya untuk karyawan lain, atau menghapusnya. Klik baris itu sendiri untuk membuka tampilan detail lengkap termasuk catatan tindak lanjut dan file lampiran."
+   },
+   {
+    "id": 293,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Ketik pada kotak pencarian untuk memfilter catatan disiplin berdasarkan nama karyawan. Daftar diperbarui saat Anda mengetik — berguna saat meninjau riwayat karyawan tertentu."
+   },
+   {
+    "id": 294,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan jenis tindakan, tanggal tindakan, departemen, perusahaan, atau manajer pelapor. Gunakan ini untuk mengaudit catatan disiplin di seluruh tim atau periode waktu."
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "title": "Kebijakan",
+  "description": "Tur berpemandu halaman Policies — membuat, mengelola, dan membagikan dokumen kebijakan HR kepada karyawan.",
+  "steps": [
+   {
+    "id": 295,
+    "seq": 1,
+    "title": "Policies",
+    "description": "Halaman ini menyimpan dan mengelola kebijakan HR organisasi Anda — seperti kebijakan cuti, kode etik, pedoman kerja jarak jauh, dan lainnya. Kebijakan dapat dibagikan kepada semua karyawan atau dibatasi untuk kelompok tertentu."
+   },
+   {
+    "id": 296,
+    "seq": 2,
+    "title": "Kartu Kebijakan",
+    "description": "Setiap kartu mewakili satu dokumen kebijakan. Titik hijau berarti kebijakan terlihat oleh semua karyawan; titik merah berarti dibatasi. Klik View Policy pada kartu mana pun untuk membaca isi lengkapnya."
+   },
+   {
+    "id": 297,
+    "seq": 3,
+    "title": "Buat Kebijakan",
+    "description": "Klik Create untuk menambahkan kebijakan baru. Beri judul, tulis atau tempel isinya, lampirkan dokumen terkait seperti PDF atau file Word, lalu pilih apakah kebijakan harus terlihat oleh semua karyawan atau hanya karyawan tertentu."
+   },
+   {
+    "id": 298,
+    "seq": 4,
+    "title": "Kontrol Visibilitas",
+    "description": "Setiap kartu kebijakan menampilkan titik berwarna — hijau berarti semua karyawan dapat melihatnya dari portal self-service, merah berarti dibatasi. Perbarui visibilitas kapan saja dengan mengedit kebijakan."
+   },
+   {
+    "id": 299,
+    "seq": 5,
+    "title": "Edit & Hapus",
+    "description": "Setiap kartu memiliki ikon edit untuk memperbarui isi, judul, atau visibilitas kebijakan, dan ikon hapus untuk menghapusnya secara permanen. Perubahan langsung berlaku untuk semua karyawan yang dapat melihat kebijakan tersebut."
+   },
+   {
+    "id": 300,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Ketik pada kotak pencarian untuk memfilter kebijakan berdasarkan judul. Kartu diperbarui saat Anda mengetik — berguna saat Anda memiliki banyak kebijakan dan perlu menemukan satu dengan cepat."
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "title": "Kehadiran",
+  "description": "Tur berpemandu halaman Attendances — meninjau catatan, memvalidasi entri, menyetujui lembur, dan mengimpor data kehadiran massal.",
+  "steps": [
+   {
+    "id": 301,
+    "seq": 1,
+    "title": "Attendances",
+    "description": "Halaman ini mencatat setiap event clock-in dan clock-out untuk karyawan Anda. Anda dapat meninjau entri kehadiran, memvalidasinya, melacak jam lembur, dan melihat catatan mana yang sudah disetujui — semuanya dari satu tempat."
+   },
+   {
+    "id": 302,
+    "seq": 2,
+    "title": "Catatan Kehadiran",
+    "description": "Daftar menampilkan setiap entri kehadiran dengan nama karyawan, waktu check-in, waktu check-out, jam kerja, dan status validasi saat ini. Klik baris mana pun untuk membuka tampilan detail lengkap entri tersebut."
+   },
+   {
+    "id": 303,
+    "seq": 3,
+    "title": "Tab — Validate, OT & Validated",
+    "description": "Gunakan tab untuk beralih antar tampilan: Attendance To Validate menampilkan entri yang menunggu persetujuan, OT Attendances menampilkan catatan lembur yang menunggu persetujuan, dan Validated Attendances menampilkan semua catatan yang telah disetujui."
+   },
+   {
+    "id": 304,
+    "seq": 4,
+    "title": "Buat Kehadiran",
+    "description": "Klik Create untuk menambahkan catatan kehadiran secara manual — berguna untuk memperbaiki clock-in yang terlewat atau menambahkan catatan untuk karyawan yang bekerja di luar sistem. Isi karyawan, tanggal, waktu check-in, dan waktu check-out."
+   },
+   {
+    "id": 305,
+    "seq": 5,
+    "title": "Impor Kehadiran",
+    "description": "Gunakan Actions → Import untuk mengunggah spreadsheet catatan kehadiran secara massal. Unduh templat dari dialog impor untuk memastikan file Anda menggunakan format kolom yang benar."
+   },
+   {
+    "id": 306,
+    "seq": 6,
+    "title": "Attendance To Validate",
+    "description": "Klik tab Attendance To Validate untuk meninjau catatan yang menunggu. Anda dapat menyetujui entri satu per satu atau memilih beberapa baris dan menggunakan tombol Validate untuk menyetujui massal dalam satu aksi."
+   },
+   {
+    "id": 307,
+    "seq": 7,
+    "title": "Overtime (OT) Attendances",
+    "description": "Beralih ke tab OT Attendances untuk melihat entri lembur. Tinjau setiap catatan dan gunakan Approve OT untuk mengonfirmasi jam lembur, yang kemudian akan masuk ke perhitungan penggajian."
+   },
+   {
+    "id": 308,
+    "seq": 8,
+    "title": "Validated Attendances",
+    "description": "Tab Validated Attendances menampilkan semua catatan yang sudah disetujui. Gunakan tampilan ini untuk mengaudit entri yang disetujui atau mengekspor laporan kehadiran yang tervalidasi."
+   },
+   {
+    "id": 309,
+    "seq": 9,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 433,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "title": "Permintaan Kehadiran",
+  "description": "Tur berpemandu halaman Attendance Requests — meninjau, menyetujui, dan mengelola permintaan koreksi kehadiran karyawan.",
+  "steps": [
+   {
+    "id": 310,
+    "seq": 1,
+    "title": "Attendance Requests",
+    "description": "Halaman ini mengelola permintaan karyawan untuk mengoreksi atau menambahkan catatan kehadiran. Karyawan dapat mengajukan permintaan saat mereka melewatkan clock-in atau perlu menyesuaikan detail kehadiran mereka. Manajer meninjau dan menyetujui atau menolak permintaan tersebut di sini."
+   },
+   {
+    "id": 311,
+    "seq": 2,
+    "title": "Tab Requested Attendances",
+    "description": "Tab Requested Attendances menampilkan semua permintaan koreksi yang diajukan karyawan dan masih menunggu. Setiap baris menampilkan karyawan, waktu check-in dan check-out yang diminta, serta status persetujuan saat ini."
+   },
+   {
+    "id": 312,
+    "seq": 3,
+    "title": "Tab All Attendances",
+    "description": "Beralih ke tab All Attendances untuk melihat setiap catatan kehadiran dari semua karyawan — termasuk yang tidak pernah ditandai untuk koreksi. Gunakan ini untuk tampilan audit lengkap."
+   },
+   {
+    "id": 313,
+    "seq": 4,
+    "title": "Daftar Catatan",
+    "description": "Setiap baris dalam daftar menampilkan nama karyawan, detail kehadiran asli, nilai koreksi yang diminta, serta apakah permintaan sedang menunggu, disetujui, atau ditolak. Klik baris untuk membuka detail lengkap dan mengambil tindakan."
+   },
+   {
+    "id": 314,
+    "seq": 5,
+    "title": "Permintaan Kehadiran Baru",
+    "description": "Klik Create untuk mengirim permintaan kehadiran baru atas nama karyawan — berguna saat manajer perlu menambahkan atau mengoreksi catatan secara langsung. Isi karyawan, tanggal, waktu check-in dan check-out, serta alasan perubahannya."
+   },
+   {
+    "id": 315,
+    "seq": 6,
+    "title": "Setujui & Tolak",
+    "description": "Klik baris permintaan mana pun untuk membuka tampilan detailnya di mana Anda dapat menyetujuinya atau menolaknya. Gunakan Actions → Bulk Approve atau Bulk Reject untuk memproses beberapa permintaan terpilih sekaligus."
+   },
+   {
+    "id": 316,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 434,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "title": "Hour Account",
+  "description": "Tur berpemandu halaman Hour Account — melacak, menyetujui, dan mengekspor jam lembur karyawan.",
+  "steps": [
+   {
+    "id": 317,
+    "seq": 1,
+    "title": "Hour Account",
+    "description": "Halaman Hour Account melacak jam lembur (OT) setiap karyawan. Setiap catatan kehadiran yang mencakup lembur berkontribusi pada saldo ini, yang kemudian dapat dibawa ke periode berikutnya, dicairkan, atau digunakan sebagai cuti pengganti sesuai kebijakan organisasi Anda."
+   },
+   {
+    "id": 318,
+    "seq": 2,
+    "title": "Daftar Catatan OT",
+    "description": "Setiap baris menampilkan entri lembur seorang karyawan — tanggal, jumlah jam OT yang dicatat, status validasi, dan apakah lembur sudah disetujui atau masih menunggu. Klik baris mana pun untuk membuka tampilan detail lengkap."
+   },
+   {
+    "id": 319,
+    "seq": 3,
+    "title": "Tambah Catatan OT",
+    "description": "Klik Create untuk menambahkan catatan lembur secara manual untuk karyawan. Masukkan karyawan, tanggal, dan jumlah jam lembur. Ini berguna saat lembur dilacak di luar sistem clock-in standar."
+   },
+   {
+    "id": 320,
+    "seq": 4,
+    "title": "Status Persetujuan",
+    "description": "Setiap catatan OT memiliki indikator status — pending, approved, atau validated. Catatan approved dikonfirmasi oleh manajer; catatan validated telah diproses untuk keperluan penggajian atau cuti pengganti."
+   },
+   {
+    "id": 321,
+    "seq": 5,
+    "title": "Ekspor",
+    "description": "Gunakan Actions → Export untuk mengunduh data hour account sebagai spreadsheet. Anda dapat mengekspor hasil terfilter untuk dibagikan ke tim penggajian atau untuk pelaporan kepatuhan."
+   },
+   {
+    "id": 322,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 435,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "title": "Activity Kehadiran",
+  "description": "Tur berpemandu halaman Attendance Activity — melihat, mengimpor, dan mengekspor catatan aktivitas clock-in dan clock-out individu.",
+  "steps": [
+   {
+    "id": 323,
+    "seq": 1,
+    "title": "Attendance Activity",
+    "description": "Halaman Attendance Activity menyediakan log detail setiap event clock-in dan clock-out yang dicatat oleh sistem. Berbeda dengan daftar kehadiran utama yang menampilkan satu catatan per hari, tampilan ini menunjukkan setiap entri aktivitas individu — berguna untuk mengaudit event check-in berbasis terminal atau biometrik."
+   },
+   {
+    "id": 324,
+    "seq": 2,
+    "title": "Log Aktivitas",
+    "description": "Setiap baris menampilkan aktivitas kehadiran individu — nama karyawan, tanggal, waktu check-in, waktu check-out, dan total durasi. Klik baris mana pun untuk membuka tampilan detail lengkap entri aktivitas tersebut."
+   },
+   {
+    "id": 325,
+    "seq": 3,
+    "title": "Impor Data Aktivitas",
+    "description": "Gunakan Actions → Import untuk mengunggah catatan aktivitas kehadiran dari spreadsheet. Ini berguna saat Anda menerima data clock-in mentah dari perangkat atau sistem pelacak waktu eksternal."
+   },
+   {
+    "id": 326,
+    "seq": 4,
+    "title": "Ekspor Data Aktivitas",
+    "description": "Gunakan Actions → Export untuk mengunduh log aktivitas sebagai spreadsheet. Anda dapat menerapkan filter terlebih dahulu agar ekspor hanya mencakup rentang tanggal atau karyawan yang Anda butuhkan."
+   },
+   {
+    "id": 327,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 436,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "title": "Late Come & Early Out",
+  "description": "Tur berpemandu halaman Late Come & Early Out — meninjau pengecualian kehadiran, memahami penalti, dan mengekspor laporan pengecualian.",
+  "steps": [
+   {
+    "id": 328,
+    "seq": 1,
+    "title": "Late Come & Early Out",
+    "description": "Halaman ini melacak pengecualian kehadiran — karyawan yang clock-in terlambat atau pulang sebelum shift berakhir. Setiap catatan dibuat secara otomatis saat entri kehadiran tidak memenuhi waktu check-in atau check-out yang diperlukan untuk shift yang ditetapkan."
+   },
+   {
+    "id": 329,
+    "seq": 2,
+    "title": "Catatan Pengecualian",
+    "description": "Setiap baris menampilkan nama karyawan, tanggal kehadiran, jenis pengecualian (Late Come atau Early Out), berapa menit keterlambatan atau kepulangan awal, dan apakah penalti telah diterapkan. Klik baris mana pun untuk membuka detail lengkap."
+   },
+   {
+    "id": 330,
+    "seq": 3,
+    "title": "Late Come",
+    "description": "Catatan Late Come dibuat saat waktu check-in karyawan lebih lambat dari waktu mulai yang ditentukan dalam shift mereka. Durasi keterlambatan dihitung secara otomatis dan ditampilkan dalam catatan."
+   },
+   {
+    "id": 331,
+    "seq": 4,
+    "title": "Early Out",
+    "description": "Catatan Early Out dibuat saat karyawan check-out sebelum waktu selesai shift yang dijadwalkan. Durasi kepulangan awal dicatat dan dapat memicu penalti jika kebijakan Anda mengharuskannya."
+   },
+   {
+    "id": 332,
+    "seq": 5,
+    "title": "Aturan Penalti",
+    "description": "Jika organisasi Anda telah mengonfigurasi aturan penalti, aturan tersebut diterapkan secara otomatis pada catatan late come atau early out. Klik baris catatan untuk melihat atau mengelola penalti yang diterapkan untuk pengecualian tersebut."
+   },
+   {
+    "id": 333,
+    "seq": 6,
+    "title": "Ekspor",
+    "description": "Gunakan Actions → Export untuk mengunduh catatan late come dan early out sebagai spreadsheet. Terapkan filter sebelum mengekspor untuk mendapatkan rentang tanggal atau departemen tertentu yang Anda butuhkan."
+   },
+   {
+    "id": 334,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 437,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "title": "Kehadiran Saya",
+  "description": "Tur berpemandu halaman My Attendances — meninjau catatan kehadiran Anda sendiri, memahami status validasi, dan mengajukan permintaan koreksi.",
+  "steps": [
+   {
+    "id": 335,
+    "seq": 1,
+    "title": "My Attendances",
+    "description": "Halaman ini menampilkan catatan kehadiran Anda sendiri — setiap hari Anda clock-in dan clock-out. Anda dapat meninjau riwayat kehadiran Anda, memeriksa status validasi, mengajukan permintaan koreksi, dan melacak jam lembur Anda, semuanya dari satu tempat."
+   },
+   {
+    "id": 336,
+    "seq": 2,
+    "title": "Catatan Kehadiran Anda",
+    "description": "Setiap baris menampilkan kehadiran satu hari — waktu check-in Anda, waktu check-out, shift, jenis kerja, jam minimum yang diperlukan, jam kerja, dan lembur yang diperoleh. Klik baris untuk membuka tampilan detail lengkap."
+   },
+   {
+    "id": 337,
+    "seq": 3,
+    "title": "Tampilkan/Sembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Date, Check-In, Check-Out, Shift, Work Type, Min Hour, At Work, Pending Hour, dan Overtime."
+   },
+   {
+    "id": 338,
+    "seq": 4,
+    "title": "Status Validasi",
+    "description": "Setiap baris memiliki batas kiri berwarna yang menunjukkan statusnya — validated (dikonfirmasi manajer), not validated (menunggu tinjauan), correction requested (menunggu tindakan manajer), atau correction approved."
+   },
+   {
+    "id": 339,
+    "seq": 5,
+    "title": "Ajukan Koreksi",
+    "description": "Jika Anda menemukan kesalahan — seperti check-out yang hilang atau waktu check-in yang salah — klik baris untuk membuka catatan dan mengirim permintaan koreksi. Manajer Anda akan meninjau dan menyetujui atau menolaknya."
+   },
+   {
+    "id": 340,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit catatan Anda berdasarkan rentang tanggal, shift, jenis kerja, atau status validasi — berguna saat meninjau periode gaji tertentu atau mencari entri yang hilang."
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "title": "Permintaan Cuti Saya",
+  "description": "Tur berpemandu halaman My Leave Requests — mengirim, melacak, dan mengelola permintaan cuti pribadi Anda.",
+  "steps": [
+   {
+    "id": 341,
+    "seq": 1,
+    "title": "My Leave Requests",
+    "description": "Halaman ini menampilkan semua permintaan cuti yang telah Anda ajukan. Anda dapat melacak status setiap permintaan, melihat detail cuti yang disetujui atau ditolak, dan mengajukan permintaan cuti baru langsung dari sini."
+   },
+   {
+    "id": 342,
+    "seq": 2,
+    "title": "Permintaan Cuti Anda",
+    "description": "Setiap baris menampilkan satu permintaan cuti — jenis cuti, tanggal mulai dan berakhir, jumlah hari yang diminta, status saat ini, dan tombol batal. Klik baris mana pun untuk membuka tampilan detail lengkap."
+   },
+   {
+    "id": 343,
+    "seq": 3,
+    "title": "Ajukan Cuti",
+    "description": "Klik Create untuk mengirim permintaan cuti baru. Pilih jenis cuti, atur tanggal mulai dan berakhir, tambahkan alasan jika diperlukan, lalu kirim. Manajer Anda akan diberi tahu untuk meninjau dan menyetujui atau menolaknya."
+   },
+   {
+    "id": 344,
+    "seq": 4,
+    "title": "Status Permintaan",
+    "description": "Setiap baris memiliki batas kiri berwarna yang menunjukkan statusnya — Requested (menunggu tinjauan manajer), Approved (diterima, hari dikurangi dari saldo), Rejected (ditolak), atau Cancelled (ditarik oleh Anda)."
+   },
+   {
+    "id": 345,
+    "seq": 5,
+    "title": "Batalkan Permintaan",
+    "description": "Setiap baris memiliki tombol Cancel di kolom terakhir. Klik untuk menarik kembali permintaan cuti yang disetujui sebelum tanggal berakhirnya. Pembatalan mengembalikan hari yang dikurangi ke saldo cuti Anda."
+   },
+   {
+    "id": 346,
+    "seq": 6,
+    "title": "Tampilkan/Sembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Leave Type, Start Date, End Date, Requested Days, Status, dan Comment."
+   },
+   {
+    "id": 347,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Ketik pada kotak pencarian untuk memfilter permintaan cuti Anda berdasarkan jenis cuti atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 348,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit permintaan Anda berdasarkan jenis cuti, status, rentang tanggal, atau jumlah hari yang diminta. Gunakan Group By untuk mengatur ulang daftar berdasarkan jenis cuti atau status demi tinjauan cepat."
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "title": "Permintaan Cuti",
+  "description": "Tur berpemandu halaman Leave Requests — meninjau, menyetujui, menolak, dan mengelola permintaan cuti karyawan.",
+  "steps": [
+   {
+    "id": 349,
+    "seq": 1,
+    "title": "Leave Requests",
+    "description": "Halaman ini adalah pusat pengelolaan semua permintaan cuti karyawan di seluruh organisasi Anda. Anda dapat meninjau permintaan yang menunggu, menyetujui atau menolaknya, memeriksa bentrok cuti, dan melacak riwayat cuti lengkap setiap karyawan."
+   },
+   {
+    "id": 350,
+    "seq": 2,
+    "title": "Daftar Permintaan",
+    "description": "Setiap baris menampilkan permintaan cuti — nama karyawan, jenis cuti, tanggal mulai dan berakhir, jumlah hari yang diminta, indikator bentrok cuti, dan status persetujuan saat ini. Klik baris mana pun untuk membuka tampilan detail lengkap."
+   },
+   {
+    "id": 351,
+    "seq": 3,
+    "title": "Buat Permintaan Cuti",
+    "description": "Klik Create untuk mengajukan permintaan cuti atas nama karyawan — berguna saat manajer perlu mencatat cuti secara langsung. Pilih karyawan, jenis cuti, dan tanggal, lalu kirim."
+   },
+   {
+    "id": 352,
+    "seq": 4,
+    "title": "Aksi Massal",
+    "description": "Klik Actions untuk menyetujui atau menolak massal permintaan terpilih sekaligus, atau untuk mengekspor daftar sebagai spreadsheet. Pilih baris menggunakan checkbox mereka terlebih dahulu."
+   },
+   {
+    "id": 353,
+    "seq": 5,
+    "title": "Setujui",
+    "description": "Setiap baris permintaan yang menunggu memiliki tombol Approve. Klik untuk menerima cuti — saldo cuti karyawan langsung dikurangi dan mereka diberi tahu."
+   },
+   {
+    "id": 354,
+    "seq": 6,
+    "title": "Tolak",
+    "description": "Klik tombol Reject pada baris permintaan untuk menolak cuti. Anda akan diminta memasukkan alasan yang dikirim kembali kepada karyawan."
+   },
+   {
+    "id": 355,
+    "seq": 7,
+    "title": "Bentrok Cuti",
+    "description": "Ikon grup pada setiap baris menunjukkan berapa rekan tim memiliki cuti yang tumpang tindih pada tanggal yang sama. Klik untuk membuka detail bentrok dan melihat siapa lagi yang cuti sebelum memutuskan apakah akan menyetujui."
+   },
+   {
+    "id": 356,
+    "seq": 8,
+    "title": "Tampilkan/Sembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Employee, Leave Type, Start Date, End Date, Requested Days, Leave Clash, Status, dan lainnya."
+   },
+   {
+    "id": 357,
+    "seq": 9,
+    "title": "Pencarian",
+    "description": "Ketik pada kotak pencarian untuk memfilter permintaan berdasarkan nama karyawan. Daftar diperbarui saat Anda mengetik — berguna saat mengelola cuti di tim besar."
+   },
+   {
+    "id": 358,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan jenis cuti, status, rentang tanggal, departemen, atau manajer pelapor. Gunakan Group By untuk mengatur permintaan berdasarkan karyawan, jenis cuti, atau tanggal."
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "title": "Jenis Cuti",
+  "description": "Tur berpemandu halaman Leave Types — membuat, mengonfigurasi, dan mengelola kategori cuti untuk organisasi Anda.",
+  "steps": [
+   {
+    "id": 359,
+    "seq": 1,
+    "title": "Leave Types",
+    "description": "Leave Types mendefinisikan kategori cuti yang tersedia di organisasi Anda — seperti Annual Leave, Sick Leave, Maternity Leave, dan Compensatory Leave. Setiap jenis cuti memiliki aturan sendiri untuk akrual, batas carry-forward, alur persetujuan, dan kelayakan."
+   },
+   {
+    "id": 360,
+    "seq": 2,
+    "title": "Daftar Jenis Cuti",
+    "description": "Setiap baris menampilkan jenis cuti yang dikonfigurasi — namanya, jumlah hari yang diizinkan per tahun, apakah memerlukan persetujuan, apakah hari yang tidak terpakai dapat dibawa ke depan, dan apakah ia berakual secara bertahap."
+   },
+   {
+    "id": 361,
+    "seq": 3,
+    "title": "Buat Jenis Cuti",
+    "description": "Klik Create untuk mendefinisikan jenis cuti baru. Atur nama, total hari yang diizinkan, kebutuhan persetujuan, batas carry-forward, pengaturan akrual, dan setiap pembatasan kelayakan seperti jenis kelamin atau masa percobaan."
+   },
+   {
+    "id": 362,
+    "seq": 4,
+    "title": "Tampilan List & Card",
+    "description": "Gunakan tombol toggle tampilan di kanan atas untuk beralih antara tampilan List (tabular) dan tampilan Card (ubin visual). Tampilan Card memberikan gambaran cepat setiap jenis cuti dengan pengaturan utamanya sekilas."
+   },
+   {
+    "id": 363,
+    "seq": 5,
+    "title": "Carry Forward & Akumulasi",
+    "description": "Setiap jenis cuti dapat dikonfigurasi untuk membawa hari yang tidak terpakai ke periode cuti berikutnya dan mengakumulasi hari seiring waktu berdasarkan masa kerja atau hari kerja karyawan. Pengaturan ini mengontrol bagaimana saldo bertambah dan bergulir."
+   },
+   {
+    "id": 364,
+    "seq": 6,
+    "title": "Edit & Hapus",
+    "description": "Klik ikon edit pada jenis cuti mana pun untuk memperbarui konfigurasinya. Gunakan ikon hapus untuk menghapus jenis cuti yang tidak lagi digunakan — perhatikan bahwa menghapus jenis cuti juga menghapus saldo cuti yang ditetapkan yang terkait."
+   },
+   {
+    "id": 365,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 438,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "title": "All Assigned Leaves",
+  "description": "Tur berpemandu halaman All Assigned Leaves — melihat, menetapkan, dan mengelola saldo cuti karyawan di semua jenis cuti.",
+  "steps": [
+   {
+    "id": 366,
+    "seq": 1,
+    "title": "All Assigned Leaves",
+    "description": "Halaman ini menampilkan saldo cuti yang ditetapkan untuk setiap karyawan di semua jenis cuti. Setiap catatan mewakili alokasi satu karyawan untuk jenis cuti tertentu — termasuk total hari yang diberikan, hari yang digunakan, hari tersisa, dan saldo carry-forward apa pun."
+   },
+   {
+    "id": 367,
+    "seq": 2,
+    "title": "Saldo Cuti yang Ditugaskan",
+    "description": "Setiap baris menampilkan satu penugasan — nama karyawan, jenis cuti, total hari yang dialokasikan, hari yang sudah digunakan, saldo tersisa, dan hari carry-forward dari periode sebelumnya. Klik baris mana pun untuk membuka detail lengkap dan melakukan penyesuaian."
+   },
+   {
+    "id": 368,
+    "seq": 3,
+    "title": "Tugaskan Cuti",
+    "description": "Klik Assign untuk mengalokasikan jenis cuti ke satu atau lebih karyawan. Pilih jenis cuti, atur jumlah hari dan periode berlaku. Anda dapat menugaskan ke karyawan individu atau ke seluruh departemen sekaligus."
+   },
+   {
+    "id": 369,
+    "seq": 4,
+    "title": "Sesuaikan Saldo",
+    "description": "Buka catatan mana pun untuk menyesuaikan saldo cuti karyawan secara manual — misalnya untuk menambah hari ekstra, mengoreksi kesalahan, atau mengakomodasi pengecualian kebijakan. Semua penyesuaian dicatat untuk keperluan audit."
+   },
+   {
+    "id": 370,
+    "seq": 5,
+    "title": "Carry Forward",
+    "description": "Kolom Carryforward Days menampilkan berapa hari yang tidak terpakai yang digulirkan dari periode cuti sebelumnya. Ini dikontrol oleh pengaturan carry-forward pada setiap jenis cuti."
+   },
+   {
+    "id": 371,
+    "seq": 6,
+    "title": "Impor & Ekspor",
+    "description": "Gunakan Actions → Import untuk menetapkan saldo cuti massal dari spreadsheet. Gunakan Actions → Export untuk mengunduh saldo saat ini untuk pelaporan atau rekonsiliasi penggajian."
+   },
+   {
+    "id": 372,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 439,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "title": "Permintaan Alokasi Cuti",
+  "description": "Tur berpemandu halaman Leave Allocation Requests — mengirim, meninjau, dan menyetujui permintaan hari cuti tambahan.",
+  "steps": [
+   {
+    "id": 373,
+    "seq": 1,
+    "title": "Leave Allocation Requests",
+    "description": "Halaman ini mengelola permintaan hari cuti tambahan. Karyawan dapat meminta alokasi ekstra di luar hak mereka yang standar — misalnya meminta hari annual leave tambahan. Manajer meninjau dan menyetujui atau menolak permintaan tersebut di sini."
+   },
+   {
+    "id": 374,
+    "seq": 2,
+    "title": "Tab My Requests",
+    "description": "Tab My Leave Allocation Request menampilkan semua permintaan alokasi yang Anda ajukan sendiri — termasuk status persetujuan saat ini dan jumlah hari yang diminta."
+   },
+   {
+    "id": 375,
+    "seq": 3,
+    "title": "Tab All Requests",
+    "description": "Tab Leave Allocation Requests menampilkan semua permintaan yang diajukan karyawan di seluruh tim Anda. Gunakan tab ini untuk meninjau permintaan yang menunggu dan mengambil tindakan persetujuan."
+   },
+   {
+    "id": 376,
+    "seq": 4,
+    "title": "Daftar Permintaan",
+    "description": "Setiap baris menampilkan permintaan alokasi — nama karyawan, jenis cuti yang mereka minta hari ekstra, jumlah hari yang diminta, alasan yang diberikan, dan status saat ini (pending, approved, atau rejected)."
+   },
+   {
+    "id": 377,
+    "seq": 5,
+    "title": "Permintaan Alokasi Baru",
+    "description": "Klik Create untuk mengirim permintaan alokasi baru atas nama karyawan. Pilih karyawan, jenis cuti, jumlah hari tambahan yang diperlukan, dan alasan permintaan."
+   },
+   {
+    "id": 378,
+    "seq": 6,
+    "title": "Setujui & Tolak",
+    "description": "Klik baris permintaan mana pun untuk membuka tampilan detailnya di mana Anda dapat menyetujuinya atau menolaknya. Menyetujui permintaan secara otomatis menambahkan hari yang dialokasikan ke saldo cuti karyawan untuk jenis cuti tersebut."
+   },
+   {
+    "id": 379,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 440,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "title": "Permintaan Cuti Pengganti",
+  "description": "Tur berpemandu halaman Compensatory Leave Requests — mengirim, meninjau, dan menyetujui cuti pengganti untuk karyawan yang bekerja pada hari libur atau hari libur mingguan.",
+  "steps": [
+   {
+    "id": 380,
+    "seq": 1,
+    "title": "Compensatory Leave Requests",
+    "description": "Halaman ini mengelola cuti pengganti — hari cuti tambahan yang diberikan kepada karyawan yang bekerja pada hari libur nasional atau di luar jam jadwal mereka. Karyawan dapat mengirim permintaan cuti pengganti, dan manajer meninjau serta menyetujui atau menolaknya di sini."
+   },
+   {
+    "id": 381,
+    "seq": 2,
+    "title": "Tab My Requests",
+    "description": "Tab My Compensatory Leave Requests menampilkan semua permintaan cuti pengganti yang Anda ajukan sendiri — termasuk tanggal kerja, jumlah hari pengganti yang diminta, dan status persetujuan saat ini."
+   },
+   {
+    "id": 382,
+    "seq": 3,
+    "title": "Tab All Requests",
+    "description": "Tab Compensatory Leave Requests menampilkan semua permintaan yang diajukan karyawan di seluruh tim Anda. Gunakan tab ini untuk meninjau permintaan yang menunggu dan mengambil tindakan persetujuan atau penolakan."
+   },
+   {
+    "id": 383,
+    "seq": 4,
+    "title": "Daftar Permintaan",
+    "description": "Setiap baris menampilkan permintaan cuti pengganti — nama karyawan, tanggal mereka bekerja ekstra, jumlah hari pengganti yang diminta, dan status saat ini. Klik baris mana pun untuk membuka tampilan detail lengkap."
+   },
+   {
+    "id": 384,
+    "seq": 5,
+    "title": "Permintaan Pengganti Baru",
+    "description": "Klik Create untuk mengirim permintaan cuti pengganti baru. Pilih karyawan, tanggal mereka bekerja (pada hari libur atau hari libur), dan jumlah hari pengganti yang diminta."
+   },
+   {
+    "id": 385,
+    "seq": 6,
+    "title": "Setujui & Tolak",
+    "description": "Klik baris permintaan mana pun untuk membuka tampilan detailnya di mana Anda dapat menyetujuinya atau menolaknya. Menyetujui permintaan cuti pengganti secara otomatis menambahkan hari tersebut ke saldo cuti karyawan."
+   },
+   {
+    "id": 386,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 441,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "title": "Kontrak",
+  "description": "Tur berpemandu halaman Contracts — membuat, mengelola, dan meninjau kontrak kerja karyawan beserta struktur gajinya.",
+  "steps": [
+   {
+    "id": 387,
+    "seq": 1,
+    "title": "Contracts",
+    "description": "Halaman Contracts menyimpan dan mengelola kontrak kerja untuk karyawan Anda. Setiap kontrak mendefinisikan struktur gaji, jenis kontrak, periode berlaku, dan detail upah yang digunakan dalam perhitungan penggajian."
+   },
+   {
+    "id": 388,
+    "seq": 2,
+    "title": "Daftar Kontrak",
+    "description": "Setiap baris menampilkan satu kontrak — nama karyawan, jenis kontrak (permanent, temporary, freelance, dll.), tanggal mulai dan berakhir, jumlah upah, dan status kontrak saat ini. Klik baris mana pun untuk membuka detail kontrak lengkap."
+   },
+   {
+    "id": 389,
+    "seq": 3,
+    "title": "Buat Kontrak",
+    "description": "Klik Create untuk menambahkan kontrak baru untuk karyawan. Definisikan jenis kontrak, atur tanggal mulai dan berakhir, masukkan upah pokok, dan konfigurasikan tunjangan atau potongan apa pun yang berlaku untuk kontrak ini."
+   },
+   {
+    "id": 390,
+    "seq": 4,
+    "title": "Status Kontrak",
+    "description": "Setiap baris memiliki dropdown status inline — Active (berlaku saat ini), Draft, Expired, atau Terminated. Ubah status langsung dari daftar tanpa membuka detail kontrak lengkap."
+   },
+   {
+    "id": 391,
+    "seq": 5,
+    "title": "Upah & Struktur Gaji",
+    "description": "Detail upah pada setiap kontrak langsung mengalir ke penggajian. Upah pokok, bersama dengan tunjangan dan potongan terkait apa pun, menentukan gaji bersih karyawan untuk setiap periode penggajian."
+   },
+   {
+    "id": 392,
+    "seq": 6,
+    "title": "Ekspor",
+    "description": "Gunakan Actions → Export untuk mengunduh daftar kontrak sebagai spreadsheet. Berguna untuk pelaporan, pengauditan ketentuan kerja, atau berbagi data dengan tim legal atau keuangan."
+   },
+   {
+    "id": 393,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 442,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "title": "Tunjangan",
+  "description": "Tur berpemandu halaman Allowances — membuat dan mengelola tunjangan gaji yang disertakan dalam perhitungan penggajian karyawan.",
+  "steps": [
+   {
+    "id": 394,
+    "seq": 1,
+    "title": "Allowances",
+    "description": "Allowances adalah komponen gaji tambahan di atas upah pokok karyawan — seperti tunjangan perumahan, tunjangan transportasi, tunjangan makan, atau bonus kinerja. Setiap tunjangan yang didefinisikan di sini dapat ditautkan ke kontrak karyawan dan disertakan secara otomatis dalam perhitungan penggajian."
+   },
+   {
+    "id": 395,
+    "seq": 2,
+    "title": "Daftar Tunjangan",
+    "description": "Setiap baris menampilkan tunjangan yang dikonfigurasi — namanya, jumlah atau persentase, apakah kena pajak, apakah jumlah tetap atau berdasarkan kondisi, dan apakah saat ini aktif."
+   },
+   {
+    "id": 396,
+    "seq": 3,
+    "title": "Buat Tunjangan",
+    "description": "Klik Create untuk mendefinisikan tunjangan baru. Atur nama, pilih apakah berupa jumlah tetap atau persentase dari upah pokok, tandai sebagai kena pajak atau tidak kena pajak, dan konfigurasikan kondisi apa pun yang menentukan kapan tunjangan berlaku."
+   },
+   {
+    "id": 397,
+    "seq": 4,
+    "title": "Tampilan List & Card",
+    "description": "Gunakan tombol toggle tampilan untuk beralih antara tampilan List dan Card. Tampilan Card memberikan gambaran visual ringkas setiap tunjangan dengan detail utamanya sekilas."
+   },
+   {
+    "id": 398,
+    "seq": 5,
+    "title": "Tetap vs Persentase",
+    "description": "Tunjangan dapat berupa jumlah tetap (mis. £200 per bulan) atau persentase dari upah pokok karyawan (mis. 10%). Tunjangan berbasis persentase secara otomatis menyesuaikan saat upah pokok berubah."
+   },
+   {
+    "id": 399,
+    "seq": 6,
+    "title": "Tunjangan Bersyarat",
+    "description": "Tunjangan dapat dibuat bersyarat — misalnya hanya berlaku untuk karyawan di departemen, posisi jabatan, atau shift tertentu, atau hanya saat ambang kehadiran tertentu tercapai. Kondisi dikonfigurasi dalam detail tunjangan."
+   },
+   {
+    "id": 400,
+    "seq": 7,
+    "title": "Edit & Hapus",
+    "description": "Klik baris tunjangan mana pun untuk mengedit konfigurasinya. Anda dapat memperbarui jumlah, status kena pajak, kondisi, atau status aktif. Menghapus tunjangan menghilangkannya dari semua proses penggajian mendatang tetapi tidak memengaruhi slip gaji historis."
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "title": "Potongan",
+  "description": "Tur berpemandu halaman Deductions — membuat dan mengelola potongan gaji yang diterapkan selama perhitungan penggajian karyawan.",
+  "steps": [
+   {
+    "id": 401,
+    "seq": 1,
+    "title": "Deductions",
+    "description": "Deductions adalah jumlah yang dikurangi dari gaji kotor karyawan sebelum gaji final dihitung — seperti pajak penghasilan, iuran dana pensiun, pembayaran pinjaman, atau potongan absensi. Setiap potongan yang didefinisikan di sini dapat ditautkan ke kontrak dan diterapkan secara otomatis selama proses penggajian."
+   },
+   {
+    "id": 402,
+    "seq": 2,
+    "title": "Daftar Potongan",
+    "description": "Setiap baris menampilkan potongan yang dikonfigurasi — namanya, jumlah atau persentase, apakah potongan sebelum atau sesudah pajak, apakah berbasis kondisi, dan apakah saat ini aktif."
+   },
+   {
+    "id": 403,
+    "seq": 3,
+    "title": "Buat Potongan",
+    "description": "Klik Create untuk mendefinisikan potongan baru. Atur nama, pilih apakah berupa jumlah tetap atau persentase dari upah pokok, konfigurasikan perlakuan sebelum atau sesudah pajak, dan tambahkan kondisi apa pun yang menentukan kapan potongan berlaku."
+   },
+   {
+    "id": 404,
+    "seq": 4,
+    "title": "Tampilan List & Card",
+    "description": "Gunakan tombol toggle tampilan untuk beralih antara tampilan List dan Card. Tampilan Card memberikan gambaran visual ringkas setiap potongan dengan pengaturan utamanya sekilas."
+   },
+   {
+    "id": 405,
+    "seq": 5,
+    "title": "Tetap vs Persentase",
+    "description": "Potongan dapat berupa jumlah tetap (mis. £50 per bulan) atau persentase dari upah pokok karyawan (mis. 5%). Potongan berbasis persentase secara otomatis dihitung ulang saat upah pokok berubah."
+   },
+   {
+    "id": 406,
+    "seq": 6,
+    "title": "Potongan Bersyarat",
+    "description": "Potongan dapat dibuat bersyarat — misalnya hanya berlaku untuk karyawan di atas ambang gaji tertentu, di departemen tertentu, atau berdasarkan kriteria kehadiran. Kondisi dikonfigurasi dalam detail potongan."
+   },
+   {
+    "id": 407,
+    "seq": 7,
+    "title": "Edit & Hapus",
+    "description": "Klik baris potongan mana pun untuk mengedit konfigurasinya — perbarui jumlah, kondisi, atau status aktif. Menghapus potongan menghilangkannya dari proses penggajian mendatang tetapi tidak memengaruhi slip gaji historis."
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "title": "Slip Gaji",
+  "description": "Tur berpemandu halaman Payslips — membuat, meninjau, mengonfirmasi, dan mendistribusikan slip gaji karyawan.",
+  "steps": [
+   {
+    "id": 408,
+    "seq": 1,
+    "title": "Payslips",
+    "description": "Halaman Payslips adalah tempat slip gaji karyawan dibuat, ditinjau, dan diproses. Setiap slip gaji menghitung gaji bersih karyawan untuk periode tertentu berdasarkan kontrak, tunjangan, potongan, dan data kehadiran mereka."
+   },
+   {
+    "id": 409,
+    "seq": 2,
+    "title": "Daftar Slip Gaji",
+    "description": "Setiap baris menampilkan satu slip gaji — nama karyawan, periode gaji, upah pokok, gaji bersih, dan status saat ini. Klik baris mana pun untuk membuka detail slip gaji individual di mana Anda dapat meninjau rincian gaji lengkapnya."
+   },
+   {
+    "id": 410,
+    "seq": 3,
+    "title": "Status Slip Gaji",
+    "description": "Setiap slip gaji memiliki status: Draft (dibuat tetapi belum ditinjau), Review Ongoing (dikirim untuk ditinjau karyawan), Confirmed (disetujui dan siap dibayar), dan Paid (gaji telah dicairkan). Gunakan dropdown status inline pada setiap baris untuk memperbarui status langsung dari daftar."
+   },
+   {
+    "id": 411,
+    "seq": 4,
+    "title": "Buat Slip Gaji",
+    "description": "Klik Create untuk membuat slip gaji untuk karyawan individu. Pilih karyawan, atur tanggal mulai dan berakhir periode gaji, dan sistem akan menghitung gaji secara otomatis berdasarkan kontrak aktif, tunjangan, dan potongan."
+   },
+   {
+    "id": 412,
+    "seq": 5,
+    "title": "Buat Slip Gaji Massal",
+    "description": "Gunakan Actions → Generate untuk membuat slip gaji untuk semua karyawan sekaligus untuk periode gaji terpilih. Sistem memproses kontrak setiap karyawan dan membuat slip gaji individual secara massal — menghemat waktu di akhir setiap siklus penggajian."
+   },
+   {
+    "id": 413,
+    "seq": 6,
+    "title": "Kirim untuk Ditinjau & Konfirmasi",
+    "description": "Setelah slip gaji dibuat, kirimkan kepada karyawan untuk ditinjau. Setelah periode tinjauan, konfirmasikan slip gaji untuk mengunci angkanya. Slip gaji yang dikonfirmasi kemudian dapat ditandai sebagai Paid setelah transfer gaji selesai."
+   },
+   {
+    "id": 414,
+    "seq": 7,
+    "title": "Kirim via Email & Ekspor",
+    "description": "Gunakan Actions → Send Via Mail untuk mengirim email slip gaji langsung ke karyawan. Gunakan Actions → Export atau Payslip Report untuk mengunduh data slip gaji sebagai spreadsheet untuk keperluan keuangan atau audit."
+   },
+   {
+    "id": 415,
+    "seq": 8,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 443,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Apply untuk memperbarui daftar."
+   }
+  ]
+ }
+]

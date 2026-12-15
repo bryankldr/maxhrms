@@ -1,0 +1,2174 @@
+msgid "The Ticket updated successfully."
+msgstr "Tiket berhasil diperbarui."
+
+msgid "High"
+msgstr "Tinggi"
+
+msgid "Medium"
+msgstr "Sedang"
+
+msgid "Low"
+msgstr "Rendah"
+
+msgid "Sorry, something went wrong!"
+msgstr "Maaf, terjadi kesalahan!"
+
+#| msgid "type-update"
+msgid "Select ticket type..."
+msgstr "Pilih jenis tiket..."
+
+#| msgid "recruitment"
+msgid "Select tags..."
+msgstr "Pilih tag..."
+
+#| msgid "employee"
+msgid "Ticket type with this title already exists."
+msgstr "Jenis tiket dengan judul ini sudah ada."
+
+#| msgid "employee"
+msgid "Ticket type with this prefix already exists."
+msgstr "Jenis tiket dengan prefiks ini sudah ada."
+
+msgid "Deadline should be greater than today"
+msgstr "Batas waktu harus lebih dari hari ini"
+
+#| msgid "job-position-view"
+msgid "Suggestion"
+msgstr "Saran"
+
+msgid "Complaint"
+msgstr "Keluhan"
+
+#| msgid "attendance"
+msgid "Meeting Request"
+msgstr "Permintaan Rapat"
+
+msgid "Anonymous Complaint"
+msgstr "Keluhan Anonim"
+
+msgid "Others"
+msgstr "Lainnya"
+
+msgid "Forward To"
+msgstr "Teruskan Ke"
+
+#| msgid "shift-request-view"
+msgid "Due today"
+msgstr "Jatuh tempo hari ini"
+
+#, python-brace-format
+msgid "Overdue by {} days"
+msgstr "Terlambat {} hari"
+
+#, python-brace-format
+msgid "Due in {} days"
+msgstr "Jatuh tempo dalam {} hari"
+
+#| msgid "type-update"
+msgid "FAQ Category"
+msgstr "Kategori FAQ"
+
+msgid "FAQ Categories"
+msgstr "Kategori FAQ"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "FAQs"
+msgstr "FAQ"
+
+msgid "Assign managers responsible for helpdesk tickets per department."
+msgstr "Tetapkan manajer yang bertanggung jawab atas tiket helpdesk per departemen."
+
+msgid "Create tags for classifying tickets."
+msgstr "Buat tag untuk mengklasifikasikan tiket."
+
+msgid "Define categories of helpdesk tickets."
+msgstr "Tentukan kategori tiket helpdesk."
+
+msgid "No records found."
+msgstr "Tidak ada data yang ditemukan."
+
+#| msgid "attendance"
+msgid "Claim Requests"
+msgstr "Permintaan Klaim"
+
+msgid "Claim"
+msgstr "Klaim"
+
+msgid "Are you sure you want to delete\tthis Ticket?"
+msgstr "Apakah Anda yakin ingin menghapus\tTiket ini?"
+
+#| msgid "objective-list-view"
+msgid "archive sharp"
+msgstr "archive sharp"
+
+#| msgid "dashboard"
+msgid "Ticket Dashboard"
+msgstr "Dasbor Tiket"
+
+#| msgid "work-records"
+msgid "Ticket Status"
+msgstr "Status Tiket"
+
+#| msgid "type-update"
+msgid "All tickets"
+msgstr "Semua tiket"
+
+msgid "Priority Breakdown"
+msgstr "Rincian Prioritas"
+
+#| msgid "type-update"
+msgid "Open tickets by priority"
+msgstr "Tiket terbuka berdasarkan prioritas"
+
+#| msgid "type-update"
+msgid "Tickets by Type"
+msgstr "Tiket berdasarkan Jenis"
+
+msgid "Suggestion, complaint, service, etc."
+msgstr "Saran, keluhan, layanan, dll."
+
+#| msgid "department-update"
+msgid "Tickets by Department"
+msgstr "Tiket berdasarkan Departemen"
+
+#| msgid "department"
+msgid "Open tickets raised by department"
+msgstr "Tiket terbuka yang diajukan per departemen"
+
+#| msgid "type-update"
+msgid "Ticket Trend"
+msgstr "Tren Tiket"
+
+msgid "Created vs resolved — 6 months up to period end"
+msgstr "Dibuat vs diselesaikan — 6 bulan hingga akhir periode"
+
+#| msgid "type-update"
+msgid "Recent Tickets"
+msgstr "Tiket Terbaru"
+
+#| msgid "attendance-view"
+msgid "Tickets in this period"
+msgstr "Tiket pada periode ini"
+
+msgid "Custom"
+msgstr "Kustom"
+
+#| msgid "type-update"
+msgid "Open Tickets"
+msgstr "Tiket Terbuka"
+
+#| msgid "action-type"
+msgid "Resolution Rate"
+msgstr "Tingkat Penyelesaian"
+
+#| msgid "type-update"
+msgid "Resolved Of"
+msgstr "Diselesaikan Dari"
+
+#| msgid "shift-request-view"
+msgid "Overdue"
+msgstr "Terlambat"
+
+#| msgid "pipeline"
+msgid "Past Deadline"
+msgstr "Melewati Batas Waktu"
+
+#| msgid "assign-view"
+msgid "Awaiting Assignment"
+msgstr "Menunggu Penugasan"
+
+#| msgid "type-update"
+msgid "No tickets"
+msgstr "Tidak ada tiket"
+
+#| msgid "type-view"
+msgid "types"
+msgstr "jenis"
+
+msgid "Are you sure you want to delete this FAQ Category?"
+msgstr "Apakah Anda yakin ingin menghapus Kategori FAQ ini?"
+
+msgid "View FAQs"
+msgstr "Lihat FAQ"
+
+msgid "There are no FAQs at the moment."
+msgstr "Saat ini belum ada FAQ."
+
+msgid "Search in FAQs..."
+msgstr "Cari di FAQ..."
+
+msgid "Load Faqs"
+msgstr "Muat FAQ"
+
+msgid "Are you sure you want to delete this FAQ?"
+msgstr "Apakah Anda yakin ingin menghapus FAQ ini?"
+
+msgid "Create Tag"
+msgstr "Buat Tag"
+
+msgid "Load FAQs"
+msgstr "Muat FAQ"
+
+#| msgid "recruitment"
+msgid "Select All Faqs"
+msgstr "Pilih Semua FAQ"
+
+#| msgid "recruitment"
+msgid "Unselect All Faqs"
+msgstr "Batalkan Pilihan Semua FAQ"
+
+#| msgid "type-update"
+msgid "View Ticket"
+msgstr "Lihat Tiket"
+
+#| msgid "assign-view"
+msgid "Assignees"
+msgstr "Penerima Tugas"
+
+msgid "Responsibility"
+msgstr "Tanggung Jawab"
+
+#| msgid "type-update"
+msgid "Add Tickets"
+msgstr "Tambah Tiket"
+
+msgid "Do you want to archive this ticket?"
+msgstr "Apakah Anda ingin mengarsipkan tiket ini?"
+
+msgid "Do you want to un-archive this ticket?"
+msgstr "Apakah Anda ingin membuka arsip tiket ini?"
+
+msgid "owner"
+msgstr "pemilik"
+
+msgid "Can't claim again"
+msgstr "Tidak dapat mengklaim lagi"
+
+msgid "There are no tickets at the moment."
+msgstr "Saat ini belum ada tiket."
+
+#| msgid "shift-request-view"
+msgid "There are no claim requests at the moment."
+msgstr "Saat ini belum ada permintaan klaim."
+
+msgid "oh-link--secondary"
+msgstr "oh-link--secondary"
+
+msgid "Created the ticket "
+msgstr "Membuat tiket "
+
+#| msgid "type-update"
+msgid "updated"
+msgstr "diperbarui"
+
+#| msgid "recruitment"
+msgid "Attach Files"
+msgstr "Lampirkan File"
+
+msgid "Type something..."
+msgstr "Ketik sesuatu..."
+
+#| msgid "recruitment"
+msgid "Send Message"
+msgstr "Kirim Pesan"
+
+msgid "Ticket Details"
+msgstr "Detail Tiket"
+
+#| msgid "type-update"
+msgid "Ticket Info"
+msgstr "Info Tiket"
+
+msgid "Ticket ID:"
+msgstr "ID Tiket:"
+
+msgid "Created:"
+msgstr "Dibuat:"
+
+msgid "Last activity:"
+msgstr "Aktivitas terakhir:"
+
+msgid "Tags:"
+msgstr "Tag:"
+
+#| msgid "attendance"
+msgid " Claim Requests"
+msgstr " Permintaan Klaim"
+
+msgid "File Upload"
+msgstr "Unggah File"
+
+#| msgid "recruitment"
+msgid "Delete attachment"
+msgstr "Hapus lampiran"
+
+msgid "Are you sure you want to delete this file?"
+msgstr "Apakah Anda yakin ingin menghapus file ini?"
+
+msgid "Something went wrong, the status was not updated."
+msgstr "Terjadi kesalahan, status tidak diperbarui."
+
+msgid "No Document to view."
+msgstr "Tidak ada Dokumen untuk dilihat."
+
+#| msgid "type-update"
+msgid "Till date"
+msgstr "Hingga tanggal"
+
+msgid "Ticket Id"
+msgstr "ID Tiket"
+
+#| msgid "type-update"
+msgid "Ticket type"
+msgstr "Jenis tiket"
+
+msgid "Dead line"
+msgstr "Batas waktu"
+
+msgid "Un Archive"
+msgstr "Buka Arsip"
+
+msgid "Selected Tickets"
+msgstr "Tiket Terpilih"
+
+msgid "Select All Tickets"
+msgstr "Pilih Semua Tiket"
+
+msgid "Unselect All Tickets"
+msgstr "Batalkan Pilihan Semua Tiket"
+
+#, python-format
+msgid "Mail not sent to %(employee)s"
+msgstr "Email tidak terkirim ke %(employee)s"
+
+msgid "The FAQ category has been deleted successfully."
+msgstr "Kategori FAQ berhasil dihapus."
+
+msgid "No FAQ category found matching the query."
+msgstr "Tidak ada kategori FAQ yang cocok dengan kueri."
+
+msgid "You cannot delete this FAQ category."
+msgstr "Anda tidak dapat menghapus kategori FAQ ini."
+
+#, python-brace-format
+msgid "The FAQ \"{}\" has been deleted successfully."
+msgstr "FAQ \"{}\" berhasil dihapus."
+
+msgid "No FAQ found matching the query."
+msgstr "Tidak ada FAQ yang cocok dengan kueri."
+
+msgid "You cannot delete this FAQ."
+msgstr "Anda tidak dapat menghapus FAQ ini."
+
+msgid "No Ticket found matching the query."
+msgstr "Tidak ada Tiket yang cocok dengan kueri."
+
+msgid "The Ticket un-archived successfully."
+msgstr "Tiket berhasil dikeluarkan dari arsip."
+
+msgid "The Ticket archived successfully."
+msgstr "Tiket berhasil diarsipkan."
+
+#| msgid "user-request-view"
+msgid "Invalid request method."
+msgstr "Metode permintaan tidak valid."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "The status of the ticket has been changed to %(status)s."
+msgstr "Status tiket telah diubah menjadi %(status)s."
+
+msgid "The Ticket status updated successfully."
+msgstr "Status Tiket berhasil diperbarui."
+
+msgid "You Don't have the permission."
+msgstr "Anda tidak memiliki izin."
+
+#| msgid "attendance"
+msgid "The ticket has been deleted."
+msgstr "Tiket telah dihapus."
+
+#, python-brace-format
+msgid "The Ticket \"{}\" has been deleted successfully."
+msgstr "Tiket \"{}\" berhasil dihapus."
+
+msgid "The ticket is not in the \"New\" status"
+msgstr "Tiket tidak dalam status \"Baru\""
+
+msgid "You cannot delete this Ticket."
+msgstr "Anda tidak dapat menghapus Tiket ini."
+
+msgid "The Ticket tag updated successfully."
+msgstr "Tag Tiket berhasil diperbarui."
+
+msgid "Responsibility updated for the Ticket"
+msgstr "Tanggung jawab Tiket diperbarui"
+
+msgid "Assinees updated for the Ticket"
+msgstr "Penerima tugas Tiket diperbarui"
+
+msgid "success"
+msgstr "berhasil"
+
+msgid "No Attachment found matching the query."
+msgstr "Tidak ada Lampiran yang cocok dengan kueri."
+
+msgid "You do not have permission to view the documents."
+msgstr "Anda tidak memiliki izin untuk melihat dokumen."
+
+msgid "You do not have permission to delete the documents."
+msgstr "Anda tidak memiliki izin untuk menghapus dokumen."
+
+#| msgid "attendance"
+msgid "Document has been deleted."
+msgstr "Dokumen telah dihapus."
+
+#, python-format
+msgid "File type(s) %(ext)s are not allowed."
+msgstr "Jenis file %(ext)s tidak diizinkan."
+
+msgid "Please add a comment or upload at least one file."
+msgstr "Silakan tambahkan komentar atau unggah setidaknya satu file."
+
+msgid "A new comment has been created."
+msgstr "Komentar baru telah dibuat."
+
+msgid "The comment updated successfully."
+msgstr "Komentar berhasil diperbarui."
+
+msgid "The comment needs to be at least 2 characters."
+msgstr "Komentar harus minimal 2 karakter."
+
+#, python-brace-format
+#| msgid "shift-request-view"
+msgid "{}'s comment has been deleted successfully."
+msgstr "Komentar milik {} berhasil dihapus."
+
+#, python-format
+msgid "You have been assigned to a new Ticket-%(ticket)s."
+msgstr "Anda telah ditugaskan ke Tiket baru-%(ticket)s."
+
+#, python-format
+#| msgid "rotating-shift-assign"
+msgid "%(employee)s assigned to your ticket - %(ticket)s."
+msgstr "%(employee)s ditugaskan ke tiket Anda - %(ticket)s."
+
+#| msgid "shift-request-view"
+msgid "Ticket claimed successfully."
+msgstr "Tiket berhasil diklaim."
+
+#| msgid "shift-request-view"
+msgid "Claim request approved successfully."
+msgstr "Permintaan klaim berhasil disetujui."
+
+#| msgid "shift-request-view"
+msgid "Claim request rejected successfully."
+msgstr "Permintaan klaim berhasil ditolak."
+
+#, python-format
+msgid "Your claim request is rejected for Ticket-%(ticket)s"
+msgstr "Permintaan klaim Anda ditolak untuk Tiket-%(ticket)s"
+
+#| msgid "department-update"
+msgid "No Department Manager found matching the query."
+msgstr "Tidak ada Manajer Departemen yang cocok dengan kueri."
+
+msgid "The department manager has been deleted successfully"
+msgstr "Manajer departemen berhasil dihapus"
+
+msgid "Priority updated successfully."
+msgstr "Prioritas berhasil diperbarui."
+
+#| msgid "user-request-view"
+msgid "Invalid date."
+msgstr "Tanggal tidak valid."
+
+#| msgid "shift-request-view"
+msgid "Deadline updated successfully."
+msgstr "Batas waktu berhasil diperbarui."
+
+msgid "Ticket type has been deleted successfully!"
+msgstr "Jenis tiket berhasil dihapus!"
+
+#| msgid "employee"
+msgid "Ticket type can not delete"
+msgstr "Jenis tiket tidak dapat dihapus"
+
+msgid "Default FAQs could not be loaded. Please contact support."
+msgstr "FAQ default tidak dapat dimuat. Silakan hubungi dukungan."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Automation '%(faq_obj_question)s' created successfully."
+msgstr "Otomatisasi '%(faq_obj_question)s' berhasil dibuat."
+
+#, python-format
+msgid "Automation '%(faq_obj_question)s' already exists."
+msgstr "Otomatisasi '%(faq_obj_question)s' sudah ada."
+
+#| msgid "shift-request-view"
+msgid "File(s) uploaded successfully."
+msgstr "File berhasil diunggah."
+
+msgid "You don't have permission for delete."
+msgstr "Anda tidak memiliki izin untuk menghapus."
+
+msgid "You don't have permission for duplicate action."
+msgstr "Anda tidak memiliki izin untuk tindakan duplikasi."
+
+msgid "The database is already initialized."
+msgstr "Basis data sudah diinisialisasi."
+
+msgid "Verify the database initialization password to continue."
+msgstr "Verifikasi kata sandi inisialisasi basis data untuk melanjutkan."
+
+msgid "Please enable the Track Late Arrival & Early Departure from settings"
+msgstr "Silakan aktifkan Pelacakan Keterlambatan & Pulang Awal dari pengaturan"
+
+msgid "Please activate the biometric attendance feature in the settings menu."
+msgstr "Silakan aktifkan fitur kehadiran biometrik di menu pengaturan."
+
+msgid "Is exactly"
+msgstr "Sama persis"
+
+#| msgid "type-update"
+msgid "Starts with"
+msgstr "Dimulai dengan"
+
+msgid "Is"
+msgstr "Adalah"
+
+#| msgid "view-allowance"
+msgid "Greater or Equal"
+msgstr "Lebih Besar atau Sama"
+
+msgid "Lesser or Equal"
+msgstr "Lebih Kecil atau Sama"
+
+#| msgid "type-update"
+msgid "Till"
+msgstr "Hingga"
+
+msgid "Before"
+msgstr "Sebelum"
+
+msgid "Modified By"
+msgstr "Dimodifikasi Oleh"
+
+#| msgid "Not Specified"
+msgid "Not specified"
+msgstr "Tidak ditentukan"
+
+#| msgid "job-position-view"
+msgid "You do not have permission to perform this action."
+msgstr "Anda tidak memiliki izin untuk melakukan tindakan ini."
+
+msgid "You cannot approve or reject your own request."
+msgstr "Anda tidak dapat menyetujui atau menolak permintaan Anda sendiri."
+
+#, python-format
+msgid "Approved %(model)s can't perform this action "
+msgstr "%(model)s yang disetujui tidak dapat melakukan tindakan ini "
+
+#, python-format
+msgid "Canceled %(model)s can't perform this action "
+msgstr "%(model)s yang dibatalkan tidak dapat melakukan tindakan ini "
+
+#| msgid "employee-permission-assign"
+msgid "No permission"
+msgstr "Tidak ada izin"
+
+#| msgid "job-position-view"
+msgid "You don't have permission to access this page."
+msgstr "Anda tidak memiliki izin untuk mengakses halaman ini."
+
+#| msgid "user-request-view"
+msgid "Invalid asset."
+msgstr "Aset tidak valid."
+
+#| msgid "user-request-view"
+msgid "Invalid Choice"
+msgstr "Pilihan Tidak Valid"
+
+#| msgid "employee"
+msgid "Already Returned"
+msgstr "Sudah Dikembalikan"
+
+#| msgid "employee"
+msgid "Attendance for this employee on the current date already exists."
+msgstr "Kehadiran untuk karyawan ini pada tanggal saat ini sudah ada."
+
+#| msgid "recruitment"
+msgid "Old password is incorrect."
+msgstr "Kata sandi lama salah."
+
+msgid "Passwords do not match."
+msgstr "Kata sandi tidak cocok."
+
+msgid "Date must be greater than or equal to today."
+msgstr "Tanggal harus lebih besar atau sama dengan hari ini."
+
+msgid "End date must be greater than or equal to start date."
+msgstr "Tanggal akhir harus lebih besar atau sama dengan tanggal mulai."
+
+#, python-format
+#| msgid "rotating-work-type-assign"
+msgid "Employee is not assigned with leave type %(leave_type)s."
+msgstr "Karyawan tidak ditugaskan dengan jenis cuti %(leave_type)s."
+
+#| msgid "shift-request-view"
+msgid "There is already a leave request for this date range."
+msgstr "Sudah ada permintaan cuti untuk rentang tanggal ini."
+
+msgid "Requests cannot be made for past dates."
+msgstr "Permintaan tidak dapat dibuat untuk tanggal yang sudah lewat."
+
+msgid "End date should not be less than start date."
+msgstr "Tanggal akhir tidak boleh lebih kecil dari tanggal mulai."
+
+msgid "There is a mismatch in the breakdown of the start date and end date."
+msgstr "Ada ketidakcocokan dalam rincian tanggal mulai dan tanggal akhir."
+
+msgid "Employee doesn't have enough leave days.."
+msgstr "Karyawan tidak memiliki cukup hari cuti.."
+
+#| msgid "shift-request-view"
+msgid "Nothing to approve."
+msgstr "Tidak ada yang perlu disetujui."
+
+#, python-format
+msgid "%(employee)s don't have enough leave days to approve the request.."
+msgstr "%(employee)s tidak memiliki cukup hari cuti untuk menyetujui permintaan.."
+
+msgid "If 'is_fixed' is True, 'amount' must be a positive number."
+msgstr "Jika 'is_fixed' True, 'amount' harus berupa angka positif."
+
+msgid "If 'is_fixed' is False, 'based_on' is required."
+msgstr "Jika 'is_fixed' False, 'based_on' wajib diisi."
+
+msgid "If 'based_on' is 'shift_id', 'shift_id' is required."
+msgstr "Jika 'based_on' adalah 'shift_id', 'shift_id' wajib diisi."
+
+msgid "If 'based_on' is 'work_type_id', 'work_type_id' is required."
+msgstr "Jika 'based_on' adalah 'work_type_id', 'work_type_id' wajib diisi."
+
+msgid "If 'has_max_limit' is True, 'maximum_amount' is required."
+msgstr "Jika 'has_max_limit' True, 'maximum_amount' wajib diisi."
+
+msgid "Not enough bonus points to redeem"
+msgstr "Poin bonus tidak cukup untuk ditukar"
+
+msgid "Points must be greater than zero to redeem."
+msgstr "Poin harus lebih besar dari nol untuk ditukar."
+
+msgid "This leave type is not encashable"
+msgstr "Jenis cuti ini tidak dapat dicairkan"
+
+#| msgid "shift-request-view"
+msgid "AssetRequest not found"
+msgstr "AssetRequest tidak ditemukan"
+
+msgid "You cannot reject your own request."
+msgstr "Anda tidak dapat menolak permintaan Anda sendiri."
+
+msgid "Could not verify your location. Please try again."
+msgstr "Tidak dapat memverifikasi lokasi Anda. Silakan coba lagi."
+
+#| msgid "user-request-view"
+msgid "You do not have permission to view this attendance record."
+msgstr "Anda tidak memiliki izin untuk melihat catatan kehadiran ini."
+
+#| msgid "attendance-view"
+msgid "Attendance record not found."
+msgstr "Catatan kehadiran tidak ditemukan."
+
+#| msgid "user-request-view"
+msgid "You do not have permission to view this attendance request."
+msgstr "Anda tidak memiliki izin untuk melihat permintaan kehadiran ini."
+
+#| msgid "job-position-view"
+msgid "You do not have permission to view this overtime record."
+msgstr "Anda tidak memiliki izin untuk melihat catatan lembur ini."
+
+#| msgid "shift-request-view"
+msgid "Overtime deleted successfully"
+msgstr "Lembur berhasil dihapus"
+
+#| msgid "shift-request-view"
+msgid "Attendance deleted successfully"
+msgstr "Kehadiran berhasil dihapus"
+
+#| msgid "employee-permission-assign"
+msgid "Permission denied"
+msgstr "Izin ditolak"
+
+#| msgid "shift-request-view"
+msgid "Mail template not found."
+msgstr "Template email tidak ditemukan."
+
+msgid "Too many failed login attempts. Try again later."
+msgstr "Terlalu banyak percobaan login gagal. Coba lagi nanti."
+
+#| msgid "user-request-view"
+msgid "Invalid credentials"
+msgstr "Kredensial tidak valid"
+
+msgid "Please provide Username and Password"
+msgstr "Silakan berikan Nama Pengguna dan Kata Sandi"
+
+#| msgid "shift-request-view"
+msgid "Password updated successfully."
+msgstr "Kata sandi berhasil diperbarui."
+
+#| msgid "attendance"
+msgid "The user's password has been changed."
+msgstr "Kata sandi pengguna telah diubah."
+
+#| msgid "configuration"
+msgid "Job position not found "
+msgstr "Jabatan tidak ditemukan "
+
+#| msgid "employee"
+msgid "Department not found "
+msgstr "Departemen tidak ditemukan "
+
+#| msgid "employee"
+msgid "Job role not found "
+msgstr "Peran pekerjaan tidak ditemukan "
+
+#| msgid "attendance-view"
+msgid "Company not found "
+msgstr "Perusahaan tidak ditemukan "
+
+#| msgid "shift-request-view"
+msgid "WorkType not found"
+msgstr "WorkType tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "WorkTypeRequest not found"
+msgstr "WorkTypeRequest tidak ditemukan"
+
+#| msgid "job-position-view"
+msgid "you have no permission to view"
+msgstr "Anda tidak memiliki izin untuk melihat"
+
+#| msgid "rotating-work-type-assign"
+msgid "RotatingWorkTypeAssign not found"
+msgstr "RotatingWorkTypeAssign tidak ditemukan"
+
+#| msgid "employee"
+msgid "EmployeeShift not found"
+msgstr "EmployeeShift tidak ditemukan"
+
+#| msgid "employee-shift-schedule-update"
+msgid "EmployeeShiftSchedule not found"
+msgstr "EmployeeShiftSchedule tidak ditemukan"
+
+#| msgid "rotating-shift-create"
+msgid "RotatingShift not found"
+msgstr "RotatingShift tidak ditemukan"
+
+#| msgid "rotating-shift-assign"
+msgid "RotatingShiftAssign not found"
+msgstr "RotatingShiftAssign tidak ditemukan"
+
+#| msgid "employee-shift-schedule-update"
+msgid "ShiftRequest not found"
+msgstr "ShiftRequest tidak ditemukan"
+
+#| msgid "rotating-work-type-assign"
+msgid "RotatingWorkType not found"
+msgstr "RotatingWorkType tidak ditemukan"
+
+msgid "Already request exits on same date"
+msgstr "Permintaan sudah ada pada tanggal yang sama"
+
+#| msgid "employee-permission-assign"
+msgid "No permission "
+msgstr "Tidak ada izin "
+
+#| msgid "recruitment"
+msgid "Shift request does not exists"
+msgstr "Permintaan shift tidak ada"
+
+#| msgid "recruitment"
+msgid "Employee does not exist"
+msgstr "Karyawan tidak ada"
+
+msgid "Profile editing is disabled."
+msgstr "Pengeditan profil dinonaktifkan."
+
+#| msgid "attendance-view"
+msgid "Bank details do not exist"
+msgstr "Detail bank tidak ada"
+
+#| msgid "employee"
+msgid "Actiontype not found"
+msgstr "Actiontype tidak ditemukan"
+
+msgid "You do not have permission to view this document request."
+msgstr "Anda tidak memiliki izin untuk melihat permintaan dokumen ini."
+
+#| msgid "user-request-view"
+msgid "You do not have permission to edit this document request."
+msgstr "Anda tidak memiliki izin untuk mengedit permintaan dokumen ini."
+
+msgid "Related model found for this employee. "
+msgstr "Model terkait ditemukan untuk karyawan ini. "
+
+#| msgid "shift-request-view"
+msgid "TicketType not found"
+msgstr "TicketType tidak ditemukan"
+
+#| msgid "employee"
+msgid "FAQCategory not found"
+msgstr "FAQCategory tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "FAQ not found"
+msgstr "FAQ tidak ditemukan"
+
+#| msgid "employee"
+msgid "Ticket not found"
+msgstr "Ticket tidak ditemukan"
+
+#| msgid "user-request-view"
+msgid "Invalid status"
+msgstr "Status tidak valid"
+
+#| msgid "employee"
+msgid "Comment not found"
+msgstr "Komentar tidak ditemukan"
+
+msgid "ticket_id or comment_id required"
+msgstr "ticket_id atau comment_id wajib diisi"
+
+#| msgid "attendance-view"
+msgid "Attachment not found"
+msgstr "Lampiran tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "ClaimRequest not found"
+msgstr "ClaimRequest tidak ditemukan"
+
+#| msgid "department-update"
+msgid "DepartmentManager not found"
+msgstr "DepartmentManager tidak ditemukan"
+
+#, python-format
+#| msgid "leave-allocation-request-view"
+msgid "New leave allocation request created for %(employee)s."
+msgstr "Permintaan alokasi cuti baru dibuat untuk %(employee)s."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "New leave request created for %(employee)s."
+msgstr "Permintaan cuti baru dibuat untuk %(employee)s."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Leave request updated for %(employee)s."
+msgstr "Permintaan cuti diperbarui untuk %(employee)s."
+
+msgid "Decide on the pending cancellation request instead."
+msgstr "Putuskan permintaan pembatalan yang tertunda terlebih dahulu."
+
+#| msgid "attendance"
+msgid "Your Leave request has been rejected"
+msgstr "Permintaan Cuti Anda telah ditolak"
+
+msgid "Nothing to reject."
+msgstr "Tidak ada yang perlu ditolak."
+
+msgid "Access Denied."
+msgstr "Akses Ditolak."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(employee)s has requested to cancel an approved leave."
+msgstr "%(employee)s telah meminta pembatalan cuti yang disetujui."
+
+#| msgid "shift-request-view"
+msgid "Your leave cancellation request has been approved."
+msgstr "Permintaan pembatalan cuti Anda telah disetujui."
+
+#| msgid "leave-allocation-request-view"
+msgid "Your leave cancellation request has been rejected."
+msgstr "Permintaan pembatalan cuti Anda telah ditolak."
+
+#| msgid "shift-request-view"
+msgid "Nothing to approve"
+msgstr "Tidak ada yang perlu disetujui"
+
+#| msgid "onboarding"
+msgid "Offboarding not found"
+msgstr "Offboarding tidak ditemukan"
+
+#| msgid "onboarding"
+msgid "OffboardingStage not found"
+msgstr "OffboardingStage tidak ditemukan"
+
+#| msgid "onboarding"
+msgid "OffboardingEmployee not found"
+msgstr "OffboardingEmployee tidak ditemukan"
+
+#| msgid "attendance"
+msgid "ResignationLetter not found"
+msgstr "ResignationLetter tidak ditemukan"
+
+#| msgid "onboarding"
+msgid "OffboardingTask not found"
+msgstr "OffboardingTask tidak ditemukan"
+
+#| msgid "employee"
+msgid "EmployeeTask not found"
+msgstr "EmployeeTask tidak ditemukan"
+
+#| msgid "onboarding"
+msgid "OffboardingNote not found"
+msgstr "OffboardingNote tidak ditemukan"
+
+#| msgid "onboarding"
+msgid "OnboardingStage not found"
+msgstr "OnboardingStage tidak ditemukan"
+
+#| msgid "onboarding"
+msgid "OnboardingTask not found"
+msgstr "OnboardingTask tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "CandidateStage not found"
+msgstr "CandidateStage tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "CandidateTask not found"
+msgstr "CandidateTask tidak ditemukan"
+
+#| msgid "onboarding"
+msgid "OnboardingPortal not found"
+msgstr "OnboardingPortal tidak ditemukan"
+
+#| msgid "employee-permission-assign"
+msgid "Permission denied."
+msgstr "Izin ditolak."
+
+#| msgid "mail-server-conf"
+msgid "Email server is not configured"
+msgstr "Server email belum dikonfigurasi"
+
+msgid "Contract not found."
+msgstr "Kontrak tidak ditemukan."
+
+#| msgid "shift-request-view"
+msgid "Reimbursement not found."
+msgstr "Reimbursement tidak ditemukan."
+
+#| msgid "job-position-view"
+msgid "You do not have permission to view this payslip."
+msgstr "Anda tidak memiliki izin untuk melihat slip gaji ini."
+
+msgid "Payslip missing start_date or end_date"
+msgstr "Slip gaji tidak memiliki start_date atau end_date"
+
+msgid "PDF generation not available on server. Install pdfkit/wkhtmltopdf."
+msgstr "Pembuatan PDF tidak tersedia di server. Instal pdfkit/wkhtmltopdf."
+
+#| msgid "employee"
+msgid "Period not found"
+msgstr "Period tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "KeyResult not found"
+msgstr "KeyResult tidak ditemukan"
+
+#| msgid "employee"
+msgid "Objective not found"
+msgstr "Objective tidak ditemukan"
+
+#| msgid "employee"
+msgid "EmployeeObjective not found"
+msgstr "EmployeeObjective tidak ditemukan"
+
+#| msgid "employee"
+msgid "EmployeeKeyResult not found"
+msgstr "EmployeeKeyResult tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "QuestionTemplate not found"
+msgstr "QuestionTemplate tidak ditemukan"
+
+#| msgid "employee"
+msgid "Question not found"
+msgstr "Question tidak ditemukan"
+
+#| msgid "attendance"
+msgid "QuestionOptions not found"
+msgstr "QuestionOptions tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "Feedback not found"
+msgstr "Feedback tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "Answer not found"
+msgstr "Answer tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "KeyResultFeedback not found"
+msgstr "KeyResultFeedback tidak ditemukan"
+
+#| msgid "configuration"
+msgid "Meetings not found"
+msgstr "Meetings tidak ditemukan"
+
+#| msgid "configuration"
+msgid "MeetingsAnswer not found"
+msgstr "MeetingsAnswer tidak ditemukan"
+
+#| msgid "employee"
+msgid "EmployeeBonusPoint not found"
+msgstr "EmployeeBonusPoint tidak ditemukan"
+
+#| msgid "job-position-view"
+msgid "BonusPointSetting not found"
+msgstr "BonusPointSetting tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "AnonymousFeedback not found"
+msgstr "AnonymousFeedback tidak ditemukan"
+
+#| msgid "employee"
+msgid "Project not found"
+msgstr "Project tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "ProjectStage not found"
+msgstr "ProjectStage tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "Task not found"
+msgstr "Task tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "TimeSheet not found"
+msgstr "TimeSheet tidak ditemukan"
+
+#| msgid "employee"
+msgid "Recruitment not found"
+msgstr "Recruitment tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "Stage not found"
+msgstr "Stage tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "Candidate not found"
+msgstr "Candidate tidak ditemukan"
+
+#| msgid "employee"
+msgid "InterviewSchedule not found"
+msgstr "InterviewSchedule tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "Skill not found"
+msgstr "Skill tidak ditemukan"
+
+#| msgid "shift-request-view"
+msgid "SurveyTemplate not found"
+msgstr "SurveyTemplate tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "SkillZone not found"
+msgstr "SkillZone tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "SkillZoneCandidate not found"
+msgstr "SkillZoneCandidate tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "CandidateRating not found"
+msgstr "CandidateRating tidak ditemukan"
+
+#| msgid "employee"
+msgid "RejectReason not found"
+msgstr "RejectReason tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "RejectedCandidate not found"
+msgstr "RejectedCandidate tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "CandidateDocumentRequest not found"
+msgstr "CandidateDocumentRequest tidak ditemukan"
+
+#| msgid "attendance-view"
+msgid "CandidateDocument not found"
+msgstr "CandidateDocument tidak ditemukan"
+
+#| msgid "view-allowance"
+msgid "LinkedInAccount not found"
+msgstr "LinkedInAccount tidak ditemukan"
+
+#| msgid "rotating-work-type-assign"
+msgid "This account is not assigned to a company."
+msgstr "Akun ini tidak ditugaskan ke perusahaan."
+
+#| msgid "type-update"
+msgid "updated record"
+msgstr "catatan diperbarui"
+
+#, python-format
+#| msgid "create-allowance"
+msgid "updated %(field)s"
+msgstr "%(field)s diperbarui"
+
+#, python-format
+msgid "updated %(first)s and %(second)s"
+msgstr "%(first)s dan %(second)s diperbarui"
+
+#, python-format
+msgid "updated %(field)s and %(count)s other fields"
+msgstr "%(field)s dan %(count)s kolom lain diperbarui"
+
+#| msgid "type-update"
+msgid "Unknown date"
+msgstr "Tanggal tidak diketahui"
+
+msgid "Yesterday"
+msgstr "Kemarin"
+
+#| msgid "horilla-theme"
+msgid "Horilla Bot"
+msgstr "Horilla Bot"
+
+#| msgid "company-create"
+msgid "record created"
+msgstr "catatan dibuat"
+
+#| msgid "onboarding"
+msgid "record updated"
+msgstr "catatan diperbarui"
+
+#| msgid "attendance"
+msgid "created record"
+msgstr "membuat catatan"
+
+#| msgid "attendance"
+msgid "deleted record"
+msgstr "menghapus catatan"
+
+msgid "Are you sure you want to delete this history tag ?"
+msgstr "Apakah Anda yakin ingin menghapus tag riwayat ini ?"
+
+msgid "History Tags"
+msgstr "Tag Riwayat"
+
+#| msgid "employee"
+msgid "Create Audit Tag"
+msgstr "Buat Tag Audit"
+
+#| msgid "type-update"
+msgid "Audit Tag Update"
+msgstr "Pembaruan Tag Audit"
+
+msgid "Updation title"
+msgstr "Judul pembaruan"
+
+#| msgid "feedback-creation"
+msgid "Updation description"
+msgstr "Deskripsi pembaruan"
+
+msgid "Updation highlight"
+msgstr "Sorotan pembaruan"
+
+msgid "Updation tag"
+msgstr "Tag pembaruan"
+
+msgid "default"
+msgstr "default"
+
+msgid "Tracked Fields"
+msgstr "Kolom yang Dilacak"
+
+msgid "Leave empty to track every field on the model."
+msgstr "Kosongkan untuk melacak setiap kolom pada model."
+
+#| msgid "employee"
+msgid "Object not found"
+msgstr "Objek tidak ditemukan"
+
+#| msgid "employee"
+msgid "History Tracking Fields"
+msgstr "Kolom Pelacakan Riwayat"
+
+msgid "App"
+msgstr "Aplikasi"
+
+msgid "Model"
+msgstr "Model"
+
+#| msgid "recruitment"
+msgid "Enabled"
+msgstr "Diaktifkan"
+
+#| msgid "configuration"
+msgid "Audit Tracking Configuration"
+msgstr "Konfigurasi Pelacakan Audit"
+
+#| msgid "configuration"
+msgid "Audit Tracking Configurations"
+msgstr "Konfigurasi Pelacakan Audit"
+
+msgid "Audit Fields"
+msgstr "Kolom Audit"
+
+#| msgid "type-update"
+msgid "Save Fields"
+msgstr "Simpan Kolom"
+
+msgid "Per-model Field Selection"
+msgstr "Pemilihan Kolom per Model"
+
+#| msgid "company"
+msgid "All fields"
+msgstr "Semua kolom"
+
+msgid "Edit Fields"
+msgstr "Edit Kolom"
+
+msgid "Why this change?"
+msgstr "Mengapa perubahan ini?"
+
+msgid "All changes made to this record"
+msgstr "Semua perubahan yang dilakukan pada catatan ini"
+
+msgid "Audit tracking configuration updated."
+msgstr "Konfigurasi pelacakan audit diperbarui."
+
+#| msgid "configuration"
+msgid "Audit configuration not found."
+msgstr "Konfigurasi audit tidak ditemukan."
+
+#, python-format
+msgid "Tracked fields updated for %(model)s."
+msgstr "Kolom yang dilacak diperbarui untuk %(model)s."
+
+#| msgid "horilla-theme"
+msgid "Horilla Auth"
+msgstr "Horilla Auth"
+
+msgid "Users"
+msgstr "Pengguna"
+
+#| msgid "mail-automations"
+msgid "Automations"
+msgstr "Otomatisasi"
+
+msgid "Also Sent to"
+msgstr "Juga Dikirim ke"
+
+msgid "The employees selected here will receive the email as Cc."
+msgstr "Karyawan yang dipilih di sini akan menerima email sebagai Cc."
+
+#| msgid "recruitment"
+msgid "Mail To"
+msgstr "Tujuan Email"
+
+#| msgid "employee"
+msgid "Mail Details"
+msgstr "Detail Email"
+
+#| msgid "recruitment"
+msgid "On Create"
+msgstr "Saat Dibuat"
+
+#| msgid "type-update"
+msgid "On Update"
+msgstr "Saat Diperbarui"
+
+#| msgid "onboarding"
+msgid "On Delete"
+msgstr "Saat Dihapus"
+
+#| msgid "recruitment"
+msgid "Send as Email"
+msgstr "Kirim sebagai Email"
+
+#| msgid "configuration"
+msgid "Send as Notification"
+msgstr "Kirim sebagai Notifikasi"
+
+#| msgid "configuration"
+msgid "Send as Email and Notification"
+msgstr "Kirim sebagai Email dan Notifikasi"
+
+msgid "Mail to/Notify to"
+msgstr "Tujuan Email/Penerima Notifikasi"
+
+#| msgid "employee"
+msgid "Mail Template"
+msgstr "Template Email"
+
+msgid "Also Send to"
+msgstr "Juga Kirim ke"
+
+msgid "Choose Delivery Channel"
+msgstr "Pilih Saluran Pengiriman"
+
+#| msgid "recruitment"
+msgid "Template Attachments"
+msgstr "Lampiran Template"
+
+#| msgid "mail-automations"
+msgid "Load Automations"
+msgstr "Muat Otomatisasi"
+
+#| msgid "configuration"
+msgid "Notification"
+msgstr "Notifikasi"
+
+#| msgid "mail-automations"
+msgid "Mail Automations"
+msgstr "Otomatisasi Email"
+
+#| msgid "requested"
+msgid "Refresh required"
+msgstr "Perlu dimuat ulang"
+
+#| msgid "mail-automations"
+msgid "Refresh Automations"
+msgstr "Muat Ulang Otomatisasi"
+
+#| msgid "mail-automations"
+msgid "Refresh Automations required"
+msgstr "Diperlukan muat ulang Otomatisasi"
+
+msgid "OK"
+msgstr "OK"
+
+#| msgid "assign-view"
+msgid "Not Added"
+msgstr "Belum Ditambahkan"
+
+#| msgid "mail-automations"
+msgid "New Automation"
+msgstr "Otomatisasi Baru"
+
+#| msgid "employee"
+msgid "Detailed View"
+msgstr "Tampilan Detail"
+
+msgid "Mail Cc"
+msgstr "Email Cc"
+
+msgid "Trigger"
+msgstr "Pemicu"
+
+msgid "Default mail automations could not be loaded. Please contact support."
+msgstr "Otomatisasi email default tidak dapat dimuat. Silakan hubungi dukungan."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Automation '%(automation_obj_title)s' added successfully."
+msgstr "Otomatisasi '%(automation_obj_title)s' berhasil ditambahkan."
+
+#, python-format
+msgid "Automation '%(automation_obj_title)s' already exists."
+msgstr "Otomatisasi '%(automation_obj_title)s' sudah ada."
+
+#| msgid "shift-request-view"
+msgid "No matching query found."
+msgstr "Tidak ada kueri yang cocok ditemukan."
+
+#| msgid "mail-automations"
+msgid "Automation deleted"
+msgstr "Otomatisasi dihapus"
+
+#| msgid "shift-request-view"
+msgid "Automations refreshed successfully."
+msgstr "Otomatisasi berhasil dimuat ulang."
+
+msgid "Automation method not available to refresh."
+msgstr "Metode otomatisasi tidak tersedia untuk dimuat ulang."
+
+msgid "Enable to backup database to server."
+msgstr "Aktifkan untuk mencadangkan basis data ke server."
+
+msgid "Enable to backup all media files to server."
+msgstr "Aktifkan untuk mencadangkan semua file media ke server."
+
+msgid "Enable to automate the backup in a period of seconds."
+msgstr "Aktifkan untuk mengotomatisasi pencadangan dalam hitungan detik."
+
+msgid "Enable to automate the backup in a fixed time."
+msgstr "Aktifkan untuk mengotomatisasi pencadangan pada waktu tetap."
+
+#| msgid "recruitment"
+msgid "The directory does not exist."
+msgstr "Direktori tidak ada."
+
+#| msgid "configuration"
+msgid "Please select any backup option."
+msgstr "Silakan pilih salah satu opsi pencadangan."
+
+#| msgid "configuration"
+msgid "Please select any backup automate option."
+msgstr "Silakan pilih salah satu opsi otomatisasi pencadangan."
+
+msgid "Negative value is not accepatable."
+msgstr "Nilai negatif tidak dapat diterima."
+
+msgid "Enter a hour between 0 to 24."
+msgstr "Masukkan jam antara 0 hingga 24."
+
+msgid "Enter a minute between 0 to 60."
+msgstr "Masukkan menit antara 0 hingga 60."
+
+msgid "Enable to backup database to Google Drive"
+msgstr "Aktifkan untuk mencadangkan basis data ke Google Drive"
+
+msgid "Enable to backup all media files to Google Drive"
+msgstr "Aktifkan untuk mencadangkan semua file media ke Google Drive"
+
+msgid "Please provide a valid OAuth credentials file (must be valid JSON)."
+msgstr "Silakan berikan file kredensial OAuth yang valid (harus berupa JSON yang valid)."
+
+#| msgid "type-view"
+msgid "Please provide a valid OAuth credentials file."
+msgstr "Silakan berikan file kredensial OAuth yang valid."
+
+msgid "Specify the path in the server were the backup files should keep"
+msgstr "Tentukan jalur di server tempat file cadangan disimpan"
+
+msgid "OAuth access token (automatically managed)"
+msgstr "Token akses OAuth (dikelola secara otomatis)"
+
+msgid "OAuth refresh token (automatically managed)"
+msgstr "Token refresh OAuth (dikelola secara otomatis)"
+
+msgid "Token expiry time (automatically managed)"
+msgstr "Waktu kedaluwarsa token (dikelola secara otomatis)"
+
+msgid "Only work with postgresql database."
+msgstr "Hanya berfungsi dengan basis data postgresql."
+
+msgid "gdrive backup automation setup updated."
+msgstr "Pengaturan otomatisasi pencadangan gdrive diperbarui."
+
+msgid "gdrive backup automation setup Created."
+msgstr "Pengaturan otomatisasi pencadangan gdrive dibuat."
+
+#| msgid "shift-request-view"
+msgid "Google Drive Backup Automation Removed Successfully."
+msgstr "Otomatisasi Pencadangan Google Drive berhasil dihapus."
+
+msgid "Candidate Tasks View"
+msgstr "Tampilan Tugas Kandidat"
+
+#| msgid "settings"
+msgid "Payroll Batches"
+msgstr "Batch Payroll"
+
+#| msgid "update-deduction"
+msgid "Pay Components"
+msgstr "Komponen Gaji"
+
+msgid "Pay Structures"
+msgstr "Struktur Gaji"
+
+msgid "Wage Bases"
+msgstr "Basis Upah"
+
+msgid "Statutory Rules"
+msgstr "Aturan Statutory"
+
+#| msgid "settings"
+msgid "Payroll Settings"
+msgstr "Pengaturan Payroll"
+
+#| msgid "employee"
+msgid "Employee Compensation"
+msgstr "Kompensasi Karyawan"
+
+msgid "Loans, Advances & Fines"
+msgstr "Pinjaman, Uang Muka & Denda"
+
+msgid "Reimbursements"
+msgstr "Penggantian Biaya"
+
+msgid "Generate"
+msgstr "Hasilkan"
+
+#| msgid "employee"
+msgid "New Batch"
+msgstr "Batch Baru"
+
+msgid "Review"
+msgstr "Tinjau"
+
+msgid "Inputs"
+msgstr "Input"
+
+#, python-format
+#| msgid "employee"
+msgid "Template syntax error: %s"
+msgstr "Kesalahan sintaks template: %s"
+
+msgid "'Active until' must be after 'Active from'."
+msgstr "'Active until' harus setelah 'Active from'."
+
+#| msgid "employee"
+msgid "Version History"
+msgstr "Riwayat Versi"
+
+#| msgid "type-view"
+msgid "Content Preview"
+msgstr "Pratinjau Konten"
+
+msgid "Sites"
+msgstr "Situs"
+
+msgid "Scheduling"
+msgstr "Penjadwalan"
+
+msgid "Edit Lock"
+msgstr "Kunci Edit"
+
+msgid "Tracking"
+msgstr "Pelacakan"
+
+#| msgid "work-records"
+msgid "Lock Status"
+msgstr "Status Kunci"
+
+msgid "Save the template first to enable live preview."
+msgstr "Simpan template terlebih dahulu untuk mengaktifkan pratinjau langsung."
+
+msgid "Opens in a new tab. Uses a dummy/empty context."
+msgstr "Membuka di tab baru. Menggunakan konteks kosong/dummy."
+
+#| msgid "request-view"
+msgid "Live Preview"
+msgstr "Pratinjau Langsung"
+
+#, python-format
+msgid "Template '%(name)s' restored to version %(v)d."
+msgstr "Template '%(name)s' dikembalikan ke versi %(v)d."
+
+#| msgid "department-update"
+msgid "Restore Template Version"
+msgstr "Pulihkan Versi Template"
+
+#| msgid "candidates-view"
+msgid "No versions available."
+msgstr "Tidak ada versi yang tersedia."
+
+#, python-format
+msgid "Template Diff — %(name)s"
+msgstr "Perbandingan Template — %(name)s"
+
+#, python-format
+msgid "Live Preview — %(name)s"
+msgstr "Pratinjau Langsung — %(name)s"
+
+msgid "Only a superuser or the locking user can force-unlock."
+msgstr "Hanya superuser atau pengguna yang mengunci yang dapat membuka paksa."
+
+#, python-format
+msgid "Template '%(name)s' unlocked."
+msgstr "Template '%(name)s' dibuka."
+
+msgid "✅ Set selected templates to ACTIVE"
+msgstr "✅ Atur template terpilih ke ACTIVE"
+
+#, python-format
+msgid "%(n)d template set to Active."
+msgid_plural "%(n)d templates set to Active."
+msgstr[0] "%(n)d template diatur ke Aktif."
+msgstr[1] "%(n)d template diatur ke Aktif."
+
+msgid "🗄️ Archive selected templates"
+msgstr "🗄️ Arsipkan template terpilih"
+
+#, python-format
+#| msgid "employee"
+msgid "%(n)d template archived."
+msgid_plural "%(n)d templates archived."
+msgstr[0] "%(n)d template diarsipkan."
+msgstr[1] "%(n)d template diarsipkan."
+
+msgid "📝 Set selected templates to DRAFT"
+msgstr "📝 Atur template terpilih ke DRAFT"
+
+#, python-format
+msgid "%(n)d template set to Draft."
+msgid_plural "%(n)d templates set to Draft."
+msgstr[0] "%(n)d template diatur ke Draf."
+msgstr[1] "%(n)d template diatur ke Draf."
+
+msgid "🗑️ Invalidate cache of selected templates"
+msgstr "🗑️ Invalidasi cache template terpilih"
+
+#, python-format
+msgid "Cache of %(n)d template invalidated."
+msgid_plural "Cache of %(n)d templates invalidated."
+msgstr[0] "Cache %(n)d template diinvalidasi."
+msgstr[1] "Cache %(n)d template diinvalidasi."
+
+msgid "♻️ Repopulate cache for selected templates"
+msgstr "♻️ Isi ulang cache untuk template terpilih"
+
+#, python-format
+msgid "Cache repopulated for %(n)d template."
+msgid_plural "Cache repopulated for %(n)d templates."
+msgstr[0] "Cache diisi ulang untuk %(n)d template."
+msgstr[1] "Cache diisi ulang untuk %(n)d template."
+
+msgid "🔍 Check syntax of selected templates"
+msgstr "🔍 Periksa sintaks template terpilih"
+
+#, python-format
+msgid "Syntax errors in %(n)d template(s): %(names)s"
+msgstr "Kesalahan sintaks pada %(n)d template: %(names)s"
+
+#, python-format
+msgid "%(n)d template(s) have valid syntax."
+msgstr "%(n)d template memiliki sintaks yang valid."
+
+msgid "🔓 Force-unlock selected templates"
+msgstr "🔓 Buka paksa template terpilih"
+
+msgid "Only superusers can force-unlock templates."
+msgstr "Hanya superuser yang dapat membuka paksa template."
+
+#, python-format
+msgid "%(n)d template unlocked."
+msgid_plural "%(n)d templates unlocked."
+msgstr[0] "%(n)d template dibuka."
+msgstr[1] "%(n)d template dibuka."
+
+msgid "📥 Export selected templates as JSON fixture"
+msgstr "📥 Ekspor template terpilih sebagai fixture JSON"
+
+msgid "Size"
+msgstr "Ukuran"
+
+#| msgid "type-update"
+msgid "Database Templates"
+msgstr "Template Database"
+
+msgid "name"
+msgstr "nama"
+
+msgid "Example: 'flatpages/default.html'"
+msgstr "Contoh: 'flatpages/default.html'"
+
+#| msgid "type-update"
+msgid "content"
+msgstr "konten"
+
+msgid "state"
+msgstr "status"
+
+msgid "Only ACTIVE templates are served by the DB template loader."
+msgstr "Hanya template ACTIVE yang dilayani oleh pemuat template DB."
+
+msgid "sites"
+msgstr "situs"
+
+msgid "language"
+msgstr "bahasa"
+
+msgid "tags"
+msgstr "tag"
+
+msgid "Comma-separated tags. E.g. 'email,onboarding,pdf'"
+msgstr "Tag dipisahkan koma. Mis. 'email,onboarding,pdf'"
+
+msgid "active from"
+msgstr "aktif dari"
+
+#| msgid "create-allowance"
+msgid "active until"
+msgstr "aktif hingga"
+
+#| msgid "approved"
+msgid "Locked By"
+msgstr "Dikunci Oleh"
+
+msgid "Locked At"
+msgstr "Dikunci Pada"
+
+msgid "Access Count"
+msgstr "Jumlah Akses"
+
+msgid "Last Accessed At"
+msgstr "Terakhir Diakses Pada"
+
+msgid "Updated At"
+msgstr "Diperbarui Pada"
+
+#| msgid "type-update"
+msgid "Updated By"
+msgstr "Diperbarui Oleh"
+
+#| msgid "employee"
+msgid "Templates"
+msgstr "Template"
+
+#, python-format
+msgid "Template syntax error: %(error)s"
+msgstr "Kesalahan sintaks template: %(error)s"
+
+#| msgid "employee"
+msgid "template"
+msgstr "template"
+
+msgid "version"
+msgstr "versi"
+
+#| msgid "employee"
+msgid "Template Version"
+msgstr "Versi Template"
+
+#| msgid "employee"
+msgid "Template Versions"
+msgstr "Versi Template"
+
+#| msgid "employee"
+msgid "Template Diff"
+msgstr "Perbandingan Template"
+
+msgid "Home"
+msgstr "Beranda"
+
+msgid "Diff"
+msgstr "Perbandingan"
+
+#, python-format
+msgid "Diff — %(name)s"
+msgstr "Perbandingan — %(name)s"
+
+msgid "From Version"
+msgstr "Dari Versi"
+
+msgid "To Version"
+msgstr "Ke Versi"
+
+msgid "Compare"
+msgstr "Bandingkan"
+
+#| msgid "type-update"
+msgid "Back to Template"
+msgstr "Kembali ke Template"
+
+#, python-format
+msgid "Preview — %(name)s"
+msgstr "Pratinjau — %(name)s"
+
+msgid "Render Error:"
+msgstr "Kesalahan Render:"
+
+msgid "Refresh"
+msgstr "Muat Ulang"
+
+msgid "Restore Version"
+msgstr "Pulihkan Versi"
+
+#, python-format
+msgid "Restore \"%(name)s\" to Version %(v)s"
+msgstr "Pulihkan \"%(name)s\" ke Versi %(v)s"
+
+msgid "You are about to restore this template to version"
+msgstr "Anda akan memulihkan template ini ke versi"
+
+msgid "Diff: Current vs Version"
+msgstr "Perbandingan: Saat Ini vs Versi"
+
+#| msgid "configuration"
+msgid "Confirm Restore"
+msgstr "Konfirmasi Pemulihan"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Max size (In MB)"
+msgstr "Ukuran maks (Dalam MB)"
+
+msgid "Expiry Date"
+msgstr "Tanggal Kedaluwarsa"
+
+msgid "Notify Before"
+msgstr "Beri Tahu Sebelumnya"
+
+msgid "Is Digital Asset"
+msgstr "Adalah Aset Digital"
+
+msgid "Title must be at least 3 characters"
+msgstr "Judul harus minimal 3 karakter"
+
+msgid "File size exceeds the limit"
+msgstr "Ukuran file melebihi batas"
+
+#, python-brace-format
+msgid "Please upload {} file only."
+msgstr "Silakan unggah file {} saja."
+
+#| msgid "configuration"
+msgid "LDAP Integration"
+msgstr "Integrasi LDAP"
+
+#| msgid "shift-request-view"
+msgid "Configuration updated successfully."
+msgstr "Konfigurasi berhasil diperbarui."
+
+#| msgid "employee"
+msgid "Google Cloud Credentials"
+msgstr "Kredensial Google Cloud"
+
+#| msgid "employee"
+msgid "Create Google Cloud Credentials"
+msgstr "Buat Kredensial Google Cloud"
+
+#| msgid "settings"
+msgid "Create Google Meet"
+msgstr "Buat Google Meet"
+
+#| msgid "settings"
+msgid "Google Meet Rules"
+msgstr "Aturan Google Meet"
+
+#| msgid "settings"
+msgid "Meetings"
+msgstr "Rapat"
+
+#| msgid "settings"
+msgid "Google Meet View"
+msgstr "Tampilan Google Meet"
+
+#| msgid "settings"
+msgid "Meeting Link"
+msgstr "Tautan Rapat"
+
+#| msgid "settings"
+msgid "Meeting URL"
+msgstr "URL Rapat"
+
+msgid "Event ID"
+msgstr "ID Acara"
+
+#| msgid "settings"
+msgid "Join Meeting"
+msgstr "Ikuti Rapat"
+
+msgid "Comma separated URIs"
+msgstr "URI dipisahkan koma"
+
+#| msgid "configuration"
+msgid "Duration in minutes"
+msgstr "Durasi dalam menit"
+
+#| msgid "employee"
+msgid "Meeting with this Event already exists"
+msgstr "Rapat dengan Acara ini sudah ada"
+
+#| msgid "attendance-view"
+msgid "No attendees"
+msgstr "Tidak ada peserta"
+
+#| msgid "attendance-view"
+msgid "Attendees"
+msgstr "Peserta"
+
+#| msgid "settings"
+msgid "Google meeting"
+msgstr "Rapat Google"
+
+#| msgid "configuration"
+msgid "Google Meet Integration"
+msgstr "Integrasi Google Meet"
+
+msgid "Enable Google meet"
+msgstr "Aktifkan Google Meet"
+
+msgid "Enable this to integrate Google meet to Horilla."
+msgstr "Aktifkan ini untuk mengintegrasikan Google Meet ke Horilla."
+
+msgid "Schedule and join Google Meet video calls directly from Horilla."
+msgstr "Jadwalkan dan ikuti panggilan video Google Meet langsung dari Horilla."
+
+#| msgid "employee"
+msgid "Google Cloud Credential not found."
+msgstr "Kredensial Google Cloud tidak ditemukan."
+
+msgid "Successfully authenticated with Google credentials."
+msgstr "Berhasil diautentikasi dengan kredensial Google."
+
+#| msgid "shift-request-view"
+msgid "Google Cloud Credential deleted successfully."
+msgstr "Kredensial Google Cloud berhasil dihapus."
+
+#, python-format
+msgid "Error deleting Google Cloud Credential: %(e)s"
+msgstr "Kesalahan menghapus Kredensial Google Cloud: %(e)s"
+
+msgid "Google Credential not found. Please authenticate first."
+msgstr "Kredensial Google tidak ditemukan. Silakan autentikasi terlebih dahulu."
+
+#| msgid "shift-request-view"
+msgid "Google Meet deleted successfully."
+msgstr "Google Meet berhasil dihapus."
+
+#| msgid "configuration"
+msgid "Google Meeting not found."
+msgstr "Rapat Google tidak ditemukan."
+
+#, python-format
+msgid "Error deleting Google Meeting: %(e)s"
+msgstr "Kesalahan menghapus Rapat Google: %(e)s"
+
+#| msgid "shift-request-view"
+msgid "Meeting created successfully"
+msgstr "Rapat berhasil dibuat"
+
+#| msgid "shift-request-view"
+msgid "Meeting updated successfully"
+msgstr "Rapat berhasil diperbarui"
+
+#, python-format
+msgid "Error creating/updating Google Meeting: %(error)s"
+msgstr "Kesalahan membuat/memperbarui Rapat Google: %(error)s"
+
+#| msgid "settings"
+msgid "Is Default"
+msgstr "Adalah Default"
+
+msgid "Color Themes"
+msgstr "Tema Warna"
+
+#| msgid "theme"
+msgid "Theme"
+msgstr "Tema"
+
+#| msgid "company"
+msgid "Company Theme"
+msgstr "Tema Perusahaan"
+
+msgid "Company Themes"
+msgstr "Tema Perusahaan"
+
+#| msgid "type-update"
+msgid "Clear Filters"
+msgstr "Hapus Filter"
+
+msgid "This will clear all filters you have applied."
+msgstr "Ini akan menghapus semua filter yang telah Anda terapkan."
+
+#| msgid "employee"
+msgid "Views"
+msgstr "Tampilan"
+
+msgid "Published to all"
+msgstr "Diterbitkan ke semua"
+
+#| msgid "recruitment"
+msgid "Comments disabled"
+msgstr "Komentar dinonaktifkan"
+
+#| msgid "recruitment"
+msgid "Comments of - "
+msgstr "Komentar dari - "
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to delete this comment?"
+msgstr "Apakah Anda yakin ingin menghapus komentar ini?"
+
+#| msgid "report"
+msgid "Report"
+msgstr "Laporan"
+
+#| msgid "employee"
+msgid "Asset Return"
+msgstr "Pengembalian Aset"
+
+#| msgid "attendance-view"
+msgid "Attendance Analytics"
+msgstr "Analitik Kehadiran"
+
+#| msgid "work-records"
+msgid "Export Daily Work Status"
+msgstr "Ekspor Status Kerja Harian"
+
+#| msgid "attendance"
+msgid "On Leave, But Attendance Exist"
+msgstr "Sedang Cuti, tetapi Kehadiran Ada"
+
+msgid "Work Records"
+msgstr "Catatan Kerja"
+
+msgid "Allow administrators to block or unblock employee login accounts."
+msgstr "Izinkan administrator memblokir atau membuka blokir akun login karyawan."
+
+msgid "Prevent employees from editing their own profile details."
+msgstr "Cegah karyawan mengedit detail profil mereka sendiri."
+
+#| msgid "company"
+msgid "Select companies…"
+msgstr "Pilih perusahaan…"
+
+#| msgid "recruitment"
+msgid "Select fields…"
+msgstr "Pilih kolom…"
+
+#| msgid "create-allowance"
+msgid "Create a role"
+msgstr "Buat peran"
+
+#| msgid "employee"
+msgid "Add employees (Members)"
+msgstr "Tambah karyawan (Anggota)"
+
+msgid "Set what they can do (Permissions)"
+msgstr "Atur apa yang dapat mereka lakukan (Izin)"
+
+#| msgid "employee"
+msgid "Search roles..."
+msgstr "Cari peran..."
+
+#| msgid "recruitment"
+msgid "Create role"
+msgstr "Buat peran"
+
+#| msgid "onboarding"
+msgid "Loading…"
+msgstr "Memuat…"
+
+#| msgid "department-update"
+msgid "Role members"
+msgstr "Anggota peran"
+
+msgid "Server error."
+msgstr "Kesalahan server."
+
+#| msgid "employee"
+msgid "Role name"
+msgstr "Nama peran"
+
+msgid "Members"
+msgstr "Anggota"
+
+msgid "People in this role get all of its permissions."
+msgstr "Orang dalam peran ini mendapatkan semua izinnya."
+
+msgid "Search members by name, email or company..."
+msgstr "Cari anggota berdasarkan nama, email, atau perusahaan..."
+
+msgid "No members match your search."
+msgstr "Tidak ada anggota yang cocok dengan pencarian Anda."
+
+msgid "No one is in this role yet."
+msgstr "Belum ada yang berada dalam peran ini."
+
+msgid "Click to rename"
+msgstr "Klik untuk mengganti nama"
+
+#| msgid "employee-permission-assign"
+msgid "permissions"
+msgstr "izin"
+
+#| msgid "onboarding"
+msgid "Delete role"
+msgstr "Hapus peran"
+
+#| msgid "user-request-view"
+msgid "No roles yet"
+msgstr "Belum ada peran"
+
+#| msgid "department-update"
+msgid "Create your first group"
+msgstr "Buat grup pertama Anda"
+
+#| msgid "onboarding"
+msgid "Previous Page"
+msgstr "Halaman Sebelumnya"
+
+msgid "Next Page"
+msgstr "Halaman Berikutnya"
+
+#, python-format
+msgid "Remove %(cname)s from %(name)s's assignment?"
+msgstr "Hapus %(cname)s dari penugasan %(name)s?"
+
+#| msgid "company"
+msgid "Remove this company"
+msgstr "Hapus perusahaan ini"
+
+#| msgid "assign-view"
+msgid "No company assignments"
+msgstr "Tidak ada penugasan perusahaan"
+
+#| msgid "employee"
+msgid "Edit this employee's companies"
+msgstr "Edit perusahaan karyawan ini"
+
+#, python-format
+msgid "Remove %(name)s from this group?"
+msgstr "Hapus %(name)s dari grup ini?"
+
+#| msgid "view-allowance"
+msgid "Remove from group"
+msgstr "Hapus dari grup"
+
+#, python-format
+msgid "Edit members of \"%(name)s\""
+msgstr "Edit anggota \"%(name)s\""
+
+#, python-format
+#| msgid "assign-view"
+msgid "Add members to \"%(name)s\""
+msgstr "Tambah anggota ke \"%(name)s\""
+
+#, python-format
+msgid "%(counter)s member currently in this role."
+msgid_plural "%(counter)s members currently in this role."
+msgstr[0] "%(counter)s anggota saat ini dalam peran ini."
+msgstr[1] "%(counter)s anggota saat ini dalam peran ini."
+
+#| msgid "employee"
+msgid "Employees in this role"
+msgstr "Karyawan dalam peran ini"
+
+#| msgid "employee"
+msgid "Employees to add"
+msgstr "Karyawan yang akan ditambahkan"
+
+msgid "Use search or filters to find people quickly."
+msgstr "Gunakan pencarian atau filter untuk menemukan orang dengan cepat."
+
+#| msgid "assign-view"
+msgid "Save changes"
+msgstr "Simpan perubahan"
+
+#| msgid "department-update"
+msgid "Add members"
+msgstr "Tambah anggota"
+
+#| msgid "recruitment"
+msgid "Forgot Password ?"
+msgstr "Lupa Kata Sandi ?"
+
+#| msgid "employee-permission-assign"
+msgid "User Permissions"
+msgstr "Izin Pengguna"
+
+msgid "Review or assign permissions directly to individual employees."
+msgstr "Tinjau atau tetapkan izin langsung ke karyawan individu."
+
+msgid "Search module or feature…"
+msgstr "Cari modul atau fitur…"
+
+#| msgid "job-position-view"
+msgid "Search permissions"
+msgstr "Cari izin"

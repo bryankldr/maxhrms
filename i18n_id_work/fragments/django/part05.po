@@ -1,0 +1,1995 @@
+msgid "assign-view"
+msgstr "tampilan-penugasan"
+
+msgid "request-view"
+msgstr "tampilan-permintaan"
+
+msgid "holiday-view"
+msgstr "tampilan-libur"
+
+msgid "company-leave-view"
+msgstr "tampilan-cuti-perusahaan"
+
+msgid "dashboard-view"
+msgstr "tampilan-dashboard"
+
+msgid "objective-list-view"
+msgstr "tampilan-daftar-objektif"
+
+msgid "feedback-view"
+msgstr "tampilan-umpan-balik"
+
+msgid "period-view"
+msgstr "tampilan-periode"
+
+msgid "question-template-view"
+msgstr "tampilan-templat-pertanyaan"
+
+msgid "asset-category-view"
+msgstr "tampilan-kategori-aset"
+
+msgid "asset-request-allocation-view"
+msgstr "tampilan-alokasi-permintaan-aset"
+
+msgid "recruitment"
+msgstr "rekrutmen"
+
+msgid "update-contract"
+msgstr "perbarui-kontrak"
+
+msgid "update-allowance"
+msgstr "perbarui-tunjangan"
+
+msgid "update-deduction"
+msgstr "perbarui-potongan"
+
+msgid "type-update"
+msgstr "perbarui-tipe"
+
+msgid "type-creation"
+msgstr "pembuatan-tipe"
+
+msgid "asset-batch-view"
+msgstr "tampilan-batch-aset"
+
+msgid "create-deduction"
+msgstr "buat-potongan"
+
+msgid "create-allowance"
+msgstr "buat-tunjangan"
+
+msgid "pms"
+msgstr "pms"
+
+msgid "leave"
+msgstr "cuti"
+
+msgid "attendance"
+msgstr "kehadiran"
+
+msgid "payroll"
+msgstr "penggajian"
+
+msgid "employee"
+msgstr "karyawan"
+
+msgid "employee-settings"
+msgstr "pengaturan-karyawan"
+
+msgid "onboarding"
+msgstr "onboarding"
+
+msgid "settings"
+msgstr "pengaturan"
+
+msgid "department-view"
+msgstr "tampilan-departemen"
+
+msgid "job-position-view"
+msgstr "tampilan-jabatan"
+
+msgid "job-role-view"
+msgstr "tampilan-peran-pekerjaan"
+
+msgid "work-type-view"
+msgstr "tampilan-jenis-pekerjaan"
+
+msgid "rotating-work-type-view"
+msgstr "tampilan-jenis-pekerjaan-rotasi"
+
+msgid "employee-type-view"
+msgstr "tampilan-tipe-karyawan"
+
+msgid "employee-shift-view"
+msgstr "tampilan-shift-karyawan"
+
+msgid "employee-shift-schedule-view"
+msgstr "tampilan-jadwal-shift-karyawan"
+
+msgid "rotating-shift-view"
+msgstr "tampilan-shift-rotasi"
+
+msgid "attendance-settings-view"
+msgstr "tampilan-pengaturan-kehadiran"
+
+msgid "user-group-view"
+msgstr "tampilan-grup-pengguna"
+
+msgid "company-view"
+msgstr "tampilan-perusahaan"
+
+msgid "employee-permission-assign"
+msgstr "penugasan-izin-karyawan"
+
+msgid "currency"
+msgstr "mata-uang"
+
+msgid "leave-allocation-request-view"
+msgstr "tampilan-permintaan-alokasi-cuti"
+
+msgid "employee-view-update"
+msgstr "perbarui-tampilan-karyawan"
+
+msgid "employee-bulk-update"
+msgstr "pembaruan-bulk-karyawan"
+
+msgid "not_set"
+msgstr "tidak_diatur"
+
+msgid "objective-creation"
+msgstr "pembuatan-objektif"
+
+msgid "feedback-creation"
+msgstr "pembuatan-umpan-balik"
+
+msgid "helpdesk"
+msgstr "helpdesk"
+
+msgid "faq-category-view"
+msgstr "tampilan-kategori-faq"
+
+msgid "faq-view"
+msgstr "tampilan-faq"
+
+msgid "ticket-view"
+msgstr "tampilan-tiket"
+
+msgid "ticket-detail"
+msgstr "detail-tiket"
+
+msgid "ticket-type-view"
+msgstr "tampilan-tipe-tiket"
+
+msgid "tag-view"
+msgstr "tampilan-tag"
+
+msgid "mail-server-conf"
+msgstr "konfigurasi-server-email"
+
+msgid "configuration"
+msgstr "konfigurasi"
+
+msgid "multiple-approval-condition"
+msgstr "kondisi-persetujuan-berganda"
+
+msgid "skill-zone-view"
+msgstr "tampilan-zona-keahlian"
+
+msgid "view-mail-templates"
+msgstr "lihat-templat-email"
+
+msgid "view-loan"
+msgstr "lihat-pinjaman"
+
+msgid "view-reimbursement"
+msgstr "lihat-penggantian"
+
+msgid "department-manager-view"
+msgstr "tampilan-manajer-departemen"
+
+msgid "date-settings"
+msgstr "pengaturan-tanggal"
+
+msgid "reporting_manager"
+msgstr "manajer_pelapor"
+
+msgid "department"
+msgstr "departemen"
+
+msgid "job_position"
+msgstr "jabatan"
+
+msgid "job_role"
+msgstr "peran_pekerjaan"
+
+msgid "shift"
+msgstr "shift"
+
+msgid "work_type"
+msgstr "jenis_pekerjaan"
+
+msgid "company"
+msgstr "perusahaan"
+
+msgid "employee-create-personal-info"
+msgstr "karyawan-buat-info-pribadi"
+
+msgid "offboarding"
+msgstr "offboarding"
+
+msgid "offboarding-pipeline"
+msgstr "pipeline-offboarding"
+
+msgid "pagination-settings-view"
+msgstr "tampilan-pengaturan-paginasi"
+
+msgid "organisation-chart"
+msgstr "bagan-organisasi"
+
+msgid "document-request-view"
+msgstr "tampilan-permintaan-dokumen"
+
+msgid "disciplinary-actions"
+msgstr "tindakan-disiplin"
+
+msgid "view-policies"
+msgstr "lihat-kebijakan"
+
+msgid "resignation-requests-view"
+msgstr "tampilan-permintaan-resignasi"
+
+msgid "action-type"
+msgstr "tipe-tindakan"
+
+msgid "general-settings"
+msgstr "pengaturan-umum"
+
+msgid "candidate-update"
+msgstr "perbarui-kandidat"
+
+msgid "create-payslip"
+msgstr "buat-slip-gaji"
+
+#| msgid "work-records"
+msgid "work-status"
+msgstr "status-pekerjaan"
+
+msgid "edit-profile"
+msgstr "edit-profil"
+
+msgid "candidate-reject-reasons"
+msgstr "alasan-penolakan-kandidat"
+
+msgid "employee-tag-view"
+msgstr "tampilan-tag-karyawan"
+
+msgid "grace-settings-view"
+msgstr "tampilan-pengaturan-masa-tenggang"
+
+msgid "helpdesk-tag-view"
+msgstr "tampilan-tag-helpdesk"
+
+msgid "feedback-answer-view"
+msgstr "tampilan-jawaban-umpan-balik"
+
+msgid "requested"
+msgstr "diminta"
+
+msgid "cancelled"
+msgstr "dibatalkan"
+
+msgid "rejected"
+msgstr "ditolak"
+
+msgid "true"
+msgstr "benar"
+
+msgid "false"
+msgstr "salah"
+
+msgid "candidate-create"
+msgstr "buat-kandidat"
+
+msgid "compensatory-leave-settings-view"
+msgstr "tampilan-pengaturan-cuti-kompensasi"
+
+msgid "view-compensatory-leave"
+msgstr "lihat-cuti-kompensasi"
+
+msgid "interview-view"
+msgstr "tampilan-wawancara"
+
+msgid "view-meetings"
+msgstr "lihat-rapat"
+
+msgid "view-key-result"
+msgstr "lihat-key-result"
+
+msgid "asset-history"
+msgstr "riwayat-aset"
+
+msgid "restrict-view"
+msgstr "tampilan-pembatasan"
+
+msgid "auto-payslip-settings-view"
+msgstr "tampilan-pengaturan-slip-gaji-otomatis"
+
+msgid "bonus-point-setting"
+msgstr "pengaturan-poin-bonus"
+
+msgid "employee-past-leave-restriction"
+msgstr "pembatasan-cuti-sebelumnya-karyawan"
+
+msgid "track-late-come-early-out"
+msgstr "lacak-terlambat-pulang-awal"
+
+msgid "enable-biometric-attendance"
+msgstr "aktifkan-kehadiran-biometrik"
+
+msgid "allowed-ips"
+msgstr "ip-yang-diizinkan"
+
+msgid "self-tracking-feature"
+msgstr "fitur-pelacakan-diri"
+
+msgid "skills-view"
+msgstr "tampilan-keahlian"
+
+msgid "employee-bonus-point"
+msgstr "poin-bonus-karyawan"
+
+msgid "mail-automations"
+msgstr "otomatisasi-email"
+
+msgid "view-time-sheet"
+msgstr "lihat-lembar-waktu"
+
+msgid "task-all"
+msgstr "semua-tugas"
+
+msgid "project-view"
+msgstr "tampilan-proyek"
+
+msgid "project-dashboard-view"
+msgstr "tampilan-dashboard-proyek"
+
+msgid "check-in-check-out-setting"
+msgstr "pengaturan-check-in-check-out"
+
+msgid "user-accessibility"
+msgstr "aksesibilitas-pengguna"
+
+msgid "project"
+msgstr "proyek"
+
+msgid "task-view"
+msgstr "tampilan-tugas"
+
+msgid "backup"
+msgstr "cadangan"
+
+msgid "gdrive"
+msgstr "gdrive"
+
+msgid "horilla-theme"
+msgstr "tema-horilla"
+
+msgid "color-settings"
+msgstr "pengaturan-warna"
+
+msgid "report"
+msgstr "laporan"
+
+msgid "recruitment-report"
+msgstr "laporan-rekrutmen"
+
+msgid "employee-report"
+msgstr "laporan-karyawan"
+
+msgid "attendance-report"
+msgstr "laporan-kehadiran"
+
+msgid "leave-report"
+msgstr "laporan-cuti"
+
+msgid "payroll-report"
+msgstr "laporan-penggajian"
+
+msgid "asset-report"
+msgstr "laporan-aset"
+
+msgid "pms-report"
+msgstr "laporan-pms"
+
+msgid "linkedin-integration-setting"
+msgstr "pengaturan-integrasi-linkedin"
+
+msgid "ldap-settings"
+msgstr "pengaturan-ldap"
+
+msgid "gmeet-setting"
+msgstr "pengaturan-gmeet"
+
+msgid "whatsapp-credential-view"
+msgstr "tampilan-kredensial-whatsapp"
+
+msgid "meet"
+msgstr "meet"
+
+msgid "gmeet-view"
+msgstr "tampilan-gmeet"
+
+msgid "whatsapp"
+msgstr "whatsapp"
+
+msgid "color-theme-view"
+msgstr "tampilan-tema-warna"
+
+msgid "survey-template-preview"
+msgstr "pratinjau-templat-survei"
+
+msgid "theme"
+msgstr "tema"
+
+msgid "objective-template-list-view"
+msgstr "tampilan-daftar-templat-objektif"
+
+msgid "roster"
+msgstr "roster"
+
+msgid "view-biometric-devices"
+msgstr "lihat-perangkat-biometrik"
+
+msgid "biometric"
+msgstr "biometrik"
+
+msgid "audit-history"
+msgstr "riwayat-audit"
+
+msgid "policies-discipline"
+msgstr "kebijakan-disiplin"
+
+msgid "work-schedules"
+msgstr "jadwal-kerja"
+
+msgid "requests"
+msgstr "permintaan"
+
+msgid "tours"
+msgstr "tur"
+
+msgid "templates-periods"
+msgstr "templat-periode"
+
+msgid "system-preferences-view"
+msgstr "tampilan-preferensi-sistem"
+
+msgid "default-export-access"
+msgstr "akses-ekspor-default"
+
+msgid "attendance-rule-view"
+msgstr "tampilan-aturan-kehadiran"
+
+msgid "leave-rules-view"
+msgstr "tampilan-aturan-cuti"
+
+msgid "encashment-settings-view"
+msgstr "tampilan-pengaturan-pencairan-cuti"
+
+msgid "offboarding-rules-view"
+msgstr "tampilan-aturan-offboarding"
+
+msgid "company-leaves-view"
+msgstr "tampilan-cuti-perusahaan"
+
+msgid "mail-templates-view"
+msgstr "tampilan-templat-email"
+
+msgid "mail-automations-view"
+msgstr "tampilan-otomatisasi-email"
+
+#| msgid "employee"
+msgid "Employee Work Info"
+msgstr "Info Pekerjaan Karyawan"
+
+#| msgid "employee"
+msgid "Online Employees"
+msgstr "Karyawan Online"
+
+msgid "Overall Leave Chart"
+msgstr "Grafik Cuti Keseluruhan"
+
+msgid "Hired Candidates"
+msgstr "Kandidat yang Direkrut"
+
+#| msgid "onboarding"
+msgid "Onboarding Candidates"
+msgstr "Kandidat Onboarding"
+
+#| msgid "recruitment"
+msgid "Recruitment Analytics"
+msgstr "Analitik Rekrutmen"
+
+#| msgid "attendance-view"
+msgid "Attendance analytics"
+msgstr "Analitik Kehadiran"
+
+msgid "Employees Chart"
+msgstr "Grafik Karyawan"
+
+msgid "Department Chart"
+msgstr "Grafik Departemen"
+
+msgid "Gender Chart"
+msgstr "Grafik Jenis Kelamin"
+
+#| msgid "shift-request-view"
+msgid "Shift Request to Approve"
+msgstr "Permintaan Shift yang Perlu Disetujui"
+
+#| msgid "shift-request-view"
+msgid "Work Type Request to Approve"
+msgstr "Permintaan Jenis Pekerjaan yang Perlu Disetujui"
+
+#| msgid "shift-request-view"
+msgid "Overtime to Approve"
+msgstr "Lembur yang Perlu Disetujui"
+
+#| msgid "attendance-view"
+msgid "Attendance to Validate"
+msgstr "Kehadiran yang Perlu Divalidasi"
+
+#| msgid "shift-request-view"
+msgid "Leave Request to Approve"
+msgstr "Pengajuan Cuti yang Perlu Disetujui"
+
+#| msgid "leave-allocation-request-view"
+msgid "Leave Allocation to Approve"
+msgstr "Alokasi Cuti yang Perlu Disetujui"
+
+#| msgid "feedback-answer-get"
+msgid "Feedbacks to Answer"
+msgstr "Umpan Balik yang Perlu Dijawab"
+
+#| msgid "shift-request-view"
+msgid "Asset Request to Approve"
+msgstr "Permintaan Aset yang Perlu Disetujui"
+
+msgid "Objective Status"
+msgstr "Status Objektif"
+
+msgid "Key Result Status"
+msgstr "Status Key Result"
+
+msgid "Feedback Status"
+msgstr "Status Umpan Balik"
+
+#, python-format
+msgid "An error occurred : %(e)s"
+msgstr "Terjadi kesalahan : %(e)s"
+
+#, python-format
+msgid "Enterprise demo seeder could not finish: %(error)s"
+msgstr "Proses seeder demo enterprise tidak dapat diselesaikan: %(error)s"
+
+#| msgid "shift-request-view"
+msgid "Database loaded successfully."
+msgstr "Database berhasil dimuat."
+
+#, python-format
+msgid "Assigned demo roles to %(count)s employee memberships."
+msgstr "Peran demo ditetapkan ke %(count)s keanggotaan karyawan."
+
+#, python-format
+msgid "Demo roles could not be assigned: %(error)s"
+msgstr "Peran demo tidak dapat ditetapkan: %(error)s"
+
+msgid "Database Authentication Failed"
+msgstr "Autentikasi Database Gagal"
+
+msgid "The password you entered is incorrect. Please try again."
+msgstr "Kata sandi yang Anda masukkan salah. Silakan coba lagi."
+
+msgid "Invalid username or password."
+msgstr "Nama pengguna atau kata sandi tidak valid."
+
+msgid "This user is archived. Please contact the manager for more information."
+msgstr "Pengguna ini diarsipkan. Silakan hubungi manajer untuk informasi lebih lanjut."
+
+#| msgid "shift-request-view"
+msgid "Login successful."
+msgstr "Login berhasil."
+
+msgid "Primary mail server is not configured"
+msgstr "Server email utama belum dikonfigurasi"
+
+msgid "No account found with this username or email. Check it and try again."
+msgstr "Tidak ada akun yang ditemukan dengan nama pengguna atau email ini. Periksa dan coba lagi."
+
+msgid "This account has no email address to send the reset link to."
+msgstr "Akun ini tidak memiliki alamat email untuk mengirim tautan pengaturan ulang."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Password reset link sent to %(email)s"
+msgstr "Tautan pengaturan ulang kata sandi dikirim ke %(email)s"
+
+msgid "If your account exists, a password reset link has been sent"
+msgstr "Jika akun Anda ada, tautan pengaturan ulang kata sandi telah dikirim"
+
+msgid "Something went wrong....."
+msgstr "Terjadi kesalahan....."
+
+#| msgid "shift-request-view"
+msgid "Username changed successfully"
+msgstr "Nama pengguna berhasil diubah"
+
+#| msgid "shift-request-view"
+msgid "OTP verified successfully."
+msgstr "OTP berhasil diverifikasi."
+
+msgid "OTP expired. Please request a new one."
+msgstr "OTP kedaluwarsa. Silakan minta yang baru."
+
+msgid "Too many incorrect attempts. Request a new OTP."
+msgstr "Terlalu banyak percobaan yang salah. Minta OTP baru."
+
+#| msgid "user-request-view"
+msgid "Invalid OTP."
+msgstr "OTP tidak valid."
+
+#| msgid "company-create"
+msgid "Role created."
+msgstr "Peran dibuat."
+
+#| msgid "employee"
+msgid "Group not found"
+msgstr "Grup tidak ditemukan"
+
+#| msgid "job-position-view"
+msgid "Updated the permissions"
+msgstr "Izin diperbarui"
+
+#| msgid "type-update"
+msgid "Name updated"
+msgstr "Nama diperbarui"
+
+msgid "At least 4 characters required"
+msgstr "Minimal 4 karakter diperlukan"
+
+msgid "All permission cleared"
+msgstr "Semua izin dibersihkan"
+
+msgid "Something went wrong"
+msgstr "Terjadi kesalahan"
+
+msgid "Required parameters are missing"
+msgstr "Parameter yang diperlukan hilang"
+
+#| msgid "rotating-shift-update"
+msgid "Role members updated."
+msgstr "Anggota peran diperbarui."
+
+msgid "Role members added."
+msgstr "Anggota peran ditambahkan."
+
+#| msgid "rotating-work-type-assign"
+msgid "Employee removed from the group."
+msgstr "Karyawan dihapus dari grup."
+
+msgid "Company removed from the employee's assignment."
+msgstr "Perusahaan dihapus dari penugasan karyawan."
+
+msgid "Unable to remove employee from the group."
+msgstr "Tidak dapat menghapus karyawan dari grup."
+
+#, python-brace-format
+msgid "The {} has been deleted successfully."
+msgstr "{} telah berhasil dihapus."
+
+#, python-brace-format
+msgid "{} not found."
+msgstr "{} tidak ditemukan."
+
+#, python-format
+#| msgid "recruitment"
+msgid "%(model__meta_verbose_name)s object does not exist."
+msgstr "Objek %(model__meta_verbose_name)s tidak ada."
+
+msgid "Something went wrong :"
+msgstr "Terjadi kesalahan :"
+
+msgid "Mail sent successfully"
+msgstr "Email berhasil dikirim"
+
+msgid "Missing required parameter"
+msgstr "Parameter yang diperlukan hilang"
+
+msgid "Mail server configuration not found"
+msgstr "Konfigurasi server email tidak ditemukan"
+
+msgid "You have only 1 Mail server configuration that can't be deleted"
+msgstr "Anda hanya memiliki 1 konfigurasi server email yang tidak dapat dihapus"
+
+#| msgid "onboarding"
+msgid "Can't Delete"
+msgstr "Tidak Dapat Menghapus"
+
+msgid "Mail server configuration deleted"
+msgstr "Konfigurasi server email dihapus"
+
+msgid "Primary Mail server configuration replaced"
+msgstr "Konfigurasi server email utama diganti"
+
+#| msgid "shift-request-view"
+msgid "Template not found."
+msgstr "Templat tidak ditemukan."
+
+#| msgid "department-update"
+msgid "Template updated"
+msgstr "Templat diperbarui"
+
+#| msgid "department-update"
+msgid "Template deleted"
+msgstr "Templat dihapus"
+
+msgid "Company has been created successfully!"
+msgstr "Perusahaan berhasil dibuat!"
+
+#| msgid "attendance-view"
+msgid "Company not found."
+msgstr "Perusahaan tidak ditemukan."
+
+msgid "Company updated"
+msgstr "Perusahaan diperbarui"
+
+msgid "Department updated."
+msgstr "Departemen diperbarui."
+
+msgid "Job Position has been created successfully!"
+msgstr "Jabatan berhasil dibuat!"
+
+msgid "Job role updated."
+msgstr "Peran pekerjaan diperbarui."
+
+msgid "Work Type has been created successfully!"
+msgstr "Jenis Pekerjaan berhasil dibuat!"
+
+msgid "Work type updated."
+msgstr "Jenis pekerjaan diperbarui."
+
+msgid "Rotating work type created."
+msgstr "Jenis pekerjaan rotasi dibuat."
+
+msgid "Rotating work type updated."
+msgstr "Jenis pekerjaan rotasi diperbarui."
+
+msgid "Rotating work type assigned."
+msgstr "Jenis pekerjaan rotasi ditugaskan."
+
+msgid "Rotating work type assign updated."
+msgstr "Penugasan jenis pekerjaan rotasi diperbarui."
+
+msgid "Rotating work type assign not found."
+msgstr "Penugasan jenis pekerjaan rotasi tidak ditemukan."
+
+msgid "Already on record is active"
+msgstr "Catatan sudah aktif"
+
+msgid "un-archived"
+msgstr "dibatalkan arsipnya"
+
+msgid "archived"
+msgstr "diarsipkan"
+
+#, python-brace-format
+#| msgid "rotating-work-type-assign"
+msgid "Rotating work type assign is {}"
+msgstr "Penugasan jenis pekerjaan rotasi berstatus {}"
+
+#| msgid "rotating-work-type-update"
+msgid "No rotatingworktype found matching the query."
+msgstr "Tidak ada rotating work type yang cocok dengan kueri."
+
+#, python-brace-format
+msgid "{employee} deleted."
+msgstr "{employee} dihapus."
+
+#, python-brace-format
+msgid "{rwork_type_assign} not found."
+msgstr "{rwork_type_assign} tidak ditemukan."
+
+#, python-brace-format
+msgid "You cannot delete {rwork_type_assign}"
+msgstr "Anda tidak dapat menghapus {rwork_type_assign}"
+
+msgid "Rotating work type assign deleted."
+msgstr "Penugasan jenis pekerjaan rotasi dihapus."
+
+msgid "You cannot delete this rotating work type."
+msgstr "Anda tidak dapat menghapus jenis pekerjaan rotasi ini."
+
+msgid "Employee type created."
+msgstr "Tipe karyawan dibuat."
+
+msgid "Employee type updated."
+msgstr "Tipe karyawan diperbarui."
+
+msgid "Employee Shift has been created successfully!"
+msgstr "Shift Karyawan berhasil dibuat!"
+
+msgid "Shift updated"
+msgstr "Shift diperbarui"
+
+msgid "Shift schedule created."
+msgstr "Jadwal shift dibuat."
+
+msgid "Rotating shift created."
+msgstr "Shift rotasi dibuat."
+
+msgid "Rotating shift updated."
+msgstr "Shift rotasi diperbarui."
+
+msgid "Rotating shift assigned."
+msgstr "Shift rotasi ditugaskan."
+
+msgid "Rotating shift assign updated."
+msgstr "Penugasan shift rotasi diperbarui."
+
+msgid "The file names employees outside your team."
+msgstr "File tersebut mencantumkan karyawan di luar tim Anda."
+
+msgid "something went wrong...."
+msgstr "terjadi kesalahan...."
+
+msgid "Rotating shift assign not found."
+msgstr "Penugasan shift rotasi tidak ditemukan."
+
+#, python-brace-format
+#| msgid "rotating-shift-assign"
+msgid "Rotating shift assign is {}"
+msgstr "Penugasan shift rotasi berstatus {}"
+
+msgid "No rotatingshift found matching the query."
+msgstr "Tidak ada rotating shift yang cocok dengan kueri."
+
+#, python-brace-format
+msgid "{employee} assign deleted."
+msgstr "Penugasan {employee} dihapus."
+
+#, python-brace-format
+msgid "{rshift_assign} not found."
+msgstr "{rshift_assign} tidak ditemukan."
+
+#, python-brace-format
+msgid "You cannot delete {rshift_assign}"
+msgstr "Anda tidak dapat menghapus {rshift_assign}"
+
+msgid "Rotating shift assign deleted."
+msgstr "Penugasan shift rotasi dihapus."
+
+msgid "You cannot delete this rotating shift assign."
+msgstr "Anda tidak dapat menghapus penugasan shift rotasi ini."
+
+#| msgid "employee"
+msgid "Employee not provided"
+msgstr "Karyawan tidak diberikan"
+
+#| msgid "shift-request-view"
+msgid "Permissions updated successfully"
+msgstr "Izin berhasil diperbarui"
+
+#| msgid "employee"
+msgid "Employee not found"
+msgstr "Karyawan tidak ditemukan"
+
+msgid "Employee permission assigned."
+msgstr "Izin karyawan ditetapkan."
+
+msgid "Work type request added."
+msgstr "Permintaan jenis pekerjaan ditambahkan."
+
+msgid "Work type request not found."
+msgstr "Permintaan jenis pekerjaan tidak ditemukan."
+
+msgid "You don't have permission"
+msgstr "Anda tidak memiliki izin"
+
+msgid "Work type request has been rejected."
+msgstr "Permintaan jenis pekerjaan telah ditolak."
+
+#| msgid "attendance"
+msgid "Your work type request has been rejected."
+msgstr "Permintaan jenis pekerjaan Anda telah ditolak."
+
+msgid "No worktype request found matching the query."
+msgstr "Tidak ada permintaan jenis pekerjaan yang cocok dengan kueri."
+
+msgid "Work type request has been canceled."
+msgstr "Permintaan jenis pekerjaan telah dibatalkan."
+
+msgid "Work type request has been approved."
+msgstr "Permintaan jenis pekerjaan telah disetujui."
+
+msgid "An approved work type request already exists during this time period."
+msgstr "Permintaan jenis pekerjaan yang disetujui sudah ada pada periode waktu ini."
+
+msgid "Work type request deleted."
+msgstr "Permintaan jenis pekerjaan dihapus."
+
+msgid "You cannot delete this work type request."
+msgstr "Anda tidak dapat menghapus permintaan jenis pekerjaan ini."
+
+#, python-brace-format
+msgid "You cannot delete {employee} work type request for the date {date}."
+msgstr "Anda tidak dapat menghapus permintaan jenis pekerjaan {employee} untuk tanggal {date}."
+
+#, python-brace-format
+#| msgid "work-type-request-view"
+msgid "{} work type requests deleted."
+msgstr "{} permintaan jenis pekerjaan dihapus."
+
+#| msgid "shift-request-view"
+msgid "Shift request added"
+msgstr "Permintaan shift ditambahkan"
+
+#| msgid "shift-request-view"
+msgid "No shift found matching the query."
+msgstr "Tidak ada shift yang cocok dengan kueri."
+
+msgid "Request Added"
+msgstr "Permintaan Ditambahkan"
+
+msgid "Shift request not found."
+msgstr "Permintaan shift tidak ditemukan."
+
+#| msgid "user-request-view"
+msgid "Can't edit approved shift request"
+msgstr "Tidak dapat mengedit permintaan shift yang disetujui"
+
+#| msgid "shift-request-view"
+msgid "Shift request rejected"
+msgstr "Permintaan shift ditolak"
+
+#| msgid "attendance"
+msgid "Your shift request has been rejected."
+msgstr "Permintaan shift Anda telah ditolak."
+
+msgid "No shift request found matching the query."
+msgstr "Tidak ada permintaan shift yang cocok dengan kueri."
+
+msgid "Shift request canceled"
+msgstr "Permintaan shift dibatalkan"
+
+msgid "Shift has been approved."
+msgstr "Shift telah disetujui."
+
+msgid "You are available for shift reallocation."
+msgstr "Anda tersedia untuk realokasi shift."
+
+#, python-format
+msgid "%(employee_get)s is available for shift reallocation."
+msgstr "%(employee_get)s tersedia untuk realokasi shift."
+
+msgid "Shifts have been approved."
+msgstr "Shift telah disetujui."
+
+#| msgid "shift-request-view"
+msgid "Shift request deleted"
+msgstr "Permintaan shift dihapus"
+
+msgid "You cannot delete this shift request."
+msgstr "Anda tidak dapat menghapus permintaan shift ini."
+
+#, python-brace-format
+msgid "You cannot delete {employee} shift request for the date {date}."
+msgstr "Anda tidak dapat menghapus permintaan shift {employee} untuk tanggal {date}."
+
+#, python-brace-format
+#| msgid "shift-request-view"
+msgid "{} shift requests deleted."
+msgstr "{} permintaan shift dihapus."
+
+msgid "Unread notifications removed."
+msgstr "Notifikasi yang belum dibaca dihapus."
+
+msgid "All notifications removed."
+msgstr "Semua notifikasi dihapus."
+
+msgid "Notification deleted."
+msgstr "Notifikasi dihapus."
+
+#| msgid "configuration"
+msgid "Notification not found."
+msgstr "Notifikasi tidak ditemukan."
+
+msgid "No notification found matching the query."
+msgstr "Tidak ada notifikasi yang cocok dengan kueri."
+
+msgid "Notifications marked as read"
+msgstr "Notifikasi ditandai sebagai dibaca"
+
+#| msgid "rotating-shift-update"
+msgid "Default expire days updated."
+msgstr "Hari kedaluwarsa default diperbarui."
+
+#| msgid "user-request-view"
+msgid "Invalid date format."
+msgstr "Format tanggal tidak valid."
+
+msgid "Please select a valid date format."
+msgstr "Silakan pilih format tanggal yang valid."
+
+msgid "Date format saved successfully."
+msgstr "Format tanggal berhasil disimpan."
+
+msgid "Please update the company field for the user."
+msgstr "Silakan perbarui kolom perusahaan untuk pengguna."
+
+msgid "Date format cannot saved. You are not in the company."
+msgstr "Format tanggal tidak dapat disimpan. Anda tidak berada di perusahaan tersebut."
+
+msgid "Please select a valid time format."
+msgstr "Silakan pilih format waktu yang valid."
+
+msgid "Time format saved successfully."
+msgstr "Format waktu berhasil disimpan."
+
+msgid "Time format cannot saved. You are not in the company."
+msgstr "Format waktu tidak dapat disimpan. Anda tidak berada di perusahaan tersebut."
+
+#, python-format
+msgid "Settings updated and assigned to %(count)s company(ies)."
+msgstr "Pengaturan diperbarui dan ditetapkan ke %(count)s perusahaan."
+
+#| msgid "rotating-shift-update"
+msgid "Settings updated."
+msgstr "Pengaturan diperbarui."
+
+msgid "Profile edit accessibility feature has been removed."
+msgstr "Fitur aksesibilitas edit profil telah dihapus."
+
+#, python-format
+#| msgid "recruitment"
+msgid "Enabled: %s"
+msgstr "Diaktifkan: %s"
+
+#, python-format
+#| msgid "recruitment"
+msgid "Disabled: %s"
+msgstr "Dinonaktifkan: %s"
+
+#| msgid "rotating-shift-update"
+msgid "Language settings have been updated."
+msgstr "Pengaturan bahasa telah diperbarui."
+
+msgid "Tag has been created successfully!"
+msgstr "Tag berhasil dibuat!"
+
+#| msgid "shift-request-view"
+msgid "Tag not found."
+msgstr "Tag tidak ditemukan."
+
+msgid "Tag has been updated successfully!"
+msgstr "Tag berhasil diperbarui!"
+
+#| msgid "multiple-approval-condition"
+msgid "Multiple approval condition created successfully"
+msgstr "Kondisi persetujuan berganda berhasil dibuat"
+
+#, python-brace-format
+msgid "Approval Manager {}"
+msgstr "Manajer Persetujuan {}"
+
+#| msgid "multiple-approval-condition"
+msgid "Multiple approval condition updated successfully"
+msgstr "Kondisi persetujuan berganda berhasil diperbarui"
+
+msgid "No MultipleApprovalCondition matching query does not exist."
+msgstr "Kondisi persetujuan berganda yang cocok dengan kueri tidak ditemukan."
+
+#| msgid "multiple-approval-condition"
+msgid "Multiple approval condition deleted successfully"
+msgstr "Kondisi persetujuan berganda berhasil dihapus"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(employee)s's shift request has received a comment."
+msgstr "Permintaan shift %(employee)s telah menerima komentar."
+
+#| msgid "shift-request-view"
+msgid "Your shift request has received a comment."
+msgstr "Permintaan shift Anda telah menerima komentar."
+
+#| msgid "user-request-view"
+msgid "Invalid Request"
+msgstr "Permintaan Tidak Valid"
+
+#| msgid "employee"
+msgid "Comment not found."
+msgstr "Komentar tidak ditemukan."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(employee)s's work type request has received a comment."
+msgstr "Permintaan jenis pekerjaan %(employee)s telah menerima komentar."
+
+#| msgid "shift-request-view"
+msgid "Your work type request has received a comment."
+msgstr "Permintaan jenis pekerjaan Anda telah menerima komentar."
+
+msgid "Default pagination updated."
+msgstr "Paginasi default diperbarui."
+
+msgid "Action has been created successfully!"
+msgstr "Tindakan berhasil dibuat!"
+
+#| msgid "employee"
+msgid "Action type not found."
+msgstr "Tipe tindakan tidak ditemukan."
+
+msgid "Action has been updated successfully!"
+msgstr "Tindakan berhasil diperbarui!"
+
+msgid "Action has been deleted successfully!"
+msgstr "Tindakan berhasil dihapus!"
+
+#| msgid "shift-request-view"
+msgid "Dashboard charts updated successfully"
+msgstr "Grafik dashboard berhasil diperbarui"
+
+msgid "Use Customize on the modern dashboard to reorder charts."
+msgstr "Gunakan Sesuaikan pada dashboard modern untuk mengubah urutan grafik."
+
+msgid "The biometric attendance feature has been activated successfully."
+msgstr "Fitur kehadiran biometrik berhasil diaktifkan."
+
+msgid "The biometric attendance feature has been deactivated successfully."
+msgstr "Fitur kehadiran biometrik berhasil dinonaktifkan."
+
+msgid "New holiday created successfully.."
+msgstr "Libur baru berhasil dibuat.."
+
+#, python-brace-format
+msgid "Company is required and must match the selected company '{}'."
+msgstr "Perusahaan wajib diisi dan harus cocok dengan perusahaan yang dipilih '{}'."
+
+#, python-brace-format
+#| msgid "recruitment"
+msgid "Company '{}' does not exist."
+msgstr "Perusahaan '{}' tidak ada."
+
+#, python-brace-format
+msgid "Company '{}' does not match the selected company."
+msgstr "Perusahaan '{}' tidak cocok dengan perusahaan yang dipilih."
+
+#| msgid "shift-request-view"
+msgid "A holiday already exists for this date range."
+msgstr "Libur sudah ada untuk rentang tanggal ini."
+
+msgid "Invalid start date format."
+msgstr "Format tanggal mulai tidak valid."
+
+msgid "Invalid end date format."
+msgstr "Format tanggal selesai tidak valid."
+
+msgid "Recurring must be yes or no."
+msgstr "Berulang harus ya atau tidak."
+
+#, python-brace-format
+msgid "Invalid start date format {}"
+msgstr "Format tanggal mulai tidak valid {}"
+
+#, python-brace-format
+msgid "Invalid end date format {}"
+msgstr "Format tanggal selesai tidak valid {}"
+
+#, python-brace-format
+msgid "Recurring must be {} or {}"
+msgstr "Berulang harus {} atau {}"
+
+msgid "The file you attempted to import is unsupported"
+msgstr "File yang Anda coba impor tidak didukung"
+
+msgid "Holidays updated successfully.."
+msgstr "Libur berhasil diperbarui.."
+
+msgid "Holidays deleted successfully.."
+msgstr "Libur berhasil dihapus.."
+
+#| msgid "attendance-view"
+msgid "Holidays not found."
+msgstr "Libur tidak ditemukan."
+
+msgid "Related entries exists"
+msgstr "Terdapat entri terkait"
+
+#, python-brace-format
+msgid "{} Holidays have been successfully deleted."
+msgstr "{} libur telah berhasil dihapus."
+
+msgid "New company leave created successfully.."
+msgstr "Cuti perusahaan baru berhasil dibuat.."
+
+msgid "Company leave updated successfully.."
+msgstr "Cuti perusahaan berhasil diperbarui.."
+
+msgid "Company leave deleted successfully.."
+msgstr "Cuti perusahaan berhasil dihapus.."
+
+msgid "Company leave not found."
+msgstr "Cuti perusahaan tidak ditemukan."
+
+msgid "No penalty account found matching the query."
+msgstr "Tidak ada akun penalti yang cocok dengan kueri."
+
+#| msgid "shift-request-view"
+msgid "Penalty deleted successfully"
+msgstr "Penalti berhasil dihapus"
+
+#| msgid "candidate-view"
+msgid "Missing app_label"
+msgstr "app_label hilang"
+
+#, python-format
+msgid "%(app_verbose_name)s enabled"
+msgstr "%(app_verbose_name)s diaktifkan"
+
+#, python-format
+msgid "%(app_verbose_name)s disabled"
+msgstr "%(app_verbose_name)s dinonaktifkan"
+
+msgid "Fetch Logs"
+msgstr "Ambil Log"
+
+#| msgid "attendance"
+msgid "Biometric Devices"
+msgstr "Perangkat Biometrik"
+
+#, python-format
+msgid "Do you want to %(status)s this device?"
+msgstr "Apakah Anda ingin %(status)s perangkat ini?"
+
+msgid "Do you want to delete this device?"
+msgstr "Apakah Anda ingin menghapus perangkat ini?"
+
+#| msgid "type-update"
+msgid "Device Type"
+msgstr "Tipe Perangkat"
+
+msgid "Not-Connected"
+msgstr "Tidak Terhubung"
+
+msgid "Scheduled"
+msgstr "Terjadwal"
+
+msgid "Live Capture"
+msgstr "Tangkapan Langsung"
+
+#| msgid "attendance"
+msgid "Add Biometric Device"
+msgstr "Tambah Perangkat Biometrik"
+
+#| msgid "attendance"
+msgid "Edit Biometric Devices"
+msgstr "Edit Perangkat Biometrik"
+
+msgid "Biometric device updated successfully."
+msgstr "Perangkat biometrik berhasil diperbarui."
+
+msgid "Biometric device added successfully."
+msgstr "Perangkat biometrik berhasil ditambahkan."
+
+#| msgid "attendance"
+msgid "Schedule Biometric Device.."
+msgstr "Jadwalkan Perangkat Biometrik.."
+
+msgid "Interval duration"
+msgstr "Durasi interval"
+
+msgid "Employee Name"
+msgstr "Nama Karyawan"
+
+msgid "15 characters max."
+msgstr "Maksimal 15 karakter."
+
+msgid "Maximum 15 characters allowed for Name in COSEC Biometric Device"
+msgstr "Maksimal 15 karakter diizinkan untuk Nama pada Perangkat Biometrik COSEC"
+
+msgid "When the Validity field is enabled, a Validity End Date is required."
+msgstr "Jika kolom Validity diaktifkan, Tanggal Berakhir Validity wajib diisi."
+
+#| msgid "recruitment"
+msgid "Card Number"
+msgstr "Nomor Kartu"
+
+msgid "User ID"
+msgstr "ID Pengguna"
+
+msgid "Card Status"
+msgstr "Status Kartu"
+
+#| msgid "create-allowance"
+msgid "Card Type"
+msgstr "Tipe Kartu"
+
+msgid "Valid Date Start"
+msgstr "Tanggal Valid Mulai"
+
+msgid "Valid Date End"
+msgstr "Tanggal Valid Akhir"
+
+#| msgid "employee"
+msgid "This Card Number already exists."
+msgstr "Nomor Kartu ini sudah ada."
+
+#| msgid "employee"
+msgid "This User ID already exists."
+msgstr "ID Pengguna ini sudah ada."
+
+#, python-format
+msgid "This biometric %(label)s is already mapped with an employee"
+msgstr "Biometrik %(label)s ini sudah dipetakan dengan karyawan"
+
+msgid "Both hour and minute cannot be zero"
+msgstr "Jam dan menit tidak boleh keduanya nol"
+
+msgid "ZKTeco / eSSL Biometric"
+msgstr "ZKTeco / eSSL Biometric"
+
+msgid "Anviz Biometric"
+msgstr "Anviz Biometric"
+
+msgid "Matrix COSEC Biometric"
+msgstr "Matrix COSEC Biometric"
+
+msgid "Dahua Biometric"
+msgstr "Dahua Biometric"
+
+msgid "e-Time Office"
+msgstr "e-Time Office"
+
+#| msgid "type-update"
+msgid "In Device"
+msgstr "Perangkat Masuk"
+
+#| msgid "attendance"
+msgid "Out Device"
+msgstr "Perangkat Keluar"
+
+msgid "Alternate In/Out Device"
+msgstr "Perangkat Masuk/Keluar Alternatif"
+
+msgid "System Direction(In/Out) Device"
+msgstr "Perangkat Arah Sistem (Masuk/Keluar)"
+
+msgid "Machine IP"
+msgstr "IP Mesin"
+
+msgid "Port No"
+msgstr "Nomor Port"
+
+#| msgid "request-view"
+msgid "Request ID"
+msgstr "ID Permintaan"
+
+msgid "API Url"
+msgstr "URL API"
+
+msgid "API Key"
+msgstr "API Key"
+
+msgid "API Secret"
+msgstr "API Secret"
+
+msgid "Is Live"
+msgstr "Live"
+
+msgid "Is Scheduled"
+msgstr "Terjadwal"
+
+#| msgid "update-deduction"
+msgid "Device Direction"
+msgstr "Arah Perangkat"
+
+msgid "The Machine IP is required for the selected biometric device."
+msgstr "IP Mesin wajib diisi untuk perangkat biometrik yang dipilih."
+
+msgid "The Port Number is required for the selected biometric device."
+msgstr "Nomor Port wajib diisi untuk perangkat biometrik yang dipilih."
+
+msgid "The password is required for ZKTeco Biometric Device."
+msgstr "Kata sandi wajib diisi untuk Perangkat Biometrik ZKTeco."
+
+msgid "The Username is required for the selected biometric device."
+msgstr "Nama Pengguna wajib diisi untuk perangkat biometrik yang dipilih."
+
+msgid "The Password is required for the selected biometric device."
+msgstr "Kata Sandi wajib diisi untuk perangkat biometrik yang dipilih."
+
+msgid "The Request ID is required for the Anviz Biometric Device."
+msgstr "Request ID wajib diisi untuk Perangkat Biometrik Anviz."
+
+msgid "The API URL is required for Anviz Biometric Device."
+msgstr "API URL wajib diisi untuk Perangkat Biometrik Anviz."
+
+msgid "The API Key is required for Anviz Biometric Device."
+msgstr "API Key wajib diisi untuk Perangkat Biometrik Anviz."
+
+msgid "The API Secret is required for Anviz Biometric Device."
+msgstr "API Secret wajib diisi untuk Perangkat Biometrik Anviz."
+
+#| msgid "attendance"
+msgid "Biometric Device"
+msgstr "Perangkat Biometrik"
+
+msgid "Employee in Biometric Device"
+msgstr "Karyawan di Perangkat Biometrik"
+
+msgid "Employees in Biometric Device"
+msgstr "Para Karyawan di Perangkat Biometrik"
+
+#| msgid "attendance"
+msgid "COSEC Attendance Arguments"
+msgstr "Argumen Kehadiran COSEC"
+
+msgid "Test"
+msgstr "Tes"
+
+msgid "Do you want to unschedule the device attendance fetching?"
+msgstr "Apakah Anda ingin membatalkan jadwal pengambilan kehadiran perangkat?"
+
+msgid "Unschedule"
+msgstr "Batalkan Jadwal"
+
+msgid "Schedule"
+msgstr "Jadwalkan"
+
+#| msgid "employee"
+msgid "Add Employee"
+msgstr "Tambah Karyawan"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "Edit COSEC User"
+msgstr "Edit Pengguna COSEC"
+
+msgid "User Active"
+msgstr "Pengguna Aktif"
+
+msgid "By-Pass-Biometric"
+msgstr "Bypass Biometrik"
+
+msgid "VIP"
+msgstr "VIP"
+
+msgid "Validity Enable"
+msgstr "Aktifkan Validitas"
+
+msgid "Validity End Date"
+msgstr "Tanggal Berakhir Validitas"
+
+msgid "No biometric devices found."
+msgstr "Tidak ada perangkat biometrik ditemukan."
+
+msgid "Fingerprint"
+msgstr "Sidik Jari"
+
+msgid "Work Email"
+msgstr "Email Kantor"
+
+msgid "Phone"
+msgstr "Telepon"
+
+msgid "Do you want to delete this user from the biometric device?"
+msgstr "Apakah Anda ingin menghapus pengguna ini dari perangkat biometrik?"
+
+msgid "Reference ID"
+msgstr "ID Referensi"
+
+msgid "Finger Count"
+msgstr "Jumlah Jari"
+
+msgid "Face Count"
+msgstr "Jumlah Wajah"
+
+#| msgid "employee"
+msgid "Biometric Template"
+msgstr "Templat Biometrik"
+
+msgid "Card Count"
+msgstr "Jumlah Kartu"
+
+msgid "Valid Active"
+msgstr "Valid Aktif"
+
+msgid "Valid End Date"
+msgstr "Tanggal Berakhir Valid"
+
+msgid "Not Enrolled"
+msgstr "Belum Terdaftar"
+
+msgid "Enable Face"
+msgstr "Aktifkan Wajah"
+
+msgid "Activate live capture mode"
+msgstr "Aktifkan mode tangkapan langsung"
+
+msgid "Deactivate"
+msgstr "Nonaktifkan"
+
+msgid "Schedule Biometric Device"
+msgstr "Jadwalkan Perangkat Biometrik"
+
+msgid "Dahua User"
+msgstr "Pengguna Dahua"
+
+msgid "Are you sure you want to delete this user?"
+msgstr "Apakah Anda yakin ingin menghapus pengguna ini?"
+
+msgid "Map Dahua User"
+msgstr "Petakan Pengguna Dahua"
+
+msgid "Map"
+msgstr "Petakan"
+
+#| msgid "employee"
+msgid "Map Employee"
+msgstr "Petakan Karyawan"
+
+#| msgid "Emp obj"
+msgid "Emp Code"
+msgstr "Kode Karyawan"
+
+msgid "Map e-Time Office User"
+msgstr "Petakan Pengguna e-Time Office"
+
+#| msgid "type-update"
+msgid "Device:"
+msgstr "Perangkat:"
+
+#| msgid "configuration"
+msgid "Direction:"
+msgstr "Arah:"
+
+msgid "Biometric device unscheduled successfully"
+msgstr "Jadwal perangkat biometrik berhasil dibatalkan"
+
+#| msgid "attendance-view"
+msgid "Biometric device not found."
+msgstr "Perangkat biometrik tidak ditemukan."
+
+#, python-format
+msgid "Device is %(message)s"
+msgstr "Perangkat berstatus %(message)s"
+
+msgid "Biometric device deleted successfully."
+msgstr "Perangkat biometrik berhasil dihapus."
+
+msgid "Connection Successful"
+msgstr "Koneksi Berhasil"
+
+#| msgid "shift-request-view"
+msgid "ZKTeco test connection successful."
+msgstr "Koneksi uji ZKTeco berhasil."
+
+msgid "Authentication Error"
+msgstr "Kesalahan Autentikasi"
+
+msgid "Double-check the provided IP, Port, and Password."
+msgstr "Periksa kembali IP, Port, dan Kata Sandi yang diberikan."
+
+msgid "Connection unsuccessful"
+msgstr "Koneksi tidak berhasil"
+
+msgid "Please check the IP, Port, and Password."
+msgstr "Silakan periksa IP, Port, dan Kata Sandi."
+
+#| msgid "shift-request-view"
+msgid "Anviz test connection successful."
+msgstr "Koneksi uji Anviz berhasil."
+
+msgid "API credentials might be incorrect."
+msgstr "Kredensial API mungkin salah."
+
+#| msgid "requested"
+msgid "API request failed."
+msgstr "Permintaan API gagal."
+
+#| msgid "shift-request-view"
+msgid "Matrix test connection successful."
+msgstr "Koneksi uji Matrix berhasil."
+
+msgid "Double-check the provided Machine IP, Username, and Password."
+msgstr "Periksa kembali IP Mesin, Nama Pengguna, dan Kata Sandi yang diberikan."
+
+#| msgid "shift-request-view"
+msgid "Dahua test connection successful."
+msgstr "Koneksi uji Dahua berhasil."
+
+#| msgid "shift-request-view"
+msgid "e-Time Office test connection successful."
+msgstr "Koneksi uji e-Time Office berhasil."
+
+#, python-brace-format
+msgid "Double-check the provided API Url, Username, and Password: {}"
+msgstr "Periksa kembali URL API, Nama Pengguna, dan Kata Sandi yang diberikan: {}"
+
+msgid "Connection error"
+msgstr "Kesalahan koneksi"
+
+#| msgid "attendance-view"
+msgid "Biometric device not supported."
+msgstr "Perangkat biometrik tidak didukung."
+
+#| msgid "shift-request-view"
+msgid "Logs Fetched Successfully"
+msgstr "Log Berhasil Diambil"
+
+#| msgid "shift-request-view"
+msgid "Connection Unsuccessful"
+msgstr "Koneksi Tidak Berhasil"
+
+msgid "Double-check the provided API Url, Username, and Password"
+msgstr "Periksa kembali URL API, Nama Pengguna, dan Kata Sandi yang diberikan"
+
+#| msgid "attendance-view"
+msgid "Biometric device not found"
+msgstr "Perangkat biometrik tidak ditemukan"
+
+#, python-brace-format
+msgid "{} successfully removed from the biometric device."
+msgstr "{} berhasil dihapus dari perangkat biometrik."
+
+msgid "Face recognition enabled successfully"
+msgstr "Pengenalan wajah berhasil diaktifkan"
+
+msgid "Something went wrong when enabling face"
+msgstr "Terjadi kesalahan saat mengaktifkan wajah"
+
+#| msgid "employee"
+msgid "Device not found"
+msgstr "Perangkat tidak ditemukan"
+
+msgid "Biometric user data updated successfully"
+msgstr "Data pengguna biometrik berhasil diperbarui"
+
+#| msgid "employee"
+msgid "Biometric user not found"
+msgstr "Pengguna biometrik tidak ditemukan"
+
+msgid "successfully removed from the biometric device."
+msgstr "berhasil dihapus dari perangkat biometrik."
+
+#, python-brace-format
+msgid "{} added to biometric device successfully"
+msgstr "{} berhasil ditambahkan ke perangkat biometrik"
+
+#, python-brace-format
+msgid "{} already added to biometric device"
+msgstr "{} sudah ditambahkan ke perangkat biometrik"
+
+msgid "Selected employee successfully mapped to the biometric user"
+msgstr "Karyawan yang dipilih berhasil dipetakan ke pengguna biometrik"
+
+msgid "Failed to add user to biometric device."
+msgstr "Gagal menambahkan pengguna ke perangkat biometrik."
+
+#, python-brace-format
+#| msgid "user-request-view"
+msgid "{} successfully deleted!"
+msgstr "{} berhasil dihapus!"
+
+#, python-brace-format
+#| msgid "user-request-view"
+msgid "{} users successfully deleted!"
+msgstr "{} pengguna berhasil dihapus!"
+
+msgid "No rows are selected for deleting users from device."
+msgstr "Tidak ada baris yang dipilih untuk menghapus pengguna dari perangkat."
+
+#, python-brace-format
+msgid "An error occurred: {}"
+msgstr "Terjadi kesalahan: {}"
+
+msgid "Add Field"
+msgstr "Tambah Kolom"
+
+msgid "Please enter different name"
+msgstr "Silakan masukkan nama yang berbeda"
+
+msgid "Proceed"
+msgstr "Lanjutkan"
+
+msgid "Success"
+msgstr "Berhasil"
+
+msgid "New field added"
+msgstr "Kolom baru ditambahkan"
+
+msgid "Login Block"
+msgstr "Blokir Login"
+
+msgid "Disciplinary Action Type"
+msgstr "Tipe Tindakan Disiplin"
+
+#| msgid "shift-request-view"
+msgid "The action type updated successfully."
+msgstr "Tipe tindakan berhasil diperbarui."
+
+#| msgid "shift-request-view"
+msgid "The action type created successfully."
+msgstr "Tipe tindakan berhasil dibuat."
+
+#| msgid "employee"
+msgid "Record not found."
+msgstr "Catatan tidak ditemukan."
+
+msgid "Allocation feature not possible to this candidate"
+msgstr "Fitur alokasi tidak dapat dilakukan untuk kandidat ini"
+
+msgid "Contact name"
+msgstr "Nama Kontak"
+
+#| msgid "configuration"
+msgid "Contact Relation"
+msgstr "Hubungan Kontak"
+
+msgid "Personal Information Updated"
+msgstr "Informasi Pribadi Diperbarui"
+
+msgid "Work Info Updated"
+msgstr "Info Pekerjaan Diperbarui"
+
+#| msgid "type-update"
+msgid "Bank Info Updated"
+msgstr "Info Bank Diperbarui"
+
+#| msgid "recruitment"
+msgid "Leave Policy"
+msgstr "Kebijakan Cuti"
+
+#| msgid "assign-view"
+msgid "Assigned "
+msgstr "Ditugaskan "
+
+msgid "Cannot Assign or Already Assigned"
+msgstr "Tidak Dapat Ditugaskan atau Sudah Ditugaskan"
+
+msgid "Select Types to Assign"
+msgstr "Pilih Tipe untuk Ditugaskan"
+
+#| msgid "recruitment"
+msgid "Selected Available Assets Allocated"
+msgstr "Aset Tersedia yang Dipilih telah Dialokasikan"
+
+#| msgid "recruitment"
+msgid "Select Available Assets to Add"
+msgstr "Pilih Aset Tersedia untuk Ditambahkan"
+
+#| msgid "attendance"
+msgid "Asset request raised for selected categories"
+msgstr "Permintaan aset diajukan untuk kategori yang dipilih"
+
+msgid "Select categories to request, or requests already exist"
+msgstr "Pilih kategori untuk diminta, atau permintaan sudah ada"
+
+msgid "An error occurred"
+msgstr "Terjadi kesalahan"
+
+#| msgid "rotating-work-type-assign"
+msgid "Employee assigned to group"
+msgstr "Karyawan ditugaskan ke grup"
+
+msgid "Allowance"
+msgstr "Tunjangan"
+
+msgid "Deduction"
+msgstr "Potongan"
+
+#| msgid "view-allowance"
+msgid "Allowance excluded"
+msgstr "Tunjangan dikecualikan"
+
+#| msgid "update-deduction"
+msgid "Added to Selected Allowances"
+msgstr "Ditambahkan ke Tunjangan yang Dipilih"
+
+#| msgid "recruitment"
+msgid "Select Allowances to Add"
+msgstr "Pilih Tunjangan untuk Ditambahkan"
+
+#| msgid "update-deduction"
+msgid "Deduction excluded"
+msgstr "Potongan dikecualikan"
+
+#| msgid "update-deduction"
+msgid "Added to Selected Deductions"
+msgstr "Ditambahkan ke Potongan yang Dipilih"
+
+#| msgid "update-deduction"
+msgid "Select Deductions to Add"
+msgstr "Pilih Potongan untuk Ditambahkan"
+
+#| msgid "employee-permission-assign"
+msgid "Employee ID missing."
+msgstr "ID Karyawan hilang."
+
+msgid "No Employee found matching the query."
+msgstr "Tidak ada Karyawan yang cocok dengan kueri."
+
+#| msgid "rotating-work-type-assign"
+msgid "This employee has no login account."
+msgstr "Karyawan ini tidak memiliki akun login."
+
+msgid "This account's login access can't be changed from here."
+msgstr "Akses login akun ini tidak dapat diubah dari sini."
+
+msgid "Login access provided"
+msgstr "Akses login diberikan"
+
+msgid "Login access removed"
+msgstr "Akses login dihapus"
+
+msgid "Action Taken"
+msgstr "Tindakan yang Diambil"
+
+msgid "Action Date"
+msgstr "Tanggal Tindakan"
+
+msgid "Disciplinary Actions"
+msgstr "Tindakan Disiplin"
+
+#| msgid "type-update"
+msgid "Action Created"
+msgstr "Tindakan Dibuat"
+
+msgid "Take An Action"
+msgstr "Ambil Tindakan"
+
+#| msgid "shift-request-view"
+msgid "Disciplinary action updated Successfully"
+msgstr "Tindakan disiplin berhasil diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Disciplinary action is taken on you."
+msgstr "Tindakan disiplin diambil terhadap Anda."
+
+#| msgid "multiple-approval-condition"
+msgid "Disciplinary action created Successfully"
+msgstr "Tindakan disiplin berhasil dibuat"
+
+#| msgid "recruitment"
+msgid "Create Document Request"
+msgstr "Buat Permintaan Dokumen"
+
+#| msgid "recruitment"
+msgid "Update Document Request"
+msgstr "Perbarui Permintaan Dokumen"
+
+#| msgid "shift-request-view"
+msgid "Document Request Updated Successfully"
+msgstr "Permintaan Dokumen Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Document request created successfully"
+msgstr "Permintaan dokumen berhasil dibuat"
+
+#, python-format
+#| msgid "leave-allocation-request-view"
+msgid "%(employee_get)s requested a document."
+msgstr "%(employee_get)s meminta dokumen."
+
+#, python-format
+msgid "File type %(ext)s is not allowed."
+msgstr "Tipe file %(ext)s tidak diizinkan."
+
+#| msgid "shift-request-view"
+msgid "Document Uploaded Successfully"
+msgstr "Dokumen Berhasil Diunggah"
+
+msgid "Do you want to reject this request"
+msgstr "Apakah Anda ingin menolak permintaan ini"
+
+msgid "Document request rejected"
+msgstr "Permintaan dokumen ditolak"
+
+msgid "No document uploaded"
+msgstr "Tidak ada dokumen yang diunggah"
+
+msgid "Upload File"
+msgstr "Unggah File"
+
+msgid "Document uploaded successfully"
+msgstr "Dokumen berhasil diunggah"
+
+#, python-format
+msgid "%(employee_get)s uploaded a document"
+msgstr "%(employee_get)s mengunggah dokumen"
+
+msgid "Bulk Approve Requests"
+msgstr "Setujui Permintaan Secara Massal"
+
+msgid "Bulk Reject Requests"
+msgstr "Tolak Permintaan Secara Massal"
+
+#| msgid "recruitment"
+msgid "Document Requests"
+msgstr "Permintaan Dokumen"
+
+#| msgid "recruitment"
+msgid "Documents"
+msgstr "Dokumen"
+
+msgid "No employee found matching the query."
+msgstr "Tidak ada karyawan yang cocok dengan kueri."
+
+msgid "Export Individual Data"
+msgstr "Ekspor Data Individu"
+
+#| msgid "update-deduction"
+msgid "Allocations"
+msgstr "Alokasi"
+
+#| msgid "recruitment"
+msgid "Send password reset link"
+msgstr "Kirim tautan pengaturan ulang kata sandi"
+
+msgid "Reset Password"
+msgstr "Atur Ulang Kata Sandi"
+
+msgid "This will immediately invalidate the current password. Continue?"
+msgstr "Ini akan langsung membatalkan kata sandi saat ini. Lanjutkan?"
+
+msgid "Send Invitation"
+msgstr "Kirim Undangan"
+
+msgid "Send an invitation email to this employee?"
+msgstr "Kirim email undangan ke karyawan ini?"
+
+msgid "Do you want to archive this employee?"
+msgstr "Apakah Anda ingin mengarsipkan karyawan ini?"
+
+msgid "Do you want to un-archive this employee?"
+msgstr "Apakah Anda ingin membatalkan pengarsipan karyawan ini?"
+
+#| msgid "view-allowance"
+msgid "Block Account"
+msgstr "Blokir Akun"
+
+#| msgid "view-allowance"
+msgid "Un-Block Account"
+msgstr "Buka Blokir Akun"
+
+msgid "Edit Profile"
+msgstr "Edit Profil"
+
+msgid "Employee ID"
+msgstr "ID Karyawan"
+
+msgid "Date of Joining"
+msgstr "Tanggal Bergabung"
+
+#| msgid "type-update"
+msgid "Work Type & Shift"
+msgstr "Jenis Pekerjaan & Shift"
+
+#| msgid "employee-permission-assign"
+msgid "Groups & Permissions"
+msgstr "Grup & Izin"
+
+#| msgid "recruitment"
+msgid "Mail Log"
+msgstr "Log Email"
+
+msgid "Are you sure you want to delete this employee tag?"
+msgstr "Apakah Anda yakin ingin menghapus tag karyawan ini?"
+
+#| msgid "employee"
+msgid "Employee Tags"
+msgstr "Tag Karyawan"
+
+#| msgid "employee-bulk-update"
+msgid "Employee Tag Update"
+msgstr "Pembaruan Tag Karyawan"

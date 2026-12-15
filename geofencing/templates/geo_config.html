@@ -1,0 +1,116 @@
+{% load widget_tweaks i18n %}
+<p class="text-xs text-gray-500">
+    {% trans "Configure the locations and radii within which employees are allowed to mark their attendance. A company can have several fences - one per branch; a punch is allowed inside any of them." %}
+</p>
+
+{# Hidden reload trigger: the generic-delete flow clicks it via reload_target #}
+<button
+    type="button"
+    id="geoReload"
+    hidden
+    hx-get="{% url 'geo-config' %}"
+    hx-target="#geo"
+    hx-swap="innerHTML"
+></button>
+
+{% if fences %}
+<div class="bg-white p-2 rounded-md shadow-card relative mb-4">
+    <div class="max-h-[calc(100vh_-_420px)] overflow-hidden overflow-y-auto overflow-x-auto heightContainer">
+        <table class="fixed-table w-full border-separate">
+            <thead class="sticky top-0 bg-[white] z-[1]">
+                <tr class="border-b border-[#ececec]">
+                    <th class="text-sm font-medium text-left min-w-[85px] px-1.5 py-1.5">{% trans "Branch" %}</th>
+                    <th class="text-sm font-medium text-left min-w-[85px] px-1.5 py-1.5">{% trans "Name" %}</th>
+                    <th class="text-sm font-medium text-left min-w-[85px] px-1.5 py-1.5">{% trans "Latitude" %}</th>
+                    <th class="text-sm font-medium text-left min-w-[85px] px-1.5 py-1.5">{% trans "Longitude" %}</th>
+                    <th class="text-sm font-medium text-left min-w-[85px] px-1.5 py-1.5">{% trans "Radius (m)" %}</th>
+                    <th class="text-sm font-medium text-left min-w-[85px] px-1.5 py-1.5">{% trans "Active" %}</th>
+                    <th class="text-sm font-medium text-left min-w-[85px] px-1.5 py-1.5">{% trans "Unrestricted checkout" %}</th>
+                    <th class="stickyright action-col-header text-sm font-medium text-center min-w-[85px] px-1.5 py-1.5">{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fence in fences %}
+                <tr class="border-b border-[#ececec]">
+                    <td class="text-sm text-left px-1 py-1 text-[#666] h-[30px]">{% if fence.branch %}{{ fence.branch.name }}{% else %}-{% endif %}</td>
+                    <td class="text-sm text-left px-1 py-1 text-[#666] h-[30px]">{{ fence.name|default:"-" }}</td>
+                    <td class="text-sm text-left px-1 py-1 text-[#666] h-[30px]">{{ fence.latitude }}</td>
+                    <td class="text-sm text-left px-1 py-1 text-[#666] h-[30px]">{{ fence.longitude }}</td>
+                    <td class="text-sm text-left px-1 py-1 text-[#666] h-[30px]">{{ fence.radius_in_meters }}</td>
+                    <td class="text-sm text-left px-1 py-1 text-[#666] h-[30px]">{{ fence.start|yesno }}</td>
+                    <td class="text-sm text-left px-1 py-1 text-[#666] h-[30px]">{{ fence.unrestricted_out|yesno }}</td>
+                    <td class="stickyright action-col-cell text-sm text-center px-1 py-1 text-[#666] h-[30px]">
+                        <div class="d-flex justify-content-center gap-1">
+                            <a
+                                href="#"
+                                title="{% trans 'Edit' %}"
+                                class="oh-btn oh-btn--light-bkg oh-btn--sq-sm"
+                                hx-get="{% url 'geo-config' %}?edit={{ fence.pk }}&fragment=form"
+                                hx-target="#genericModalBody"
+                                data-toggle="oh-modal-toggle"
+                                data-target="#genericModal"
+                            >
+                                <ion-icon name="create-outline"></ion-icon>
+                            </a>
+                            <button
+                                type="button"
+                                title="{% trans 'Delete' %}"
+                                class="oh-btn oh-btn--danger oh-btn--sq-sm"
+                                hx-get="{% url 'generic-delete' %}?model=geofencing.GeoFencing&pk={{ fence.pk }}&reload_target=%23geoReload"
+                                hx-target="#deleteConfirmationBody"
+                                data-toggle="oh-modal-toggle"
+                                data-target="#deleteConfirmation"
+                            >
+                                <ion-icon name="trash-outline"></ion-icon>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<p class="text-xs text-gray-500 mb-2">{% trans "Add a new fence:" %}</p>
+<form
+    hx-post="{% url 'geo-config' %}"
+    hx-target="#geo"
+    hx-swap="innerHTML"
+    hx-on-htmx-after-request="$('#reloadMessagesButton').click();"
+>
+    {% csrf_token %}
+
+    <div class="grid grid-cols-12 gap-4 myform">
+        <div class="col-span-12">{{ form.non_field_errors }}</div>
+        {% for field in form.visible_fields %}
+            <div class="col-span-12 lg:col-span-6 mb-3" id="id_{{ field.name }}_parent_div">
+                <div class="oh-label__info" style="display: ruby" for="id_{{ field.name }}">
+                    <label
+                        class="oh-label {% if field.field.required %} required-star{% endif %}"
+                        for="id_{{ field.name }}"
+                    >{% trans field.label %}
+                    </label>
+                    {% if field.help_text != '' %}
+                        <span class="oh-info mr-2" title="{{ field.help_text }}"></span>
+                    {% endif %}
+                </div>
+                {% if field.field.widget.input_type == 'checkbox' %}
+                    <div class="oh-switch w-[30px]">{{ field|add_class:'oh-switch__checkbox' }}</div>
+                {% else %}
+                    {{ field|add_class:"form-control oh-input"|attr:"data-widget:" }}
+                {% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        {% for field in form.hidden_fields %}
+            {{ field }}
+        {% endfor %}
+    </div>
+    <div class="d-flex flex-row-reverse">
+        <button type="submit" class="oh-btn oh-btn--secondary mt-2 mr-0 pl-4 pr-5 oh-btn--w-100-resp">
+            {% trans 'Add Fence' %}
+        </button>
+    </div>
+</form>

@@ -1,0 +1,843 @@
+[
+ {
+  "id": 78,
+  "title": "Time Sheets",
+  "description": "Tur berpemandu halaman Time Sheets — mencatat entri waktu, meninjau dan menyetujui timesheet, serta menganalisis distribusi beban kerja di seluruh proyek dan karyawan.",
+  "steps": [
+   {
+    "id": 570,
+    "seq": 1,
+    "title": "Time Sheets",
+    "description": "Halaman Time Sheets adalah tempat karyawan mencatat waktu yang mereka habiskan untuk tugas proyek. Manajer dapat meninjau semua entri waktu di seluruh tim, melacak jam per proyek atau karyawan, dan memantau distribusi beban kerja. Setiap entri menautkan tanggal, proyek, tugas, dan waktu yang dihabiskan ke seorang karyawan."
+   },
+   {
+    "id": 571,
+    "seq": 2,
+    "title": "Daftar Timesheet",
+    "description": "Setiap baris menampilkan satu entri waktu — karyawan, proyek, tugas, tanggal, waktu yang dihabiskan, dan status saat ini (Diminta, Disetujui, atau Ditolak). Klik baris mana pun untuk membuka detail timesheet lengkap termasuk deskripsi pekerjaan yang dilakukan."
+   },
+   {
+    "id": 572,
+    "seq": 3,
+    "title": "Catat Waktu",
+    "description": "Klik Create untuk mencatat entri waktu baru. Pilih proyek dan tugas, masukkan tanggal dan waktu yang dihabiskan, tambahkan deskripsi pekerjaan yang dilakukan, lalu kirim. Entri dibuat dengan status Diminta dan dapat disetujui oleh manajer."
+   },
+   {
+    "id": 573,
+    "seq": 4,
+    "title": "Detail Timesheet",
+    "description": "Klik baris timesheet mana pun untuk membuka tampilan detailnya. Di sini Anda dapat meninjau semua informasi untuk entri tersebut, memperbarui status (Setujui atau Tolak), dan membaca deskripsi pekerjaan yang selesai. Manajer menggunakan tampilan ini untuk meninjau dan memproses entri waktu individual."
+   },
+   {
+    "id": 574,
+    "seq": 5,
+    "title": "Hapus Entri",
+    "description": "Pilih satu atau beberapa baris timesheet lalu gunakan menu Actions untuk menghapus entri secara massal. Gunakan ini untuk menghapus entri duplikat atau yang tercatat keliru sebelum ditinjau."
+   },
+   {
+    "id": 575,
+    "seq": 6,
+    "title": "Tampilan List, Card & Graph",
+    "description": "Beralih antar tampilan menggunakan toggle tampilan. Tampilan List menampilkan semua entri dalam tabel yang dapat diurutkan; tampilan Card menyajikan setiap entri sebagai tile; tampilan Graph memberikan rincian visual waktu yang dihabiskan per karyawan atau proyek — berguna untuk analisis beban kerja dan pelaporan."
+   },
+   {
+    "id": 576,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan entri timesheet berdasarkan nama karyawan atau judul tugas. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 577,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit entri berdasarkan proyek, tugas, karyawan, status, atau rentang tanggal. Gunakan opsi Group By untuk menyusun ulang entri berdasarkan karyawan, proyek, tanggal, departemen, atau manajer pelapor untuk pelaporan yang terstruktur."
+   }
+  ]
+ },
+ {
+  "id": 79,
+  "title": "Employee Report",
+  "description": "Tur berpemandu halaman Employee Report — membangun tabel pivot untuk menganalisis data tenaga kerja berdasarkan departemen, peran, dan lainnya, serta mengekspor hasil ke Excel.",
+  "steps": [
+   {
+    "id": 578,
+    "seq": 1,
+    "title": "Employee Report",
+    "description": "Halaman Employee Report menyediakan tabel pivot interaktif untuk menganalisis data tenaga kerja Anda. Iris dan kelompokkan karyawan berdasarkan departemen, peran pekerjaan, posisi pekerjaan, shift, jenis pekerjaan, dan lainnya — lalu beralih ke bagan untuk wawasan visual. Semua data dapat diekspor ke Excel."
+   },
+   {
+    "id": 579,
+    "seq": 2,
+    "title": "Tabel Pivot",
+    "description": "Tabel pivot adalah inti laporan ini. Tabel ini mengagregasi data karyawan berdasarkan baris dan kolom yang Anda konfigurasi. Secara default, tabel ini mengelompokkan berdasarkan Department, Job Position, dan Job Role — tetapi Anda dapat menarik bidang apa pun yang tersedia ke area baris atau kolom untuk mengubah tampilan secara instan."
+   },
+   {
+    "id": 580,
+    "seq": 3,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Gunakan tombol bidang di bagian atas pivot untuk menarik atribut ke Rows atau Columns. Pilih Aggregation (Count, Sum, Average) dan Renderer (Table, Bar Chart, Heatmap, Scatter Chart) dari dropdown untuk mengubah cara data diringkas dan ditampilkan."
+   },
+   {
+    "id": 581,
+    "seq": 4,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit data karyawan yang menjadi sumber pivot. Filter berdasarkan nama, email, perusahaan, departemen, peran pekerjaan, posisi pekerjaan, shift, jenis pekerjaan, tipe karyawan, manajer pelapor, gender, negara, atau telepon sebelum pivot memprosesnya."
+   },
+   {
+    "id": 582,
+    "seq": 5,
+    "title": "Ekspor ke Excel",
+    "description": "Klik Export Table untuk mengunduh tabel pivot saat ini sebagai file Excel. Ekspor menyertakan detail perusahaan Anda dan stempel waktu. Tombol Export hanya terlihat saat renderer tabel (Table, Heatmap, dll.) aktif — tombol ini disembunyikan secara otomatis saat renderer bagan dipilih."
+   }
+  ]
+ },
+ {
+  "id": 80,
+  "title": "Recruitment Report",
+  "description": "Tur berpemandu halaman Recruitment Report — menganalisis kandidat, recruitment drive, dan tahap onboarding dengan tabel pivot interaktif dan ekspor Excel.",
+  "steps": [
+   {
+    "id": 583,
+    "seq": 1,
+    "title": "Recruitment Report",
+    "description": "Halaman Recruitment Report menyediakan tabel pivot interaktif untuk menganalisis pipeline rekrutmen Anda. Anda dapat melaporkan tiga dataset — Candidates, Recruitment drives, dan Onboarding stages — sehingga mudah melacak tingkat konversi, durasi tahap, dan tren rekrutmen."
+   },
+   {
+    "id": 584,
+    "seq": 2,
+    "title": "Pilih Model Data",
+    "description": "Gunakan dropdown pemilih model untuk memilih dataset yang akan dianalisis — Candidate, Recruitment, atau Onboarding Stage. Setiap model mengekspos bidang berbeda di pivot, jadi beralihlah di antaranya untuk menjawab pertanyaan berbeda tentang proses rekrutmen Anda."
+   },
+   {
+    "id": 585,
+    "seq": 3,
+    "title": "Tabel Pivot",
+    "description": "Tabel pivot mengagregasi data model yang dipilih berdasarkan baris dan kolom yang Anda konfigurasi. Seret bidang ke area baris atau kolom dan pilih agregasi serta renderer untuk mengubah tampilan. Beralih ke Bar Chart atau Scatter Chart untuk analisis tren visual."
+   },
+   {
+    "id": 586,
+    "seq": 4,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Gunakan tombol bidang di bagian atas pivot untuk menarik atribut ke Rows atau Columns. Pilih Aggregation (Count, Sum, Average) dan Renderer (Table, Bar Chart, Heatmap) dari dropdown untuk mengubah cara data rekrutmen diringkas dan ditampilkan."
+   },
+   {
+    "id": 587,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit dataset yang menjadi sumber pivot. Filter kandidat berdasarkan tahap, keterampilan, sumber, atau tanggal bergabung; filter recruitment drive berdasarkan posisi dan tanggal; filter tahap onboarding berdasarkan pipeline dan status — lalu jalankan ulang pivot pada subset yang telah difilter."
+   },
+   {
+    "id": 588,
+    "seq": 6,
+    "title": "Ekspor ke Excel",
+    "description": "Klik Export Table untuk mengunduh pivot saat ini sebagai file Excel dengan detail perusahaan Anda dan stempel waktu pembuatan. Tombol ini hanya terlihat saat renderer bergaya tabel aktif."
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "title": "Attendance Report",
+  "description": "Tur berpemandu halaman Attendance Report — membangun tabel pivot untuk menganalisis pola kehadiran berdasarkan karyawan, departemen, dan tanggal, serta mengekspor hasil ke Excel.",
+  "steps": [
+   {
+    "id": 589,
+    "seq": 1,
+    "title": "Attendance Report",
+    "description": "Halaman Attendance Report menyediakan tabel pivot interaktif untuk menganalisis catatan kehadiran di seluruh organisasi. Kelompokkan dan agregasikan berdasarkan karyawan, departemen, shift, tanggal, waktu clock-in, dan lainnya untuk mengidentifikasi pola, keterlambatan, atau tren ketidakhadiran."
+   },
+   {
+    "id": 590,
+    "seq": 2,
+    "title": "Tabel Pivot",
+    "description": "Tabel pivot mengagregasi data kehadiran berdasarkan baris dan kolom yang Anda konfigurasi. Secara default, tabel ini mengelompokkan berdasarkan karyawan dan tanggal — tetapi Anda dapat menarik bidang apa pun yang tersedia ke area baris atau kolom untuk mengubah analisis. Beralih renderer untuk melihat Bar Chart atau Heatmap guna melihat pola visual."
+   },
+   {
+    "id": 591,
+    "seq": 3,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Gunakan tombol bidang di bagian atas pivot untuk menarik atribut ke Rows atau Columns. Pilih Aggregation (Count, Sum of hours, Average) dan Renderer (Table, Bar Chart, Heatmap) dari dropdown untuk mengubah cara data kehadiran diringkas dan ditampilkan."
+   },
+   {
+    "id": 592,
+    "seq": 4,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit catatan kehadiran yang menjadi sumber pivot. Filter berdasarkan karyawan, departemen, shift, perusahaan, posisi pekerjaan, jenis pekerjaan, rentang tanggal kehadiran, waktu clock-in, waktu clock-out, atau status kehadiran batch."
+   },
+   {
+    "id": 593,
+    "seq": 5,
+    "title": "Ekspor ke Excel",
+    "description": "Klik Export Table untuk mengunduh pivot saat ini sebagai file Excel dengan detail perusahaan Anda dan stempel waktu pembuatan. Tombol ini hanya terlihat saat renderer bergaya tabel aktif — tombol ini disembunyikan secara otomatis saat renderer bagan dipilih."
+   }
+  ]
+ },
+ {
+  "id": 82,
+  "title": "Leave Report",
+  "description": "Tur berpemandu halaman Leave Report — menganalisis permintaan cuti dan saldo cuti yang tersedia dengan tabel pivot interaktif dan ekspor Excel.",
+  "steps": [
+   {
+    "id": 594,
+    "seq": 1,
+    "title": "Leave Report",
+    "description": "Halaman Leave Report menyediakan tabel pivot interaktif untuk menganalisis data cuti di seluruh organisasi. Anda dapat melaporkan dua dataset — Leave Requests dan Available Leave — untuk melacak pemanfaatan, saldo, dan tren berdasarkan karyawan, departemen, atau jenis cuti."
+   },
+   {
+    "id": 595,
+    "seq": 2,
+    "title": "Pilih Model Data",
+    "description": "Gunakan dropdown pemilih model untuk memilih dataset yang akan dianalisis — Leave Request (pengajuan cuti yang diajukan dan disetujui) atau Available Leave (saldo cuti saat ini per karyawan). Setiap model mengekspos bidang berbeda di pivot."
+   },
+   {
+    "id": 596,
+    "seq": 3,
+    "title": "Tabel Pivot",
+    "description": "Tabel pivot mengagregasi data model yang dipilih berdasarkan baris dan kolom yang Anda konfigurasi. Seret bidang ke area baris atau kolom untuk mengubah tampilan — misalnya, kelompokkan permintaan cuti berdasarkan departemen dan jenis cuti untuk melihat tim mana yang paling banyak mengambil cuti."
+   },
+   {
+    "id": 597,
+    "seq": 4,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Gunakan tombol bidang di bagian atas pivot untuk menarik atribut ke Rows atau Columns. Pilih Aggregation (Count, Sum of days) dan Renderer (Table, Bar Chart, Heatmap) dari dropdown untuk mengubah cara data cuti diringkas dan ditampilkan."
+   },
+   {
+    "id": 598,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit dataset yang menjadi sumber pivot. Filter permintaan cuti berdasarkan karyawan, departemen, jenis cuti, status, rentang tanggal, tanggal yang diminta, atau jumlah hari yang diminta — lalu jalankan ulang pivot pada subset yang telah difilter."
+   },
+   {
+    "id": 599,
+    "seq": 6,
+    "title": "Ekspor ke Excel",
+    "description": "Klik Export Table untuk mengunduh pivot saat ini sebagai file Excel dengan detail perusahaan Anda dan stempel waktu pembuatan. Tombol ini hanya terlihat saat renderer bergaya tabel aktif."
+   }
+  ]
+ },
+ {
+  "id": 83,
+  "title": "Payroll Report",
+  "description": "Tur berpemandu halaman Payroll Report — menganalisis slip gaji dan rincian komponen gaji dengan tabel pivot interaktif dan ekspor Excel.",
+  "steps": [
+   {
+    "id": 600,
+    "seq": 1,
+    "title": "Payroll Report",
+    "description": "Halaman Payroll Report menyediakan tabel pivot interaktif untuk menganalisis data penggajian. Anda dapat melaporkan dua dataset — Payslips dan rincian Allowance atau Deduction — untuk melacak distribusi gaji, total komponen gaji, dan tren penggajian di seluruh departemen dan periode."
+   },
+   {
+    "id": 601,
+    "seq": 2,
+    "title": "Pilih Model Data",
+    "description": "Gunakan dropdown pemilih model untuk memilih dataset yang akan dianalisis — Payslip (gaji bersih keseluruhan, gaji pokok, potongan per karyawan) atau Allowance/Deduction (item baris komponen gaji individual). Beralih model akan menyegarkan pivot dengan bidang yang relevan."
+   },
+   {
+    "id": 602,
+    "seq": 3,
+    "title": "Tabel Pivot",
+    "description": "Tabel pivot mengagregasi data penggajian berdasarkan baris dan kolom yang Anda konfigurasi. Misalnya, kelompokkan slip gaji berdasarkan departemen dan bulan untuk melihat total pengeluaran gaji per tim dari waktu ke waktu, atau uraikan per komponen gaji untuk mengidentifikasi komponen biaya terbesar."
+   },
+   {
+    "id": 603,
+    "seq": 4,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Gunakan tombol bidang di bagian atas pivot untuk menarik atribut ke Rows atau Columns. Pilih Aggregation (Sum, Average, Count) dan Renderer (Table, Bar Chart, Heatmap) dari dropdown untuk mengubah cara data penggajian diringkas dan ditampilkan."
+   },
+   {
+    "id": 604,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit catatan penggajian yang menjadi sumber pivot. Filter berdasarkan karyawan, departemen, tanggal mulai dan akhir periode gaji, status slip gaji, atau grade gaji — lalu jalankan ulang pivot pada subset yang telah difilter."
+   },
+   {
+    "id": 605,
+    "seq": 6,
+    "title": "Ekspor ke Excel",
+    "description": "Klik Export Table untuk mengunduh pivot saat ini sebagai file Excel dengan detail perusahaan Anda dan stempel waktu pembuatan. Gunakan ini untuk membagikan ringkasan penggajian kepada tim keuangan atau untuk pelaporan kepatuhan."
+   }
+  ]
+ },
+ {
+  "id": 84,
+  "title": "Asset Report",
+  "description": "Tur berpemandu halaman Asset Report — membangun tabel pivot untuk menganalisis data inventaris aset, alokasi, dan biaya, serta mengekspor hasil ke Excel.",
+  "steps": [
+   {
+    "id": 606,
+    "seq": 1,
+    "title": "Asset Report",
+    "description": "Halaman Asset Report menyediakan tabel pivot interaktif untuk menganalisis data aset di seluruh organisasi. Kelompokkan dan agregasikan berdasarkan nama aset, kategori, status, karyawan yang ditugaskan, tanggal pembelian, dan biaya untuk melacak pemanfaatan aset, depresiasi, dan pola alokasi."
+   },
+   {
+    "id": 607,
+    "seq": 2,
+    "title": "Tabel Pivot",
+    "description": "Tabel pivot mengagregasi data aset berdasarkan baris dan kolom yang Anda konfigurasi. Seret bidang apa pun yang tersedia ke area baris atau kolom untuk mengubah analisis — misalnya, kelompokkan berdasarkan kategori dan status untuk melihat berapa banyak aset di setiap kategori yang sedang digunakan, tersedia, atau dalam perawatan."
+   },
+   {
+    "id": 608,
+    "seq": 3,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Gunakan tombol bidang di bagian atas pivot untuk menarik atribut ke Rows atau Columns. Pilih Aggregation (Count, Sum of cost) dan Renderer (Table, Bar Chart, Heatmap) dari dropdown untuk mengubah cara data aset diringkas dan ditampilkan."
+   },
+   {
+    "id": 609,
+    "seq": 4,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit catatan aset yang menjadi sumber pivot. Filter berdasarkan nama aset, tracking ID, rentang biaya pembelian, kategori, status, atau rentang tanggal pembelian — lalu jalankan ulang pivot pada subset yang telah difilter."
+   },
+   {
+    "id": 610,
+    "seq": 5,
+    "title": "Ekspor ke Excel",
+    "description": "Klik Export Table untuk mengunduh pivot saat ini sebagai file Excel dengan detail perusahaan Anda dan stempel waktu pembuatan. Gunakan ini untuk membagikan ringkasan inventaris aset atau menyiapkan laporan audit."
+   }
+  ]
+ },
+ {
+  "id": 85,
+  "title": "PMS Report",
+  "description": "Tur berpemandu halaman PMS Report — menganalisis objektif, feedback, dan key result karyawan dengan tabel pivot interaktif dan ekspor Excel.",
+  "steps": [
+   {
+    "id": 611,
+    "seq": 1,
+    "title": "PMS Report",
+    "description": "Halaman PMS Report menyediakan tabel pivot interaktif untuk menganalisis data Performance Management System. Anda dapat melaporkan tiga dataset — Objectives, Feedback, dan Employee Key Results — untuk melacak kemajuan tujuan, tren feedback, dan peringkat kinerja di seluruh organisasi."
+   },
+   {
+    "id": 612,
+    "seq": 2,
+    "title": "Pilih Model Data",
+    "description": "Gunakan dropdown pemilih model untuk memilih dataset kinerja yang akan dianalisis — Objective (tujuan perusahaan dan individual), Feedback (entri feedback 360°), atau Employee Objective (key result yang tertaut ke karyawan). Setiap model mengekspos bidang berbeda di pivot."
+   },
+   {
+    "id": 613,
+    "seq": 3,
+    "title": "Tabel Pivot",
+    "description": "Tabel pivot mengagregasi data model yang dipilih berdasarkan baris dan kolom yang Anda konfigurasi. Misalnya, kelompokkan objektif berdasarkan departemen dan status untuk melihat tingkat penyelesaian tujuan per tim, atau kelompokkan feedback berdasarkan peninjau dan rating untuk mengidentifikasi pola kinerja."
+   },
+   {
+    "id": 614,
+    "seq": 4,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Gunakan tombol bidang di bagian atas pivot untuk menarik atribut ke Rows atau Columns. Pilih Aggregation (Count, Average rating) dan Renderer (Table, Bar Chart, Heatmap) dari dropdown untuk mengubah cara data kinerja diringkas dan ditampilkan."
+   },
+   {
+    "id": 615,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit catatan PMS yang menjadi sumber pivot. Filter objektif berdasarkan karyawan, departemen, atau manajer; filter feedback berdasarkan peninjau, karyawan, atau periode — lalu jalankan ulang pivot pada subset yang telah difilter."
+   },
+   {
+    "id": 616,
+    "seq": 6,
+    "title": "Ekspor ke Excel",
+    "description": "Klik Export Table untuk mengunduh pivot saat ini sebagai file Excel dengan detail perusahaan Anda dan stempel waktu pembuatan. Gunakan ini untuk membagikan ringkasan kinerja kepada manajemen atau untuk dokumentasi siklus penilaian."
+   }
+  ]
+ },
+ {
+  "id": 86,
+  "title": "Multiple Approval Condition",
+  "description": "Tur berpemandu halaman Multiple Approval Condition — membuat aturan persetujuan multi-level, mendefinisikan kriteria, dan meninjau rantai persetujuan.",
+  "steps": [
+   {
+    "id": 617,
+    "seq": 1,
+    "title": "Multiple Approval Condition",
+    "description": "Halaman Multiple Approval Condition memungkinkan Anda mendefinisikan aturan yang memerlukan lebih dari satu penyetuju untuk permintaan tertentu — seperti cuti, lembur, atau pengeluaran — berdasarkan kondisi seperti departemen, tipe karyawan, atau jumlah. Setelah dikonfigurasi, permintaan yang cocok dengan suatu kondisi secara otomatis diarahkan melalui rantai persetujuan multi-level."
+   },
+   {
+    "id": 618,
+    "seq": 2,
+    "title": "Daftar Kondisi",
+    "description": "Setiap baris menampilkan satu kondisi persetujuan — nama kondisi, modul yang menjadi cakupannya (Leave, Attendance, dll.), kriteria yang memicunya, dan jumlah level persetujuan yang diperlukan. Klik baris mana pun untuk melihat detail kondisi lengkap termasuk daftar penyetuju yang terurut."
+   },
+   {
+    "id": 619,
+    "seq": 3,
+    "title": "Buat Kondisi",
+    "description": "Klik Create untuk mendefinisikan kondisi persetujuan ganda baru. Pilih modul, tetapkan kriteria (seperti departemen atau tipe karyawan), lalu tambahkan penyetuju yang terurut untuk setiap level. Permintaan yang cocok dengan kondisi akan memerlukan persetujuan dari setiap penyetuju secara berurutan sebelum disetujui."
+   },
+   {
+    "id": 620,
+    "seq": 4,
+    "title": "Detail Kondisi",
+    "description": "Klik baris kondisi mana pun untuk membuka tampilan detailnya. Di sini Anda dapat meninjau rantai persetujuan lengkap — penyetuju setiap level, kriteria yang memicu kondisi, dan modul yang menjadi cakupannya. Gunakan tampilan ini untuk memverifikasi bahwa pengarahan telah diatur dengan benar sebelum aktif."
+   },
+   {
+    "id": 621,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan kondisi persetujuan berdasarkan nama atau modul secara cepat. Daftar diperbarui saat Anda mengetik, sehingga mudah menemukan kondisi tertentu ketika Anda memiliki banyak yang dikonfigurasi."
+   }
+  ]
+ },
+ {
+  "id": 87,
+  "title": "Approval Condition Form",
+  "description": "Tur berpemandu formulir Multiple Approval Condition — menetapkan kriteria, memilih penyetuju, dan membangun rantai persetujuan multi-level.",
+  "steps": [
+   {
+    "id": 622,
+    "seq": 1,
+    "title": "Formulir Multiple Approval Condition",
+    "description": "Formulir ini memungkinkan Anda mendefinisikan aturan yang mengarahkan permintaan tertentu melalui beberapa penyetuju secara berurutan. Isi kriteria kondisi untuk menentukan permintaan mana yang terpengaruh, lalu pilih manajer yang harus menyetujuinya secara berurutan."
+   },
+   {
+    "id": 623,
+    "seq": 2,
+    "title": "Department",
+    "description": "Pilih departemen yang menjadi cakupan kondisi persetujuan ini. Biarkan kosong untuk menerapkan kondisi di semua departemen. Ketika departemen dipilih, hanya permintaan dari karyawan di departemen tersebut yang akan diarahkan melalui rantai persetujuan ini."
+   },
+   {
+    "id": 624,
+    "seq": 3,
+    "title": "Condition Field",
+    "description": "Pilih atribut karyawan yang akan dievaluasi — misalnya Job Position, Work Type, atau Employee Type. Kondisi akan memeriksa bidang ini pada karyawan yang mengajukan untuk memutuskan apakah rantai persetujuan multi-level berlaku."
+   },
+   {
+    "id": 625,
+    "seq": 4,
+    "title": "Condition Operator & Value",
+    "description": "Atur operator (equals, contains, dll.) dan nilai yang akan dicocokkan dengan Condition Field. Misalnya, Condition Field = Job Position, Operator = equals, Value = Manager. Permintaan dari karyawan yang cocok dengan aturan ini akan diarahkan melalui rantai persetujuan."
+   },
+   {
+    "id": 626,
+    "seq": 5,
+    "title": "Company",
+    "description": "Secara opsional, batasi kondisi ini ke perusahaan tertentu. Dalam pengaturan multi-perusahaan, ini memastikan rantai persetujuan hanya berlaku untuk karyawan di perusahaan yang dipilih. Biarkan kosong untuk menerapkan kondisi di seluruh perusahaan."
+   },
+   {
+    "id": 627,
+    "seq": 6,
+    "title": "Approval Managers",
+    "description": "Pilih penyetuju tingkat pertama untuk kondisi ini. Manajer ini akan menerima permintaan persetujuan terlebih dahulu. Setelah mereka menyetujui, permintaan akan berlanjut ke level berikutnya jika ada yang dikonfigurasi."
+   },
+   {
+    "id": 628,
+    "seq": 7,
+    "title": "Tambah Manajer Lainnya",
+    "description": "Klik 'Add more managers' untuk menambahkan level persetujuan. Setiap level menambahkan manajer lain yang harus menyetujui permintaan secara berurutan — permintaan hanya selesai ketika setiap level telah menyetujuinya. Gunakan ini untuk membangun hierarki multi-level yang lengkap."
+   },
+   {
+    "id": 629,
+    "seq": 8,
+    "title": "Apply",
+    "description": "Klik Apply untuk menyimpan kondisi. Mulai saat itu, setiap permintaan yang cocok dengan kriteria yang Anda definisikan akan secara otomatis diarahkan melalui rantai persetujuan yang dikonfigurasi — dalam urutan manajer ditambahkan."
+   }
+  ]
+ },
+ {
+  "id": 88,
+  "title": "Mail Templates",
+  "description": "Tur berpemandu halaman Mail Templates — membuat template email yang dapat digunakan kembali dengan placeholder dinamis, mengedit yang sudah ada, dan mengelola duplikat.",
+  "steps": [
+   {
+    "id": 630,
+    "seq": 1,
+    "title": "Mail Templates",
+    "description": "Halaman Mail Templates memungkinkan Anda membuat dan mengelola template email yang dapat digunakan kembali di seluruh sistem — untuk persetujuan cuti, pesan onboarding, notifikasi penggajian, dan lainnya. Template mendukung placeholder dinamis sehingga setiap email dipersonalisasi dengan data penerima."
+   },
+   {
+    "id": 631,
+    "seq": 2,
+    "title": "Galeri Template",
+    "description": "Setiap kartu di galeri mewakili satu template email. Kartu menampilkan nama template dan pratinjau konten isi. Gulir melalui galeri untuk melihat semua template yang tersedia sekilas."
+   },
+   {
+    "id": 632,
+    "seq": 3,
+    "title": "Buat Template",
+    "description": "Klik Create untuk menambahkan template email baru. Beri judul, tulis isi menggunakan editor rich-text, dan sisipkan placeholder dinamis dengan mengetik '{' untuk melengkapi otomatis dengan bidang pengirim atau penerima seperti nama, departemen, atau tanggal cuti."
+   },
+   {
+    "id": 633,
+    "seq": 4,
+    "title": "Kartu Template",
+    "description": "Setiap kartu menampilkan nama template dan pratinjau isi yang dapat digulir. Pratinjau memberi Anda pemeriksaan visual cepat tata letak dan konten sebelum membuka untuk diedit."
+   },
+   {
+    "id": 634,
+    "seq": 5,
+    "title": "Lihat & Edit Template",
+    "description": "Klik 'View Template' pada kartu mana pun untuk membuka template di editor modal. Anda dapat memperbarui judul, menulis ulang isi, menyesuaikan cakupan perusahaan, dan menyimpan perubahan. Editor rich-text mendukung pemformatan dan pintasan '{' untuk menyisipkan placeholder data."
+   },
+   {
+    "id": 635,
+    "seq": 6,
+    "title": "Duplikat & Hapus",
+    "description": "Gunakan ikon di pojok kanan atas setiap kartu untuk menduplikasi atau menghapus template. Duplikat menyalin template sehingga Anda dapat menyesuaikan varian tanpa memulai dari awal. Hapus menghapus template secara permanen — konfirmasi prompt sebelum melanjutkan."
+   }
+  ]
+ },
+ {
+  "id": 89,
+  "title": "Automations",
+  "description": "Tur berpemandu halaman Automations — membuat aturan email dan notifikasi berbasis event, memuat template bawaan, dan mengelola pustaka otomatisasi Anda.",
+  "steps": [
+   {
+    "id": 636,
+    "seq": 1,
+    "title": "Automations",
+    "description": "Halaman Automations memungkinkan Anda mengonfigurasi email otomatis dan notifikasi dalam aplikasi yang berjalan ketika peristiwa tertentu terjadi — seperti permintaan cuti disetujui, karyawan baru di-onboarding, atau catatan kehadiran dibuat. Setelah diatur, otomatisasi berjalan diam-diam di latar belakang tanpa tindakan manual."
+   },
+   {
+    "id": 637,
+    "seq": 2,
+    "title": "Daftar Automations",
+    "description": "Setiap baris menampilkan satu otomatisasi yang dikonfigurasi — judulnya, model yang dipantau, event pemicu, saluran pengiriman (Email, Notification, atau keduanya), dan pemetaan email (ke siapa pesan dikirim). Klik baris mana pun untuk membuka tampilan detail lengkap."
+   },
+   {
+    "id": 638,
+    "seq": 3,
+    "title": "Buat Automation",
+    "description": "Klik Create untuk mendefinisikan otomatisasi baru. Pilih model yang akan dipantau (mis. Leave Request), pilih event pemicu (created, updated, dll.), tulis subjek dan isi email menggunakan placeholder dinamis, dan pilih apakah mengirim melalui email, notifikasi dalam aplikasi, atau keduanya."
+   },
+   {
+    "id": 639,
+    "seq": 4,
+    "title": "Detail Automation",
+    "description": "Klik baris otomatisasi mana pun untuk membuka tampilan detailnya. Panel detail menampilkan konfigurasi lengkap — pemicu, kondisi, penerima, dan isi pesan. Gunakan tombol Edit untuk mengubah otomatisasi atau tombol Delete untuk menghapusnya secara permanen."
+   },
+   {
+    "id": 640,
+    "seq": 5,
+    "title": "Actions",
+    "description": "Menu Actions menyediakan dua utilitas: 'Load Automations' memungkinkan Anda mengimpor template otomatisasi bawaan langsung ke konfigurasi Anda; 'Refresh Automations' menghubungkan ulang signal handler otomatisasi — gunakan ini jika otomatisasi berhenti berjalan setelah restart server atau perubahan konfigurasi."
+   },
+   {
+    "id": 641,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter otomatisasi berdasarkan judul atau nama model. Daftar diperbarui saat Anda mengetik, sehingga mudah menemukan otomatisasi tertentu ketika Anda memiliki banyak yang dikonfigurasi."
+   }
+  ]
+ },
+ {
+  "id": 90,
+  "title": "Holidays",
+  "description": "Tur berpemandu halaman Holidays — membuat dan mengelola kalender hari libur perusahaan, mengimpor atau mengekspor data hari libur, serta menggunakan pencarian dan filter untuk menemukan hari libur tertentu.",
+  "steps": [
+   {
+    "id": 642,
+    "seq": 1,
+    "title": "Holidays",
+    "description": "Halaman Holidays memungkinkan Anda mengelola kalender hari libur resmi perusahaan. Definisikan hari libur sekali pakai atau berulang dengan tanggal mulai dan akhir, dan sistem akan secara otomatis memblokir pengurangan cuti serta ekspektasi kehadiran pada hari tersebut untuk semua karyawan."
+   },
+   {
+    "id": 643,
+    "seq": 2,
+    "title": "Daftar Holidays",
+    "description": "Tabel mencantumkan semua hari libur yang dikonfigurasi beserta nama, tanggal mulai, tanggal akhir, dan apakah berulang setiap tahun. Klik header kolom mana pun untuk mengurutkan daftar. Gunakan checkbox untuk memilih hari libur individual atau pilih semua untuk aksi massal."
+   },
+   {
+    "id": 644,
+    "seq": 3,
+    "title": "Buat Holiday",
+    "description": "Klik Create untuk menambahkan hari libur baru. Masukkan nama hari libur, atur tanggal mulai dan akhir, pilih apakah berulang setiap tahun, dan opsional batasi ke perusahaan tertentu. Setelah disimpan, hari libur muncul dalam semua perhitungan cuti dan kehadiran karyawan."
+   },
+   {
+    "id": 645,
+    "seq": 4,
+    "title": "Detail Holiday",
+    "description": "Klik baris hari libur mana pun untuk membuka tampilan detailnya. Panel detail menampilkan catatan lengkap — nama, tanggal mulai dan akhir, status berulang, dan perusahaan. Gunakan tombol Edit di dalam panel untuk memperbarui hari libur atau tombol Delete untuk menghapusnya."
+   },
+   {
+    "id": 646,
+    "seq": 5,
+    "title": "Actions",
+    "description": "Menu Actions menyediakan operasi massal — Import untuk mengunggah spreadsheet hari libur, Export untuk mengunduh daftar, dan Delete untuk menghapus semua hari libur yang dipilih sekaligus. Centang checkbox di daftar terlebih dahulu sebelum menggunakan aksi massal."
+   },
+   {
+    "id": 647,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter hari libur berdasarkan nama secara instan. Daftar diperbarui saat Anda mengetik — berguna ketika Anda memiliki banyak hari libur yang dikonfigurasi di beberapa perusahaan atau wilayah."
+   },
+   {
+    "id": 648,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan nama hari libur, rentang tanggal, perusahaan, atau apakah hari libur berulang. Terapkan beberapa kriteria sekaligus untuk fokus pada subset tertentu — misalnya, semua hari libur berulang untuk perusahaan tertentu."
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "title": "Company Leaves",
+  "description": "Tur berpemandu halaman Company Leaves — mendefinisikan hari istirahat mingguan, meninjau catatan yang dikonfigurasi, dan mengelola aturan hari istirahat khusus perusahaan.",
+  "steps": [
+   {
+    "id": 649,
+    "seq": 1,
+    "title": "Company Leaves",
+    "description": "Halaman Company Leaves memungkinkan Anda mendefinisikan hari-hari dalam seminggu yang dianggap sebagai hari istirahat wajib bagi perusahaan — misalnya, setiap Jumat atau setiap Minggu. Hari istirahat mingguan ini otomatis diperhitungkan dalam perhitungan saldo cuti dan pelacakan kehadiran."
+   },
+   {
+    "id": 650,
+    "seq": 2,
+    "title": "Daftar Company Leaves",
+    "description": "Setiap baris menampilkan satu company leave yang dikonfigurasi — minggu yang termasuk dan hari tertentu dalam seminggu. Klik baris mana pun untuk membuka panel detailnya di mana Anda dapat meninjau catatan lengkap atau melakukan perubahan."
+   },
+   {
+    "id": 651,
+    "seq": 3,
+    "title": "Buat Company Leave",
+    "description": "Klik Create untuk menambahkan hari istirahat mingguan baru. Pilih nomor minggu (pertama, kedua, terakhir, dll.) dan hari dalam seminggu (Senin hingga Minggu). Secara opsional, batasi ke perusahaan tertentu dalam pengaturan multi-perusahaan."
+   },
+   {
+    "id": 652,
+    "seq": 4,
+    "title": "Detail Company Leave",
+    "description": "Klik baris mana pun untuk membuka tampilan detail company leave tersebut. Panel menampilkan minggu dan hari yang dikonfigurasi, beserta perusahaan yang menjadi cakupannya. Gunakan tombol Edit untuk memperbarui catatan atau tombol Delete untuk menghapusnya."
+   },
+   {
+    "id": 653,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter company leaves berdasarkan minggu atau hari. Daftar diperbarui saat Anda mengetik — berguna ketika Anda memiliki beberapa perusahaan dengan konfigurasi hari istirahat mingguan yang berbeda."
+   },
+   {
+    "id": 654,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan minggu, hari dalam seminggu, atau perusahaan. Gunakan ini untuk meninjau aturan hari istirahat untuk perusahaan tertentu secara cepat atau memeriksa apakah hari tertentu sudah dikonfigurasi."
+   }
+  ]
+ },
+ {
+  "id": 92,
+  "title": "Restricted Days",
+  "description": "Tur berpemandu halaman Restricted Days — mendefinisikan periode blackout cuti untuk tim tertentu, meninjau pembatasan yang ada, dan mengelolanya secara massal.",
+  "steps": [
+   {
+    "id": 655,
+    "seq": 1,
+    "title": "Restricted Days",
+    "description": "Halaman Restricted Days memungkinkan Anda memblokir rentang tanggal tertentu di mana karyawan tidak dapat mengajukan permintaan cuti. Gunakan ini untuk menerapkan periode blackout — seperti musim bisnis puncak, periode audit, atau tenggat proyek kritis — untuk departemen atau posisi pekerjaan tertentu."
+   },
+   {
+    "id": 656,
+    "seq": 2,
+    "title": "Daftar Restricted Days",
+    "description": "Setiap baris menampilkan satu periode pembatasan — judulnya, tanggal mulai dan akhir, departemen dan posisi pekerjaan yang menjadi cakupannya, serta deskripsi singkat. Klik baris mana pun untuk membuka panel detail lengkapnya."
+   },
+   {
+    "id": 657,
+    "seq": 3,
+    "title": "Buat Restricted Day",
+    "description": "Klik Create untuk mendefinisikan periode pembatasan baru. Atur judul, rentang tanggal, secara opsional batasi ke departemen atau posisi pekerjaan tertentu, dan tambahkan deskripsi yang menjelaskan mengapa cuti dibatasi selama periode tersebut."
+   },
+   {
+    "id": 658,
+    "seq": 4,
+    "title": "Detail Restricted Day",
+    "description": "Klik baris mana pun untuk membuka tampilan detail pembatasan tersebut. Panel menampilkan rentang tanggal lengkap, cakupan, dan deskripsi. Gunakan tombol Edit untuk mengubah pembatasan atau tombol Delete untuk menghapusnya sepenuhnya."
+   },
+   {
+    "id": 659,
+    "seq": 5,
+    "title": "Actions",
+    "description": "Menu Actions menyediakan opsi Delete massal. Pilih restricted days yang ingin Anda hapus menggunakan checkbox di daftar, lalu pilih Delete dari menu Actions untuk menghapus semuanya sekaligus."
+   },
+   {
+    "id": 660,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter restricted days berdasarkan judul, departemen, atau posisi pekerjaan. Daftar diperbarui saat Anda mengetik, sehingga mudah memeriksa apakah periode atau tim tertentu sudah memiliki pembatasan yang dikonfigurasi."
+   },
+   {
+    "id": 661,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan rentang tanggal, departemen, posisi pekerjaan, atau perusahaan. Gunakan ini untuk meninjau semua pembatasan yang memengaruhi tim tertentu atau mengidentifikasi periode blackout yang tumpang tindih."
+   }
+  ]
+ },
+ {
+  "id": 93,
+  "title": "Individual Payslip",
+  "description": "Tur berpemandu tampilan slip gaji individual — meninjau rincian gaji, memperbarui status, mengunduh, dan mengirim slip gaji via email.",
+  "steps": [
+   {
+    "id": 662,
+    "seq": 1,
+    "title": "Individual Payslip",
+    "description": "Halaman ini menampilkan slip gaji lengkap untuk satu karyawan dan periode gaji. Anda dapat meninjau rincian gaji lengkap — gaji pokok, tunjangan, potongan, dan gaji bersih — serta melakukan tindakan seperti mengubah status, mengunduh, atau mengirim slip gaji via email."
+   },
+   {
+    "id": 663,
+    "seq": 2,
+    "title": "Status Slip Gaji",
+    "description": "Gunakan dropdown ini untuk memperbarui status slip gaji — Draft, Review Ongoing, Confirmed, atau Paid. Mengubah ke Confirmed mengunci angkanya; menandai sebagai Paid mencatat bahwa gaji telah dibayarkan."
+   },
+   {
+    "id": 664,
+    "seq": 3,
+    "title": "Unduh Slip Gaji",
+    "description": "Klik ikon unduh untuk menyimpan slip gaji ini sebagai PDF. Berguna untuk dibagikan kepada karyawan, menyimpan catatan, atau dilampirkan ke laporan keuangan."
+   },
+   {
+    "id": 665,
+    "seq": 4,
+    "title": "Kirim via Mail",
+    "description": "Klik ikon surat untuk mengirim slip gaji ini langsung ke karyawan via email. Setelah terkirim, ikon berubah menjadi hijau untuk mengonfirmasi pengiriman. Karyawan kemudian dapat melihat slip gaji mereka dari portal self-service."
+   },
+   {
+    "id": 666,
+    "seq": 5,
+    "title": "Detail Karyawan & Gaji Bersih",
+    "description": "Blok ringkasan menampilkan nama, ID, departemen, dan rekening bank karyawan beserta gaji bersih, gaji pokok aktual, hari yang dibayar, dan hari loss-of-pay jika ada. Ini memberikan gambaran cepat sebelum meninjau rincian lengkap di bawah."
+   },
+   {
+    "id": 667,
+    "seq": 6,
+    "title": "Rincian Gaji",
+    "description": "Bagian utama mencantumkan setiap item pendapatan dan potongan baris demi baris — gaji pokok, tunjangan, potongan, dan gaji bersih akhir. Tinjau setiap komponen di sini untuk memverifikasi bahwa slip gaji sudah benar sebelum mengonfirmasi atau mengirimkannya ke karyawan."
+   }
+  ]
+ },
+ {
+  "id": 94,
+  "title": "Filing Status",
+  "description": "Tur berpemandu halaman Filing Status — membuat dan mengelola kategori pelaporan pajak serta bracket pajak terkait untuk penggajian.",
+  "steps": [
+   {
+    "id": 668,
+    "seq": 1,
+    "title": "Filing Status",
+    "description": "Halaman Filing Status memungkinkan Anda mendefinisikan kategori pelaporan pajak yang digunakan dalam penggajian — seperti Single, Married Filing Jointly, atau Head of Household. Setiap filing status mengelompokkan sekumpulan bracket pajak yang menentukan bagaimana pendapatan karyawan dikenai pajak."
+   },
+   {
+    "id": 669,
+    "seq": 2,
+    "title": "Daftar Filing Status",
+    "description": "Setiap baris mewakili satu filing status. Klik baris untuk memperluasnya dan melihat bracket pajak yang terkait dengan filing status tersebut — rentang pendapatan dan tarif pajak yang sesuai yang diterapkan selama perhitungan penggajian."
+   },
+   {
+    "id": 670,
+    "seq": 3,
+    "title": "Baris Filing Status",
+    "description": "Klik baris filing status mana pun untuk memperluasnya dan melihat bracket pajaknya. Bracket ini mendefinisikan rentang pendapatan dan persentase pajak yang diterapkan pada setiap rentang untuk karyawan yang ditugaskan ke filing status tersebut."
+   },
+   {
+    "id": 671,
+    "seq": 4,
+    "title": "Actions",
+    "description": "Setiap baris filing status memiliki tombol Actions. Gunakan untuk membuat bracket pajak baru di bawah status tersebut, memperbarui nama filing status, atau menghapusnya. Perubahan di sini langsung memengaruhi perhitungan pajak penggajian."
+   },
+   {
+    "id": 672,
+    "seq": 5,
+    "title": "Buat Filing Status",
+    "description": "Klik Create untuk menambahkan filing status baru. Beri nama, lalu gunakan menu Actions-nya untuk menambahkan bracket pajak yang berlaku. Filing status ditautkan ke kontrak karyawan untuk menentukan perlakuan pajak yang tepat selama penggajian."
+   },
+   {
+    "id": 673,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Ketik di kotak pencarian untuk memfilter filing status berdasarkan nama. Berguna ketika Anda memiliki beberapa status yang dikonfigurasi dan perlu menemukan yang spesifik dengan cepat."
+   }
+  ]
+ },
+ {
+  "id": 95,
+  "title": "Objective Detailed View",
+  "description": "Tur berpemandu Objective Detailed View — meninjau detail objektif, mengelola penerima tugas, melacak key result, dan memantau kemajuan.",
+  "steps": [
+   {
+    "id": 674,
+    "seq": 1,
+    "title": "Objective Detailed View",
+    "description": "Halaman ini menampilkan semua tentang satu objektif OKR — detailnya, karyawan yang ditugaskan, key result mereka, kemajuan, dan statusnya. Manajer dapat mengedit objektif, menambahkan penerima tugas, melacak kemajuan, dan mencatat aktivitas — semuanya dari sini."
+   },
+   {
+    "id": 675,
+    "seq": 2,
+    "title": "Detail Objektif",
+    "description": "Kartu header menampilkan judul objektif beserta manajer, durasi, dan deskripsinya. Ini memberikan gambaran cepat tentang apa yang ingin dicapai oleh objektif dan siapa yang bertanggung jawab atasnya."
+   },
+   {
+    "id": 676,
+    "seq": 3,
+    "title": "Edit Objektif",
+    "description": "Klik tombol Edit untuk memperbarui judul, deskripsi, durasi, atau manajer objektif. Perubahan di sini berlaku untuk semua karyawan yang ditugaskan ke objektif ini."
+   },
+   {
+    "id": 677,
+    "seq": 4,
+    "title": "Tambah Assignee",
+    "description": "Klik tombol Add Assignees untuk menugaskan karyawan tambahan ke objektif ini. Setiap karyawan yang ditugaskan akan memiliki sekumpulan key result sendiri dan kemajuan yang dilacak secara independen di bawah objektif ini."
+   },
+   {
+    "id": 678,
+    "seq": 5,
+    "title": "Employee Objectives",
+    "description": "Setiap baris di bawah mewakili karyawan yang ditugaskan ke objektif ini. Anda dapat melihat nama, bilah kemajuan, status saat ini, dan tombol aksi mereka. Klik baris untuk memperluasnya dan melihat atau mengelola key result karyawan."
+   },
+   {
+    "id": 679,
+    "seq": 6,
+    "title": "Baris Karyawan",
+    "description": "Klik baris karyawan mana pun untuk memperluasnya dan melihat semua key result yang ditugaskan kepada karyawan tersebut untuk objektif ini. Bilah kemajuan menunjukkan seberapa jauh mereka menuju penyelesaian objektif."
+   },
+   {
+    "id": 680,
+    "seq": 7,
+    "title": "Status Objektif",
+    "description": "Setiap baris karyawan memiliki dropdown status — Not Started, In Progress, Completed, atau Cancelled. Perbarui untuk mencerminkan keadaan terkini kemajuan karyawan pada objektif ini."
+   },
+   {
+    "id": 681,
+    "seq": 8,
+    "title": "Activity Log",
+    "description": "Klik ikon aktivitas pada baris karyawan untuk membuka sidebar aktivitas. Sidebar menampilkan linimasa semua pembaruan — perubahan status, edit key result, komentar, dan pembaruan kemajuan — untuk objektif karyawan tersebut."
+   },
+   {
+    "id": 682,
+    "seq": 9,
+    "title": "Tambah Key Result",
+    "description": "Klik tombol Add Key Result pada baris karyawan untuk mendefinisikan hasil yang dapat diukur bagi karyawan tersebut di bawah objektif ini. Atur judul key result, nilai target, unit, dan tanggal akhir untuk melacak kemajuan mereka menuju tujuan."
+   }
+  ]
+ },
+ {
+  "id": 96,
+  "title": "FAQ View",
+  "description": "Tur berpemandu halaman FAQ View — menelusuri pertanyaan dan jawaban, membuat FAQ baru, dan memfilter berdasarkan tag dalam kategori.",
+  "steps": [
+   {
+    "id": 683,
+    "seq": 1,
+    "title": "FAQ View",
+    "description": "Halaman ini menampilkan semua Frequently Asked Questions dalam kategori ini. Karyawan dapat menelusuri dan memperluas pertanyaan untuk membaca jawaban. Manajer dapat menambahkan FAQ baru, memfilter berdasarkan tag, serta menghapus atau mengedit entri yang ada."
+   },
+   {
+    "id": 684,
+    "seq": 2,
+    "title": "Daftar FAQ",
+    "description": "Setiap baris adalah satu FAQ. Klik baris untuk memperluasnya dan membaca jawaban lengkapnya. Pertanyaan ditampilkan di header dan jawaban muncul di bawah beserta tag apa pun yang mengategorikannya lebih lanjut."
+   },
+   {
+    "id": 685,
+    "seq": 3,
+    "title": "Buat FAQ",
+    "description": "Klik Create untuk menambahkan pertanyaan dan jawaban baru ke kategori ini. Tulis pertanyaan, tambahkan jawaban rich-text, dan opsional tetapkan tag untuk mempermudah filter. FAQ yang dipublikasikan langsung terlihat oleh semua karyawan."
+   },
+   {
+    "id": 686,
+    "seq": 4,
+    "title": "Filter berdasarkan Tag",
+    "description": "Klik Filter untuk mempersempit daftar FAQ berdasarkan tag. Tag membantu mengorganisasi FAQ dalam kategori — misalnya berdasarkan area kebijakan atau topik. Pilih satu atau beberapa tag dan terapkan filter untuk menampilkan hanya pertanyaan yang cocok."
+   },
+   {
+    "id": 687,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan FAQ berdasarkan kata kunci. Saat Anda mengetik, daftar diperbarui untuk menampilkan pertanyaan yang cocok dari kategori ini. Ini adalah cara tercepat menemukan jawaban tertentu tanpa menggulir semua entri."
+   }
+  ]
+ }
+]

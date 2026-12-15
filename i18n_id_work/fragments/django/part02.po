@@ -1,0 +1,2066 @@
+msgid "Monday"
+msgstr "Senin"
+
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgid "Thursday"
+msgstr "Kamis"
+
+msgid "Friday"
+msgstr "Jumat"
+
+msgid "Saturday"
+msgstr "Sabtu"
+
+msgid "Sunday"
+msgstr "Minggu"
+
+msgid "Create Request"
+msgstr "Buat Permintaan"
+
+msgid "Update Request"
+msgstr "Perbarui Permintaan"
+
+#| msgid "recruitment"
+msgid "Created Request"
+msgstr "Permintaan Dibuat"
+
+msgid "Attendance date"
+msgstr "Tanggal kehadiran"
+
+msgid "Attendance day"
+msgstr "Hari kehadiran"
+
+msgid "Check-In Date"
+msgstr "Tanggal Check-In"
+
+msgid "First Check-In Time"
+msgstr "Waktu Check-In Pertama"
+
+msgid "Check-Out Date"
+msgstr "Tanggal Check-Out"
+
+msgid "Last Check-Out Time"
+msgstr "Waktu Check-Out Terakhir"
+
+msgid "Minimum hour"
+msgstr "Jam minimum"
+
+#| msgid "shift-request-view"
+msgid "Overtime Approve"
+msgstr "Persetujuan Lembur"
+
+#| msgid "attendance-view"
+msgid "Attendance Validate"
+msgstr "Validasi Kehadiran"
+
+msgid "Overtime In Second"
+msgstr "Lembur Dalam Detik"
+
+#| msgid "user-request-view"
+msgid "Validate request"
+msgstr "Validasi permintaan"
+
+#| msgid "shift-request-view"
+msgid "Validate request approved"
+msgstr "Permintaan validasi disetujui"
+
+msgid "Worked Seconds"
+msgstr "Detik Bekerja"
+
+msgid "Pending Seconds"
+msgstr "Detik Tertunda"
+
+msgid "Overtime Seconds"
+msgstr "Detik Lembur"
+
+msgid "Hours Balances"
+msgstr "Saldo Jam"
+
+msgid "Year must be an integer value between 1900 and 2100"
+msgstr "Tahun harus berupa bilangan bulat antara 1900 dan 2100"
+
+#| msgid "type-view"
+msgid "Minimum Hours to Auto Validate"
+msgstr "Jam Minimum untuk Validasi Otomatis"
+
+#| msgid "shift-request-view"
+msgid "Worked Hours Auto Approve Till"
+msgstr "Batas Jam Kerja Persetujuan Otomatis"
+
+#| msgid "shift"
+msgid "All Shifts"
+msgstr "Semua Shift"
+
+#| msgid "view-allowance"
+msgid "Allowed Clock-In"
+msgstr "Jam Masuk yang Diizinkan"
+
+msgid "Allcocate this grace time for Check-Out Attendance"
+msgstr "Alokasikan waktu tenggang ini untuk Kehadiran Check-Out"
+
+msgid "Allowed Clock-Out"
+msgstr "Jam Keluar yang Diizinkan"
+
+msgid "There is already a default grace time that exists."
+msgstr "Sudah ada waktu tenggang default yang ada."
+
+msgid "There is already an existing grace time with this allowed time."
+msgstr "Sudah ada waktu tenggang yang ada dengan waktu yang diizinkan ini."
+
+msgid "Enable Check in/Check out"
+msgstr "Aktifkan Check In/Check Out"
+
+msgid "Present"
+msgstr "Hadir"
+
+msgid "Half Day Present"
+msgstr "Hadir Setengah Hari"
+
+msgid "Absent"
+msgstr "Absen"
+
+msgid "Holiday / Weekly Off"
+msgstr "Hari Libur / Libur Mingguan"
+
+msgid "Conflict"
+msgstr "Konflik"
+
+msgid "Draft"
+msgstr "Draf"
+
+msgid "Day percentage must be between 0.0 and 1.0"
+msgstr "Persentase hari harus antara 0.0 dan 1.0"
+
+msgid "Daily Work Status"
+msgstr "Status Kerja Harian"
+
+msgid "Full Present"
+msgstr "Hadir Penuh"
+
+msgid "Half Day"
+msgstr "Setengah Hari"
+
+#| msgid "attendance-view"
+msgid "Half Absent"
+msgstr "Setengah Absen"
+
+#| msgid "attendance-view"
+msgid "Partial Hours"
+msgstr "Jam Sebagian"
+
+#| msgid "On Leave"
+msgid "Paid Leave"
+msgstr "Cuti Berbayar"
+
+#| msgid "On Leave"
+msgid "Unpaid Leave"
+msgstr "Cuti Tanpa Gaji"
+
+msgid "Holiday"
+msgstr "Hari Libur"
+
+msgid "Week Off"
+msgstr "Libur Mingguan"
+
+#| msgid "attendance"
+msgid "Count as Attendance"
+msgstr "Hitung sebagai Kehadiran"
+
+#| msgid "type-view"
+msgid "Count as Leave / Holiday"
+msgstr "Hitung sebagai Cuti / Hari Libur"
+
+#| msgid "action-type"
+msgid "Resolution"
+msgstr "Resolusi"
+
+#| msgid "configuration"
+msgid "Conflict Type"
+msgstr "Jenis Konflik"
+
+#| msgid "attendance-view"
+msgid "Attendance Conflict Resolution"
+msgstr "Resolusi Konflik Kehadiran"
+
+#| msgid "attendance-view"
+msgid "Attendance Conflict Resolutions"
+msgstr "Resolusi Konflik Kehadiran"
+
+msgid "Hours (seconds)"
+msgstr "Jam (detik)"
+
+msgid "Manually Edited"
+msgstr "Diedit Manual"
+
+#| msgid "attendance-view"
+msgid "Attendance Summary Hours"
+msgstr "Ringkasan Jam Kehadiran"
+
+msgid "Days present. Half days count as 0.5."
+msgstr "Hari hadir. Setengah hari dihitung 0,5."
+
+msgid "Reason"
+msgstr "Alasan"
+
+msgid "Why the counted figures were replaced."
+msgstr "Mengapa angka yang dihitung diganti."
+
+#| msgid "attendance-view"
+msgid "Attendance Summary Override"
+msgstr "Penimpaan Ringkasan Kehadiran"
+
+#| msgid "attendance-view"
+msgid "Attendance Summary Overrides"
+msgstr "Penimpaan Ringkasan Kehadiran"
+
+msgid "Modified At"
+msgstr "Diubah Pada"
+
+#| msgid "attendance-view"
+msgid "Attendance Daily Hours"
+msgstr "Jam Kehadiran Harian"
+
+#| msgid "attendance"
+msgid "Attendance Requests"
+msgstr "Permintaan Kehadiran"
+
+#| msgid "employee"
+msgid "Monthly Summary"
+msgstr "Ringkasan Bulanan"
+
+#| msgid "view-policies"
+msgid "Time Policies"
+msgstr "Kebijakan Waktu"
+
+#| msgid "attendance"
+msgid "Attendance Rules"
+msgstr "Aturan Kehadiran"
+
+msgid "Enable Check In / Check Out"
+msgstr "Aktifkan Check In / Check Out"
+
+msgid "Employees record attendance using the Check-In/Out button"
+msgstr "Karyawan mencatat kehadiran menggunakan tombol Check-In/Out"
+
+msgid "At-Work Tracker"
+msgstr "Pelacak Jam Kerja"
+
+msgid "Show live at-work hours in the navbar inside the check-in button"
+msgstr "Tampilkan jam kerja langsung di navbar di dalam tombol check-in"
+
+msgid "Track Late Arrival & Early Departure"
+msgstr "Lacak Kedatangan Terlambat & Pulang Awal"
+
+msgid "Track late arrivals and early departures of employees"
+msgstr "Lacak kedatangan terlambat dan kepulangan awal karyawan"
+
+msgid "IP Login Restriction"
+msgstr "Pembatasan Login IP"
+
+msgid "Restrict attendance marking to specific IP addresses only"
+msgstr "Batasi pencatatan kehadiran hanya ke alamat IP tertentu"
+
+msgid "Biometric Attendance"
+msgstr "Kehadiran Biometrik"
+
+#| msgid "enable-biometric-attendance"
+msgid "Enable biometric devices for attendance marking"
+msgstr "Aktifkan perangkat biometrik untuk pencatatan kehadiran"
+
+#| msgid "attendance"
+msgid "Face Detection"
+msgstr "Deteksi Wajah"
+
+msgid "Allow employees to mark attendance using face detection"
+msgstr "Izinkan karyawan mencatat kehadiran menggunakan deteksi wajah"
+
+msgid "Geofencing"
+msgstr "Geofencing"
+
+msgid "Restrict attendance marking to a geographic area"
+msgstr "Batasi pencatatan kehadiran ke area geografis tertentu"
+
+msgid "Validate the attendance"
+msgstr "Validasi kehadiran"
+
+msgid "Incomplete minimum hour"
+msgstr "Jam minimum tidak terpenuhi"
+
+msgid "Incomplete half minimum hour"
+msgstr "Setengah jam minimum tidak terpenuhi"
+
+msgid "Half day leave"
+msgstr "Cuti setengah hari"
+
+msgid "An approved leave exists"
+msgstr "Ada cuti yang disetujui"
+
+msgid "Currently working"
+msgstr "Sedang bekerja"
+
+#| msgid "offboarding"
+msgid "Add to batch"
+msgstr "Tambahkan ke batch"
+
+msgid "Batch"
+msgstr "Batch"
+
+#| msgid "employee"
+msgid "---Choose Shift---"
+msgstr "---Pilih Shift---"
+
+#| msgid "Biometric Attendance"
+msgid "Create Batch Attendance"
+msgstr "Buat Kehadiran Batch"
+
+msgid "Import Attendances"
+msgstr "Impor Kehadiran"
+
+msgid "There are no attendance records to display."
+msgstr "Tidak ada catatan kehadiran untuk ditampilkan."
+
+msgid "Work Info"
+msgstr "Info Kerja"
+
+msgid "Attendance From"
+msgstr "Kehadiran Dari"
+
+msgid "In From"
+msgstr "Masuk Dari"
+
+msgid "Out From"
+msgstr "Keluar Dari"
+
+msgid "Attendance Till"
+msgstr "Kehadiran Sampai"
+
+msgid "In Till"
+msgstr "Masuk Sampai"
+
+msgid "Out Till"
+msgstr "Keluar Sampai"
+
+msgid "At Work Less Than or Equal"
+msgstr "Bekerja Kurang dari atau Sama dengan"
+
+msgid "Pending Hour Less Than or Equal"
+msgstr "Jam Tertunda Kurang dari atau Sama dengan"
+
+msgid "OT Less Than or Equal"
+msgstr "Lembur Kurang dari atau Sama dengan"
+
+msgid "Search in : Day"
+msgstr "Cari dalam : Hari"
+
+msgid "Search in : Shift"
+msgstr "Cari dalam : Shift"
+
+msgid "Search in : Work Type"
+msgstr "Cari dalam : Jenis Pekerjaan"
+
+msgid "Search in : Department"
+msgstr "Cari dalam : Departemen"
+
+msgid "Search in : Job Position"
+msgstr "Cari dalam : Posisi Jabatan"
+
+msgid "Search in : Company"
+msgstr "Cari dalam : Perusahaan"
+
+msgid "Batches"
+msgstr "Batch"
+
+msgid "Are you sure want to delete this attendance?"
+msgstr "Apakah Anda yakin ingin menghapus kehadiran ini?"
+
+msgid "Remove"
+msgstr "Hapus"
+
+#| msgid "recruitment"
+msgid "View Activities"
+msgstr "Lihat Aktivitas"
+
+msgid "Activity"
+msgstr "Aktivitas"
+
+msgid "This does not satisfy the minimum OT requirement!"
+msgstr "Ini tidak memenuhi persyaratan lembur minimum!"
+
+#| msgid "approved"
+msgid "Approved!"
+msgstr "Disetujui!"
+
+msgid "Your action has been approved."
+msgstr "Tindakan Anda telah disetujui."
+
+msgid "Approve Overtime"
+msgstr "Setujui Lembur"
+
+msgid " Are you sure want to delete this attendance?"
+msgstr " Apakah Anda yakin ingin menghapus kehadiran ini?"
+
+#| msgid "attendance-view"
+msgid "Attendance To Validate "
+msgstr "Kehadiran Untuk Divalidasi "
+
+msgid "OT Attendances"
+msgstr "Kehadiran Lembur"
+
+msgid "Validated Attendances"
+msgstr "Kehadiran yang Divalidasi"
+
+#| msgid "attendance-view"
+msgid "Attendance Batches"
+msgstr "Batch Kehadiran"
+
+#| msgid "attendance"
+msgid "No of Attendances"
+msgstr "Jumlah Kehadiran"
+
+#| msgid "update-deduction"
+msgid "Action"
+msgstr "Tindakan"
+
+msgid "Are you sure want to delete this batch?"
+msgstr "Apakah Anda yakin ingin menghapus batch ini?"
+
+#| msgid "shift-request-view"
+msgid "There are no batches at the moment."
+msgstr "Tidak ada batch saat ini."
+
+msgid "Export Attendances"
+msgstr "Ekspor Kehadiran"
+
+msgid "No group result found!"
+msgstr "Tidak ada hasil grup yang ditemukan!"
+
+#| msgid "roster"
+msgid "Import failed"
+msgstr "Impor gagal"
+
+msgid "Please correct the file and upload it again."
+msgstr "Silakan perbaiki file dan unggah kembali."
+
+msgid "Dismiss"
+msgstr "Tutup"
+
+msgid "Atwork"
+msgstr "Sedang Bekerja"
+
+msgid "No search result found!"
+msgstr "Tidak ada hasil pencarian yang ditemukan!"
+
+msgid "At work"
+msgstr "Sedang Bekerja"
+
+msgid "No validated attendance to show."
+msgstr "Tidak ada kehadiran yang divalidasi untuk ditampilkan."
+
+#| msgid "attendance-view"
+msgid "Pending Attendance Update Request!"
+msgstr "Permintaan Pembaruan Kehadiran Tertunda!"
+
+#| msgid "user-request-view"
+msgid "View Request"
+msgstr "Lihat Permintaan"
+
+msgid "Export Hours Balances"
+msgstr "Ekspor Saldo Jam"
+
+msgid "Worked Hours Greater or Equal"
+msgstr "Jam Kerja Lebih dari atau Sama dengan"
+
+msgid "Pending Hours Greater or Equal"
+msgstr "Jam Tertunda Lebih dari atau Sama dengan"
+
+msgid "OT Account Greater or Equal"
+msgstr "Akun Lembur Lebih dari atau Sama dengan"
+
+msgid "Worked Hours Less Than or Equal"
+msgstr "Jam Kerja Kurang dari atau Sama dengan"
+
+msgid "Pending Hours Less Than or Equal"
+msgstr "Jam Tertunda Kurang dari atau Sama dengan"
+
+msgid "OT Account Less Than or Equal"
+msgstr "Akun Lembur Kurang dari atau Sama dengan"
+
+msgid "Selected Attendance"
+msgstr "Kehadiran Terpilih"
+
+msgid "Select All Records"
+msgstr "Pilih Semua Catatan"
+
+msgid "Unselect All Records"
+msgstr "Batalkan Pilihan Semua Catatan"
+
+msgid "Export Records"
+msgstr "Ekspor Catatan"
+
+msgid "Are you sure want to delete this hour account?"
+msgstr "Apakah Anda yakin ingin menghapus akun jam ini?"
+
+#| msgid "shift-request-view"
+msgid "There are no attendance activity records to display."
+msgstr "Tidak ada catatan aktivitas kehadiran untuk ditampilkan."
+
+msgid "Select All Attendance"
+msgstr "Pilih Semua Kehadiran"
+
+msgid "Unselect All Attendance"
+msgstr "Batalkan Pilihan Semua Kehadiran"
+
+msgid "Export Attendance"
+msgstr "Ekspor Kehadiran"
+
+#| msgid "shift-request-view"
+msgid "No group result found."
+msgstr "Tidak ada hasil grup yang ditemukan."
+
+msgid "Import Check-in / Check-out Log"
+msgstr "Impor Log Check-in / Check-out"
+
+msgid "Do you want to download the template?"
+msgstr "Apakah Anda ingin mengunduh template?"
+
+#| msgid "configuration"
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+msgid "Error downloading file"
+msgstr "Kesalahan mengunduh file"
+
+msgid "Do you really want to delete all the selected activities?"
+msgstr "Apakah Anda benar-benar ingin menghapus semua aktivitas terpilih?"
+
+msgid "Update Attendance condition "
+msgstr "Perbarui kondisi Kehadiran "
+
+msgid "Create Attendance condition "
+msgstr "Buat kondisi Kehadiran "
+
+#| msgid "attendance-view"
+msgid "Attendance Dashboard"
+msgstr "Dasbor Kehadiran"
+
+#| msgid "dashboard"
+msgid "Customize dashboard"
+msgstr "Kustomisasi dasbor"
+
+#| msgid "attendance-view"
+msgid "Daily Attendance Rate"
+msgstr "Tingkat Kehadiran Harian"
+
+#| msgid "Present Today"
+msgid "Present rate by day"
+msgstr "Tingkat kehadiran per hari"
+
+#, python-format
+msgid "80%% or more"
+msgstr "80%% atau lebih"
+
+#, python-format
+msgid "50–79%%"
+msgstr "50–79%%"
+
+#, python-format
+msgid "25–49%%"
+msgstr "25–49%%"
+
+#, python-format
+msgid "Below 25%%"
+msgstr "Di bawah 25%%"
+
+#| msgid "attendance-view"
+msgid "Attendance Daily Overview"
+msgstr "Ikhtisar Harian Kehadiran"
+
+msgid "On-time, late arrivals & early departures by department"
+msgstr "Kehadiran tepat waktu, kedatangan terlambat & kepulangan awal per departemen"
+
+#, python-format
+#| msgid "attendance-view"
+msgid "Attendance %%"
+msgstr "Kehadiran %%"
+
+#| msgid "attendance"
+msgid "Attendance Percentage"
+msgstr "Persentase Kehadiran"
+
+#, python-format
+#| msgid "attendance-view"
+msgid "Attendance %% by shift"
+msgstr "Kehadiran %% per shift"
+
+#, python-format
+#| msgid "attendance"
+msgid "Group attendance %% by"
+msgstr "Kelompokkan persentase kehadiran %% berdasarkan"
+
+#| msgid "shift"
+msgid "Shift-wise"
+msgstr "Per Shift"
+
+#| msgid "department-view"
+msgid "Department-wise"
+msgstr "Per Departemen"
+
+#| msgid "type-update"
+msgid "Work Type-wise"
+msgstr "Per Jenis Pekerjaan"
+
+#, python-format
+msgid "90%% or more"
+msgstr "90%% atau lebih"
+
+#, python-format
+msgid "75–89%%"
+msgstr "75–89%%"
+
+#, python-format
+msgid "50–74%%"
+msgstr "50–74%%"
+
+#, python-format
+msgid "Absence %%"
+msgstr "Ketidakhadiran %%"
+
+msgid "Absence Percentage"
+msgstr "Persentase Ketidakhadiran"
+
+#, python-format
+msgid "Absence %% by shift"
+msgstr "Ketidakhadiran %% per shift"
+
+#, python-format
+#| msgid "employee"
+msgid "Group absence %% by"
+msgstr "Kelompokkan persentase ketidakhadiran %% berdasarkan"
+
+#, python-format
+msgid "10%% or less"
+msgstr "10%% atau kurang"
+
+#, python-format
+msgid "11–25%%"
+msgstr "11–25%%"
+
+#, python-format
+msgid "26–49%%"
+msgstr "26–49%%"
+
+#, python-format
+msgid "50%% or more"
+msgstr "50%% atau lebih"
+
+#| msgid "department"
+msgid "Today — by department"
+msgstr "Hari ini — per departemen"
+
+msgid "Avg Working Hours"
+msgstr "Rata-rata Jam Kerja"
+
+#| msgid "department-update"
+msgid "Per day by department"
+msgstr "Per hari per departemen"
+
+msgid "8h or more"
+msgstr "8 jam atau lebih"
+
+msgid "6–8h"
+msgstr "6–8 jam"
+
+msgid "4–6h"
+msgstr "4–6 jam"
+
+msgid "Below 4h"
+msgstr "Di bawah 4 jam"
+
+#| msgid "department-update"
+msgid "Overtime by Department"
+msgstr "Lembur per Departemen"
+
+msgid "This month"
+msgstr "Bulan ini"
+
+#| msgid "user-request-view"
+msgid "Approved vs pending hours"
+msgstr "Jam disetujui vs tertunda"
+
+msgid "Pending"
+msgstr "Tertunda"
+
+#| msgid "configuration"
+msgid "Hours Distribution"
+msgstr "Distribusi Jam"
+
+#| msgid "department-update"
+msgid "Employees with pending hours, by department"
+msgstr "Karyawan dengan jam tertunda, per departemen"
+
+#| msgid "recruitment"
+msgid "Frequent Absentees"
+msgstr "Karyawan Sering Absen"
+
+msgid "Reset to default"
+msgstr "Kembalikan ke default"
+
+#| msgid "type-view"
+msgid "Overview"
+msgstr "Ikhtisar"
+
+msgid "Alerts"
+msgstr "Peringatan"
+
+#| msgid "shift-request-view"
+msgid "Hours & Overtime"
+msgstr "Jam & Lembur"
+
+msgid "Toggle visibility"
+msgstr "Alihkan visibilitas"
+
+#| msgid "Present Today"
+msgid "Checked In Today"
+msgstr "Sudah Check-In Hari Ini"
+
+msgid "Not Checked In Today"
+msgstr "Belum Check-In Hari Ini"
+
+#| msgid "user-request-view"
+msgid "Pending OT Requests"
+msgstr "Permintaan Lembur Tertunda"
+
+#| msgid "create-allowance"
+msgid "Unable to load KPIs"
+msgstr "Tidak dapat memuat KPI"
+
+#| msgid "department"
+msgid "By department"
+msgstr "Per departemen"
+
+#| msgid "employee"
+msgid "late"
+msgstr "terlambat"
+
+msgid "early"
+msgstr "awal"
+
+#| msgid "user-request-view"
+msgid "No late/early records"
+msgstr "Tidak ada catatan terlambat/awal"
+
+msgid "Unable to load"
+msgstr "Tidak dapat memuat"
+
+msgid "No overtime data"
+msgstr "Tidak ada data lembur"
+
+msgid "approved"
+msgstr "disetujui"
+
+msgid "pending"
+msgstr "tertunda"
+
+#| msgid "employee"
+msgid "employees with pending hours"
+msgstr "karyawan dengan jam tertunda"
+
+#| msgid "attendance-view"
+msgid "Attendance Rate"
+msgstr "Tingkat Kehadiran"
+
+msgid "Week of"
+msgstr "Minggu tanggal"
+
+msgid "present"
+msgstr "hadir"
+
+#, python-format
+#| msgid "attendance"
+msgid "Attendance %% by department"
+msgstr "Kehadiran %% per departemen"
+
+#, python-format
+#| msgid "attendance"
+msgid "Attendance %% by work type"
+msgstr "Kehadiran %% per jenis pekerjaan"
+
+msgid "groups"
+msgstr "grup"
+
+#| msgid "attendance-view"
+msgid "days present"
+msgstr "hari hadir"
+
+#, python-format
+#| msgid "attendance"
+msgid "Absence %% by department"
+msgstr "Ketidakhadiran %% per departemen"
+
+#, python-format
+msgid "Absence %% by work type"
+msgstr "Ketidakhadiran %% per jenis pekerjaan"
+
+#| msgid "attendance-view"
+msgid "days absent"
+msgstr "hari absen"
+
+#| msgid "employee"
+msgid "employees"
+msgstr "karyawan"
+
+msgid "Avg Hrs/Day"
+msgstr "Rata-rata Jam/Hari"
+
+#| msgid "attendance-view"
+msgid "No absences in this period"
+msgstr "Tidak ada ketidakhadiran pada periode ini"
+
+#| msgid "candidates-view"
+msgid "No attendance records available"
+msgstr "Tidak ada catatan kehadiran tersedia"
+
+msgid "total"
+msgstr "total"
+
+#| msgid "recruitment"
+msgid " Activities"
+msgstr " Aktivitas"
+
+#| msgid "attendance"
+msgid "Today's Attendances"
+msgstr "Kehadiran Hari Ini"
+
+msgid "Attendance Analytic"
+msgstr "Analitik Kehadiran"
+
+msgid "Weekly"
+msgstr "Mingguan"
+
+msgid "Monthly"
+msgstr "Bulanan"
+
+#| msgid "type-update"
+msgid "Date range"
+msgstr "Rentang tanggal"
+
+#| msgid "employee"
+msgid "Offline Employees"
+msgstr "Karyawan Offline"
+
+msgid "Hours Chart"
+msgstr "Grafik Jam"
+
+msgid "On Break"
+msgstr "Sedang Istirahat"
+
+#| msgid "shift-request-view"
+msgid "Overtime To Approve"
+msgstr "Lembur Untuk Disetujui"
+
+#| msgid "department-update"
+msgid "Department Overtime Chart"
+msgstr "Grafik Lembur Departemen"
+
+msgid "No employees are currently taking a break."
+msgstr "Tidak ada karyawan yang sedang istirahat saat ini."
+
+msgid "checkmark outline"
+msgstr "checkmark outline"
+
+msgid "No overtime records pending validation."
+msgstr "Tidak ada catatan lembur yang menunggu validasi."
+
+msgid "caret back outline"
+msgstr "caret back outline"
+
+#| msgid "attendance-view"
+msgid "No pending attendance to validate."
+msgstr "Tidak ada kehadiran tertunda untuk divalidasi."
+
+#| msgid "assign-view"
+msgid "Assign Shifts"
+msgstr "Tetapkan Shift"
+
+#| msgid "configuration"
+msgid "Validation Condition"
+msgstr "Kondisi Validasi"
+
+msgid "Are you sure you want to delete this IP ?"
+msgstr "Apakah Anda yakin ingin menghapus IP ini?"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Add more IP address.."
+msgstr "Tambahkan alamat IP lain.."
+
+msgid "Edit Allowed IPs"
+msgstr "Edit IP yang Diizinkan"
+
+msgid "Add Allowed IPs"
+msgstr "Tambahkan IP yang Diizinkan"
+
+msgid "Export Late Arrival & Early Departure"
+msgstr "Ekspor Kedatangan Terlambat & Kepulangan Awal"
+
+msgid "Penalty"
+msgstr "Denda"
+
+msgid "In-Date"
+msgstr "Tanggal Masuk"
+
+msgid "Out-Date"
+msgstr "Tanggal Keluar"
+
+msgid "Attendance validated"
+msgstr "Kehadiran divalidasi"
+
+msgid "Penalties "
+msgstr "Denda "
+
+msgid "No penalties found."
+msgstr "Tidak ada denda yang ditemukan."
+
+msgid "information circle outline"
+msgstr "information circle outline"
+
+#| msgid "employee"
+msgid "Employees in this group"
+msgstr "Karyawan dalam grup ini"
+
+#| msgid "recruitment"
+msgid "Select Row"
+msgstr "Pilih Baris"
+
+msgid "Regular"
+msgstr "Reguler"
+
+msgid "Regular OT"
+msgstr "Lembur Reguler"
+
+msgid "Week Off OT"
+msgstr "Lembur Libur Mingguan"
+
+msgid "Holiday OT"
+msgstr "Lembur Hari Libur"
+
+#| msgid "shift-request-view"
+msgid "Overtime Not Yet Approved, Not Counted"
+msgstr "Lembur Belum Disetujui, Tidak Dihitung"
+
+#, python-format
+msgid "%(counter)s day selected"
+msgid_plural "%(counter)s days selected"
+msgstr[0] "%(counter)s hari dipilih"
+msgstr[1] "%(counter)s hari dipilih"
+
+msgid "Mark all selected days as"
+msgstr "Tandai semua hari terpilih sebagai"
+
+#| msgid "employee"
+msgid "Choose Status"
+msgstr "Pilih Status"
+
+msgid "Away"
+msgstr "Tugas Luar"
+
+msgid "Days off"
+msgstr "Hari libur"
+
+msgid "Split"
+msgstr "Pisahkan"
+
+msgid "Split Day (two halves)"
+msgstr "Hari Terpisah (dua bagian)"
+
+#| msgid "First Employee"
+msgid "First half"
+msgstr "Bagian pertama"
+
+msgid "Second half"
+msgstr "Bagian kedua"
+
+#| msgid "configuration"
+msgid "Clear Selection"
+msgstr "Hapus Pilihan"
+
+msgid "Clear"
+msgstr "Hapus"
+
+#, python-format
+msgid "Approve The Overtime On %(counter)s Selected Day"
+msgid_plural "Approve The Overtime On %(counter)s Selected Days"
+msgstr[0] "Setujui Lembur Pada %(counter)s Hari Terpilih"
+msgstr[1] "Setujui Lembur Pada %(counter)s Hari Terpilih"
+
+#| msgid "onboarding"
+msgid "Approving..."
+msgstr "Menyetujui..."
+
+#| msgid "shift-request-view"
+msgid "Overtime Approved"
+msgstr "Lembur Disetujui"
+
+msgid "Manually edited"
+msgstr "Diedit manual"
+
+msgid "Absent, missing clock-out and short hours"
+msgstr "Absen, tidak ada clock-out dan jam kurang"
+
+msgid "Absent / MO / Short"
+msgstr "Absen / MO / Kurang"
+
+#| msgid "type-view"
+msgid "Upcoming"
+msgstr "Akan Datang"
+
+#| msgid "configuration"
+msgid "Conflicts"
+msgstr "Konflik"
+
+msgid "Total Days"
+msgstr "Total Hari"
+
+#| msgid "work-records"
+msgid "Worked"
+msgstr "Bekerja"
+
+msgid "Pending Approval"
+msgstr "Menunggu Persetujuan"
+
+msgid "Mon"
+msgstr "Sen"
+
+msgid "Tue"
+msgstr "Sel"
+
+#| msgid "work-records"
+msgid "Wed"
+msgstr "Rab"
+
+msgid "Thu"
+msgstr "Kam"
+
+msgid "Fri"
+msgstr "Jum"
+
+msgid "Sat"
+msgstr "Sab"
+
+msgid "Sun"
+msgstr "Min"
+
+msgid " — Ctrl/Shift-click to select multiple days"
+msgstr " — Ctrl/Shift-klik untuk memilih beberapa hari"
+
+msgid "Leave conflict — click to regularize"
+msgstr "Konflik cuti — klik untuk merapikan"
+
+#| msgid "shift-request-view"
+msgid "Holiday Overtime, Pending Approval"
+msgstr "Lembur Hari Libur, Menunggu Persetujuan"
+
+#| msgid "shift-request-view"
+msgid "Holiday Overtime"
+msgstr "Lembur Hari Libur"
+
+#| msgid "attendance"
+msgid "Week Off Overtime, Pending Approval"
+msgstr "Lembur Libur Mingguan, Menunggu Persetujuan"
+
+#| msgid "attendance"
+msgid "Week Off Overtime"
+msgstr "Lembur Libur Mingguan"
+
+#| msgid "shift-request-view"
+msgid "Overtime, Pending Approval"
+msgstr "Lembur, Menunggu Persetujuan"
+
+msgid "Resolved — click to undo or change"
+msgstr "Terselesaikan — klik untuk membatalkan atau mengubah"
+
+msgid "Present (Full)"
+msgstr "Hadir (Penuh)"
+
+msgid "Absent / Missing Out / Short Hours"
+msgstr "Absen / Tanpa Check-Out / Jam Kurang"
+
+#| msgid "employee"
+msgid "Upcoming (not counted)"
+msgstr "Akan Datang (tidak dihitung)"
+
+msgid "Leave Conflict (click to regularize)"
+msgstr "Konflik Cuti (klik untuk merapikan)"
+
+msgid "Resolved (click to undo)"
+msgstr "Terselesaikan (klik untuk membatalkan)"
+
+#| msgid "shift-request-view"
+msgid "Overridden"
+msgstr "Ditimpa"
+
+#| msgid "candidates-view"
+msgid "attendance overlaps approved leave"
+msgstr "kehadiran tumpang tindih dengan cuti yang disetujui"
+
+#| msgid "key-result-creation"
+msgid "Day status"
+msgstr "Status hari"
+
+msgid "from the half-day leave and attendance"
+msgstr "dari cuti setengah hari dan kehadiran"
+
+msgid "Settled By Regularization"
+msgstr "Diselesaikan Melalui Regularisasi"
+
+msgid "You were at work"
+msgstr "Anda sedang bekerja"
+
+msgid "Choose below how this day should be counted."
+msgstr "Pilih di bawah bagaimana hari ini harus dihitung."
+
+#| msgid "candidates-view"
+msgid "Attendance overlaps this leave"
+msgstr "Kehadiran tumpang tindih dengan cuti ini"
+
+msgid "Worked on a day off"
+msgstr "Bekerja pada hari libur"
+
+msgid "Mark this day as"
+msgstr "Tandai hari ini sebagai"
+
+#| msgid "user-request-view"
+msgid "Approve as Overtime"
+msgstr "Setujui sebagai Lembur"
+
+msgid "Remove Holiday (Full Present)"
+msgstr "Hapus Hari Libur (Hadir Penuh)"
+
+msgid "Remove Week Off (Full Present)"
+msgstr "Hapus Libur Mingguan (Hadir Penuh)"
+
+msgid "Current"
+msgstr "Saat Ini"
+
+msgid "Each half counts as half a day in its own status."
+msgstr "Setiap bagian dihitung sebagai setengah hari dalam statusnya masing-masing."
+
+msgid "Hours"
+msgstr "Jam"
+
+msgid "How the minimum hours count"
+msgstr "Cara perhitungan jam minimum"
+
+msgid "(no shift minimum is set, so 8:00 is assumed)"
+msgstr "(tidak ada minimum shift yang ditetapkan, jadi diasumsikan 8:00)"
+
+msgid "Time above it is <strong>overtime</strong>. There is no overtime cap."
+msgstr "Waktu di atasnya adalah <strong>lembur</strong>. Tidak ada batas lembur."
+
+msgid "On a holiday or week off nothing is regular: everything is overtime."
+msgstr "Pada hari libur atau libur mingguan tidak ada yang reguler: semuanya lembur."
+
+msgid "This day is treated that way."
+msgstr "Hari ini diperlakukan dengan cara tersebut."
+
+#| msgid "configuration"
+msgid "hours : minutes"
+msgstr "jam : menit"
+
+#| msgid "feedback-creation"
+msgid "Minimum required"
+msgstr "Minimum yang diperlukan"
+
+msgid "beyond the overtime cap"
+msgstr "melebihi batas lembur"
+
+#| msgid "type-update"
+msgid "Edited by"
+msgstr "Diedit oleh"
+
+#| msgid "shift-request-view"
+msgid "Now"
+msgstr "Sekarang"
+
+msgid "Was"
+msgstr "Sebelumnya"
+
+msgid "by"
+msgstr "oleh"
+
+#| msgid "configuration"
+msgid "Hours set to"
+msgstr "Jam diatur ke"
+
+msgid "Regularized as"
+msgstr "Dirapikan sebagai"
+
+msgid "A day cannot have more than 24 hours."
+msgstr "Satu hari tidak dapat memiliki lebih dari 24 jam."
+
+msgid "Enter the hours as H:MM, for example 8:30."
+msgstr "Masukkan jam dalam format J:MM, misalnya 8:30."
+
+msgid "More than 15 hours in a day"
+msgstr "Lebih dari 15 jam dalam satu hari"
+
+msgid "You entered"
+msgstr "Anda memasukkan"
+
+msgid "for one day. Save it anyway?"
+msgstr "untuk satu hari. Tetap simpan?"
+
+msgid "Yes, save"
+msgstr "Ya, simpan"
+
+#| msgid "Present Today"
+msgid "Resolve This Conflict?"
+msgstr "Selesaikan Konflik Ini?"
+
+msgid "Attendance Overlaps Approved Leave On This Day. It Will Be Counted As"
+msgstr "Kehadiran Tumpang Tindih Dengan Cuti yang Disetujui Pada Hari Ini. Akan Dihitung Sebagai"
+
+msgid "The Conflict Is Marked As Resolved."
+msgstr "Konflik Ditandai Sebagai Terselesaikan."
+
+msgid "Yes, Resolve"
+msgstr "Ya, Selesaikan"
+
+#, python-format
+msgid "Overtime Below The %(minimum)s Needed For Approval"
+msgstr "Lembur Di Bawah %(minimum)s yang Diperlukan untuk Persetujuan"
+
+#| msgid "attendance"
+msgid "Present Records"
+msgstr "Catatan Kehadiran"
+
+msgid "Regularized"
+msgstr "Dirapikan"
+
+msgid "OT"
+msgstr "Lembur"
+
+msgid "HALF DAY"
+msgstr "SETENGAH HARI"
+
+msgid "SHORT HOURS"
+msgstr "JAM KURANG"
+
+msgid "MISSING OUT"
+msgstr "TANPA CHECK-OUT"
+
+#| msgid "candidates-view"
+msgid "No attendance records found."
+msgstr "Tidak ada catatan kehadiran yang ditemukan."
+
+#| msgid "attendance"
+msgid "Conflicting Records"
+msgstr "Catatan yang Bertentangan"
+
+msgid "Full"
+msgstr "Penuh"
+
+msgid "Half"
+msgstr "Setengah"
+
+msgid "Short"
+msgstr "Kurang"
+
+#| msgid "recruitment"
+msgid "Missing Out"
+msgstr "Tanpa Check-Out"
+
+msgid "FULL"
+msgstr "PENUH"
+
+msgid "HALF"
+msgstr "SETENGAH"
+
+msgid "SHORT"
+msgstr "KURANG"
+
+msgid "MO"
+msgstr "MO"
+
+#| msgid "shift-request-view"
+msgid "No conflict records found."
+msgstr "Tidak ada catatan konflik yang ditemukan."
+
+msgid "Worked / required"
+msgstr "Bekerja / diperlukan"
+
+#| msgid "tours"
+msgid "Short hours"
+msgstr "Jam kurang"
+
+#| msgid "shift-request-view"
+msgid "No absent days found."
+msgstr "Tidak ada hari absen yang ditemukan."
+
+msgid "APPROVED"
+msgstr "DISETUJUI"
+
+msgid "PENDING"
+msgstr "TERTUNDA"
+
+#| msgid "user-request-view"
+msgid "No paid leave records."
+msgstr "Tidak ada catatan cuti berbayar."
+
+#| msgid "type-view"
+msgid "No unpaid leave records."
+msgstr "Tidak ada catatan cuti tanpa gaji."
+
+#| msgid "roster"
+msgid "from roster"
+msgstr "dari roster"
+
+#| msgid "company"
+msgid "company schedule"
+msgstr "jadwal perusahaan"
+
+msgid "No week off days in this period."
+msgstr "Tidak ada hari libur mingguan pada periode ini."
+
+msgid "Holidays"
+msgstr "Hari Libur"
+
+#| msgid "attendance-view"
+msgid "No holidays in this period."
+msgstr "Tidak ada hari libur pada periode ini."
+
+#| msgid "attendance"
+msgid "Monthly Attendance Summary"
+msgstr "Ringkasan Kehadiran Bulanan"
+
+#| msgid "employee"
+msgid "Employee name…"
+msgstr "Nama karyawan…"
+
+msgid "View"
+msgstr "Lihat"
+
+msgid "List"
+msgstr "Daftar"
+
+msgid "Day-Wise"
+msgstr "Per Hari"
+
+msgid "Summary"
+msgstr "Ringkasan"
+
+#| msgid "type-update"
+msgid "Find a filter"
+msgstr "Cari filter"
+
+#| msgid "type-update"
+msgid "Date Range"
+msgstr "Rentang Tanggal"
+
+#| msgid "employee"
+msgid "Employee Tag"
+msgstr "Tag Karyawan"
+
+#| msgid "employee"
+msgid "Select employee tag..."
+msgstr "Pilih tag karyawan..."
+
+msgid "Select"
+msgstr "Pilih"
+
+#| msgid "settings"
+msgid "Remove level"
+msgstr "Hapus level"
+
+#| msgid "assign-view"
+msgid "Add level"
+msgstr "Tambah level"
+
+msgid "Clear all"
+msgstr "Hapus semua"
+
+msgid "Export XLSX"
+msgstr "Ekspor XLSX"
+
+#| msgid "type-update"
+msgid "Default Date Range"
+msgstr "Rentang Tanggal Default"
+
+#| msgid "rotating-shift-assign"
+msgid "Import Day-Wise Sheet"
+msgstr "Impor Lembar Per Hari"
+
+msgid "Filters"
+msgstr "Filter"
+
+msgid "Range"
+msgstr "Rentang"
+
+#| msgid "type-update"
+msgid "Start Day"
+msgstr "Hari Mulai"
+
+msgid "Every Option Covers One Full Month; The Dates Follow The Calendar."
+msgstr "Setiap Opsi Mencakup Satu Bulan Penuh; Tanggal Mengikuti Kalender."
+
+msgid "Save And Apply"
+msgstr "Simpan Dan Terapkan"
+
+#| msgid "recruitment"
+msgid "Upload A File"
+msgstr "Unggah File"
+
+msgid "Drag And Drop Files Here"
+msgstr "Seret Dan Letakkan File Di Sini"
+
+#| msgid "employee"
+msgid "Download The Day-Wise Template"
+msgstr "Unduh Template Per Hari"
+
+#| msgid "request-view"
+msgid "Preview"
+msgstr "Pratinjau"
+
+msgid "Group by"
+msgstr "Kelompokkan berdasarkan"
+
+#| msgid "type-update"
+msgid "Save filter"
+msgstr "Simpan filter"
+
+msgid "Clear All"
+msgstr "Hapus Semua"
+
+#| msgid "recruitment"
+msgid "Export Selected"
+msgstr "Ekspor Terpilih"
+
+#| msgid "employee"
+msgid "None (All Employees)"
+msgstr "Tidak Ada (Semua Karyawan)"
+
+msgid "Selected Employees"
+msgstr "Karyawan Terpilih"
+
+#| msgid "employee"
+msgid "The Template Covers"
+msgstr "Template Mencakup"
+
+msgid "Regularise these conflicts?"
+msgstr "Rapikan konflik ini?"
+
+msgid "Days"
+msgstr "Hari"
+
+msgid "Dates"
+msgstr "Tanggal"
+
+#| msgid "attendance"
+msgid "Nothing has been saved yet."
+msgstr "Belum ada yang disimpan."
+
+msgid "Regularise and save"
+msgstr "Rapikan dan simpan"
+
+msgid "No Employees Match The Filters."
+msgstr "Tidak Ada Karyawan yang Cocok dengan Filter."
+
+msgid "Split Day"
+msgstr "Hari Terpisah"
+
+#| msgid "tours"
+msgid "Absent / Short Hours"
+msgstr "Absen / Jam Kurang"
+
+#| msgid "employee"
+msgid "Working Days"
+msgstr "Hari Kerja"
+
+#| msgid "attendance-view"
+msgid "Attendance Mix"
+msgstr "Komposisi Kehadiran"
+
+msgid "Highest Absence Ratio In"
+msgstr "Rasio Ketidakhadiran Tertinggi Pada"
+
+#| msgid "employee"
+msgid "Of Scheduled Days"
+msgstr "Dari Hari Terjadwal"
+
+#, python-format
+msgid "Below %(low_share_percent)s%% Attendance"
+msgstr "Di Bawah %(low_share_percent)s%% Kehadiran"
+
+#| msgid "Review"
+msgid "Need Review"
+msgstr "Perlu Ditinjau"
+
+msgid "Departments"
+msgstr "Departemen"
+
+#| msgid "employee"
+msgid "Per Employee"
+msgstr "Per Karyawan"
+
+msgid "What Is In This Figure"
+msgstr "Apa yang Tercakup dalam Angka Ini"
+
+#| msgid "user-request-view"
+msgid "Approved Time Off"
+msgstr "Cuti yang Disetujui"
+
+#| msgid "payroll"
+msgid "Affects Payroll"
+msgstr "Mempengaruhi Penggajian"
+
+#, python-format
+msgid "%(n)s Set By Regularisation"
+msgstr "%(n)s Diatur oleh Regularisasi"
+
+msgid "Rest Days This Period"
+msgstr "Hari Istirahat Periode Ini"
+
+#| msgid "company-view"
+msgid "Company-Wide"
+msgstr "Seluruh Perusahaan"
+
+msgid "Missing Punches & Overlaps"
+msgstr "Pukulan yang Hilang & Tumpang Tindih"
+
+#| msgid "recruitment"
+msgid "Unselect"
+msgstr "Batalkan Pilihan"
+
+msgid "Period"
+msgstr "Periode"
+
+#| msgid "Biometric Attendance"
+msgid "Update Attendance"
+msgstr "Perbarui Kehadiran"
+
+#| msgid "employee"
+msgid "employee(s) selected"
+msgstr "karyawan dipilih"
+
+#| msgid "update-deduction"
+msgid "Mark as"
+msgstr "Tandai sebagai"
+
+#| msgid "dashboard"
+msgid "Customize columns"
+msgstr "Kustomisasi kolom"
+
+msgid "Columns"
+msgstr "Kolom"
+
+#| msgid "recruitment"
+msgid "Show or hide columns"
+msgstr "Tampilkan atau sembunyikan kolom"
+
+#| msgid "settings"
+msgid "Search columns…"
+msgstr "Cari kolom…"
+
+msgid "Primary column"
+msgstr "Kolom utama"
+
+msgid "Primary column is always visible"
+msgstr "Kolom utama selalu terlihat"
+
+msgid "Badge ID"
+msgstr "ID Lencana"
+
+msgid "No columns match your search"
+msgstr "Tidak ada kolom yang cocok dengan pencarian Anda"
+
+#| msgid "employee"
+msgid "Grouped by"
+msgstr "Dikelompokkan berdasarkan"
+
+#| msgid "recruitment"
+msgid "Expand All"
+msgstr "Perluas Semua"
+
+msgid "Collapse All"
+msgstr "Ciutkan Semua"
+
+msgid "Undo"
+msgstr "Urungkan"
+
+#| msgid "shift-request-view"
+msgid "No attendance data found for the selected period."
+msgstr "Tidak ada data kehadiran yang ditemukan untuk periode terpilih."
+
+msgid "Approved request"
+msgstr "Permintaan disetujui"
+
+msgid "Not validated"
+msgstr "Belum divalidasi"
+
+msgid "Available Days"
+msgstr "Hari Tersedia"
+
+msgid "Carry Forward Days"
+msgstr "Hari Dibawa ke Depan"
+
+msgid "Leave type is optional when 'minus leave' is 0"
+msgstr "Jenis cuti bersifat opsional ketika 'minus cuti' adalah 0"
+
+msgid "Penalty amount will affect payslip on the date"
+msgstr "Jumlah denda akan memengaruhi slip gaji pada tanggal tersebut"
+
+msgid "By default minus leave will cut/deduct from available leaves"
+msgstr "Secara default minus cuti akan memotong/mengurangi dari cuti yang tersedia"
+
+msgid "Check In/Check Out"
+msgstr "Check In/Check Out"
+
+msgid "Enable Check In/Check Out"
+msgstr "Aktifkan Check In/Check Out"
+
+msgid "Time Runner"
+msgstr "Pelacak Waktu"
+
+#| msgid "feedback-creation"
+msgid "IP Restriction"
+msgstr "Pembatasan IP"
+
+msgid "Activate Biometric Attendance"
+msgstr "Aktifkan Kehadiran Biometrik"
+
+msgid "Activated"
+msgstr "Diaktifkan"
+
+msgid "Activate"
+msgstr "Aktifkan"
+
+#| msgid "update-deduction"
+msgid "Enable Face Detection"
+msgstr "Aktifkan Deteksi Wajah"
+
+msgid "Download"
+msgstr "Unduh"
+
+msgid "Leave"
+msgstr "Cuti"
+
+#| msgid "attendance"
+msgid "On leave, But attendance exist"
+msgstr "Sedang cuti, tetapi ada kehadiran"
+
+msgid "Date:"
+msgstr "Tanggal:"
+
+msgid "Start Date"
+msgstr "Tanggal Mulai"
+
+msgid "End Date"
+msgstr "Tanggal Akhir"
+
+msgid "Are you sure you want to delete ?"
+msgstr "Apakah Anda yakin ingin menghapus ?"
+
+msgid "Validate Attendances Request"
+msgstr "Validasi Permintaan Kehadiran"
+
+#| msgid "employee"
+msgid "Add / View Comment"
+msgstr "Tambah / Lihat Komentar"
+
+msgid "newspaper outline"
+msgstr "newspaper outline"
+
+msgid "Cancel / Reject"
+msgstr "Batalkan / Tolak"
+
+msgid "Are you sure want to cancel the request?"
+msgstr "Apakah Anda yakin ingin membatalkan permintaan?"
+
+msgid "Re-validate Request"
+msgstr "Validasi Ulang Permintaan"
+
+#| msgid "type-update"
+msgid "OT Approved"
+msgstr "Lembur Disetujui"
+
+#| msgid "update-deduction"
+msgid "Bulk Request"
+msgstr "Permintaan Massal"
+
+msgid "Do you want to approve this overtime?"
+msgstr "Apakah Anda ingin menyetujui lembur ini?"
+
+msgid "Approve Overtime (OT < min.OT)"
+msgstr "Setujui Lembur (Lembur < min.Lembur)"
+
+msgid "Below the minimum OT required for approval"
+msgstr "Di bawah lembur minimum yang diperlukan untuk persetujuan"
+
+msgid "Min OT"
+msgstr "Lembur Min"
+
+msgid "Do you want to validate this attendance?"
+msgstr "Apakah Anda ingin memvalidasi kehadiran ini?"
+
+#| msgid "type-view"
+msgid "Hours to validate"
+msgstr "Jam untuk divalidasi"
+
+#| msgid "type-update"
+msgid "OT to Approve"
+msgstr "Lembur untuk Disetujui"
+
+#| msgid "assign-view"
+msgid "Assign shift"
+msgstr "Tetapkan shift"
+
+msgid "Nil"
+msgstr "Nihil"
+
+#| msgid "recruitment"
+msgid "Comments"
+msgstr "Komentar"
+
+#| msgid "recruitment"
+msgid "Comment here"
+msgstr "Komentar di sini"
+
+#| msgid "assign-view"
+msgid "Add Files"
+msgstr "Tambah File"
+
+#| msgid "attendance"
+msgid "'s attendance request"
+msgstr "permintaan kehadiran 's"
+
+msgid "There are no comments to show."
+msgstr "Tidak ada komentar untuk ditampilkan."
+
+msgid "Batch Name"
+msgstr "Nama Batch"
+
+#| msgid "attendance-view"
+msgid "Attendance Update Request"
+msgstr "Permintaan Pembaruan Kehadiran"
+
+msgid "View and Edit"
+msgstr "Lihat dan Edit"
+
+msgid "Edit Request"
+msgstr "Edit Permintaan"
+
+msgid "Field"
+msgstr "Bidang"
+
+msgid "Current Value"
+msgstr "Nilai Saat Ini"
+
+msgid "Requested Value"
+msgstr "Nilai yang Diminta"
+
+msgid "New Attendances Request"
+msgstr "Permintaan Kehadiran Baru"
+
+#| msgid "shift-request-view"
+msgid "There are no attendance requests to display."
+msgstr "Tidak ada permintaan kehadiran untuk ditampilkan."
+
+msgid "Not-Validated"
+msgstr "Belum-Divalidasi"
+
+msgid "Check-In Restricted: Your current network is not authorized "
+msgstr "Check-In Dibatasi: Jaringan Anda saat ini tidak diotorisasi "
+
+msgid "Check-Out Restricted: Your current network is not authorized"
+msgstr "Check-Out Dibatasi: Jaringan Anda saat ini tidak diotorisasi"
+
+msgid "No validated Overtimes were found"
+msgstr "Tidak ada Lembur yang divalidasi yang ditemukan"
+
+msgid "Worked the full day."
+msgstr "Bekerja sepanjang hari."
+
+msgid "Present for half the day, paid leave for the other half."
+msgstr "Hadir setengah hari, cuti berbayar untuk setengah lainnya."
+
+msgid "Present for half the day, absent for the other half."
+msgstr "Hadir setengah hari, absen untuk setengah lainnya."
+
+#| msgid "type-view"
+msgid "Not present, no approved leave."
+msgstr "Tidak hadir, tidak ada cuti yang disetujui."
+
+#| msgid "user-request-view"
+msgid "A paid leave day."
+msgstr "Satu hari cuti berbayar."
+
+msgid "An unpaid leave day. Affects payroll."
+msgstr "Satu hari cuti tanpa gaji. Mempengaruhi penggajian."
+
+#| msgid "Present Today"
+msgid "A rest day."
+msgstr "Satu hari istirahat."
+
+#| msgid "holiday-view"
+msgid "A holiday."
+msgstr "Satu hari libur."
+
+msgid "Short Hours: the day fell short of the shift. Set it to P, HD or A."
+msgstr "Jam Kurang: hari tidak memenuhi shift. Atur ke P, HD atau A."
+
+msgid "Partial Hours: set from the calendar, which asks for the hours."
+msgstr "Jam Sebagian: diatur dari kalender, yang meminta jamnya."
+
+#| msgid "work-records"
+msgid "Not A Status"
+msgstr "Bukan Status"
+
+#, python-format
+msgid "Choose One Of: %(codes)s."
+msgstr "Pilih Salah Satu Dari: %(codes)s."
+
+msgid "How To Fill This In"
+msgstr "Cara Mengisi Ini"
+
+#| msgid "Emp obj"
+msgid "Code"
+msgstr "Kode"
+
+#| msgid "type-update"
+msgid "Meaning"
+msgstr "Arti"
+
+#| msgid "employee"
+msgid "Shown Only"
+msgstr "Hanya Ditampilkan"
+
+#| msgid "user-request-view"
+msgid "Rules"
+msgstr "Aturan"
+
+msgid "Upcoming days cannot be regularised and are skipped."
+msgstr "Hari yang akan datang tidak dapat dirapikan dan dilewati."
+
+msgid "Choose A File To Upload."
+msgstr "Pilih File Untuk Diunggah."
+
+#, python-format
+msgid "The Day-Wise Sheet Covers Up To %(days)s Days."
+msgstr "Lembar Per Hari Mencakup Hingga %(days)s Hari."
+
+#, python-format
+msgid "%(day)s: Employee Not Found Or Not Yours To Change"
+msgstr "%(day)s: Karyawan Tidak Ditemukan Atau Bukan Kewenangan Anda untuk Diubah"
+
+#, python-format
+msgid "%(who)s %(day)s: Upcoming Day"
+msgstr "%(who)s %(day)s: Hari Akan Datang"
+
+#, python-format
+msgid "%(n)s Days Regularised From The Day-Wise Sheet."
+msgstr "%(n)s Hari Dirapikan Dari Lembar Per Hari."
+
+msgid "No Changes Found In The Sheet."
+msgstr "Tidak Ada Perubahan yang Ditemukan Dalam Lembar."
+
+#, python-format
+msgid "%(n)s Cells Skipped: %(list)s"
+msgstr "%(n)s Sel Dilewati: %(list)s"
+
+msgid "Penalty/Fine added"
+msgstr "Denda/Gangguan ditambahkan"
+
+#| msgid "type-view"
+msgid "Days of approved paid leave."
+msgstr "Hari cuti berbayar yang disetujui."
+
+msgid "Days of approved unpaid leave."
+msgstr "Hari cuti tanpa gaji yang disetujui."
+
+msgid "Working days with nothing recorded."
+msgstr "Hari kerja tanpa catatan apa pun."
+
+msgid "From the roster. Change the roster, not this."
+msgstr "Dari roster. Ubah roster, bukan ini."
+
+#| msgid "shift-request-view"
+msgid "From the company calendar."
+msgstr "Dari kalender perusahaan."
+
+msgid "Days with both attendance and leave. Stating the totals settles them."
+msgstr "Hari dengan kehadiran dan cuti sekaligus. Menyatakan totalnya akan menyelesaikannya."
+
+#, python-format
+msgid "No employee with badge ID %(badge)s"
+msgstr "Tidak ada karyawan dengan ID lencana %(badge)s"
+
+#, python-format
+msgid "%(cols)s must be a number of days, or left blank"
+msgstr "%(cols)s harus berupa jumlah hari, atau dikosongkan"
+
+msgid "That file could not be read."
+msgstr "File tersebut tidak dapat dibaca."
+
+msgid "The period this sheet covers was not given."
+msgstr "Periode yang dicakup lembar ini tidak diberikan."
+
+msgid "The file has no Badge ID column."
+msgstr "File tidak memiliki kolom ID Lencana."
+
+#, python-format
+msgid "The file has none of these columns: %(cols)s"
+msgstr "File tidak memiliki kolom-kolom ini: %(cols)s"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Stated the month's totals for %(count)s employee(s)."
+msgstr "Menyatakan total bulan untuk %(count)s karyawan."
+
+#| msgid "attendance"
+msgid "Nothing was changed."
+msgstr "Tidak ada yang diubah."
+
+#| msgid "attendance"
+msgid "Attendance request created"
+msgstr "Permintaan kehadiran dibuat"
+
+msgid "New attendance request created"
+msgstr "Permintaan kehadiran baru dibuat"
+
+msgid "Update request updated"
+msgstr "Permintaan pembaruan diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Attendance batch created successfully."
+msgstr "Batch kehadiran berhasil dibuat."
+
+msgid "Batch attendance title updated sucessfully."
+msgstr "Judul batch kehadiran berhasil diperbarui."
+
+msgid "Something went wrong."
+msgstr "Terjadi kesalahan."
+
+#, python-brace-format
+msgid "This {} is already in use for {}."
+msgstr "{} ini sudah digunakan untuk {}."
+
+msgid "No Attendance found matching the query."
+msgstr "Tidak ada Kehadiran yang ditemukan sesuai kueri."
+
+msgid "Attendance request has been approved"
+msgstr "Permintaan kehadiran telah disetujui"
+
+#, python-format
+#| msgid "attendance-view"
+msgid "Your attendance request for %(attendance_date)s is validated"
+msgstr "Permintaan kehadiran Anda untuk %(attendance_date)s telah divalidasi"
+
+#| msgid "request-attendance-view"
+msgid "The requested attendance is removed."
+msgstr "Kehadiran yang diminta dihapus."
+
+#| msgid "attendance"
+msgid "Attendance request has been rejected"
+msgstr "Permintaan kehadiran telah ditolak"
+
+#, python-format
+#| msgid "request-attendance-view"
+msgid "Your attendance request for %(attendance_date)s is rejected"
+msgstr "Permintaan kehadiran Anda untuk %(attendance_date)s ditolak"
+
+#| msgid "attendance"
+msgid "Attendance request not found"
+msgstr "Permintaan kehadiran tidak ditemukan"
+
+#| msgid "attendance"
+msgid "No attendance request selected"
+msgstr "Tidak ada permintaan kehadiran yang dipilih"
+
+#| msgid "request-attendance-view"
+msgid "The requested attendance is rejected."
+msgstr "Kehadiran yang diminta ditolak."
+
+#| msgid "tours"
+msgid "Short Hours"
+msgstr "Jam Kurang"
+
+#, python-format
+msgid "%(start)s – %(end)s, halves split at %(mid)s"
+msgstr "%(start)s – %(end)s, bagian dipisah pada %(mid)s"
+
+msgid "No shift times set, halves split at 13:00"
+msgstr "Tidak ada waktu shift yang ditetapkan, bagian dipisah pada 13:00"
+
+#| msgid "First Employee"
+msgid "First-half leave"
+msgstr "Cuti bagian pertama"
+
+msgid "Second-half leave"
+msgstr "Cuti bagian kedua"
+
+msgid "before 13:00"
+msgstr "sebelum 13:00"
+
+#| msgid "after"
+msgid "after 13:00"
+msgstr "setelah 13:00"
+
+#| msgid "shift-request-view"
+msgid "Override cleared"
+msgstr "Penimpaan dihapus"
+
+#| msgid "department-update"
+msgid "Changed"
+msgstr "Diubah"
+
+#| msgid "configuration"
+msgid "Hours edit removed"
+msgstr "Edit jam dihapus"
+
+#| msgid "recruitment"
+msgid "Not Set"
+msgstr "Tidak Diatur"
+
+msgid "Choose A Start Day."
+msgstr "Pilih Hari Mulai."
+
+#| msgid "recruitment"
+msgid "Missing Punch"
+msgstr "Pukulan yang Hilang"
+
+#| msgid "department"
+msgid "No Department"
+msgstr "Tanpa Departemen"
+
+#| msgid "department"
+msgid "All Departments"
+msgstr "Semua Departemen"
+
+msgid "half day"
+msgstr "setengah hari"
+
+#| msgid "type-view"
+msgid "rest upcoming"
+msgstr "istirahat akan datang"
+
+#| msgid "configuration"
+msgid "conflict"
+msgstr "konflik"
+
+#| msgid "attendance"
+msgid "Designation"
+msgstr "Jabatan"
+
+#| msgid "Present Today"
+msgid "Present Days"
+msgstr "Hari Hadir"
+
+#| msgid "attendance-view"
+msgid "Absent Days"
+msgstr "Hari Absen"

@@ -1,0 +1,843 @@
+[
+ {
+  "id": 78,
+  "title": "Time Sheets",
+  "description": "A guided tour of the Time Sheets page — logging time entries, reviewing and approving timesheets, and analysing workload distribution across projects and employees.",
+  "steps": [
+   {
+    "id": 570,
+    "seq": 1,
+    "title": "Time Sheets",
+    "description": "The Time Sheets page is where employees log the time they spend on project tasks. Managers can review all time entries across the team, track hours by project or employee, and monitor workload distribution. Each entry links a date, a project, a task and the time spent to an employee."
+   },
+   {
+    "id": 571,
+    "seq": 2,
+    "title": "Timesheets List",
+    "description": "Each row shows one time entry — the employee, the project, the task, the date, time spent and the current status (Requested, Approved or Rejected). Click any row to open the full timesheet detail including the description of work done."
+   },
+   {
+    "id": 572,
+    "seq": 3,
+    "title": "Log Time",
+    "description": "Click Create to log a new time entry. Select the project and task, enter the date and the time spent, add a description of the work done and submit. The entry is created with a Requested status and can be approved by a manager."
+   },
+   {
+    "id": 573,
+    "seq": 4,
+    "title": "Timesheet Detail",
+    "description": "Click any timesheet row to open its detail view. Here you can review all the information for that entry, update the status (Approve or Reject), and read the description of work completed. Managers use this view to review and action individual time entries."
+   },
+   {
+    "id": 574,
+    "seq": 5,
+    "title": "Delete Entries",
+    "description": "Select one or more timesheet rows and use the Actions menu to delete entries in bulk. Use this to remove duplicate or incorrectly logged entries before they are reviewed."
+   },
+   {
+    "id": 575,
+    "seq": 6,
+    "title": "List, Card & Graph Views",
+    "description": "Switch between views using the view toggle. The List view shows all entries in a sortable table; the Card view presents each entry as a tile; the Graph view gives a visual breakdown of time spent per employee or project — useful for workload analysis and reporting."
+   },
+   {
+    "id": 576,
+    "seq": 7,
+    "title": "Search",
+    "description": "Use the search bar to find timesheet entries by employee name or task title. The list updates as you type."
+   },
+   {
+    "id": 577,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Click Filter to narrow entries by project, task, employee, status or date range. Use the Group By option to reorganise entries by employee, project, date, department or reporting manager for structured reporting."
+   }
+  ]
+ },
+ {
+  "id": 79,
+  "title": "Employee Report",
+  "description": "A guided tour of the Employee Report page — building pivot tables to analyse workforce data by department, role and more, and exporting results to Excel.",
+  "steps": [
+   {
+    "id": 578,
+    "seq": 1,
+    "title": "Employee Report",
+    "description": "The Employee Report page provides an interactive pivot table for analysing your workforce data. Slice and group employees by department, job role, job position, shift, work type and more — then switch to charts for visual insights. All data can be exported to Excel."
+   },
+   {
+    "id": 579,
+    "seq": 2,
+    "title": "Pivot Table",
+    "description": "The pivot table is the heart of the report. It aggregates employee data based on the rows and columns you configure. By default it groups by Department, Job Position and Job Role — but you can drag any available field into the row or column area to reshape the view instantly."
+   },
+   {
+    "id": 580,
+    "seq": 3,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Use the field buttons at the top of the pivot to drag attributes onto Rows or Columns. Choose an Aggregation (Count, Sum, Average) and a Renderer (Table, Bar Chart, Heatmap, Scatter Chart) from the dropdowns to change how the data is summarised and displayed."
+   },
+   {
+    "id": 581,
+    "seq": 4,
+    "title": "Filter",
+    "description": "Click Filter to narrow the employee data that feeds the pivot. Filter by name, email, company, department, job role, job position, shift, work type, employee type, reporting manager, gender, country or phone before the pivot processes it."
+   },
+   {
+    "id": 582,
+    "seq": 5,
+    "title": "Export to Excel",
+    "description": "Click Export Table to download the current pivot table as an Excel file. The export includes your company details and a timestamp. The Export button is only visible when a table renderer (Table, Heatmap, etc.) is active — it hides automatically when a chart renderer is selected."
+   }
+  ]
+ },
+ {
+  "id": 80,
+  "title": "Recruitment Report",
+  "description": "A guided tour of the Recruitment Report page — analysing candidates, recruitment drives and onboarding stages with an interactive pivot table and Excel export.",
+  "steps": [
+   {
+    "id": 583,
+    "seq": 1,
+    "title": "Recruitment Report",
+    "description": "The Recruitment Report page provides an interactive pivot table for analysing your hiring pipeline. You can report across three datasets — Candidates, Recruitment drives and Onboarding stages — making it easy to track conversion rates, stage durations and hiring trends."
+   },
+   {
+    "id": 584,
+    "seq": 2,
+    "title": "Select Data Model",
+    "description": "Use the model selector dropdown to choose which dataset to analyse — Candidate, Recruitment or Onboarding Stage. Each model exposes different fields in the pivot, so switch between them to answer different questions about your recruitment process."
+   },
+   {
+    "id": 585,
+    "seq": 3,
+    "title": "Pivot Table",
+    "description": "The pivot table aggregates the selected model's data based on the rows and columns you configure. Drag fields into the row or column areas and choose an aggregation and renderer to reshape the view. Switch to a Bar Chart or Scatter Chart for visual trend analysis."
+   },
+   {
+    "id": 586,
+    "seq": 4,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Use the field buttons at the top of the pivot to drag attributes onto Rows or Columns. Choose an Aggregation (Count, Sum, Average) and a Renderer (Table, Bar Chart, Heatmap) from the dropdowns to change how the hiring data is summarised and displayed."
+   },
+   {
+    "id": 587,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Click Filter to narrow the dataset feeding the pivot. Filter candidates by stage, skill, source or joining date; filter recruitment drives by position and date; filter onboarding stages by pipeline and status — then re-run the pivot on the filtered subset."
+   },
+   {
+    "id": 588,
+    "seq": 6,
+    "title": "Export to Excel",
+    "description": "Click Export Table to download the current pivot as an Excel file with your company details and a generation timestamp. The button is visible only when a table-style renderer is active."
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "title": "Attendance Report",
+  "description": "A guided tour of the Attendance Report page — building pivot tables to analyse attendance patterns by employee, department and date, and exporting results to Excel.",
+  "steps": [
+   {
+    "id": 589,
+    "seq": 1,
+    "title": "Attendance Report",
+    "description": "The Attendance Report page provides an interactive pivot table for analysing attendance records across the organisation. Group and aggregate by employee, department, shift, date, clock-in time and more to identify patterns, late arrivals or absenteeism trends."
+   },
+   {
+    "id": 590,
+    "seq": 2,
+    "title": "Pivot Table",
+    "description": "The pivot table aggregates attendance data based on the rows and columns you configure. By default it groups by employee and date — but you can drag any available field into the row or column area to reshape the analysis. Switch renderers to view Bar Charts or Heatmaps for visual patterns."
+   },
+   {
+    "id": 591,
+    "seq": 3,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Use the field buttons at the top of the pivot to drag attributes onto Rows or Columns. Choose an Aggregation (Count, Sum of hours, Average) and a Renderer (Table, Bar Chart, Heatmap) from the dropdowns to change how attendance data is summarised and displayed."
+   },
+   {
+    "id": 592,
+    "seq": 4,
+    "title": "Filter",
+    "description": "Click Filter to narrow the attendance records feeding the pivot. Filter by employee, department, shift, company, job position, work type, attendance date range, clock-in time, clock-out time or batch attendance status."
+   },
+   {
+    "id": 593,
+    "seq": 5,
+    "title": "Export to Excel",
+    "description": "Click Export Table to download the current pivot as an Excel file with your company details and a generation timestamp. The button is visible only when a table-style renderer is active — it hides automatically when a chart renderer is selected."
+   }
+  ]
+ },
+ {
+  "id": 82,
+  "title": "Leave Report",
+  "description": "A guided tour of the Leave Report page — analysing leave requests and available leave balances with an interactive pivot table and Excel export.",
+  "steps": [
+   {
+    "id": 594,
+    "seq": 1,
+    "title": "Leave Report",
+    "description": "The Leave Report page provides an interactive pivot table for analysing leave data across the organisation. You can report across two datasets — Leave Requests and Available Leave — to track utilisation, balances and trends by employee, department or leave type."
+   },
+   {
+    "id": 595,
+    "seq": 2,
+    "title": "Select Data Model",
+    "description": "Use the model selector dropdown to choose which dataset to analyse — Leave Request (submitted and approved leave applications) or Available Leave (current leave balances per employee). Each model exposes different fields in the pivot."
+   },
+   {
+    "id": 596,
+    "seq": 3,
+    "title": "Pivot Table",
+    "description": "The pivot table aggregates the selected model's data based on the rows and columns you configure. Drag fields into the row or column areas to reshape the view — for example, group leave requests by department and leave type to see which teams take the most leave."
+   },
+   {
+    "id": 597,
+    "seq": 4,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Use the field buttons at the top of the pivot to drag attributes onto Rows or Columns. Choose an Aggregation (Count, Sum of days) and a Renderer (Table, Bar Chart, Heatmap) from the dropdowns to change how leave data is summarised and displayed."
+   },
+   {
+    "id": 598,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Click Filter to narrow the dataset feeding the pivot. Filter leave requests by employee, department, leave type, status, date range, requested dates or requested days — then re-run the pivot on the filtered subset."
+   },
+   {
+    "id": 599,
+    "seq": 6,
+    "title": "Export to Excel",
+    "description": "Click Export Table to download the current pivot as an Excel file with your company details and a generation timestamp. The button is visible only when a table-style renderer is active."
+   }
+  ]
+ },
+ {
+  "id": 83,
+  "title": "Payroll Report",
+  "description": "A guided tour of the Payroll Report page — analysing payslips and pay head breakdowns with an interactive pivot table and Excel export.",
+  "steps": [
+   {
+    "id": 600,
+    "seq": 1,
+    "title": "Payroll Report",
+    "description": "The Payroll Report page provides an interactive pivot table for analysing payroll data. You can report across two datasets — Payslips and Allowance or Deduction breakdowns — to track salary distribution, pay head totals and payroll trends across departments and periods."
+   },
+   {
+    "id": 601,
+    "seq": 2,
+    "title": "Select Data Model",
+    "description": "Use the model selector dropdown to choose which dataset to analyse — Payslip (overall net pay, basic salary, deductions per employee) or Allowance/Deduction (individual pay head line items). Switching models refreshes the pivot with the relevant fields."
+   },
+   {
+    "id": 602,
+    "seq": 3,
+    "title": "Pivot Table",
+    "description": "The pivot table aggregates payroll data based on the rows and columns you configure. For example, group payslips by department and month to see total payroll spend per team over time, or break down by pay head to identify the largest cost components."
+   },
+   {
+    "id": 603,
+    "seq": 4,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Use the field buttons at the top of the pivot to drag attributes onto Rows or Columns. Choose an Aggregation (Sum, Average, Count) and a Renderer (Table, Bar Chart, Heatmap) from the dropdowns to change how payroll data is summarised and displayed."
+   },
+   {
+    "id": 604,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Click Filter to narrow the payroll records feeding the pivot. Filter by employee, department, pay period start and end dates, payslip status or pay grade — then re-run the pivot on the filtered subset."
+   },
+   {
+    "id": 605,
+    "seq": 6,
+    "title": "Export to Excel",
+    "description": "Click Export Table to download the current pivot as an Excel file with your company details and a generation timestamp. Use this to share payroll summaries with finance teams or for compliance reporting."
+   }
+  ]
+ },
+ {
+  "id": 84,
+  "title": "Asset Report",
+  "description": "A guided tour of the Asset Report page — building pivot tables to analyse asset inventory, allocation and cost data, and exporting results to Excel.",
+  "steps": [
+   {
+    "id": 606,
+    "seq": 1,
+    "title": "Asset Report",
+    "description": "The Asset Report page provides an interactive pivot table for analysing asset data across the organisation. Group and aggregate by asset name, category, status, assigned employee, purchase date and cost to track asset utilisation, depreciation and allocation patterns."
+   },
+   {
+    "id": 607,
+    "seq": 2,
+    "title": "Pivot Table",
+    "description": "The pivot table aggregates asset data based on the rows and columns you configure. Drag any available field into the row or column area to reshape the analysis — for example, group by category and status to see how many assets in each category are in use, available or under maintenance."
+   },
+   {
+    "id": 608,
+    "seq": 3,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Use the field buttons at the top of the pivot to drag attributes onto Rows or Columns. Choose an Aggregation (Count, Sum of cost) and a Renderer (Table, Bar Chart, Heatmap) from the dropdowns to change how asset data is summarised and displayed."
+   },
+   {
+    "id": 609,
+    "seq": 4,
+    "title": "Filter",
+    "description": "Click Filter to narrow the asset records feeding the pivot. Filter by asset name, tracking ID, purchase cost range, category, status or purchase date range — then re-run the pivot on the filtered subset."
+   },
+   {
+    "id": 610,
+    "seq": 5,
+    "title": "Export to Excel",
+    "description": "Click Export Table to download the current pivot as an Excel file with your company details and a generation timestamp. Use this to share asset inventory summaries or prepare audit reports."
+   }
+  ]
+ },
+ {
+  "id": 85,
+  "title": "PMS Report",
+  "description": "A guided tour of the PMS Report page — analysing objectives, feedback and employee key results with an interactive pivot table and Excel export.",
+  "steps": [
+   {
+    "id": 611,
+    "seq": 1,
+    "title": "PMS Report",
+    "description": "The PMS Report page provides an interactive pivot table for analysing Performance Management System data. You can report across three datasets — Objectives, Feedback and Employee Key Results — to track goal progress, feedback trends and performance ratings across the organisation."
+   },
+   {
+    "id": 612,
+    "seq": 2,
+    "title": "Select Data Model",
+    "description": "Use the model selector dropdown to choose which performance dataset to analyse — Objective (company and individual goals), Feedback (360° feedback entries) or Employee Objective (key results linked to an employee). Each model exposes different fields in the pivot."
+   },
+   {
+    "id": 613,
+    "seq": 3,
+    "title": "Pivot Table",
+    "description": "The pivot table aggregates the selected model's data based on the rows and columns you configure. For example, group objectives by department and status to see goal completion rates per team, or group feedback by reviewer and rating to identify performance patterns."
+   },
+   {
+    "id": 614,
+    "seq": 4,
+    "title": "Rows, Columns & Aggregation",
+    "description": "Use the field buttons at the top of the pivot to drag attributes onto Rows or Columns. Choose an Aggregation (Count, Average rating) and a Renderer (Table, Bar Chart, Heatmap) from the dropdowns to change how performance data is summarised and displayed."
+   },
+   {
+    "id": 615,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Click Filter to narrow the PMS records feeding the pivot. Filter objectives by employee, department or manager; filter feedback by reviewer, employee or period — then re-run the pivot on the filtered subset."
+   },
+   {
+    "id": 616,
+    "seq": 6,
+    "title": "Export to Excel",
+    "description": "Click Export Table to download the current pivot as an Excel file with your company details and a generation timestamp. Use this to share performance summaries with leadership or for appraisal cycle documentation."
+   }
+  ]
+ },
+ {
+  "id": 86,
+  "title": "Multiple Approval Condition",
+  "description": "A guided tour of the Multiple Approval Condition page — creating multi-level approval rules, defining criteria and reviewing approval chains.",
+  "steps": [
+   {
+    "id": 617,
+    "seq": 1,
+    "title": "Multiple Approval Condition",
+    "description": "The Multiple Approval Condition page lets you define rules that require more than one approver for specific requests — such as leave, overtime or expenses — based on conditions like department, employee type or amount. Once configured, requests matching a condition are automatically routed through the multi-level approval chain."
+   },
+   {
+    "id": 618,
+    "seq": 2,
+    "title": "Conditions List",
+    "description": "Each row shows one approval condition — the condition name, the module it applies to (Leave, Attendance, etc.), the criteria that trigger it and the number of approval levels required. Click any row to view the full condition detail including the ordered list of approvers."
+   },
+   {
+    "id": 619,
+    "seq": 3,
+    "title": "Create Condition",
+    "description": "Click Create to define a new multiple approval condition. Select the module, set the criteria (such as department or employee type), then add the ordered approvers for each level. Requests that match the condition will require sign-off from every approver in sequence before they are approved."
+   },
+   {
+    "id": 620,
+    "seq": 4,
+    "title": "Condition Detail",
+    "description": "Click any condition row to open its detail view. Here you can review the full approval chain — each level's approver, the criteria that trigger the condition and the module it applies to. Use this view to verify that the routing is set up correctly before it goes live."
+   },
+   {
+    "id": 621,
+    "seq": 5,
+    "title": "Search",
+    "description": "Use the search bar to quickly locate an approval condition by name or module. The list updates as you type, making it easy to find a specific condition when you have many configured."
+   }
+  ]
+ },
+ {
+  "id": 87,
+  "title": "Approval Condition Form",
+  "description": "A guided tour of the Multiple Approval Condition form — setting criteria, choosing approvers and building a multi-level approval chain.",
+  "steps": [
+   {
+    "id": 622,
+    "seq": 1,
+    "title": "Multiple Approval Condition Form",
+    "description": "This form lets you define a rule that routes specific requests through multiple approvers in sequence. Fill in the condition criteria to specify which requests are affected, then choose the managers who must approve them in order."
+   },
+   {
+    "id": 623,
+    "seq": 2,
+    "title": "Department",
+    "description": "Select the department this approval condition applies to. Leave it blank to apply the condition across all departments. When a department is selected, only requests from employees in that department will be routed through this approval chain."
+   },
+   {
+    "id": 624,
+    "seq": 3,
+    "title": "Condition Field",
+    "description": "Choose the employee attribute to evaluate — for example, Job Position, Work Type or Employee Type. The condition will check this field on the requesting employee to decide whether the multi-level approval chain applies."
+   },
+   {
+    "id": 625,
+    "seq": 4,
+    "title": "Condition Operator & Value",
+    "description": "Set the operator (equals, contains, etc.) and the value to match against the Condition Field. For example, Condition Field = Job Position, Operator = equals, Value = Manager. Requests from employees matching this rule will be routed through the approval chain."
+   },
+   {
+    "id": 626,
+    "seq": 5,
+    "title": "Company",
+    "description": "Optionally restrict this condition to a specific company. In multi-company setups, this ensures the approval chain only applies to employees in the selected company. Leave blank to apply the condition company-wide."
+   },
+   {
+    "id": 627,
+    "seq": 6,
+    "title": "Approval Managers",
+    "description": "Select the first-level approver for this condition. This manager will receive the approval request first. Once they approve, the request moves to the next level if one is configured."
+   },
+   {
+    "id": 628,
+    "seq": 7,
+    "title": "Add More Managers",
+    "description": "Click 'Add more managers' to add additional approval levels. Each level adds another manager who must approve the request in sequence — the request only completes when every level has approved it. Use this to build a full multi-level hierarchy."
+   },
+   {
+    "id": 629,
+    "seq": 8,
+    "title": "Apply",
+    "description": "Click Apply to save the condition. From this point on, any request that matches the criteria you defined will be automatically routed through the configured approval chain — in the order the managers were added."
+   }
+  ]
+ },
+ {
+  "id": 88,
+  "title": "Mail Templates",
+  "description": "A guided tour of the Mail Templates page — creating reusable email templates with dynamic placeholders, editing existing ones and managing duplicates.",
+  "steps": [
+   {
+    "id": 630,
+    "seq": 1,
+    "title": "Mail Templates",
+    "description": "The Mail Templates page lets you create and manage reusable email templates used throughout the system — for leave approvals, onboarding messages, payroll notifications and more. Templates support dynamic placeholders so each email is personalised with the recipient's data."
+   },
+   {
+    "id": 631,
+    "seq": 2,
+    "title": "Templates Gallery",
+    "description": "Each card in the gallery represents one mail template. The card shows the template name and a preview of the body content. Scroll through the gallery to browse all available templates at a glance."
+   },
+   {
+    "id": 632,
+    "seq": 3,
+    "title": "Create Template",
+    "description": "Click Create to add a new mail template. Give it a title, write the body using the rich-text editor, and insert dynamic placeholders by typing '{' to auto-complete with sender or receiver fields such as name, department or leave dates."
+   },
+   {
+    "id": 633,
+    "seq": 4,
+    "title": "Template Card",
+    "description": "Each card displays the template name and a scrollable preview of its body. The preview gives you a quick visual check of the layout and content before you open it for editing."
+   },
+   {
+    "id": 634,
+    "seq": 5,
+    "title": "View & Edit Template",
+    "description": "Click 'View Template' on any card to open the template in a modal editor. You can update the title, rewrite the body, adjust the company scope and save your changes. The rich-text editor supports formatting and the '{' shortcut for inserting data placeholders."
+   },
+   {
+    "id": 635,
+    "seq": 6,
+    "title": "Duplicate & Delete",
+    "description": "Use the icons in the top-right corner of each card to duplicate or delete a template. Duplicate copies the template so you can customise a variant without starting from scratch. Delete permanently removes the template — confirm the prompt before proceeding."
+   }
+  ]
+ },
+ {
+  "id": 89,
+  "title": "Automations",
+  "description": "A guided tour of the Automations page — creating event-driven email and notification rules, loading pre-built templates and managing your automation library.",
+  "steps": [
+   {
+    "id": 636,
+    "seq": 1,
+    "title": "Automations",
+    "description": "The Automations page lets you configure automated email and in-app notifications that fire when specific events happen — such as a leave request being approved, a new employee being onboarded, or an attendance record being created. Once set up, automations run silently in the background without any manual action."
+   },
+   {
+    "id": 637,
+    "seq": 2,
+    "title": "Automations List",
+    "description": "Each row shows one configured automation — its title, the model it watches, the trigger event, the delivery channel (Email, Notification or both) and the email mapping (who the message is sent to). Click any row to open the full detail view."
+   },
+   {
+    "id": 638,
+    "seq": 3,
+    "title": "Create Automation",
+    "description": "Click Create to define a new automation. Choose the model to watch (e.g. Leave Request), select the trigger event (created, updated, etc.), write the email subject and body using dynamic placeholders, and choose whether to send via email, in-app notification or both."
+   },
+   {
+    "id": 639,
+    "seq": 4,
+    "title": "Automation Detail",
+    "description": "Click any automation row to open its detail view. The detail panel shows the full configuration — trigger, conditions, recipients and message body. Use the Edit button to modify the automation or the Delete button to remove it permanently."
+   },
+   {
+    "id": 640,
+    "seq": 5,
+    "title": "Actions",
+    "description": "The Actions menu provides two utilities: 'Load Automations' lets you import pre-built automation templates directly into your configuration; 'Refresh Automations' reconnects the automation signal handlers — use this if automations stop firing after a server restart or configuration change."
+   },
+   {
+    "id": 641,
+    "seq": 6,
+    "title": "Search",
+    "description": "Type in the search box to filter automations by title or model name. The list updates as you type, making it easy to locate a specific automation when you have many configured."
+   }
+  ]
+ },
+ {
+  "id": 90,
+  "title": "Holidays",
+  "description": "A guided tour of the Holidays page — creating and managing the company holiday calendar, importing or exporting holiday data, and using search and filter to find specific holidays.",
+  "steps": [
+   {
+    "id": 642,
+    "seq": 1,
+    "title": "Holidays",
+    "description": "The Holidays page lets you manage the company's official holiday calendar. Define one-off or recurring holidays with start and end dates, and the system will automatically block leave deductions and attendance expectations on those days for all employees."
+   },
+   {
+    "id": 643,
+    "seq": 2,
+    "title": "Holidays List",
+    "description": "The table lists all configured holidays with their name, start date, end date and whether they recur annually. Click any column header to sort the list. Use the checkboxes to select individual holidays or select all for bulk actions."
+   },
+   {
+    "id": 644,
+    "seq": 3,
+    "title": "Create Holiday",
+    "description": "Click Create to add a new holiday. Enter the holiday name, set the start and end dates, choose whether it recurs every year, and optionally restrict it to specific companies. Once saved, the holiday appears in all employee leave and attendance calculations."
+   },
+   {
+    "id": 645,
+    "seq": 4,
+    "title": "Holiday Detail",
+    "description": "Click any holiday row to open its detail view. The detail panel shows the full record — name, start and end dates, recurring status and company. Use the Edit button inside the panel to update the holiday or the Delete button to remove it."
+   },
+   {
+    "id": 646,
+    "seq": 5,
+    "title": "Actions",
+    "description": "The Actions menu provides bulk operations — Import to upload a spreadsheet of holidays, Export to download the list, and Delete to remove all selected holidays at once. Tick the checkboxes in the list first before using a bulk action."
+   },
+   {
+    "id": 647,
+    "seq": 6,
+    "title": "Search",
+    "description": "Type in the search box to instantly filter holidays by name. The list updates as you type — useful when you have a large number of holidays configured across multiple companies or regions."
+   },
+   {
+    "id": 648,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by holiday name, date range, company or whether the holiday is recurring. Apply multiple criteria together to focus on a specific subset — for example, all recurring holidays for a particular company."
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "title": "Company Leaves",
+  "description": "A guided tour of the Company Leaves page — defining weekly rest days, reviewing configured records and managing company-specific rest day rules.",
+  "steps": [
+   {
+    "id": 649,
+    "seq": 1,
+    "title": "Company Leaves",
+    "description": "The Company Leaves page lets you define which days of the week are treated as mandatory rest days for the company — for example, every Friday or every Sunday. These weekly rest days are factored into leave balance calculations and attendance tracking automatically."
+   },
+   {
+    "id": 650,
+    "seq": 2,
+    "title": "Company Leaves List",
+    "description": "Each row shows one configured company leave — the week it falls in and the specific day of the week. Click any row to open its detail panel where you can review the full record or make edits."
+   },
+   {
+    "id": 651,
+    "seq": 3,
+    "title": "Create Company Leave",
+    "description": "Click Create to add a new weekly rest day. Select the week number (first, second, last, etc.) and the day of the week (Monday through Sunday). Optionally restrict the leave to a specific company in multi-company setups."
+   },
+   {
+    "id": 652,
+    "seq": 4,
+    "title": "Company Leave Detail",
+    "description": "Click any row to open the detail view for that company leave. The panel shows which week and day are configured, along with the company it applies to. Use the Edit button to update the record or the Delete button to remove it."
+   },
+   {
+    "id": 653,
+    "seq": 5,
+    "title": "Search",
+    "description": "Type in the search box to filter company leaves by week or day. The list updates as you type — useful when you have multiple companies each with different weekly rest day configurations."
+   },
+   {
+    "id": 654,
+    "seq": 6,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by week, day of week or company. Use this to quickly review the rest day rules for a specific company or to check whether a particular day is already configured."
+   }
+  ]
+ },
+ {
+  "id": 92,
+  "title": "Restricted Days",
+  "description": "A guided tour of the Restricted Days page — defining leave blackout periods for specific teams, reviewing existing restrictions and managing them in bulk.",
+  "steps": [
+   {
+    "id": 655,
+    "seq": 1,
+    "title": "Restricted Days",
+    "description": "The Restricted Days page lets you block specific date ranges during which employees cannot submit leave requests. Use this to enforce blackout periods — such as peak business seasons, audit periods or critical project deadlines — for specific departments or job positions."
+   },
+   {
+    "id": 656,
+    "seq": 2,
+    "title": "Restricted Days List",
+    "description": "Each row shows one restricted period — its title, start and end dates, the department and job position it applies to, and a short description. Click any row to open its full detail panel."
+   },
+   {
+    "id": 657,
+    "seq": 3,
+    "title": "Create Restricted Day",
+    "description": "Click Create to define a new restricted period. Set a title, the date range, optionally scope it to a specific department or job position, and add a description explaining why leave is restricted during that window."
+   },
+   {
+    "id": 658,
+    "seq": 4,
+    "title": "Restricted Day Detail",
+    "description": "Click any row to open the detail view for that restriction. The panel shows the full date range, scope and description. Use the Edit button to modify the restriction or the Delete button to remove it entirely."
+   },
+   {
+    "id": 659,
+    "seq": 5,
+    "title": "Actions",
+    "description": "The Actions menu provides a bulk Delete option. Select the restricted days you want to remove using the checkboxes in the list, then choose Delete from the Actions menu to remove them all at once."
+   },
+   {
+    "id": 660,
+    "seq": 6,
+    "title": "Search",
+    "description": "Type in the search box to filter restricted days by title, department or job position. The list updates as you type, making it easy to check whether a particular period or team already has a restriction configured."
+   },
+   {
+    "id": 661,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Click Filter to narrow the list by date range, department, job position or company. Use this to review all restrictions affecting a specific team or to identify overlapping blackout periods."
+   }
+  ]
+ },
+ {
+  "id": 93,
+  "title": "Individual Payslip",
+  "description": "A guided tour of the individual payslip view — reviewing pay breakdowns, updating status, downloading and emailing payslips.",
+  "steps": [
+   {
+    "id": 662,
+    "seq": 1,
+    "title": "Individual Payslip",
+    "description": "This page shows the full payslip for a single employee and pay period. You can review the complete pay breakdown — basic pay, allowances, deductions and net pay — and take actions such as changing status, downloading or emailing the payslip."
+   },
+   {
+    "id": 663,
+    "seq": 2,
+    "title": "Payslip Status",
+    "description": "Use this dropdown to update the payslip status — Draft, Review Ongoing, Confirmed or Paid. Changing to Confirmed locks the figures; marking as Paid records that the salary has been disbursed."
+   },
+   {
+    "id": 664,
+    "seq": 3,
+    "title": "Download Payslip",
+    "description": "Click the download icon to save this payslip as a PDF. Useful for sharing with the employee, storing records or attaching to finance reports."
+   },
+   {
+    "id": 665,
+    "seq": 4,
+    "title": "Send via Mail",
+    "description": "Click the mail icon to email this payslip directly to the employee. Once sent, the icon turns green to confirm delivery. Employees can then view their payslip from their self-service portal."
+   },
+   {
+    "id": 666,
+    "seq": 5,
+    "title": "Employee Details & Net Pay",
+    "description": "The summary block shows the employee's name, ID, department and bank account alongside the net pay, actual basic pay, paid days and any loss-of-pay days. This gives a quick snapshot before reviewing the detailed breakdown below."
+   },
+   {
+    "id": 667,
+    "seq": 6,
+    "title": "Pay Breakdown",
+    "description": "The main body lists every earning and deduction line by line — basic pay, allowances, deductions and the final net pay. Review each component here to verify the payslip is correct before confirming or sending it to the employee."
+   }
+  ]
+ },
+ {
+  "id": 94,
+  "title": "Filing Status",
+  "description": "A guided tour of the Filing Status page — creating and managing tax filing categories and their associated tax brackets for payroll.",
+  "steps": [
+   {
+    "id": 668,
+    "seq": 1,
+    "title": "Filing Status",
+    "description": "The Filing Status page lets you define the tax filing categories used in payroll — such as Single, Married Filing Jointly or Head of Household. Each filing status groups a set of tax brackets that determine how employee income is taxed."
+   },
+   {
+    "id": 669,
+    "seq": 2,
+    "title": "Filing Status List",
+    "description": "Each row represents one filing status. Click a row to expand it and view the tax brackets associated with that filing status — the income ranges and corresponding tax rates applied during payroll calculation."
+   },
+   {
+    "id": 670,
+    "seq": 3,
+    "title": "Filing Status Row",
+    "description": "Click on any filing status row to expand it and see its tax brackets. The brackets define the income bands and the percentage of tax applied at each band for employees assigned to that filing status."
+   },
+   {
+    "id": 671,
+    "seq": 4,
+    "title": "Actions",
+    "description": "Each filing status row has an Actions button. Use it to create a new tax bracket under that status, update the filing status name, or delete it. Changes here directly affect payroll tax calculations."
+   },
+   {
+    "id": 672,
+    "seq": 5,
+    "title": "Create a Filing Status",
+    "description": "Click Create to add a new filing status. Give it a name and then use its Actions menu to add the tax brackets that apply. Filing statuses are linked to employee contracts to determine the correct tax treatment during payroll."
+   },
+   {
+    "id": 673,
+    "seq": 6,
+    "title": "Search",
+    "description": "Type in the search box to filter filing statuses by name. Useful when you have multiple statuses configured and need to locate a specific one quickly."
+   }
+  ]
+ },
+ {
+  "id": 95,
+  "title": "Objective Detailed View",
+  "description": "A guided tour of the Objective Detailed View — reviewing objective details, managing assignees, tracking key results and monitoring progress.",
+  "steps": [
+   {
+    "id": 674,
+    "seq": 1,
+    "title": "Objective Detailed View",
+    "description": "This page shows everything about a single OKR objective — its details, the employees assigned to it, their key results, progress and status. Managers can edit the objective, add assignees, track progress and log activities all from here."
+   },
+   {
+    "id": 675,
+    "seq": 2,
+    "title": "Objective Details",
+    "description": "The header card shows the objective title along with its managers, duration and description. This gives a quick overview of what the objective aims to achieve and who is responsible for it."
+   },
+   {
+    "id": 676,
+    "seq": 3,
+    "title": "Edit Objective",
+    "description": "Click the Edit button to update the objective title, description, duration or managers. Changes here apply to all employees assigned to this objective."
+   },
+   {
+    "id": 677,
+    "seq": 4,
+    "title": "Add Assignees",
+    "description": "Click the Add Assignees button to assign additional employees to this objective. Each assigned employee will have their own set of key results and progress tracked independently under this objective."
+   },
+   {
+    "id": 678,
+    "seq": 5,
+    "title": "Employee Objectives",
+    "description": "Each row below represents an employee assigned to this objective. You can see their name, progress bar, current status and action buttons. Click a row to expand it and view or manage the employee's key results."
+   },
+   {
+    "id": 679,
+    "seq": 6,
+    "title": "Employee Row",
+    "description": "Click on any employee row to expand it and see all key results assigned to that employee for this objective. The progress bar shows how far along they are towards completing the objective."
+   },
+   {
+    "id": 680,
+    "seq": 7,
+    "title": "Objective Status",
+    "description": "Each employee row has a status dropdown — Not Started, In Progress, Completed or Cancelled. Update it to reflect the current state of the employee's progress on this objective."
+   },
+   {
+    "id": 681,
+    "seq": 8,
+    "title": "Activity Log",
+    "description": "Click the activity icon on an employee row to open the activity sidebar. It shows a timeline of all updates — status changes, key result edits, comments and progress updates — for that employee's objective."
+   },
+   {
+    "id": 682,
+    "seq": 9,
+    "title": "Add Key Result",
+    "description": "Click the Add Key Result button on an employee row to define a measurable outcome for that employee under this objective. Set the key result title, target value, unit and end date to track their progress towards the goal."
+   }
+  ]
+ },
+ {
+  "id": 96,
+  "title": "FAQ View",
+  "description": "A guided tour of the FAQ View page — browsing questions and answers, creating new FAQs and filtering by tag within a category.",
+  "steps": [
+   {
+    "id": 683,
+    "seq": 1,
+    "title": "FAQ View",
+    "description": "This page shows all the Frequently Asked Questions within this category. Employees can browse and expand questions to read the answers. Managers can add new FAQs, filter by tags and delete or edit existing entries."
+   },
+   {
+    "id": 684,
+    "seq": 2,
+    "title": "FAQ List",
+    "description": "Each row is one FAQ. Click a row to expand it and read the full answer. The question is shown in the header and the answer appears below along with any tags that categorise it further."
+   },
+   {
+    "id": 685,
+    "seq": 3,
+    "title": "Create FAQ",
+    "description": "Click Create to add a new question and answer to this category. Write the question, add a rich-text answer and optionally assign tags to make it easier to filter. Published FAQs are immediately visible to all employees."
+   },
+   {
+    "id": 686,
+    "seq": 4,
+    "title": "Filter by Tag",
+    "description": "Click Filter to narrow the FAQ list by tag. Tags help organise FAQs within a category — for example by policy area or topic. Select one or more tags and apply the filter to show only matching questions."
+   },
+   {
+    "id": 687,
+    "seq": 5,
+    "title": "Search",
+    "description": "Use the search bar to find FAQs by keyword. As you type the list updates to show matching questions from this category. This is the fastest way to locate a specific answer without scrolling through all entries."
+   }
+  ]
+ }
+]

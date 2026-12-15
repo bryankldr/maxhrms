@@ -1,0 +1,2108 @@
+msgid "Total Leave Days Less Than or Equal"
+msgstr "Total Hari Cuti Kurang Dari atau Sama Dengan"
+
+msgid "Leave Ledger - missed reset"
+msgstr "Buku Besar Cuti - reset terlewat"
+
+#| msgid "recruitment"
+msgid "Leave Ledger"
+msgstr "Buku Besar Cuti"
+
+msgid "Export Leave Balances"
+msgstr "Ekspor Saldo Cuti"
+
+msgid "Import Leave Balances"
+msgstr "Impor Saldo Cuti"
+
+msgid "Run missed reset"
+msgstr "Jalankan reset terlewat"
+
+msgid "Run the missed reset for this leave balance now?"
+msgstr "Jalankan reset terlewat untuk saldo cuti ini sekarang?"
+
+msgid "Run reset"
+msgstr "Jalankan reset"
+
+#| msgid "recruitment"
+msgid "Current balance"
+msgstr "Saldo saat ini"
+
+msgid "Carryforward"
+msgstr "Pemindahan"
+
+msgid "Forecasted -- not yet applied"
+msgstr "Diperkirakan -- belum diterapkan"
+
+msgid "Forecast"
+msgstr "Perkiraan"
+
+#| msgid "user-request-view"
+msgid "Leave Reset"
+msgstr "Reset Cuti"
+
+msgid "Bal."
+msgstr "Saldo"
+
+#| msgid "type-view"
+msgid "expires"
+msgstr "kedaluwarsa"
+
+#, python-format
+msgid "Allocation: %(before)s &rarr; %(after)s"
+msgstr "Alokasi: %(before)s &rarr; %(after)s"
+
+#, python-format
+msgid "Carry forward: %(amount)s"
+msgstr "Pemindahan: %(amount)s"
+
+msgid "Carry Forward Expired"
+msgstr "Pemindahan Kedaluwarsa"
+
+#, python-format
+msgid "%(amount)s carried-forward day(s) expired"
+msgstr "%(amount)s hari pemindahan telah kedaluwarsa"
+
+#, python-format
+msgid "Incl. %(amount)s from carryforward"
+msgstr "Termasuk %(amount)s dari pemindahan"
+
+#| msgid "recruitment"
+msgid "No ledger entries yet."
+msgstr "Belum ada entri buku besar."
+
+msgid "Requested days Up To"
+msgstr "Hari yang Diminta Hingga"
+
+msgid "Requested days More Than "
+msgstr "Hari yang Diminta Lebih Dari "
+
+#| msgid "update-deduction"
+msgid "Rejection"
+msgstr "Penolakan"
+
+#| msgid "shift-request-view"
+msgid "Leave Request Alert."
+msgstr "Peringatan Pengajuan Cuti."
+
+msgid "has interview in the requested date."
+msgstr "memiliki wawancara pada tanggal yang diminta."
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to proceed with the request?"
+msgstr "Apakah Anda yakin ingin melanjutkan pengajuan ini?"
+
+msgid "Would you like to proceed?"
+msgstr "Apakah Anda ingin melanjutkan?"
+
+msgid "Allocated days"
+msgstr "Hari yang Dialokasikan"
+
+msgid "Same Department & Job Position"
+msgstr "Departemen & Posisi Jabatan yang Sama"
+
+msgid "Dept. & Job"
+msgstr "Dep. & Jabatan"
+
+#| msgid "department"
+msgid "Same Department"
+msgstr "Departemen yang Sama"
+
+#| msgid "job-position-view"
+msgid "Same Job Position"
+msgstr "Posisi Jabatan yang Sama"
+
+#| msgid "user-request-view"
+msgid "Cannot submit leave request"
+msgstr "Tidak dapat mengajukan permohonan cuti"
+
+msgid "has an interview in this requested date range."
+msgstr "memiliki wawancara dalam rentang tanggal yang diminta ini."
+
+msgid "Export Leave Requests"
+msgstr "Ekspor Pengajuan Cuti"
+
+#| msgid "user-request-view"
+msgid "Clashed Leave Requests"
+msgstr "Pengajuan Cuti yang Bentrok"
+
+#| msgid "user-request-view"
+msgid "Import Leave Requests"
+msgstr "Impor Pengajuan Cuti"
+
+#| msgid "recruitment"
+msgid "Leave Days"
+msgstr "Hari Cuti"
+
+#| msgid "type-view"
+msgid "Expiry Method"
+msgstr "Metode Kedaluwarsa"
+
+msgid "Carryforward Expire in"
+msgstr "Pemindahan Kedaluwarsa Dalam"
+
+msgid "Carryforward Expire period"
+msgstr "Periode Kedaluwarsa Pemindahan"
+
+msgid "resetting the leaves based on conditions or not"
+msgstr "mereset cuti berdasarkan kondisi atau tidak"
+
+msgid "Payment Method"
+msgstr "Metode Pembayaran"
+
+msgid "Carry Forward Type"
+msgstr "Jenis Pemindahan"
+
+msgid "Reason for Cancellation"
+msgstr "Alasan Pembatalan"
+
+#| msgid "asset-request-allocation-view"
+msgid "Request Cancellation"
+msgstr "Pembatalan Pengajuan"
+
+msgid "warning"
+msgstr "peringatan"
+
+msgid "You have an interview in this requested date range."
+msgstr "Anda memiliki wawancara dalam rentang tanggal yang diminta ini."
+
+#| msgid "user-request-view"
+msgid "Reject Compensatory Leave Request"
+msgstr "Tolak Pengajuan Cuti Kompensasi"
+
+msgid "You have No leave requests for this filter."
+msgstr "Anda tidak memiliki pengajuan cuti untuk filter ini."
+
+msgid "There are no compensatory leave requests at the moment."
+msgstr "Saat ini tidak ada pengajuan cuti kompensasi."
+
+#| msgid "attendance-view"
+msgid "Attendance Days"
+msgstr "Hari Kehadiran"
+
+#| msgid "leave-dashboard"
+msgid "Leave Dashboard"
+msgstr "Dasbor Cuti"
+
+#| msgid "type-update"
+msgid "Custom range start"
+msgstr "Awal rentang khusus"
+
+#| msgid "type-update"
+msgid "Custom range end"
+msgstr "Akhir rentang khusus"
+
+#| msgid "shift-request-view"
+msgid "Leave Request Trends"
+msgstr "Tren Pengajuan Cuti"
+
+msgid "Click a status in the legend to show or hide it"
+msgstr "Klik status pada legenda untuk menampilkan atau menyembunyikannya"
+
+#| msgid "shift-request-view"
+msgid "Leave Type vs Requested Days"
+msgstr "Jenis Cuti vs Hari yang Diminta"
+
+msgid "Leave Day Pattern"
+msgstr "Pola Hari Cuti"
+
+#| msgid "type-view"
+msgid "Most common leave days"
+msgstr "Hari cuti paling umum"
+
+msgid "Paid vs Unpaid"
+msgstr "Berbayar vs Tidak Berbayar"
+
+#| msgid "type-view"
+msgid "On Leave Today"
+msgstr "Sedang Cuti Hari Ini"
+
+#| msgid "type-view"
+msgid "On leave today"
+msgstr "Sedang cuti hari ini"
+
+#| msgid "type-view"
+msgid "Upcoming Leaves"
+msgstr "Cuti Mendatang"
+
+#| msgid "type-view"
+msgid "Upcoming leaves"
+msgstr "Cuti mendatang"
+
+msgid "Next 7 days"
+msgstr "7 hari ke depan"
+
+#| msgid "user-request-view"
+msgid "Top Leave Takers"
+msgstr "Pengambil Cuti Terbanyak"
+
+#| msgid "user-request-view"
+msgid "Top leave takers"
+msgstr "Pengambil cuti terbanyak"
+
+#| msgid "assign-view"
+msgid "Upcoming holidays"
+msgstr "Hari libur mendatang"
+
+#| msgid "create-allowance"
+msgid "Unable to load chart. Please refresh the page."
+msgstr "Tidak dapat memuat grafik. Silakan muat ulang halaman."
+
+#| msgid "user-request-view"
+msgid "Pending Allocation Requests"
+msgstr "Pengajuan Alokasi Tertunda"
+
+#| msgid "user-request-view"
+msgid "Pending Compensatory Requests"
+msgstr "Pengajuan Kompensasi Tertunda"
+
+msgid "No leave data"
+msgstr "Tidak ada data cuti"
+
+msgid "No one on leave today"
+msgstr "Tidak ada yang cuti hari ini"
+
+#| msgid "type-view"
+msgid "No upcoming leaves"
+msgstr "Tidak ada cuti mendatang"
+
+msgid "day"
+msgstr "hari"
+
+#| msgid "attendance-view"
+msgid "No leaves in this period"
+msgstr "Tidak ada cuti pada periode ini"
+
+#| msgid "requested"
+msgid "request(s)"
+msgstr "permohonan"
+
+msgid "Do you want to Approve this leave allocation request?"
+msgstr "Apakah Anda ingin Menyetujui pengajuan alokasi cuti ini?"
+
+msgid "Do you want to Approve this leave request?"
+msgstr "Apakah Anda ingin Menyetujui pengajuan cuti ini?"
+
+msgid "Today is a holiday."
+msgstr "Hari ini adalah hari libur."
+
+msgid "No employees have taken leave today."
+msgstr "Tidak ada karyawan yang mengambil cuti hari ini."
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to delete this record?"
+msgstr "Apakah Anda yakin ingin menghapus catatan ini?"
+
+msgid "Reject Leave Allocation Request"
+msgstr "Tolak Pengajuan Alokasi Cuti"
+
+msgid "There are no leave allocation requests at the moment."
+msgstr "Saat ini tidak ada pengajuan alokasi cuti."
+
+msgid "My leave allocation request"
+msgstr "Pengajuan alokasi cuti saya"
+
+msgid "Leave allocation requests"
+msgstr "Pengajuan alokasi cuti"
+
+msgid "Selected Leaves"
+msgstr "Cuti Terpilih"
+
+msgid "Select All Leaves"
+msgstr "Pilih Semua Cuti"
+
+msgid "Unselect All Leaves"
+msgstr "Batalkan Pilihan Semua Cuti"
+
+msgid "Export Leaves"
+msgstr "Ekspor Cuti"
+
+msgid "There are no leave assigned at the moment."
+msgstr "Saat ini tidak ada cuti yang dialokasikan."
+
+#| msgid "recruitment"
+msgid "Used Leave Days"
+msgstr "Hari Cuti Terpakai"
+
+msgid "Are you sure you want to delete this assigned leave?"
+msgstr "Apakah Anda yakin ingin menghapus cuti yang dialokasikan ini?"
+
+#| msgid "attendance-view"
+msgid "Leave balance type not found."
+msgstr "Jenis saldo cuti tidak ditemukan."
+
+msgid "Leave types"
+msgstr "Jenis cuti"
+
+msgid "Leave type is not assigned for the selected employee."
+msgstr "Jenis cuti tidak dialokasikan untuk karyawan yang dipilih."
+
+msgid "Available Leaves"
+msgstr "Cuti Tersedia"
+
+#| msgid "user-request-view"
+msgid "Pending Leaves Requests"
+msgstr "Pengajuan Cuti Tertunda"
+
+msgid "Select All Requests"
+msgstr "Pilih Semua Pengajuan"
+
+msgid "Unselect All Requests"
+msgstr "Batalkan Pilihan Semua Pengajuan"
+
+msgid "Export Requests"
+msgstr "Ekspor Pengajuan"
+
+msgid "No clashed requests available for cancelled or rejected leaves."
+msgstr "Tidak ada pengajuan yang bentrok untuk cuti yang dibatalkan atau ditolak."
+
+#| msgid "shift-request-view"
+msgid "No clashed requests found"
+msgstr "Tidak ada pengajuan yang bentrok ditemukan"
+
+#| msgid "shift-request-view"
+msgid "Leave Request Report"
+msgstr "Laporan Pengajuan Cuti"
+
+msgid "COMPANY:"
+msgstr "PERUSAHAAN:"
+
+msgid "ADDRESS:"
+msgstr "ALAMAT:"
+
+msgid "CITY:"
+msgstr "KOTA:"
+
+msgid "STATE:"
+msgstr "PROVINSI:"
+
+msgid "ZIP:"
+msgstr "KODE POS:"
+
+msgid "LEAVE REPORT"
+msgstr "LAPORAN CUTI"
+
+#| msgid "recruitment"
+msgid "Leaves"
+msgstr "Cuti"
+
+#| msgid "user-request-view"
+msgid "Leave Periods"
+msgstr "Periode Cuti"
+
+msgid "Used"
+msgstr "Terpakai"
+
+#| msgid "type-update"
+msgid "Remaining"
+msgstr "Sisa"
+
+#| msgid "recruitment"
+msgid "Period 1"
+msgstr "Periode 1"
+
+#| msgid "recruitment"
+msgid "Period 2"
+msgstr "Periode 2"
+
+#| msgid "recruitment"
+msgid "Period 3"
+msgstr "Periode 3"
+
+msgid "* New hire (joined within the last year)"
+msgstr "* Karyawan baru (bergabung dalam satu tahun terakhir)"
+
+msgid "Human Resources Management"
+msgstr "Manajemen Sumber Daya Manusia"
+
+msgid " Are you sure you want to delete ?"
+msgstr " Apakah Anda yakin ingin menghapus ?"
+
+msgid "From  Date"
+msgstr "Dari  Tanggal"
+
+msgid "Leave Description"
+msgstr "Deskripsi Cuti"
+
+#| msgid "user-request-view"
+msgid "Create Leave Report"
+msgstr "Buat Laporan Cuti"
+
+msgid "Selected Requests"
+msgstr "Pengajuan Terpilih"
+
+msgid "There are no leave requests at the moment."
+msgstr "Saat ini tidak ada pengajuan cuti."
+
+msgid "Bulk Rejection Reason"
+msgstr "Alasan Penolakan Massal"
+
+#| msgid "configuration"
+msgid "Eligibility Conditions"
+msgstr "Kondisi Kelayakan"
+
+msgid "Remove this condition?"
+msgstr "Hapus kondisi ini?"
+
+#| msgid "user-request-view"
+msgid "No conditions set — this leave type can be assigned to any employee."
+msgstr "Tidak ada kondisi yang ditetapkan — jenis cuti ini dapat dialokasikan ke karyawan mana pun."
+
+#| msgid "configuration"
+msgid "Add Condition"
+msgstr "Tambah Kondisi"
+
+msgid "Do you need to attach a document for leave?"
+msgstr "Apakah Anda perlu melampirkan dokumen untuk cuti?"
+
+msgid "Do you need approval for leave from the authority?"
+msgstr "Apakah Anda memerlukan persetujuan cuti dari atasan?"
+
+msgid "Do you need to exclude company holidays from the requested leave days?"
+msgstr "Apakah Anda perlu mengecualikan hari libur perusahaan dari hari cuti yang diminta?"
+
+msgid "Do you need to exclude public holidays from the requested leave days?"
+msgstr "Apakah Anda perlu mengecualikan hari libur nasional dari hari cuti yang diminta?"
+
+msgid "Eligibility conditions"
+msgstr "Kondisi kelayakan"
+
+msgid "Eligibility conditions can be configured after saving the leave type."
+msgstr "Kondisi kelayakan dapat dikonfigurasi setelah menyimpan jenis cuti."
+
+msgid "No leave types have been created yet."
+msgstr "Belum ada jenis cuti yang dibuat."
+
+#| msgid "company"
+msgid "Remove icon"
+msgstr "Hapus ikon"
+
+msgid "Do you really want to delete this leave type?"
+msgstr "Apakah Anda benar-benar ingin menghapus jenis cuti ini?"
+
+#| msgid "shift-request-view"
+msgid "There are no leave types to view"
+msgstr "Tidak ada jenis cuti untuk dilihat"
+
+msgid "Name, payment, request rules and exclusions."
+msgstr "Nama, pembayaran, aturan pengajuan, dan pengecualian."
+
+msgid "Limits, reset and carryforward."
+msgstr "Batas, reset, dan pemindahan."
+
+msgid "What this leave type is"
+msgstr "Apa itu jenis cuti ini"
+
+#| msgid "user-request-view"
+msgid "Request rules"
+msgstr "Aturan pengajuan"
+
+msgid "Exclusions"
+msgstr "Pengecualian"
+
+#| msgid "recruitment"
+msgid "Leave balance"
+msgstr "Saldo cuti"
+
+msgid "View Leave Types"
+msgstr "Lihat Jenis Cuti"
+
+msgid "Carryforward Expire"
+msgstr "Kedaluwarsa Pemindahan"
+
+msgid "Exclude Weekly Off Days"
+msgstr "Kecualikan Hari Libur Mingguan"
+
+#| msgid "recruitment"
+msgid "Select All Days"
+msgstr "Pilih Semua Hari"
+
+#| msgid "recruitment"
+msgid "Unselect All Days"
+msgstr "Batalkan Pilihan Semua Hari"
+
+msgid "All Leave types are Restricted"
+msgstr "Semua Jenis Cuti Dibatasi"
+
+msgid "Restricted for these Leave Types"
+msgstr "Dibatasi untuk Jenis Cuti ini"
+
+#| msgid "recruitment"
+msgid "Excluded Leave Types"
+msgstr "Jenis Cuti yang Dikecualikan"
+
+#| msgid "candidates-view"
+msgid "No restricted date available."
+msgstr "Tidak ada tanggal pembatasan tersedia."
+
+msgid "Restricted Days"
+msgstr "Hari Dibatasi"
+
+#| msgid "feedback-creation"
+msgid "Past Leave Restriction"
+msgstr "Pembatasan Cuti Lampau"
+
+msgid "Restricts Past Date Leave Request Creation"
+msgstr "Membatasi Pembuatan Pengajuan Cuti Tanggal Lampau"
+
+msgid "New leave type Created.."
+msgstr "Jenis cuti baru dibuat.."
+
+msgid "Leave type not found"
+msgstr "Jenis cuti tidak ditemukan"
+
+msgid "Leave type is updated successfully.."
+msgstr "Jenis cuti berhasil diperbarui.."
+
+msgid "Leave type deleted successfully.."
+msgstr "Jenis cuti berhasil dihapus.."
+
+msgid "Leave type not found."
+msgstr "Jenis cuti tidak ditemukan."
+
+#, python-brace-format
+msgid "This leave types are already in use for {}"
+msgstr "Jenis cuti ini sudah digunakan untuk {}"
+
+msgid "Leave request created successfully.."
+msgstr "Pengajuan cuti berhasil dibuat.."
+
+msgid "Leave request is updated successfully.."
+msgstr "Pengajuan cuti berhasil diperbarui.."
+
+msgid "Leave request deleted successfully.."
+msgstr "Pengajuan cuti berhasil dihapus.."
+
+#| msgid "shift-request-view"
+msgid "No leave request found matching the query."
+msgstr "Tidak ada pengajuan cuti yang cocok dengan kueri."
+
+msgid "You cannot approve your own leave request."
+msgstr "Anda tidak dapat menyetujui pengajuan cuti Anda sendiri."
+
+msgid "You are not an approver for this leave request."
+msgstr "Anda bukan penyetuju untuk pengajuan cuti ini."
+
+msgid "Leave request approved successfully.."
+msgstr "Pengajuan cuti berhasil disetujui.."
+
+msgid "Leave request already approved"
+msgstr "Pengajuan cuti sudah disetujui"
+
+#| msgid "attendance"
+msgid "Your leave request has been rejected."
+msgstr "Pengajuan cuti Anda telah ditolak."
+
+msgid "Leave request rejected successfully.."
+msgstr "Pengajuan cuti berhasil ditolak.."
+
+#| msgid "user-request-view"
+msgid "Leave request already rejected."
+msgstr "Pengajuan cuti sudah ditolak."
+
+msgid "You don't have the permission."
+msgstr "Anda tidak memiliki izin."
+
+#| msgid "shift-request-view"
+msgid "Leave cancellation requested successfully.."
+msgstr "Pembatalan cuti berhasil diajukan.."
+
+msgid "You cannot decide on the cancellation of your own leave request."
+msgstr "Anda tidak dapat memutuskan pembatalan pengajuan cuti Anda sendiri."
+
+#| msgid "shift-request-view"
+msgid "Leave cancellation approved successfully.."
+msgstr "Pembatalan cuti berhasil disetujui.."
+
+#| msgid "shift-request-view"
+msgid "Leave cancellation rejected successfully.."
+msgstr "Pembatalan cuti berhasil ditolak.."
+
+#| msgid "user-request-view"
+msgid "Compensatory leave type cannot be assigned manually."
+msgstr "Jenis cuti kompensasi tidak dapat dialokasikan secara manual."
+
+#, python-brace-format
+msgid "Successfully assigned leave type to {} employees."
+msgstr "Berhasil mengalokasikan jenis cuti ke {} karyawan."
+
+#, python-brace-format
+msgid "Leave type is already assigned to some selected {} employees."
+msgstr "Jenis cuti sudah dialokasikan ke beberapa {} karyawan yang dipilih."
+
+#, python-brace-format
+msgid "{employee} — {leave_type}: {reason}"
+msgstr "{employee} — {leave_type}: {reason}"
+
+msgid "Leave types assigned successfully."
+msgstr "Jenis cuti berhasil dialokasikan."
+
+#, python-brace-format
+msgid "Some leave types were already assigned to {} employees."
+msgstr "Beberapa jenis cuti sudah dialokasikan ke {} karyawan."
+
+msgid "Available leaves updated successfully..."
+msgstr "Cuti tersedia berhasil diperbarui..."
+
+#, python-format
+#| msgid "user-request-view"
+msgid "Your %(leave_type)s leave type updated."
+msgstr "Jenis cuti %(leave_type)s Anda telah diperbarui."
+
+msgid "Assigned leave successfully deleted."
+msgstr "Cuti yang dialokasikan berhasil dihapus."
+
+msgid "Assigned leave not found."
+msgstr "Cuti yang dialokasikan tidak ditemukan."
+
+#, python-brace-format
+#| msgid "user-request-view"
+msgid "{} assigned leaves deleted successfully "
+msgstr "{} cuti yang dialokasikan berhasil dihapus "
+
+#| msgid "create-allowance"
+msgid "Must be a number."
+msgstr "Harus berupa angka."
+
+msgid "Must be a non-negative number."
+msgstr "Harus berupa angka non-negatif."
+
+#| msgid "attendance"
+msgid "Please choose a file to import."
+msgstr "Silakan pilih file untuk diimpor."
+
+#| msgid "type-view"
+msgid "The file could not be read. Please upload a valid .xlsx file."
+msgstr "File tidak dapat dibaca. Silakan unggah file .xlsx yang valid."
+
+#, python-brace-format
+msgid "Missing required column(s): {}. Please use the template."
+msgstr "Kolom wajib tidak ada: {}. Silakan gunakan templat."
+
+#| msgid "employee"
+msgid "Employee Badge ID is required."
+msgstr "ID Lencana Karyawan wajib diisi."
+
+msgid "This badge id does not exist."
+msgstr "ID lencana ini tidak ada."
+
+#| msgid "feedback-creation"
+msgid "Leave Type is required."
+msgstr "Jenis Cuti wajib diisi."
+
+msgid "This leave type does not exist."
+msgstr "Jenis cuti ini tidak ada."
+
+msgid "Leave type has already been assigned to the employee."
+msgstr "Jenis cuti sudah dialokasikan ke karyawan tersebut."
+
+msgid "Invalid date format. Please use YYYY-MM-DD or a supported format."
+msgstr "Format tanggal tidak valid. Silakan gunakan YYYY-MM-DD atau format yang didukung."
+
+#| msgid "type-view"
+msgid "The file could not be read. Please upload a valid .xlsx or .csv file."
+msgstr "File tidak dapat dibaca. Silakan unggah file .xlsx atau .csv yang valid."
+
+#| msgid "feedback-creation"
+msgid "Badge ID is required."
+msgstr "ID Lencana wajib diisi."
+
+msgid "A valid start date is required (YYYY-MM-DD)."
+msgstr "Tanggal mulai yang valid wajib diisi (YYYY-MM-DD)."
+
+#| msgid "user-request-view"
+msgid "Invalid date format. Please use YYYY-MM-DD."
+msgstr "Format tanggal tidak valid. Silakan gunakan YYYY-MM-DD."
+
+msgid "Must be Full Day, First Half or Second Half."
+msgstr "Harus berupa Hari Penuh, Paruh Pertama, atau Paruh Kedua."
+
+msgid "Restricted day created successfully.."
+msgstr "Hari dibatasi berhasil dibuat.."
+
+msgid "Restricted day updated successfully.."
+msgstr "Hari dibatasi berhasil diperbarui.."
+
+msgid "Restricted day deleted successfully.."
+msgstr "Hari dibatasi berhasil dihapus.."
+
+#| msgid "attendance-view"
+msgid "Restricted day not found."
+msgstr "Hari dibatasi tidak ditemukan."
+
+#, python-brace-format
+msgid "{} Leave restricted days deleted successfully"
+msgstr "{} hari cuti dibatasi berhasil dihapus"
+
+#| msgid "attendance-view"
+msgid "Restricted Days not found"
+msgstr "Hari Dibatasi tidak ditemukan"
+
+msgid "Leave request updated successfully.."
+msgstr "Pengajuan cuti berhasil diperbarui.."
+
+msgid "You don't have enough leave days to make the request.."
+msgstr "Anda tidak memiliki cukup hari cuti untuk membuat pengajuan.."
+
+msgid "You can't update this leave request..."
+msgstr "Anda tidak dapat memperbarui pengajuan cuti ini..."
+
+msgid "User has no leave request.."
+msgstr "Pengguna tidak memiliki pengajuan cuti.."
+
+msgid "User is not an employee.."
+msgstr "Pengguna bukan karyawan.."
+
+msgid "Total leaves available"
+msgstr "Total cuti tersedia"
+
+msgid "Oops!! No leaves available for you this month..."
+msgstr "Ups!! Tidak ada cuti yang tersedia untuk Anda bulan ini..."
+
+msgid "No leave request this month"
+msgstr "Tidak ada pengajuan cuti bulan ini"
+
+#| msgid "shift-request-view"
+msgid "No leave requests for this month."
+msgstr "Tidak ada pengajuan cuti untuk bulan ini."
+
+msgid "No leave requests for any leave type this month."
+msgstr "Tidak ada pengajuan cuti untuk jenis cuti apa pun bulan ini."
+
+msgid "Leave Trends"
+msgstr "Tren Cuti"
+
+#| msgid "shift-request-view"
+msgid "No leave found matching the query."
+msgstr "Tidak ada cuti yang cocok dengan kueri."
+
+msgid "New Leave allocation request is created"
+msgstr "Pengajuan alokasi cuti baru telah dibuat"
+
+msgid "Leave allocation request is updated successfully."
+msgstr "Pengajuan alokasi cuti berhasil diperbarui."
+
+msgid "You can't update this request..."
+msgstr "Anda tidak dapat memperbarui pengajuan ini..."
+
+#| msgid "shift-request-view"
+msgid "Your leave allocation request has been approved"
+msgstr "Pengajuan alokasi cuti Anda telah disetujui"
+
+#| msgid "leave-allocation-request-view"
+msgid "Your leave allocation request has been rejected"
+msgstr "Pengajuan alokasi cuti Anda telah ditolak"
+
+msgid "Leave allocation request approved successfully"
+msgstr "Pengajuan alokasi cuti berhasil disetujui"
+
+msgid "The leave allocation request can't be approved"
+msgstr "Pengajuan alokasi cuti tidak dapat disetujui"
+
+msgid "Leave allocation request rejected successfully"
+msgstr "Pengajuan alokasi cuti berhasil ditolak"
+
+msgid "The leave allocation request can't be rejected"
+msgstr "Pengajuan alokasi cuti tidak dapat ditolak"
+
+msgid "Leave allocation request deleted successfully.."
+msgstr "Pengajuan alokasi cuti berhasil dihapus.."
+
+msgid "Approved request can't be deleted."
+msgstr "Pengajuan yang disetujui tidak dapat dihapus."
+
+msgid "Leave allocation request not found."
+msgstr "Pengajuan alokasi cuti tidak ditemukan."
+
+msgid "Related entries exist"
+msgstr "Ada entri terkait"
+
+#, python-brace-format
+#| msgid "user-request-view"
+msgid "{}'s leave request cannot be deleted."
+msgstr "Pengajuan cuti milik {} tidak dapat dihapus."
+
+#, python-brace-format
+msgid "An error occurred: {}."
+msgstr "Terjadi kesalahan: {}."
+
+#, python-brace-format
+#| msgid "user-request-view"
+msgid "{count}  leave request(s) successfully deleted."
+msgstr "{count} pengajuan cuti berhasil dihapus."
+
+msgid "Leave request deleted."
+msgstr "Pengajuan cuti dihapus."
+
+#, python-brace-format
+msgid "You cannot delete leave request with status {}."
+msgstr "Anda tidak dapat menghapus pengajuan cuti dengan status {}."
+
+#, python-format
+msgid "%(employee)s's leave request has received a comment."
+msgstr "Pengajuan cuti %(employee)s telah menerima komentar."
+
+#| msgid "shift-request-view"
+msgid "Your leave request has received a comment."
+msgstr "Pengajuan cuti Anda telah menerima komentar."
+
+#, python-format
+#| msgid "leave-allocation-request-view"
+msgid "%(employee)s's leave allocation request has received a comment."
+msgstr "Pengajuan alokasi cuti %(employee)s telah menerima komentar."
+
+#| msgid "leave-allocation-request-view"
+msgid "Your leave allocation request has received a comment."
+msgstr "Pengajuan alokasi cuti Anda telah menerima komentar."
+
+msgid "No comment found matching the query."
+msgstr "Tidak ada komentar yang cocok dengan kueri."
+
+#| msgid "user-request-view"
+msgid "Compensatory leave is enabled successfully!"
+msgstr "Cuti kompensasi berhasil diaktifkan!"
+
+#| msgid "user-request-view"
+msgid "Compensatory leave is disabled successfully!"
+msgstr "Cuti kompensasi berhasil dinonaktifkan!"
+
+msgid "No attendance found matching the query."
+msgstr "Tidak ada kehadiran yang cocok dengan kueri."
+
+msgid "No leave comment found matching the query."
+msgstr "Tidak ada komentar cuti yang cocok dengan kueri."
+
+msgid "Compensatory Leave updated."
+msgstr "Cuti Kompensasi diperbarui."
+
+msgid "Compensatory Leave created."
+msgstr "Cuti Kompensasi dibuat."
+
+#| msgid "shift-request-view"
+msgid "An approved compensatory leave request cannot be deleted."
+msgstr "Pengajuan cuti kompensasi yang disetujui tidak dapat dihapus."
+
+msgid "Compensatory leave request deleted."
+msgstr "Pengajuan cuti kompensasi dihapus."
+
+#| msgid "shift-request-view"
+msgid "Compensatory leave request approved."
+msgstr "Pengajuan cuti kompensasi disetujui."
+
+#| msgid "shift-request-view"
+msgid "Your compensatory leave request has been approved"
+msgstr "Pengajuan cuti kompensasi Anda telah disetujui"
+
+msgid "The compensatory leave request is not in the 'requested' status."
+msgstr "Pengajuan cuti kompensasi tidak dalam status 'diminta'."
+
+#| msgid "shift-request-view"
+msgid "Compensatory Leave request rejected."
+msgstr "Pengajuan Cuti Kompensasi ditolak."
+
+#| msgid "shift-request-view"
+msgid "Your compensatory leave request has been rejected"
+msgstr "Pengajuan cuti kompensasi Anda telah ditolak"
+
+#| msgid "shift-request-view"
+msgid "Compensatory leave request not found."
+msgstr "Pengajuan cuti kompensasi tidak ditemukan."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(employee)s's Compensatory leave request has received a comment."
+msgstr "Pengajuan cuti Kompensasi %(employee)s telah menerima komentar."
+
+#| msgid "shift-request-view"
+msgid "Your compensatory leave request has received a comment."
+msgstr "Pengajuan cuti kompensasi Anda telah menerima komentar."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "%(employee)s's compensatory leave request has received a comment."
+msgstr "Pengajuan cuti kompensasi %(employee)s telah menerima komentar."
+
+msgid "No interview found matching the query."
+msgstr "Tidak ada wawancara yang cocok dengan kueri."
+
+msgid "Past Date Leave Request Restriction has been enabled"
+msgstr "Pembatasan Pengajuan Cuti Tanggal Lampau telah diaktifkan"
+
+msgid "Past Date Leave Request Restriction has been disabled"
+msgstr "Pembatasan Pengajuan Cuti Tanggal Lampau telah dinonaktifkan"
+
+#| msgid "shift-request-view"
+msgid "Condition added successfully."
+msgstr "Kondisi berhasil ditambahkan."
+
+#| msgid "shift-request-view"
+msgid "Condition removed successfully."
+msgstr "Kondisi berhasil dihapus."
+
+#| msgid "attendance-view"
+msgid "Leave balance not found."
+msgstr "Saldo cuti tidak ditemukan."
+
+#| msgid "recruitment"
+msgid "Leave reset manually"
+msgstr "Reset cuti secara manual"
+
+msgid "Carryforward expired manually"
+msgstr "Pemindahan kedaluwarsa secara manual"
+
+#| msgid "shift-request-view"
+msgid "Missed leave reset applied."
+msgstr "Reset cuti terlewat diterapkan."
+
+#| msgid "shift-request-view"
+msgid "No reset is due for this leave balance."
+msgstr "Tidak ada reset yang jatuh tempo untuk saldo cuti ini."
+
+msgid "Mapped"
+msgstr "Dipetakan"
+
+#| msgid "recruitment"
+msgid "Will Create"
+msgstr "Akan Dibuat"
+
+#| msgid "type-update"
+msgid "Will Update"
+msgstr "Akan Diperbarui"
+
+msgid "Valid"
+msgstr "Valid"
+
+#| msgid "department-update"
+msgid "Unchanged"
+msgstr "Tidak Berubah"
+
+msgid "already match the sheet"
+msgstr "sudah cocok dengan lembar"
+
+msgid "Left Out by You"
+msgstr "Anda Keluarkan"
+
+msgid "With Errors"
+msgstr "Dengan Kesalahan"
+
+msgid "left out of the import"
+msgstr "dikeluarkan dari impor"
+
+msgid "These do not exist yet and will be created:"
+msgstr "Ini belum ada dan akan dibuat:"
+
+msgid "New Records, By Type"
+msgstr "Catatan Baru, Menurut Jenis"
+
+msgid "Count"
+msgstr "Jumlah"
+
+#| msgid "work-records"
+msgid "Valid Records"
+msgstr "Catatan Valid"
+
+#| msgid "work-records"
+msgid "Error Records"
+msgstr "Catatan Kesalahan"
+
+#| msgid "attendance"
+msgid "Search These Records"
+msgstr "Cari Catatan Ini"
+
+#| msgid "employee"
+msgid "Download Update Records"
+msgstr "Unduh Catatan Pembaruan"
+
+#| msgid "employee"
+msgid "Download Valid Records"
+msgstr "Unduh Catatan Valid"
+
+#| msgid "work-records"
+msgid "Skip All Error Records"
+msgstr "Lewati Semua Catatan Kesalahan"
+
+msgid "Download Error Records"
+msgstr "Unduh Catatan Kesalahan"
+
+msgid "Download Skipped Records"
+msgstr "Unduh Catatan yang Dilewati"
+
+#| msgid "department-update"
+msgid "Changes"
+msgstr "Perubahan"
+
+msgid "Row"
+msgstr "Baris"
+
+#| msgid "type-update"
+msgid "in your file"
+msgstr "di file Anda"
+
+msgid "Leave this record out of the import"
+msgstr "Keluarkan catatan ini dari impor"
+
+#, python-format
+msgid "Nothing to update: %(n)s matched rows already have these values."
+msgstr "Tidak ada yang perlu diperbarui: %(n)s baris yang cocok sudah memiliki nilai ini."
+
+#| msgid "shift-request-view"
+msgid "Nothing to update."
+msgstr "Tidak ada yang perlu diperbarui."
+
+#| msgid "user-request-view"
+msgid "No valid records."
+msgstr "Tidak ada catatan valid."
+
+#, python-format
+msgid "Showing the first %(n)s of %(total)s. The download has them all."
+msgstr "Menampilkan %(n)s pertama dari %(total)s. Unduhan berisi semuanya."
+
+msgid "Problem"
+msgstr "Masalah"
+
+msgid "No errors."
+msgstr "Tidak ada kesalahan."
+
+msgid "Untick to put this record back in the import"
+msgstr "Hapus centang untuk mengembalikan catatan ini ke impor"
+
+#| msgid "shift-request-view"
+msgid "Nothing skipped."
+msgstr "Tidak ada yang dilewati."
+
+msgid "Master Data Import"
+msgstr "Impor Data Master"
+
+#| msgid "roster"
+msgid "New Import"
+msgstr "Impor Baru"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "When"
+msgstr "Kapan"
+
+msgid "Errors"
+msgstr "Kesalahan"
+
+#| msgid "user-request-view"
+msgid "View Summary"
+msgstr "Lihat Ringkasan"
+
+msgid "Continue This Import"
+msgstr "Lanjutkan Impor Ini"
+
+#| msgid "recruitment"
+msgid "Nothing has been imported yet."
+msgstr "Belum ada yang diimpor."
+
+msgid "The import failed and nothing was saved."
+msgstr "Impor gagal dan tidak ada yang disimpan."
+
+#| msgid "type-update"
+msgid "Back to Matching"
+msgstr "Kembali ke Pencocokan"
+
+msgid "Imported with Errors"
+msgstr "Diimpor dengan Kesalahan"
+
+#| msgid "roster"
+msgid "All Rows Imported"
+msgstr "Semua Baris Diimpor"
+
+#| msgid "employee"
+msgid "Rows in File"
+msgstr "Baris dalam File"
+
+#| msgid "employee"
+msgid "Already Matched"
+msgstr "Sudah Cocok"
+
+#| msgid "onboarding"
+msgid "Bank Accounts Added"
+msgstr "Rekening Bank Ditambahkan"
+
+#| msgid "view-allowance"
+msgid "Bank Accounts"
+msgstr "Rekening Bank"
+
+msgid "Also Created Along The Way"
+msgstr "Juga Dibuat Selama Proses"
+
+msgid "Salary Structures"
+msgstr "Struktur Gaji"
+
+msgid "Rows That Were Not Imported"
+msgstr "Baris yang Tidak Diimpor"
+
+#, python-format
+msgid "Showing the first %(n)s; the downloaded file has them all."
+msgstr "Menampilkan %(n)s pertama; file yang diunduh berisi semuanya."
+
+#| msgid "recruitment"
+msgid "Upload Corrected Rows"
+msgstr "Unggah Baris yang Dikoreksi"
+
+msgid "Start Another Import"
+msgstr "Mulai Impor Lain"
+
+#| msgid "shift-request-view"
+msgid "Rows Found"
+msgstr "Baris Ditemukan"
+
+#| msgid "employee"
+msgid "Choose Another File"
+msgstr "Pilih File Lain"
+
+#| msgid "onboarding"
+msgid "Continue"
+msgstr "Lanjutkan"
+
+#| msgid "employee"
+msgid "Match Employees By"
+msgstr "Cocokkan Karyawan Berdasarkan"
+
+#| msgid "user-request-view"
+msgid "Match Records By"
+msgstr "Cocokkan Catatan Berdasarkan"
+
+msgid "Always used"
+msgstr "Selalu digunakan"
+
+msgid "Column in Your File"
+msgstr "Kolom di File Anda"
+
+msgid "Example from Your File"
+msgstr "Contoh dari File Anda"
+
+#| msgid "roster"
+msgid "Don't Import"
+msgstr "Jangan Impor"
+
+msgid "Columns In Your File That Are Not Used"
+msgstr "Kolom di File Anda yang Tidak Digunakan"
+
+msgid "Nothing is matched to these, so they are left out of the import."
+msgstr "Tidak ada yang dicocokkan ke kolom ini, sehingga dikeluarkan dari impor."
+
+msgid "Still to match:"
+msgstr "Masih harus dicocokkan:"
+
+msgid "Every column is used."
+msgstr "Setiap kolom digunakan."
+
+msgid "Matched"
+msgstr "Cocok"
+
+msgid "Fix anything below, then confirm the import."
+msgstr "Perbaiki hal-hal di bawah ini, lalu konfirmasikan impor."
+
+#| msgid "assign-view"
+msgid "Save Changes & Recheck"
+msgstr "Simpan Perubahan & Periksa Ulang"
+
+msgid "Reading Your File…"
+msgstr "Membaca File Anda…"
+
+#| msgid "onboarding"
+msgid "Importing…"
+msgstr "Mengimpor…"
+
+#| msgid "configuration"
+msgid "Please keep this page open."
+msgstr "Silakan biarkan halaman ini tetap terbuka."
+
+msgid "Yes, import"
+msgstr "Ya, impor"
+
+msgid "Checking Each Row…"
+msgstr "Memeriksa Setiap Baris…"
+
+msgid "Summarising…"
+msgstr "Meringkas…"
+
+#| msgid "work-records"
+msgid "Record"
+msgstr "Catatan"
+
+#| msgid "user-request-view"
+msgid "Valid Record"
+msgstr "Catatan Valid"
+
+#| msgid "assign-view"
+msgid "Save changes & recheck first"
+msgstr "Simpan perubahan & periksa ulang terlebih dahulu"
+
+#| msgid "onboarding"
+msgid "The check could not be completed."
+msgstr "Pemeriksaan tidak dapat diselesaikan."
+
+#| msgid "create-allowance"
+msgid "Create or update"
+msgstr "Buat atau perbarui"
+
+#| msgid "work-records"
+msgid "records?"
+msgstr "catatan?"
+
+#| msgid "attendance"
+msgid "existing records?"
+msgstr "catatan yang ada?"
+
+#| msgid "work-records"
+msgid "valid records?"
+msgstr "catatan valid?"
+
+msgid "rows with errors will be skipped and listed afterwards."
+msgstr "baris dengan kesalahan akan dilewati dan dicantumkan setelahnya."
+
+msgid "Every row in the file passed the check."
+msgstr "Setiap baris dalam file lulus pemeriksaan."
+
+msgid "Data to Import"
+msgstr "Data untuk Diimpor"
+
+#| msgid "recruitment"
+msgid "Upload Your File"
+msgstr "Unggah File Anda"
+
+msgid "What to do"
+msgstr "Apa yang harus dilakukan"
+
+#| msgid "recruitment"
+msgid "Create New"
+msgstr "Buat Baru"
+
+#| msgid "settings"
+msgid "Update Existing"
+msgstr "Perbarui yang Ada"
+
+#| msgid "create-allowance"
+msgid "Create or Update"
+msgstr "Buat atau Perbarui"
+
+msgid "Drop your file here, or browse"
+msgstr "Letakkan file Anda di sini, atau telusuri"
+
+msgid "Required Fields Are Highlighted"
+msgstr "Kolom Wajib Disorot"
+
+msgid "Choose data and a file"
+msgstr "Pilih data dan file"
+
+#| msgid "recruitment"
+msgid "Match Columns"
+msgstr "Cocokkan Kolom"
+
+msgid "Map your columns to ours"
+msgstr "Petakan kolom Anda ke kolom kami"
+
+#| msgid "configuration"
+msgid "Confirm & Import"
+msgstr "Konfirmasi & Impor"
+
+msgid "Review, fix and import"
+msgstr "Tinjau, perbaiki, dan impor"
+
+msgid "The uploaded file is no longer available. Upload it again."
+msgstr "File yang diunggah tidak lagi tersedia. Unggah kembali."
+
+#| msgid "job-position-view"
+msgid "You don't have access to import this data."
+msgstr "Anda tidak memiliki akses untuk mengimpor data ini."
+
+#| msgid "job-position-view"
+msgid "You don't have permission to update existing records."
+msgstr "Anda tidak memiliki izin untuk memperbarui catatan yang ada."
+
+msgid "Choose a file to upload."
+msgstr "Pilih file untuk diunggah."
+
+#| msgid "attendance-view"
+msgid "Create Offboarding Stage"
+msgstr "Buat Tahap Offboarding"
+
+#| msgid "attendance-view"
+msgid "Update Offboarding Stage"
+msgstr "Perbarui Tahap Offboarding"
+
+#| msgid "shift-request-view"
+msgid "Offboarding Stage Updated Successfully"
+msgstr "Tahap Offboarding Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Offboarding Stage Created Successfully"
+msgstr "Tahap Offboarding Berhasil Dibuat"
+
+#| msgid "employee"
+msgid "Update Employee"
+msgstr "Perbarui Karyawan"
+
+#| msgid "employee"
+msgid "Updated Employee"
+msgstr "Karyawan yang Diperbarui"
+
+#| msgid "employee"
+msgid "Added Employee"
+msgstr "Karyawan yang Ditambahkan"
+
+#, python-format
+msgid "You have been added to the %(stage)s of %(offboarding_id)s"
+msgstr "Anda telah ditambahkan ke %(stage)s dari %(offboarding_id)s"
+
+#| msgid "onboarding"
+msgid "Create Offboarding"
+msgstr "Buat Offboarding"
+
+#| msgid "onboarding"
+msgid "Update Offboarding"
+msgstr "Perbarui Offboarding"
+
+#| msgid "onboarding"
+msgid "Offboarding Updated"
+msgstr "Offboarding Diperbarui"
+
+#| msgid "onboarding"
+msgid "Offboarding saved"
+msgstr "Offboarding disimpan"
+
+msgid "Create Task"
+msgstr "Buat Tugas"
+
+msgid "Update Task"
+msgstr "Perbarui Tugas"
+
+#| msgid "onboarding"
+msgid "Task Updated"
+msgstr "Tugas Diperbarui"
+
+#| msgid "assign-view"
+msgid "Task Added"
+msgstr "Tugas Ditambahkan"
+
+msgid "Contact"
+msgstr "Kontak"
+
+msgid "Notice Period start Date"
+msgstr "Tanggal Mulai Masa Notice"
+
+msgid "Notice Period end Date"
+msgstr "Tanggal Akhir Masa Notice"
+
+msgid "Exit Process"
+msgstr "Proses Keluar"
+
+msgid "Add Stage"
+msgstr "Tambah Tahap"
+
+msgid "Manage Stage Order"
+msgstr "Kelola Urutan Tahap"
+
+#| msgid "shift-request-view"
+msgid "No Offboarding found matching the query."
+msgstr "Tidak ada Offboarding yang cocok dengan kueri."
+
+msgid "Notice Period"
+msgstr "Masa Notice"
+
+#| msgid "onboarding"
+msgid "Offboarding Tasks"
+msgstr "Tugas Offboarding"
+
+msgid "Planned To Leave"
+msgstr "Rencana Keluar"
+
+msgid "Planned to leave date"
+msgstr "Tanggal rencana keluar"
+
+msgid "Resignations"
+msgstr "Pengunduran Diri"
+
+#| msgid "attendance"
+msgid "Create Resignation Letter"
+msgstr "Buat Surat Pengunduran Diri"
+
+#| msgid "shift-request-view"
+msgid "Resignation updated successfully"
+msgstr "Pengunduran diri berhasil diperbarui"
+
+#| msgid "shift-request-view"
+msgid "Resignation created successfully"
+msgstr "Pengunduran diri berhasil dibuat"
+
+msgid "Resignation"
+msgstr "Pengunduran Diri"
+
+#| msgid "type-view"
+msgid "Exit Interview"
+msgstr "Wawancara Keluar"
+
+msgid "Work Handover"
+msgstr "Serah Terima Pekerjaan"
+
+msgid "FNF"
+msgstr "FNF"
+
+msgid "Farewell"
+msgstr "Perpisahan"
+
+msgid "Planned To Leave On"
+msgstr "Rencana Keluar Pada"
+
+#| msgid "onboarding"
+msgid "Offboarding Created At"
+msgstr "Offboarding Dibuat Pada"
+
+#| msgid "shift-request-view"
+msgid "Exit Reason Logged On"
+msgstr "Alasan Keluar Dicatat Pada"
+
+#| msgid "onboarding"
+msgid "Select offboarding..."
+msgstr "Pilih offboarding..."
+
+msgid "Notice Period Starts"
+msgstr "Masa Notice Dimulai"
+
+msgid "Notice Period Ends"
+msgstr "Masa Notice Berakhir"
+
+#| msgid "employee"
+msgid "Task To"
+msgstr "Tugas Untuk"
+
+#| msgid "shift-request-view"
+msgid "You cannot edit a request that has been rejected/approved"
+msgstr "Anda tidak dapat mengedit pengajuan yang telah ditolak/disetujui"
+
+#, python-format
+msgid "%(get_full_name)s requested for resignation."
+msgstr "%(get_full_name)s mengajukan pengunduran diri."
+
+msgid "Ongoing"
+msgstr "Berlangsung"
+
+msgid "Notice period"
+msgstr "Masa notice"
+
+msgid "FnF Settlement"
+msgstr "Penyelesaian FnF"
+
+msgid "Interview"
+msgstr "Wawancara"
+
+msgid "Work handover"
+msgstr "Serah terima pekerjaan"
+
+msgid "today"
+msgstr "hari ini"
+
+msgid "Notice period ended"
+msgstr "Masa notice berakhir"
+
+#| msgid "task-all"
+msgid "tasks"
+msgstr "tugas"
+
+#| msgid "attendance"
+msgid "A rejected resignation letter cannot be modified."
+msgstr "Surat pengunduran diri yang ditolak tidak dapat diubah."
+
+msgid "Todo"
+msgstr "Todo"
+
+msgid "Stuck"
+msgstr "Tertahan"
+
+#, python-format
+msgid "Offboarding task \"%(title)s\" has been assigned"
+msgstr "Tugas offboarding \"%(title)s\" telah ditugaskan"
+
+#| msgid "attendance"
+msgid "Resignation Letters"
+msgstr "Surat Pengunduran Diri"
+
+#| msgid "onboarding"
+msgid "Offboarding Rules"
+msgstr "Aturan Offboarding"
+
+#| msgid "attendance"
+msgid "Allow Resignation Request"
+msgstr "Izinkan Pengajuan Pengunduran Diri"
+
+#| msgid "attendance"
+msgid "Allow employees to submit resignation requests"
+msgstr "Izinkan karyawan mengajukan permohonan pengunduran diri"
+
+msgid "Default days between resignation and last working day"
+msgstr "Jumlah hari default antara pengunduran diri dan hari kerja terakhir"
+
+#| msgid "recruitment"
+msgid "Created From"
+msgstr "Dibuat Dari"
+
+#| msgid "recruitment"
+msgid "Created Till"
+msgstr "Dibuat Hingga"
+
+#| msgid "shift-request-view"
+msgid "No Records found..."
+msgstr "Tidak ada Catatan ditemukan..."
+
+#, python-format
+msgid "Quick filter (%(counter)s)"
+msgstr "Filter cepat (%(counter)s)"
+
+msgid "checkmark"
+msgstr "tanda centang"
+
+msgid "Planned to resign"
+msgstr "Rencana mengundurkan diri"
+
+#| msgid "type-update"
+msgid "Start Date:"
+msgstr "Tanggal Mulai:"
+
+#| msgid "candidate-view"
+msgid "End Date:"
+msgstr "Tanggal Akhir:"
+
+#| msgid "assign-view"
+msgid "Add to"
+msgstr "Tambahkan ke"
+
+#| msgid "offboarding"
+msgid "Add to offboarding"
+msgstr "Tambahkan ke offboarding"
+
+msgid "Planned to leave on"
+msgstr "Rencana keluar pada"
+
+msgid "Notice period end"
+msgstr "Akhir masa notice"
+
+#| msgid "onboarding"
+msgid "Offboarding Dashboard"
+msgstr "Dasbor Offboarding"
+
+#| msgid "offboarding-pipeline"
+msgid "Offboarding Pipeline"
+msgstr "Pipeline Offboarding"
+
+#| msgid "employee"
+msgid "Employees by stage"
+msgstr "Karyawan menurut tahap"
+
+#| msgid "attendance"
+msgid "Resignation Status"
+msgstr "Status Pengunduran Diri"
+
+msgid "Letter submissions"
+msgstr "Pengajuan surat"
+
+#| msgid "shift-request-view"
+msgid "Task Completion"
+msgstr "Penyelesaian Tugas"
+
+#| msgid "onboarding"
+msgid "All offboarding tasks"
+msgstr "Semua tugas offboarding"
+
+#| msgid "department-creation"
+msgid "Department Attrition"
+msgstr "Pengurangan Karyawan per Departemen"
+
+#| msgid "onboarding"
+msgid "Offboarding by department"
+msgstr "Offboarding per departemen"
+
+#| msgid "shift-request-view"
+msgid "Exit Reasons"
+msgstr "Alasan Keluar"
+
+#| msgid "employee"
+msgid "Why employees leave"
+msgstr "Mengapa karyawan keluar"
+
+#| msgid "type-update"
+msgid "Monthly Exits"
+msgstr "Karyawan Keluar per Bulan"
+
+#| msgid "employee-bonus-point"
+msgid "Employees exiting per month"
+msgstr "Karyawan yang keluar per bulan"
+
+msgid "Notice Period Tracker"
+msgstr "Pelacak Masa Notice"
+
+#| msgid "employee"
+msgid "Employees whose notice period ends in the next 30 days"
+msgstr "Karyawan yang masa notice-nya berakhir dalam 30 hari ke depan"
+
+#| msgid "recruitment"
+msgid "Unreturned Assets"
+msgstr "Aset Belum Dikembalikan"
+
+#| msgid "employee"
+msgid "Assets not yet returned"
+msgstr "Aset yang belum dikembalikan"
+
+#| msgid "onboarding"
+msgid "Active Offboarding"
+msgstr "Offboarding Aktif"
+
+#| msgid "type-update"
+msgid "Exit Rate"
+msgstr "Tingkat Keluar"
+
+#| msgid "onboarding-view"
+msgid "Pending Review"
+msgstr "Menunggu Peninjauan"
+
+#| msgid "task-all"
+msgid "Tasks Done"
+msgstr "Tugas Selesai"
+
+#| msgid "shift-request-view"
+msgid "Notice Ending Soon"
+msgstr "Notice Segera Berakhir"
+
+#| msgid "onboarding"
+msgid "No offboarding stages"
+msgstr "Tidak ada tahap offboarding"
+
+#| msgid "attendance"
+msgid "No resignations"
+msgstr "Tidak ada pengunduran diri"
+
+#| msgid "task-all"
+msgid "No tasks"
+msgstr "Tidak ada tugas"
+
+msgid "No exit reasons recorded"
+msgstr "Tidak ada alasan keluar yang tercatat"
+
+#| msgid "attendance-view"
+msgid "No exits in this period"
+msgstr "Tidak ada keluar pada periode ini"
+
+msgid "Exiting"
+msgstr "Keluar"
+
+msgid "No notice periods ending in the next 30 days"
+msgstr "Tidak ada masa notice yang berakhir dalam 30 hari ke depan"
+
+msgid "Ended"
+msgstr "Berakhir"
+
+#| msgid "employee"
+msgid "All assets returned"
+msgstr "Semua aset dikembalikan"
+
+#| msgid "recruitment"
+msgid "Not Returned"
+msgstr "Belum Dikembalikan"
+
+msgid "Reminder"
+msgstr "Pengingat"
+
+msgid "No Assets Due for Return from Offboarding Employees."
+msgstr "Tidak Ada Aset yang Jatuh Tempo Dikembalikan dari Karyawan Offboarding."
+
+#| msgid "candidates-view"
+msgid "No feedbacks for Offboarding Employees."
+msgstr "Tidak Ada Umpan Balik untuk Karyawan Offboarding."
+
+msgid "No Pending Tasks for Offboarding Employees."
+msgstr "Tidak Ada Tugas Tertunda untuk Karyawan Offboarding."
+
+msgid "Are you sure you want to delete this offboarding?"
+msgstr "Apakah Anda yakin ingin menghapus offboarding ini?"
+
+msgid "There is no offboardings at this moment."
+msgstr "Saat ini tidak ada offboarding."
+
+msgid "list outline"
+msgstr "kerangka daftar"
+
+msgid "grid outline"
+msgstr "kerangka kisi"
+
+msgid " Send Mail"
+msgstr " Kirim Email"
+
+#| msgid "shift-request-view"
+msgid "No search results found!"
+msgstr "Tidak ada hasil pencarian ditemukan!"
+
+msgid "Do you want to delete this letter"
+msgstr "Apakah Anda ingin menghapus surat ini"
+
+msgid "No resignation has been created yet."
+msgstr "Belum ada pengunduran diri yang dibuat."
+
+msgid "Configure how employees exit the organization."
+msgstr "Konfigurasikan bagaimana karyawan keluar dari organisasi."
+
+msgid "Set initial notice period (in days)"
+msgstr "Atur masa notice awal (dalam hari)"
+
+msgid "Are you sure want to delete this stage?"
+msgstr "Apakah Anda yakin ingin menghapus tahap ini?"
+
+msgid "Do you want to delete task?"
+msgstr "Apakah Anda ingin menghapus tugas?"
+
+msgid "You are chosen as an offboarding manager"
+msgstr "Anda dipilih sebagai manajer offboarding"
+
+#| msgid "onboarding"
+msgid "Offboarding deleted"
+msgstr "Offboarding dihapus"
+
+msgid "Stage saved"
+msgstr "Tahap disimpan"
+
+#| msgid "onboarding"
+msgid "You are chosen as offboarding stage manager"
+msgstr "Anda dipilih sebagai manajer tahap offboarding"
+
+#| msgid "shift-request-view"
+msgid "Sequence Updated Successfully"
+msgstr "Urutan Berhasil Diperbarui"
+
+msgid "Error Updating Sequence.."
+msgstr "Kesalahan Memperbarui Urutan.."
+
+#| msgid "employee"
+msgid "Employee saved"
+msgstr "Karyawan disimpan"
+
+msgid "Offboarding employee deleted"
+msgstr "Karyawan offboarding dihapus"
+
+msgid "You have been removed from the offboarding"
+msgstr "Anda telah dikeluarkan dari offboarding"
+
+#| msgid "employee"
+msgid "Employees not found"
+msgstr "Karyawan tidak ditemukan"
+
+msgid "Stage deleted"
+msgstr "Tahap dihapus"
+
+#| msgid "recruitment"
+msgid "Cannot Change Stage"
+msgstr "Tidak Dapat Mengubah Tahap"
+
+#| msgid "onboarding"
+msgid "Offboarding stage has been changed"
+msgstr "Tahap offboarding telah diubah"
+
+msgid "stage changed successfully."
+msgstr "tahap berhasil diubah."
+
+msgid "Missing required parameter."
+msgstr "Parameter wajib tidak ada."
+
+msgid "Note added successfully"
+msgstr "Catatan berhasil ditambahkan"
+
+msgid "The note has been successfully deleted."
+msgstr "Catatan telah berhasil dihapus."
+
+msgid "Missing required parameters."
+msgstr "Parameter wajib tidak ada."
+
+#| msgid "shift-request-view"
+msgid "Task status updated successfully..."
+msgstr "Status tugas berhasil diperbarui..."
+
+#| msgid "shift-request-view"
+msgid "Offboarding Task status has been updated"
+msgstr "Status Tugas Offboarding telah diperbarui"
+
+msgid "Task status changed successfully."
+msgstr "Status tugas berhasil diubah."
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Task could not be assigned to %(count)s employee(s)."
+msgstr "Tugas tidak dapat ditugaskan ke %(count)s karyawan."
+
+#| msgid "assign-view"
+msgid "Task Assigned"
+msgstr "Tugas Ditugaskan"
+
+#| msgid "onboarding"
+msgid "Task deleted"
+msgstr "Tugas dihapus"
+
+#| msgid "attendance"
+msgid "Resignation letter not found"
+msgstr "Surat pengunduran diri tidak ditemukan"
+
+#| msgid "attendance"
+msgid "Resignation letter deleted"
+msgstr "Surat pengunduran diri dihapus"
+
+#| msgid "attendance"
+msgid "Resignation letter saved"
+msgstr "Surat pengunduran diri disimpan"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Resignation request has been %(status)s"
+msgstr "Pengajuan pengunduran diri telah %(status)s"
+
+#, python-format
+#| msgid "shift-request-view"
+msgid "Resignation request has been %(get_status_display)s"
+msgstr "Pengajuan pengunduran diri telah %(get_status_display)s"
+
+#, python-brace-format
+#| msgid "shift-request-view"
+msgid "Resignation Request setting has been {} successfully."
+msgstr "Pengaturan Pengajuan Pengunduran Diri telah {} berhasil."
+
+#| msgid "candidate-update"
+msgid "Candidaate"
+msgstr "Kandidat"
+
+#| msgid "onboarding"
+msgid "Onboarding Tasks"
+msgstr "Tugas Onboarding"
+
+msgid "Date of joining"
+msgstr "Tanggal bergabung"
+
+msgid "Probation ends"
+msgstr "Masa percobaan berakhir"
+
+msgid "Offer letter"
+msgstr "Surat penawaran"
+
+msgid "Joining Set"
+msgstr "Tanggal Bergabung Diatur"
+
+msgid "Joining Not-Set"
+msgstr "Tanggal Bergabung Belum Diatur"
+
+msgid "Portal Not-Sent"
+msgstr "Portal Belum Dikirim"
+
+msgid "Portal Send"
+msgstr "Portal Terkirim"
+
+#| msgid "type-update"
+msgid "Probation End"
+msgstr "Akhir Masa Percobaan"
+
+#| msgid "recruitment"
+msgid "Rejected Reason"
+msgstr "Alasan Ditolak"
+
+#| msgid "attendance"
+msgid "Shortlisted Candidates"
+msgstr "Kandidat Shortlist"
+
+msgid "Send Portal"
+msgstr "Kirim Portal"
+
+#| msgid "recruitment"
+msgid "Create Stage"
+msgstr "Buat Tahap"
+
+#| msgid "department-update"
+msgid "Update Stage"
+msgstr "Perbarui Tahap"
+
+#| msgid "shift-request-view"
+msgid "Stage Updated Successfully"
+msgstr "Tahap Berhasil Diperbarui"
+
+#| msgid "shift-request-view"
+msgid "New stage created successfully"
+msgstr "Tahap baru berhasil dibuat"
+
+#| msgid "shift-request-view"
+msgid "New Task Created Successfully"
+msgstr "Tugas Baru Berhasil Dibuat"
+
+#| msgid "onboarding"
+msgid "You are chosen as an onboarding task manager"
+msgstr "Anda dipilih sebagai manajer tugas onboarding"
+
+msgid "Task updated successfully.."
+msgstr "Tugas berhasil diperbarui.."
+
+#| msgid "onboarding"
+msgid "Onboarding Portal Stage"
+msgstr "Tahap Portal Onboarding"
+
+msgid "Candidate Details"
+msgstr "Detail Kandidat"
+
+msgid "Rating"
+msgstr "Penilaian"
+
+#| msgid "employee"
+msgid "View Note"
+msgstr "Lihat Catatan"
+
+msgid "You are not logged in."
+msgstr "Anda belum masuk."
+
+#| msgid "shift-request-view"
+msgid "No stage found matching the query."
+msgstr "Tidak ada tahap yang cocok dengan kueri."
+
+#| msgid "stage-view"
+msgid "stages"
+msgstr "tahap"
+
+#| msgid "type-update"
+msgid "Stage Updated"
+msgstr "Tahap Diperbarui"
+
+#| msgid "type-update"
+msgid "Stage not updated"
+msgstr "Tahap tidak diperbarui"
+
+#| msgid "recruitment"
+msgid "Requested object does not exist"
+msgstr "Objek yang diminta tidak ada"
+
+#| msgid "update-deduction"
+msgid "Task Allocated"
+msgstr "Tugas Dialokasikan"
+
+#| msgid "type-update"
+msgid "Status updated"
+msgstr "Status diperbarui"
+
+#| msgid "type-view"
+msgid "Interview Date"
+msgstr "Tanggal Wawancara"
+
+#| msgid "employee"
+msgid "Schedule Date"
+msgstr "Tanggal Jadwal"
+
+#| msgid "onboarding"
+msgid "Onboarding End Date"
+msgstr "Tanggal Akhir Onboarding"
+
+#| msgid "recruitment"
+msgid "Select task..."
+msgstr "Pilih tugas..."
+
+msgid "Full Name"
+msgstr "Nama Lengkap"
+
+msgid "Mobile"
+msgstr "Ponsel"
+
+msgid "Task title"
+msgstr "Judul tugas"
+
+msgid "Stage Title"
+msgstr "Judul Tahap"
+
+#| msgid "department-update"
+msgid "Final Stage"
+msgstr "Tahap Akhir"
+
+msgid "Experience should be a postive integier"
+msgstr "Pengalaman harus berupa bilangan bulat positif"
+
+msgid "No of children should be a postive integier"
+msgstr "Jumlah anak harus berupa bilangan bulat positif"
+
+msgid "Stage Managers"
+msgstr "Manajer Tahap"
+
+#| msgid "onboarding"
+msgid "Onboarding Stage"
+msgstr "Tahap Onboarding"
+
+#| msgid "onboarding"
+msgid "Onboarding Stages"
+msgstr "Tahap-Tahap Onboarding"
+
+msgid "Task Title"
+msgstr "Judul Tugas"
+
+#| msgid "onboarding"
+msgid "Onboarding Task"
+msgstr "Tugas Onboarding"
+
+#| msgid "onboarding"
+msgid "Onboarding Candidate"
+msgstr "Kandidat Onboarding"
+
+#| msgid "attendance-view"
+msgid "Candidate Onboarding Stage"
+msgstr "Tahap Onboarding Kandidat"
+
+msgid "Do you want to undo rejection for this candidate?"
+msgstr "Apakah Anda ingin membatalkan penolakan untuk kandidat ini?"
+
+#| msgid "update-deduction"
+msgid "Undo Rejected Candidate"
+msgstr "Batalkan Kandidat Ditolak"
+
+msgid "Add To Rejected Candidates"
+msgstr "Tambahkan ke Kandidat Ditolak"
+
+msgid "Portal Sent"
+msgstr "Portal Terkirim"
+
+msgid "Optional"
+msgstr "Opsional"
+
+#| msgid "recruitment"
+msgid "Template as Attachments"
+msgstr "Templat sebagai Lampiran"
+
+#| msgid "onboarding"
+msgid "Send portal link / Trigger Onboarding"
+msgstr "Kirim tautan portal / Picu Onboarding"
+
+msgid "Send Portal Link"
+msgstr "Kirim Tautan Portal"
+
+#| msgid "employee"
+msgid "Scheduled From"
+msgstr "Dijadwalkan Dari"
+
+#| msgid "employee"
+msgid "Scheduled Till"
+msgstr "Dijadwalkan Hingga"
+
+#| msgid "type-update"
+msgid "Probation End From"
+msgstr "Akhir Masa Percobaan Dari"
+
+#| msgid "type-update"
+msgid "Probation End Till"
+msgstr "Akhir Masa Percobaan Hingga"
+
+#| msgid "recruitment"
+msgid "Upload Resumes"
+msgstr "Unggah CV"
+
+msgid "View candidates"
+msgstr "Lihat kandidat"
+
+msgid "Profile Picture"
+msgstr "Foto Profil"
+
+msgid "Joining From"
+msgstr "Bergabung Dari"
+
+msgid "Joining Till"
+msgstr "Bergabung Hingga"
+
+msgid "Probation From"
+msgstr "Masa Percobaan Dari"

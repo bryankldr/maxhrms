@@ -1,0 +1,753 @@
+[
+ {
+  "id": 1,
+  "title": "Memulai",
+  "description": "Panduan penyiapan 3 menit untuk admin baru.",
+  "steps": [
+   {
+    "id": 1,
+    "seq": 1,
+    "title": "Selamat datang di Horilla 👋",
+    "description": "Mari siapkan sistem HR Anda dalam beberapa langkah cepat. Ini hanya butuh sekitar tiga menit — Anda bisa melewati dan melanjutkan kapan saja."
+   },
+   {
+    "id": 2,
+    "seq": 2,
+    "title": "Langkah 1 — Tambahkan detail perusahaan Anda",
+    "description": "Buka Pengaturan → Perusahaan untuk mengatur nama perusahaan, logo, alamat, dan zona waktu Anda. Ini mempersonalisasi seluruh ruang kerja."
+   },
+   {
+    "id": 3,
+    "seq": 3,
+    "title": "Langkah 2 — Buat departemen & jabatan",
+    "description": "Di bawah Pengaturan → Basis, tambahkan Departemen dan Jabatan Anda agar karyawan dapat ditempatkan dengan benar dan laporan menjadi masuk akal."
+   },
+   {
+    "id": 4,
+    "seq": 4,
+    "title": "Langkah 3 — Konfigurasikan email (penting)",
+    "description": "Buka Pengaturan → Konfigurasi Mail Server. Tanpa ini, reset kata sandi, undangan karyawan, dan notifikasi tidak dapat terkirim."
+   },
+   {
+    "id": 5,
+    "seq": 5,
+    "title": "Langkah 4 — Tambahkan tim Anda",
+    "description": "Buka Karyawan untuk menambahkan orang satu per satu atau mengimpornya secara massal. Setiap karyawan mendapatkan login dan portal self-service sendiri."
+   },
+   {
+    "id": 6,
+    "seq": 6,
+    "title": "Anda sudah siap!",
+    "description": "Klik tombol bantuan ini kapan saja untuk memutar ulang tur atau memulai tur lain."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "Ikhtisar Dasbor",
+  "description": "Sekilas dasbor utama Horilla Anda.",
+  "steps": [
+   {
+    "id": 7,
+    "seq": 1,
+    "title": "Dasbor Anda",
+    "description": "Ini adalah basis utama Anda. KPI, bagan, dan aksi cepat diperbarui otomatis saat tim Anda menggunakan Horilla."
+   },
+   {
+    "id": 8,
+    "seq": 2,
+    "title": "Ikuti tur kapan saja",
+    "description": "Buka tur berpanduan dari tombol bantuan ini setiap kali Anda perlu pengingat tentang suatu fitur."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "Sorotan Dasbor",
+  "description": "Panduan melihat dasbor Anda, dikaitkan dengan elemen nyata.",
+  "steps": [
+   {
+    "id": 9,
+    "seq": 1,
+    "title": "Navigasi",
+    "description": "Setiap modul HR ada di sidebar ini — Karyawan, Kehadiran, Cuti, Penggajian, Rekrutmen, dan lainnya."
+   },
+   {
+    "id": 10,
+    "seq": 2,
+    "title": "Metrik utama sekilas",
+    "description": "Jumlah karyawan, tingkat kehadiran, karyawan yang sedang cuti, dan persetujuan yang tertunda diperbarui secara langsung di sini."
+   },
+   {
+    "id": 11,
+    "seq": 3,
+    "title": "Sesuaikan dengan Anda",
+    "description": "Personalisasi dasbor — tambahkan, sembunyikan, atau susun ulang kartu agar sesuai dengan cara kerja tim Anda."
+   },
+   {
+    "id": 12,
+    "seq": 4,
+    "title": "Bagan langsung",
+    "description": "Rincian visual (berdasarkan departemen, gender, perekrutan, penggajian…) diperbarui otomatis saat data Anda berkembang."
+   },
+   {
+    "id": 13,
+    "seq": 5,
+    "title": "Bertindak tanpa berpindah",
+    "description": "Setujui atau tolak cuti, kehadiran, dan permintaan lain langsung dari dasbor."
+   },
+   {
+    "id": 14,
+    "seq": 6,
+    "title": "Bilah atas",
+    "description": "Pencarian global, notifikasi, pengalih perusahaan, dan profil Anda semuanya ada di sini."
+   },
+   {
+    "id": 15,
+    "seq": 7,
+    "title": "Putar ulang kapan saja",
+    "description": "Buka tombol Bantuan ini untuk memulai ulang tur ini atau meluncurkan tur berpanduan lainnya."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "Direktori Karyawan",
+  "description": "Tur berpanduan Direktori Karyawan — menambah, mencari, dan mengelola staf.",
+  "steps": [
+   {
+    "id": 16,
+    "seq": 1,
+    "title": "Direktori Karyawan Anda",
+    "description": "Di sinilah setiap orang di organisasi Anda berada. Tambahkan, saring, cari, dan kelola semua staf Anda dari satu tempat."
+   },
+   {
+    "id": 17,
+    "seq": 2,
+    "title": "Daftar Karyawan",
+    "description": "Setiap baris atau kartu menampilkan karyawan dengan nama, jabatan, departemen, jenis pekerjaan, dan manajer mereka. Klik entri apa pun untuk membuka profil lengkap — info pribadi, dokumen, kehadiran, slip gaji, dan lainnya."
+   },
+   {
+    "id": 18,
+    "seq": 3,
+    "title": "Buat Karyawan",
+    "description": "Klik Buat untuk menambahkan karyawan baru. Isi detail pribadi, tetapkan jabatan, departemen, manajer, dan jenis pekerjaan. Setelah disimpan, karyawan langsung muncul di direktori."
+   },
+   {
+    "id": 19,
+    "seq": 4,
+    "title": "Aksi",
+    "description": "Klik Aksi untuk mengakses operasi massal — Impor karyawan dari Excel atau CSV, Ekspor daftar saat ini, Arsipkan atau Batal Arsipkan karyawan, kirim Surat Massal, lakukan Pembaruan Massal, atau Hapus catatan yang dipilih."
+   },
+   {
+    "id": 20,
+    "seq": 5,
+    "title": "Tampilan Daftar & Kartu",
+    "description": "Beralih antara tampilan Daftar — tabel karyawan — dan tampilan Kartu — grid kartu profil — menggunakan tombol tampilan. Kedua tampilan mendukung pencarian dan penyaringan."
+   },
+   {
+    "id": 21,
+    "seq": 6,
+    "title": "Tampilkan/Sembunyikan Kolom",
+    "description": "Klik tombol pengaturan kolom di kanan atas tabel untuk menampilkan atau menyembunyikan kolom — Departemen, Jabatan, Manajer, Jenis Pekerjaan, dan lainnya — untuk fokus pada data yang Anda butuhkan."
+   },
+   {
+    "id": 22,
+    "seq": 7,
+    "title": "Cari",
+    "description": "Ketik di kotak pencarian untuk memfilter karyawan berdasarkan nama. Daftar diperbarui saat Anda mengetik — berguna saat direktori Anda besar dan Anda perlu menemukan seseorang dengan cepat."
+   },
+   {
+    "id": 23,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit direktori berdasarkan departemen, jabatan, jenis pekerjaan, manajer, perusahaan, atau status kepegawaian. Gunakan Kelompokkan Berdasarkan untuk mengatur karyawan berdasarkan departemen atau manajer laporan."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "Dasbor Saya",
+  "description": "Tur berpanduan dasbor self-service karyawan.",
+  "steps": [
+   {
+    "id": 24,
+    "seq": 1,
+    "title": "Dasbor pribadi Anda",
+    "description": "Ini adalah pusat self-service HR Anda. Lihat kehadiran, saldo cuti, slip gaji, dan permintaan Anda — semuanya di satu tempat."
+   },
+   {
+    "id": 25,
+    "seq": 2,
+    "title": "Metrik utama",
+    "description": "Tingkat kehadiran, saldo cuti, dan permintaan terbuka Anda diringkas di sini sekilas."
+   },
+   {
+    "id": 26,
+    "seq": 3,
+    "title": "Saldo cuti",
+    "description": "Lihat hari yang disetujui dan sisa hari untuk setiap jenis cuti. Klik bagan untuk mengajukan cuti."
+   },
+   {
+    "id": 27,
+    "seq": 4,
+    "title": "Kalender kehadiran",
+    "description": "Kehadiran Anda diplot per hari. Hijau berarti hadir, kuning berarti terlambat, merah berarti absen."
+   },
+   {
+    "id": 28,
+    "seq": 5,
+    "title": "Permintaan saya",
+    "description": "Periksa status pengajuan cuti, koreksi kehadiran, dan permintaan lain Anda di sini."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "Pipeline Rekrutmen",
+  "description": "Tur berpanduan pipeline rekrutmen — tahapan, kandidat, dan alur perekrutan.",
+  "steps": [
+   {
+    "id": 29,
+    "seq": 1,
+    "title": "Pipeline Rekrutmen",
+    "description": "Halaman Pipeline adalah pusat kerja perekrutan Anda. Setiap lowongan pekerjaan aktif adalah satu tab, dan di dalam setiap tab kandidat bergerak melalui tahapan — Dilamar, Shortlist, Wawancara, Tawaran, Diterima — yang direpresentasikan sebagai kolom."
+   },
+   {
+    "id": 30,
+    "seq": 2,
+    "title": "Papan Pipeline",
+    "description": "Area papan pipeline menampilkan semua rekrutmen aktif sebagai tab. Beralih antara tampilan Kartu (kanban) dan tampilan Daftar menggunakan tombol alihkan di kanan atas untuk mengubah cara kolom tahapan ditampilkan."
+   },
+   {
+    "id": 31,
+    "seq": 3,
+    "title": "Tab Rekrutmen",
+    "description": "Setiap tab mewakili satu lowongan pekerjaan aktif. Klik tab untuk fokus pada pipeline rekrutmen tersebut — kolom tahapan dan kartu kandidatnya dimuat di bawah. Lencana pada setiap tab menunjukkan jumlah tahapannya."
+   },
+   {
+    "id": 32,
+    "seq": 4,
+    "title": "Aksi Rekrutmen",
+    "description": "Klik elipsis (⋮) pada tab rekrutmen mana pun untuk mengakses aksinya — Tambah Tahapan, Edit detail rekrutmen, Lanjutkan Shortlist untuk mengunggah CV secara massal, Kelola Urutan Tahapan, atau Tutup rekrutmen."
+   },
+   {
+    "id": 33,
+    "seq": 5,
+    "title": "Kolom Tahapan",
+    "description": "Setiap header kolom menampilkan nama tahapan. Di tampilan daftar, klik header untuk meruntuhkan atau memperluas tahapan tersebut. Di tampilan kartu, seret header untuk mengurutkan ulang tahapan. Klik elipsis pada header untuk menambahkan kandidat, mengedit, atau menghapus tahapan."
+   },
+   {
+    "id": 34,
+    "seq": 6,
+    "title": "Buat Rekrutmen",
+    "description": "Klik Buat untuk membuka rekrutmen baru. Atur jabatan, manajer perekrutan, jumlah lowongan, dan tahapan pipeline. Setelah diterbitkan, halaman lowongan pekerjaan publik dibuat secara otomatis agar pelamar dapat melamar."
+   },
+   {
+    "id": 35,
+    "seq": 7,
+    "title": "Cari",
+    "description": "Ketik di kotak pencarian untuk memfilter kandidat di semua tahapan berdasarkan nama. Pipeline diperbarui saat Anda mengetik — berguna saat Anda memiliki banyak pelamar dan perlu menemukan seseorang dengan cepat."
+   },
+   {
+    "id": 36,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit pipeline berdasarkan tahapan, status kandidat, jadwal wawancara, jabatan, atau manajer rekrutmen. Kombinasikan filter untuk fokus pada subset kandidat yang tepat yang perlu Anda tinjau."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "title": "Manajemen Cuti",
+  "description": "Tur berpanduan kebijakan cuti, permintaan, dan kalender tim.",
+  "steps": [
+   {
+    "id": 37,
+    "seq": 1,
+    "title": "Manajemen Cuti",
+    "description": "Kelola kebijakan cuti, setujui permintaan, dan lacak siapa yang absen — semuanya di satu dasbor."
+   },
+   {
+    "id": 38,
+    "seq": 2,
+    "title": "Metrik cuti",
+    "description": "Indikator utama di atas: total cuti yang diambil, siapa yang sedang cuti hari ini, permintaan yang akan datang, dan pemanfaatan cuti."
+   },
+   {
+    "id": 39,
+    "seq": 3,
+    "title": "Siapa yang sedang cuti hari ini",
+    "description": "Lihat daftar langsung karyawan yang sedang cuti saat ini sehingga Anda dapat merencanakan di sekitar ketidakhadiran."
+   },
+   {
+    "id": 40,
+    "seq": 4,
+    "title": "Cuti yang akan datang",
+    "description": "Rencanakan ke depan dengan daftar cuti yang disetujui dan dimulai dalam beberapa hari ke depan."
+   },
+   {
+    "id": 41,
+    "seq": 5,
+    "title": "Sesuaikan dasbor",
+    "description": "Tambahkan, hapus, atau susun ulang bagan dan panel untuk fokus pada hal yang paling penting bagi tim Anda."
+   },
+   {
+    "id": 42,
+    "seq": 6,
+    "title": "Jenis Cuti & Berikan Cuti",
+    "description": "Tentukan kebijakan cuti perusahaan Anda di bawah Jenis Cuti, lalu gunakan Berikan Cuti untuk memberikan saldo awal kepada karyawan."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "title": "Pelacakan Kehadiran",
+  "description": "Tur berpanduan pemantauan kehadiran, catatan, dan permintaan koreksi.",
+  "steps": [
+   {
+    "id": 43,
+    "seq": 1,
+    "title": "Dasbor Kehadiran",
+    "description": "Pantau ketepatan waktu, keterlambatan, lembur, dan ketidakhadiran di seluruh tim Anda dari sini."
+   },
+   {
+    "id": 44,
+    "seq": 2,
+    "title": "KPI langsung",
+    "description": "Karyawan yang hadir, keterlambatan, ketidakhadiran, dan jam lembur — semuanya diperbarui secara real-time."
+   },
+   {
+    "id": 45,
+    "seq": 3,
+    "title": "Sesuaikan tampilan",
+    "description": "Tambahkan atau hapus bagan — distribusi absen, kehadiran departemen, tren mingguan, dan lainnya."
+   },
+   {
+    "id": 46,
+    "seq": 4,
+    "title": "Catatan kehadiran",
+    "description": "Jelajahi, filter, dan ekspor riwayat kehadiran lengkap untuk rentang tanggal atau kelompok karyawan mana pun."
+   },
+   {
+    "id": 47,
+    "seq": 5,
+    "title": "Permintaan koreksi & lembur",
+    "description": "Karyawan menandai absensi yang salah — Anda menyetujui koreksi dengan satu klik. Lembur (Hour Account) melacak jam tambahan dan cuti kompensasi."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "title": "Penggajian",
+  "description": "Tur berpanduan kontrak, proses penggajian, dan manajemen slip gaji.",
+  "steps": [
+   {
+    "id": 48,
+    "seq": 1,
+    "title": "Penggajian",
+    "description": "Kelola kontrak karyawan, jalankan penggajian, buat slip gaji, dan tangani pinjaman serta reimbursemen."
+   },
+   {
+    "id": 49,
+    "seq": 2,
+    "title": "KPI Penggajian",
+    "description": "Total biaya penggajian, kontrak aktif, slip gaji dan reimbursemen yang tertunda diringkas di atas."
+   },
+   {
+    "id": 50,
+    "seq": 3,
+    "title": "Pipeline slip gaji",
+    "description": "Lacak slip gaji berdasarkan status: draf, dikonfirmasi, terkirim, dan dibayar — untuk periode gaji saat ini."
+   },
+   {
+    "id": 51,
+    "seq": 4,
+    "title": "Kontrak & komponen",
+    "description": "Siapkan kontrak setiap karyawan dengan gaji pokok. Lalu tambahkan tunjangan (HRA, transportasi) dan potongan (PF, ESI) yang diterapkan secara otomatis."
+   },
+   {
+    "id": 52,
+    "seq": 5,
+    "title": "Jalankan penggajian",
+    "description": "Hasilkan slip gaji untuk satu periode gaji dengan satu klik — Horilla menghitung gaji kotor, potongan, dan gaji bersih secara otomatis."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "title": "Manajemen Aset",
+  "description": "Tur berpanduan pelacakan, penugasan, dan riwayat aset perusahaan.",
+  "steps": [
+   {
+    "id": 53,
+    "seq": 1,
+    "title": "Manajemen Aset",
+    "description": "Lacak setiap aset perusahaan — laptop, ponsel, kendaraan — dan ketahui persis siapa yang memegang setiap aset."
+   },
+   {
+    "id": 54,
+    "seq": 2,
+    "title": "Ikhtisar aset",
+    "description": "Metrik utama: total aset, dialokasikan vs tersedia, permintaan tertunda, dan aset yang jatuh tempo pengembalian."
+   },
+   {
+    "id": 55,
+    "seq": 3,
+    "title": "Kedaluwarsa & jatuh tempo pengembalian",
+    "description": "Tetap update dengan garansi dan tenggat pengembalian — aset yang segera kedaluwarsa muncul di sini."
+   },
+   {
+    "id": 56,
+    "seq": 4,
+    "title": "Alokasi saat ini",
+    "description": "Lihat siapa yang saat ini memegang setiap aset. Klik untuk melihat riwayat penugasan dan catatan transfer lengkap."
+   },
+   {
+    "id": 57,
+    "seq": 5,
+    "title": "Tugaskan & kelola aset",
+    "description": "Gunakan sidebar untuk menambahkan kategori aset, membuat batch, dan mengeluarkan aset kepada karyawan melalui Permintaan & Alokasi."
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "title": "Manajemen Kinerja",
+  "description": "Tur berpanduan OKR, umpan balik 360°, dan penilaian kinerja.",
+  "steps": [
+   {
+    "id": 58,
+    "seq": 1,
+    "title": "Manajemen Kinerja",
+    "description": "Jalankan OKR, umpan balik 360°, dan penilaian — semuanya dari satu platform kinerja yang terhubung."
+   },
+   {
+    "id": 59,
+    "seq": 2,
+    "title": "Ikhtisar tujuan",
+    "description": "Lihat status semua tujuan (on-track, berisiko, selesai) di seluruh periode peninjauan saat ini."
+   },
+   {
+    "id": 60,
+    "seq": 3,
+    "title": "Hasil utama",
+    "description": "Selami hasil utama untuk setiap tujuan untuk melacak kemajuan terperinci dan memperbarui skor."
+   },
+   {
+    "id": 61,
+    "seq": 4,
+    "title": "Umpan Balik 360°",
+    "description": "Kumpulkan umpan balik terstruktur dari rekan kerja, bawahan, dan manajer. Karyawan melihat hasil setelah jendela peninjauan ditutup."
+   },
+   {
+    "id": 62,
+    "seq": 5,
+    "title": "Rapat & poin bonus",
+    "description": "Jadwalkan rapat 1:1 dan tinjauan tim dari menu Meetings. Berikan penghargaan atas kinerja luar biasa dengan poin bonus melalui sidebar."
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "title": "Onboarding",
+  "description": "Tur berpanduan pipeline onboarding karyawan dan manajemen tugas.",
+  "steps": [
+   {
+    "id": 63,
+    "seq": 1,
+    "title": "Onboarding",
+    "description": "Pandukan karyawan baru melalui hari-hari pertama mereka: penandatanganan dokumen, checklist tugas, permintaan peralatan, dan perkenalan tim."
+   },
+   {
+    "id": 64,
+    "seq": 2,
+    "title": "Metrik onboarding",
+    "description": "Onboarding aktif, tugas selesai, dokumen ditandatangani, dan waktu-untuk-produktivitas — dilacak di sini."
+   },
+   {
+    "id": 65,
+    "seq": 3,
+    "title": "Pipeline tahapan",
+    "description": "Karyawan baru bergerak melalui tahapan terstruktur. Bagan menunjukkan berapa banyak yang berada di setiap tahapan saat ini."
+   },
+   {
+    "id": 66,
+    "seq": 4,
+    "title": "Tugas & dokumen",
+    "description": "Tetapkan tugas (mis. 'Siapkan laptop') dan lampirkan dokumen untuk ditandatangani (surat penawaran, NDA). Karyawan menyelesaikannya dari portal mereka."
+   },
+   {
+    "id": 67,
+    "seq": 5,
+    "title": "Ubah menjadi karyawan",
+    "description": "Setelah onboarding selesai, satu klik mengubah catatan kandidat menjadi profil karyawan penuh — tanpa input ganda."
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "title": "Offboarding",
+  "description": "Tur berpanduan proses keluar, surat pengunduran diri, dan penyelesaian akhir.",
+  "steps": [
+   {
+    "id": 68,
+    "seq": 1,
+    "title": "Offboarding",
+    "description": "Kelola pengunduran diri, masa pemberitahuan, dan tugas keluar untuk karyawan yang pergi — dilacak sepenuhnya."
+   },
+   {
+    "id": 69,
+    "seq": 2,
+    "title": "Metrik offboarding",
+    "description": "Proses keluar aktif, masa pemberitahuan yang sedang berjalan, clearance yang tertunda, dan waktu-untuk-keluar ditampilkan sekilas."
+   },
+   {
+    "id": 70,
+    "seq": 3,
+    "title": "Pipeline keluar",
+    "description": "Karyawan yang pergi bergerak melalui tahapan: pemberitahuan diberikan, serah terima, clearance, penyelesaian akhir."
+   },
+   {
+    "id": 71,
+    "seq": 4,
+    "title": "Pelacakan masa pemberitahuan",
+    "description": "Lihat siapa yang sedang menjalani masa pemberitahuan dan berapa hari yang tersisa."
+   },
+   {
+    "id": 72,
+    "seq": 5,
+    "title": "Pengembalian aset & penyelesaian",
+    "description": "Lacak aset perusahaan mana yang perlu dikembalikan karyawan. Setelah clearance selesai, jalankan slip gaji akhir."
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "title": "Manajemen Proyek",
+  "description": "Tur berpanduan proyek, tugas, dan pelacakan waktu.",
+  "steps": [
+   {
+    "id": 73,
+    "seq": 1,
+    "title": "Manajemen Proyek",
+    "description": "Buat proyek, tetapkan tugas kepada anggota tim, dan lacak waktu dengan timesheet — semuanya di satu tempat."
+   },
+   {
+    "id": 74,
+    "seq": 2,
+    "title": "Kesehatan proyek",
+    "description": "Proyek aktif, tugas yang sedang berjalan, item terlambat, dan jam yang tercatat — KPI proyek Anda sekilas."
+   },
+   {
+    "id": 75,
+    "seq": 3,
+    "title": "Status tugas",
+    "description": "Rincian tugas berdasarkan status di semua proyek Anda — harus dilakukan, sedang berjalan, dan selesai."
+   },
+   {
+    "id": 76,
+    "seq": 4,
+    "title": "Proyek & tugas",
+    "description": "Buat proyek, tetapkan tenggat, tambahkan anggota tim, lalu pecah menjadi tugas dengan pemilik dan tanggal jatuh tempo."
+   },
+   {
+    "id": 77,
+    "seq": 5,
+    "title": "Timesheet",
+    "description": "Anggota tim mencatat jam terhadap tugas. Manajer melihat ringkasan per proyek dan karyawan untuk penagihan atau pelaporan yang akurat."
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "title": "Help Desk",
+  "description": "Tur berpanduan sistem tiket, FAQ, dan pelacakan SLA.",
+  "steps": [
+   {
+    "id": 78,
+    "seq": 1,
+    "title": "Help Desk",
+    "description": "Sistem tiket dukungan bawaan — karyawan mengajukan masalah, HR atau IT menyelesaikannya, dan semuanya dilacak."
+   },
+   {
+    "id": 79,
+    "seq": 2,
+    "title": "Metrik tiket",
+    "description": "Tiket terbuka, terselesaikan hari ini, waktu penyelesaian rata-rata, dan kepatuhan SLA — dasbor kesehatan dukungan Anda."
+   },
+   {
+    "id": 80,
+    "seq": 3,
+    "title": "Bagan tiket",
+    "description": "Visualisasikan tiket berdasarkan status, prioritas, jenis, dan departemen untuk menemukan masalah berulang dan mengalokasikan sumber daya dukungan."
+   },
+   {
+    "id": 81,
+    "seq": 4,
+    "title": "Kelola tiket",
+    "description": "Jelajahi semua tiket terbuka, tetapkan pemilik, atur prioritas, dan tanggapi — semuanya dari daftar Tiket di sidebar."
+   },
+   {
+    "id": 82,
+    "seq": 5,
+    "title": "FAQ — kurangi volume tiket",
+    "description": "Jawab pertanyaan umum sebelumnya di bagian FAQ. Karyawan menemukan jawaban secara instan, mengurangi jumlah tiket yang diajukan."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "title": "Ikhtisar Pengaturan",
+  "description": "Tur berpanduan area Pengaturan — tempat pertama yang harus dikunjungi sebelum menambahkan karyawan.",
+  "steps": [
+   {
+    "id": 120,
+    "seq": 1,
+    "title": "Selamat datang di Pengaturan",
+    "description": "Sebelum menambahkan karyawan, Anda memerlukan beberapa fondasi. Tur ini menyoroti setiap fondasi dalam urutan penyiapan yang direkomendasikan."
+   },
+   {
+    "id": 121,
+    "seq": 2,
+    "title": "Navigasi Pengaturan",
+    "description": "Panel kiri ini adalah menu pengaturan Anda. Semua halaman konfigurasi tercantum di sini — kita akan menelusuri yang Anda butuhkan terlebih dahulu."
+   },
+   {
+    "id": 122,
+    "seq": 3,
+    "title": "Langkah 1 — Perusahaan",
+    "description": "Mulai dengan Perusahaan Anda. Klik tautan ini untuk membuat profil perusahaan Anda: nama, logo, alamat, dan mata uang."
+   },
+   {
+    "id": 123,
+    "seq": 4,
+    "title": "Langkah 2 — Departemen",
+    "description": "Lalu Departemen. Setiap karyawan termasuk dalam satu departemen, jadi buat ini sebelum menambahkan staf apa pun."
+   },
+   {
+    "id": 124,
+    "seq": 5,
+    "title": "Langkah 3 — Jabatan",
+    "description": "Jabatan adalah peran bernama di dalam departemen (mis. Software Engineer di Engineering). Buat ini selanjutnya."
+   },
+   {
+    "id": 125,
+    "seq": 6,
+    "title": "Langkah 4 — Peran Kerja",
+    "description": "Peran Kerja adalah tingkat senioritas dalam suatu jabatan (mis. Junior, Senior, Lead). Opsional, tetapi berguna untuk laporan."
+   },
+   {
+    "id": 126,
+    "seq": 7,
+    "title": "Langkah 5 — Jenis Pekerjaan",
+    "description": "Jenis Pekerjaan menentukan susunan kontrak: Full Time, Part Time, Kontrak, Freelance, dll."
+   },
+   {
+    "id": 127,
+    "seq": 8,
+    "title": "Langkah 6 — Jenis Karyawan",
+    "description": "Jenis Karyawan menentukan status kepegawaian: Permanen, Percobaan, Magang, dll."
+   },
+   {
+    "id": 128,
+    "seq": 9,
+    "title": "Langkah 7 — Shift",
+    "description": "Terakhir, Shift menetapkan jam kerja: Pagi, Sore, Malam, atau jadwal kustom apa pun. Setelah ini selesai, Anda siap menambahkan karyawan pertama Anda."
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "title": "Penyiapan Perusahaan",
+  "description": "Cara menambahkan dan mengonfigurasi profil perusahaan Anda di Horilla.",
+  "steps": [
+   {
+    "id": 129,
+    "seq": 1,
+    "title": "Pengaturan Perusahaan",
+    "description": "Ini adalah halaman Perusahaan. Segala sesuatu di Horilla — karyawan, cuti, penggajian — tercakup dalam satu perusahaan, jadi Anda harus membuatnya terlebih dahulu."
+   },
+   {
+    "id": 130,
+    "seq": 2,
+    "title": "Buat perusahaan Anda",
+    "description": "Klik tombol Buat ini untuk menambahkan perusahaan Anda. Isi nama, logo, alamat, dan mata uang."
+   },
+   {
+    "id": 131,
+    "seq": 3,
+    "title": "Daftar perusahaan",
+    "description": "Setelah disimpan, perusahaan Anda muncul di sini. Anda dapat mengedit detailnya atau menambahkan perusahaan lain kapan saja."
+   },
+   {
+    "id": 132,
+    "seq": 4,
+    "title": "Selanjutnya — Departemen",
+    "description": "Perusahaan selesai. Sekarang klik Departemen di menu kiri untuk membuat departemen tempat karyawan Anda akan berada."
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "title": "Penyiapan Departemen",
+  "description": "Cara membuat dan mengelola departemen untuk organisasi Anda.",
+  "steps": [
+   {
+    "id": 133,
+    "seq": 1,
+    "title": "Departemen",
+    "description": "Departemen adalah grup tingkat atas di organisasi Anda: HR, Engineering, Finance, Sales, dll. Setiap karyawan harus termasuk dalam satu."
+   },
+   {
+    "id": 134,
+    "seq": 2,
+    "title": "Buat departemen",
+    "description": "Klik Buat, masukkan nama (mis. 'Engineering'), dan opsional tetapkan manajer. Manajer kemudian dapat menyetujui cuti dan melihat kehadiran tim mereka."
+   },
+   {
+    "id": 135,
+    "seq": 3,
+    "title": "Departemen Anda",
+    "description": "Departemen yang Anda buat muncul di daftar ini. Klik baris untuk mengedit atau menghapus satu."
+   },
+   {
+    "id": 136,
+    "seq": 4,
+    "title": "Selanjutnya — Jabatan",
+    "description": "Departemen sudah diatur. Sekarang klik Jabatan di menu kiri untuk menentukan peran yang ada di setiap departemen."
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "title": "Penyiapan Jabatan",
+  "description": "Cara membuat jabatan dan menautkannya ke departemen.",
+  "steps": [
+   {
+    "id": 137,
+    "seq": 1,
+    "title": "Jabatan",
+    "description": "Jabatan adalah peran bernama di dalam departemen — misalnya 'Software Engineer' di Engineering atau 'HR Manager' di HR. Setiap profil karyawan memerlukannya."
+   },
+   {
+    "id": 138,
+    "seq": 2,
+    "title": "Buat jabatan",
+    "description": "Klik Buat. Pilih departemen tempat jabatan ini berada, lalu beri nama. Ulangi untuk setiap peran di organisasi Anda."
+   },
+   {
+    "id": 139,
+    "seq": 3,
+    "title": "Daftar jabatan",
+    "description": "Semua jabatan muncul di sini. Saat menambahkan karyawan, dropdown jabatan akan otomatis memfilter untuk hanya menampilkan jabatan di departemen yang dipilih."
+   },
+   {
+    "id": 140,
+    "seq": 4,
+    "title": "Selanjutnya — Peran Kerja",
+    "description": "Jabatan selesai. Klik Peran Kerja di menu kiri untuk menambahkan tingkat senioritas (Junior, Senior, Lead) di dalam setiap jabatan."
+   }
+  ]
+ }
+]

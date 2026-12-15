@@ -1,0 +1,62 @@
+{% load i18n widget_tweaks %}
+{% if form.verbose_name %}
+<div class="oh-modal__dialog-header">
+    <h2 class="text-md font-semibold" id="createTitle">
+        {{ form.verbose_name }}{% if form.instance.pk %} — {{ form.instance }}{% endif %}
+    </h2>
+    <button
+        type="button"
+        class="oh-modal__close--custom"
+        onclick="$(this).closest('.oh-modal--show').removeClass('oh-modal--show')"
+        aria-label="{% trans 'Close' %}"
+    >
+        <ion-icon name="close-outline" role="img" aria-label="{% trans 'close outline' %}"></ion-icon>
+    </button>
+</div>
+{% endif %}
+
+<div class="oh-modal__dialog-body oh-modal__dialog-relative">
+    <div class="oh-general__tab-target oh-profile-section bg-[white] rounded-md border border-dark-50 p-[20px] w-full">
+        <div class="oh-profile-section__card">
+            <form
+                hx-post="{% url 'geo-config' %}"
+                hx-target="#genericModalBody"
+                hx-swap="innerHTML"
+                hx-on-htmx-after-request="if(event.detail.xhr.status===204){var m=document.querySelector('.oh-modal--show');if(m)m.classList.remove('oh-modal--show');$('#reloadMessagesButton').click();htmx.ajax('GET','{% url 'geo-config' %}','#geo');}"
+            >
+                {% csrf_token %}
+                <input type="hidden" name="fragment" value="form">
+                {% if form.instance.pk %}<input type="hidden" name="fence_id" value="{{ form.instance.pk }}">{% endif %}
+                <div class="row">
+                    <div class="col-12 js-non-field-errors">{{ form.non_field_errors }}</div>
+                    {% for field in form.visible_fields %}
+                    <div class="col-12 col-md-6" id="id_{{ field.name }}_parent_div">
+                        {% if field.label %}
+                        <div class="flex oh-label" for="id_{{ field.name }}">
+                            <label
+                                class="{% if field.field.required %}required-star{% endif %}"
+                                for="id_{{ field.name }}"
+                            >{% trans field.label %}</label>
+                            {% if field.help_text != '' %}
+                                <span class="oh-info mr-2" title="{{ field.help_text }}"></span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        {% if field.field.widget.input_type == 'checkbox' %}
+                            <div class="oh-switch" style="width: 30px">{{ field|add_class:'oh-switch__checkbox' }}</div>
+                        {% else %}
+                            <div>{{ field|add_class:'form-control oh-input' }} {{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+                </div>
+                <div class="d-flex flex gap-1 justify-end pt-3 mt-3">
+                    <button type="submit" class="oh-btn oh-btn--secondary mt-2 mr-0 pl-4 pr-5 oh-btn--w-100-resp">
+                        {% trans 'Save' %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

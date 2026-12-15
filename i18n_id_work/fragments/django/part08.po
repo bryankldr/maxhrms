@@ -1,0 +1,2032 @@
+#| msgid "recruitment"
+msgid "selected"
+msgstr "Dipilih"
+
+msgid "No features match your search."
+msgstr "Tidak ada fitur yang cocok dengan pencarian Anda."
+
+msgid "Only allow viewing"
+msgstr "Hanya mengizinkan melihat"
+
+#| msgid "recruitment"
+msgid "View only"
+msgstr "Hanya lihat"
+
+msgid "Allow create, view, edit, delete and other actions"
+msgstr "Izinkan buat, lihat, edit, hapus, dan tindakan lainnya"
+
+msgid "Full access"
+msgstr "Akses penuh"
+
+#| msgid "type-update"
+msgid "Clear all in this module"
+msgstr "Hapus semua di modul ini"
+
+#| msgid "recruitment"
+msgid "Select all for this module"
+msgstr "Pilih semua untuk modul ini"
+
+msgid "Feature"
+msgstr "Fitur"
+
+#| msgid "attendance-view"
+msgid "Can export"
+msgstr "Dapat mengekspor"
+
+msgid "Extra actions defined for this feature"
+msgstr "Tindakan tambahan yang ditentukan untuk fitur ini"
+
+msgid "Select all for this feature"
+msgstr "Pilih semua untuk fitur ini"
+
+msgid "New Username"
+msgstr "Nama Pengguna Baru"
+
+msgid "Number of records shown per page across all list views."
+msgstr "Jumlah catatan yang ditampilkan per halaman di semua tampilan daftar."
+
+msgid "Show The Steps In Between"
+msgstr "Tampilkan Langkah-Langkah di Antaranya"
+
+#| msgid "company"
+msgid "Search company"
+msgstr "Cari perusahaan"
+
+msgid "user"
+msgstr "pengguna"
+
+msgid "Select how dates are displayed across the system."
+msgstr "Pilih cara tanggal ditampilkan di seluruh sistem."
+
+msgid "Select how times are displayed across the system."
+msgstr "Pilih cara waktu ditampilkan di seluruh sistem."
+
+msgid "Application Form"
+msgstr "Formulir Lamaran"
+
+#| msgid "type-update"
+msgid "Back to listings"
+msgstr "Kembali ke daftar"
+
+msgid "Careers"
+msgstr "Karier"
+
+#| msgid "job-position-view"
+msgid "Open positions across our teams"
+msgstr "Posisi lowongan di seluruh tim kami"
+
+#| msgid "leave"
+msgid "Applying for"
+msgstr "Melamar untuk"
+
+msgid "About the role"
+msgstr "Tentang peran ini"
+
+#| msgid "shift-request-view"
+msgid "No description provided for this role."
+msgstr "Tidak ada deskripsi untuk peran ini."
+
+msgctxt "person"
+msgid "Name"
+msgstr "Nama"
+
+msgid "Enter your name"
+msgstr "Masukkan nama Anda"
+
+msgid "e.g. janedoe@example.com"
+msgstr "cth. janedoe@example.com"
+
+msgid "e.g. +1 245 999 999"
+msgstr "cth. +1 245 999 999"
+
+msgid "Choose Job Position"
+msgstr "Pilih Posisi Pekerjaan"
+
+msgid "Portfolio"
+msgstr "Portofolio"
+
+msgid "e.g. https://www.linktoportfolio.com/"
+msgstr "cth. https://www.linktoportfolio.com/"
+
+msgid "Enter your address"
+msgstr "Masukkan alamat Anda"
+
+#| msgid "recruitment"
+msgid "Upload photo"
+msgstr "Unggah foto"
+
+msgid "JPG, PNG up to 5MB"
+msgstr "JPG, PNG hingga 5MB"
+
+#| msgid "request-view"
+msgid "Image Preview"
+msgstr "Pratinjau Gambar"
+
+msgid "Resume"
+msgstr "Resume"
+
+#| msgid "employee"
+msgid "Replace PDF"
+msgstr "Ganti PDF"
+
+#| msgid "recruitment"
+msgid "Upload PDF"
+msgstr "Unggah PDF"
+
+msgid "Up to 5MB"
+msgstr "Hingga 5MB"
+
+msgid "e.g. New York"
+msgstr "cth. New York"
+
+msgid "e.g. 12345"
+msgstr "cth. 12345"
+
+msgid "How Did You Hear About Us?"
+msgstr "Bagaimana Anda Mengetahui Kami?"
+
+msgid "Please Specify"
+msgstr "Silakan Tentukan"
+
+msgid "Tell us how you heard about us"
+msgstr "Beri tahu kami bagaimana Anda mengetahui kami"
+
+msgid "Submit Application"
+msgstr "Kirim Lamaran"
+
+msgid "Basic Identity"
+msgstr "Identitas Dasar"
+
+msgid "Contact & Address"
+msgstr "Kontak & Alamat"
+
+msgid "Personal Details"
+msgstr "Detail Pribadi"
+
+#| msgid "user-request-view"
+msgid "Referral & Status"
+msgstr "Referensi & Status"
+
+msgid "Sort"
+msgstr "Urutkan"
+
+msgid "Newest first"
+msgstr "Terbaru dulu"
+
+msgid "Oldest first"
+msgstr "Terlama dulu"
+
+msgid "Back to history"
+msgstr "Kembali ke riwayat"
+
+#| msgid "recruitment"
+msgid "View selected"
+msgstr "Lihat yang dipilih"
+
+#| msgid "recruitment"
+msgid "This record type isn't tracked yet."
+msgstr "Jenis catatan ini belum dilacak."
+
+#| msgid "update-deduction"
+msgid "Enable tracking in Settings"
+msgstr "Aktifkan pelacakan di Pengaturan"
+
+#| msgid "recruitment"
+msgid "Selected history"
+msgstr "Riwayat yang dipilih"
+
+msgid "Entries you picked across records and models"
+msgstr "Entri yang Anda pilih di berbagai catatan dan model"
+
+#| msgid "recruitment"
+msgid "Nothing selected"
+msgstr "Tidak ada yang dipilih"
+
+#| msgid "recruitment"
+msgid "Add attachments"
+msgstr "Tambahkan lampiran"
+
+msgid "Write your note here..."
+msgstr "Tulis catatan Anda di sini..."
+
+msgid "Send"
+msgstr "Kirim"
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to delete this note?"
+msgstr "Apakah Anda yakin ingin menghapus catatan ini?"
+
+#| msgid "type-update"
+msgid "Remove file"
+msgstr "Hapus file"
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to remove this file?"
+msgstr "Apakah Anda yakin ingin menghapus file ini?"
+
+#| msgid "shift-request-view"
+msgid "No notes have been added for this candidate"
+msgstr "Belum ada catatan yang ditambahkan untuk kandidat ini"
+
+#| msgid "settings"
+msgid "Ratings"
+msgstr "Penilaian"
+
+msgid "5 Stars"
+msgstr "5 Bintang"
+
+msgid "4 Stars"
+msgstr "4 Bintang"
+
+msgid "3 Stars"
+msgstr "3 Bintang"
+
+msgid "2 Stars"
+msgstr "2 Bintang"
+
+msgid "1 Star"
+msgstr "1 Bintang"
+
+#| msgid "shift-request-view"
+msgid "No rating found."
+msgstr "Tidak ada penilaian ditemukan."
+
+msgid "Purchase date from"
+msgstr "Tanggal pembelian dari"
+
+msgid "Purchase date till"
+msgstr "Tanggal pembelian hingga"
+
+msgid "Are you sure you want to Un-archive this feedback?"
+msgstr "Apakah Anda yakin ingin membatalkan arsip umpan balik ini?"
+
+msgid "Are you sure you want to archive this feedback?"
+msgstr "Apakah Anda yakin ingin mengarsipkan umpan balik ini?"
+
+msgid "Do you want Delete this Feedback ?"
+msgstr "Apakah Anda ingin menghapus Umpan Balik ini?"
+
+msgid "Do you want to delete this allowance ?"
+msgstr "Apakah Anda ingin menghapus tunjangan ini?"
+
+#| msgid "user-request-view"
+msgid "Standard pay item — cannot be deleted"
+msgstr "Item gaji standar — tidak dapat dihapus"
+
+msgid "Do you want to delete this deduction?"
+msgstr "Apakah Anda ingin menghapus potongan ini?"
+
+msgid "Are you sure you want to delete this assigned leave request?"
+msgstr "Apakah Anda yakin ingin menghapus pengajuan cuti yang ditugaskan ini?"
+
+msgid "Options"
+msgstr "Opsi"
+
+#| msgid "user-request-view"
+msgid "Do you want to approve this attendance request?"
+msgstr "Apakah Anda ingin menyetujui permintaan kehadiran ini?"
+
+#| msgid "user-request-view"
+msgid "Do you want to reject this attendance request?"
+msgstr "Apakah Anda ingin menolak permintaan kehadiran ini?"
+
+#| msgid "type-update"
+msgid "Date of birth"
+msgstr "Tanggal lahir"
+
+msgid "Recruitment Information"
+msgstr "Informasi Rekrutmen"
+
+#| msgid "update-deduction"
+msgid "Application"
+msgstr "Lamaran"
+
+msgid "Recruitment"
+msgstr "Rekrutmen"
+
+#| msgid "job-position-view"
+msgid "Applied Position"
+msgstr "Posisi yang Dilamar"
+
+msgid "Current Stage"
+msgstr "Tahap Saat Ini"
+
+msgid "Offer Letter Status"
+msgstr "Status Surat Penawaran"
+
+msgid "Hired"
+msgstr "Diterima"
+
+#| msgid "recruitment"
+msgid "Rejection Details"
+msgstr "Detail Penolakan"
+
+#| msgid "recruitment"
+msgid "Edit Rejection Details"
+msgstr "Edit Detail Penolakan"
+
+#| msgid "recruitment"
+msgid "Reject Reasons"
+msgstr "Alasan Penolakan"
+
+#| msgid "recruitment"
+msgid "Rejected On"
+msgstr "Ditolak Pada"
+
+msgid "Employee Details"
+msgstr "Detail Karyawan"
+
+msgid "Schedule Interview"
+msgstr "Jadwalkan Wawancara"
+
+msgid "add"
+msgstr "tambah"
+
+msgid "Are you sure you want to delete this interview?"
+msgstr "Apakah Anda yakin ingin menghapus wawancara ini?"
+
+#| msgid "shift-request-view"
+msgid "No interviews are scheduled for this candidate."
+msgstr "Tidak ada wawancara yang dijadwalkan untuk kandidat ini."
+
+#| msgid "feedback-answer-get"
+msgid "Survey Answers"
+msgstr "Jawaban Survei"
+
+msgid "Stars"
+msgstr "Bintang"
+
+#| msgid "shift-request-view"
+msgid "No Survey Added for this candidate."
+msgstr "Belum ada Survei yang Ditambahkan untuk kandidat ini."
+
+msgid "Are you sure you want to approve ?"
+msgstr "Apakah Anda yakin ingin menyetujui ?"
+
+msgid "Calculate Leave Amount"
+msgstr "Hitung Jumlah Cuti"
+
+msgid "Deduction Amount For One Leave"
+msgstr "Jumlah Potongan untuk Satu Cuti"
+
+msgid "Show managing records"
+msgstr "Tampilkan catatan pengelolaan"
+
+msgid "Do you want to delete this offboarding user?"
+msgstr "Apakah Anda ingin menghapus pengguna offboarding ini?"
+
+msgid "Tasks"
+msgstr "Tugas"
+
+#| msgid "department-update"
+msgid "Update Stage Order"
+msgstr "Perbarui Urutan Tahap"
+
+#| msgid "attendance-view"
+msgid "Validate Hours"
+msgstr "Validasi Jam"
+
+msgid "Validate OT Hours"
+msgstr "Validasi Jam Lembur"
+
+#| msgid "settings"
+msgid "Send Meeting Link"
+msgstr "Kirim Tautan Rapat"
+
+msgid "Do you want to unarchive this key Result?"
+msgstr "Apakah Anda ingin membatalkan arsip hasil utama ini?"
+
+msgid "Do you want to archive this key Result?"
+msgstr "Apakah Anda ingin mengarsipkan hasil utama ini?"
+
+msgid "Do you want to delete this Key result?"
+msgstr "Apakah Anda ingin menghapus hasil utama ini?"
+
+#| msgid "user-request-view"
+msgid "Do you really want to approve this cancellation request?"
+msgstr "Apakah Anda benar-benar ingin menyetujui permintaan pembatalan ini?"
+
+#| msgid "user-request-view"
+msgid "Approve Cancellation"
+msgstr "Setujui Pembatalan"
+
+#| msgid "recruitment"
+msgid "Reject Cancellation"
+msgstr "Tolak Pembatalan"
+
+#| msgid "shift-request-view"
+msgid "This leave request is for the month of"
+msgstr "Pengajuan cuti ini untuk bulan"
+
+msgid "Approval depends on the"
+msgstr "Persetujuan bergantung pada"
+
+#| msgid "shift-request-view"
+msgid "having available leave days for this month."
+msgstr "ketersediaan hari cuti untuk bulan ini."
+
+#| msgid "user-request-view"
+msgid "Do you really want to approve this request?"
+msgstr "Apakah Anda benar-benar ingin menyetujui permintaan ini?"
+
+msgid "Multiple Approvals"
+msgstr "Persetujuan Ganda"
+
+msgid "Are you sure you want to delete this leave type?"
+msgstr "Apakah Anda yakin ingin menghapus jenis cuti ini?"
+
+msgid "Run missed resets"
+msgstr "Jalankan reset yang terlewat"
+
+#| msgid "key-result-creation"
+msgid "No overdue resets"
+msgstr "Tidak ada reset yang terlambat"
+
+#| msgid "recruitment"
+msgid "This leave type does not reset"
+msgstr "Jenis cuti ini tidak direset"
+
+#| msgid "employee"
+msgid "Loan Details"
+msgstr "Detail Pinjaman"
+
+msgid "Installment schedule & repayment status"
+msgstr "Jadwal angsuran & status pelunasan"
+
+msgid "Total Amount"
+msgstr "Jumlah Total"
+
+msgid "Paid Amount"
+msgstr "Jumlah yang Dibayar"
+
+#| msgid "view-allowance"
+msgid "Balance"
+msgstr "Saldo"
+
+msgid "Repayment Schedule"
+msgstr "Jadwal Pelunasan"
+
+#| msgid "recruitment"
+msgid "installments completed"
+msgstr "angsur selesai"
+
+msgid "Do you want to delete this record?"
+msgstr "Apakah Anda ingin menghapus catatan ini?"
+
+msgid "Due Date"
+msgstr "Tanggal Jatuh Tempo"
+
+#| msgid "view-allowance"
+msgid "Installment Amount"
+msgstr "Jumlah Angsuran"
+
+#| msgid "view-payslip"
+msgid "View payslip"
+msgstr "Lihat slip gaji"
+
+msgid "Settled"
+msgstr "Lunas"
+
+msgid "Add MoM"
+msgstr "Tambah MoM"
+
+msgid "Do you want to unarchive this meeting?"
+msgstr "Apakah Anda ingin membatalkan arsip rapat ini?"
+
+msgid "Do you want to archive this meeting?"
+msgstr "Apakah Anda ingin mengarsipkan rapat ini?"
+
+msgid "Are you sure to delete this meeting?"
+msgstr "Apakah Anda yakin ingin menghapus rapat ini?"
+
+#| msgid "leave-allocation-request-view"
+msgid "Cancellation already requested"
+msgstr "Pembatalan sudah diminta"
+
+#| msgid "attendance"
+msgid "Cancellation Requested"
+msgstr "Pembatalan Diminta"
+
+msgid "Are you sure you want to delete this leave request?"
+msgstr "Apakah Anda yakin ingin menghapus pengajuan cuti ini?"
+
+#| msgid "assign-view"
+msgid "Add assignees"
+msgstr "Tambahkan penerima tugas"
+
+msgid "Do you want to unarchive this objective?"
+msgstr "Apakah Anda ingin membatalkan arsip tujuan ini?"
+
+msgid "Do you want to archive this objective?"
+msgstr "Apakah Anda ingin mengarsipkan tujuan ini?"
+
+msgid "Are you sure to delete this objective?"
+msgstr "Apakah Anda yakin ingin menghapus tujuan ini?"
+
+#| msgid "shift-request-view"
+msgid "No key results found for this objective."
+msgstr "Tidak ada hasil utama yang ditemukan untuk tujuan ini."
+
+msgid "Do you want to unarchive this employee objective?"
+msgstr "Apakah Anda ingin membatalkan arsip tujuan karyawan ini?"
+
+msgid "Do you want to archive this employee objective?"
+msgstr "Apakah Anda ingin mengarsipkan tujuan karyawan ini?"
+
+#| msgid "leave-allocation-request-view"
+msgid "No key results have been added for this employee"
+msgstr "Belum ada hasil utama yang ditambahkan untuk karyawan ini"
+
+msgid "mail open outline"
+msgstr "mail open outline"
+
+msgid "Do you want to add this candidate to onboarding stage?"
+msgstr "Apakah Anda ingin menambahkan kandidat ini ke tahap onboarding?"
+
+msgid "Start Onboarding"
+msgstr "Mulai Onboarding"
+
+#| msgid "offboarding"
+msgid "Added to Onboarding"
+msgstr "Ditambahkan ke Onboarding"
+
+msgid "Already Added!"
+msgstr "Sudah Ditambahkan!"
+
+#| msgid "attendance-view"
+msgid "Candidate already added to onboarding"
+msgstr "Kandidat sudah ditambahkan ke onboarding"
+
+msgid "Send Portal / Start Onboarding"
+msgstr "Kirim Portal / Mulai Onboarding"
+
+msgid "Send Portal / Start onboarding"
+msgstr "Kirim Portal / Mulai onboarding"
+
+msgid "Do you want to delete this period ?"
+msgstr "Apakah Anda ingin menghapus periode ini ?"
+
+msgid "INTERVIEW : Today at"
+msgstr "WAWANCARA : Hari ini pukul"
+
+msgid "with"
+msgstr "dengan"
+
+msgid "Sl No."
+msgstr "No. Urut"
+
+#| msgid "shift-request-view"
+msgid "No stages found"
+msgstr "Tidak ada tahap yang ditemukan"
+
+#| msgid "recruitment"
+msgid "This recruitment has no stages yet."
+msgstr "Rekrutmen ini belum memiliki tahap."
+
+msgid "Timesheets"
+msgstr "Lembar Waktu"
+
+msgid "Do you want to delete this project?"
+msgstr "Apakah Anda ingin menghapus proyek ini?"
+
+#| msgid "shift-request-view"
+msgid "No tasks assigned for this project."
+msgstr "Tidak ada tugas yang ditugaskan untuk proyek ini."
+
+#| msgid "feedback-creation"
+msgid "No Description Available"
+msgstr "Tidak Ada Deskripsi Tersedia"
+
+msgid "Managers"
+msgstr "Manajer"
+
+#| msgid "assign-view"
+msgid "No managers assigned"
+msgstr "Belum ada manajer yang ditugaskan"
+
+#| msgid "recruitment"
+msgid "'s Projects"
+msgstr "'s Proyek"
+
+#| msgid "recruitment"
+msgid "View Project"
+msgstr "Lihat Proyek"
+
+#| msgid "shift-request-view"
+msgid "No projects assigned to this employee."
+msgstr "Tidak ada proyek yang ditugaskan untuk karyawan ini."
+
+msgid "Share Link"
+msgstr "Bagikan Tautan"
+
+msgid "Are you sure you want to archive this recruitment?"
+msgstr "Apakah Anda yakin ingin mengarsipkan rekrutmen ini?"
+
+msgid "Are you sure you want to unarchive this recruitment?"
+msgstr "Apakah Anda yakin ingin membatalkan arsip rekrutmen ini?"
+
+msgid "Are you sure you want to reopen this recruitment?"
+msgstr "Apakah Anda yakin ingin membuka kembali rekrutmen ini?"
+
+msgid "Reopen"
+msgstr "Buka Kembali"
+
+msgid "Are you sure you want to close this recruitment?"
+msgstr "Apakah Anda yakin ingin menutup rekrutmen ini?"
+
+msgid "Are you sure you want to delete this recruitment?"
+msgstr "Apakah Anda yakin ingin menghapus rekrutmen ini?"
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to delete this survey question template?"
+msgstr "Apakah Anda yakin ingin menghapus templat pertanyaan survei ini?"
+
+#| msgid "update-deduction"
+msgid "Add more options.."
+msgstr "Tambahkan opsi lainnya.."
+
+#| msgid "user-request-view"
+msgid "Do You really want to approve the request?"
+msgstr "Apakah Anda benar-benar ingin menyetujui permintaan ini?"
+
+msgid "Do You really want to reject the request?"
+msgstr "Apakah Anda benar-benar ingin menolak permintaan ini?"
+
+msgid "Cannot edit: reimbursement is no longer in requested status"
+msgstr "Tidak dapat diedit: penggantian biaya tidak lagi dalam status diminta"
+
+msgid "Do You really want to approve the request"
+msgstr "Apakah Anda benar-benar ingin menyetujui permintaan ini"
+
+msgid "Do you want to delete this record"
+msgstr "Apakah Anda ingin menghapus catatan ini"
+
+msgid "Are you sure you want to delete this stage?"
+msgstr "Apakah Anda yakin ingin menghapus tahap ini?"
+
+msgid "Do you want to archive this task?"
+msgstr "Apakah Anda ingin mengarsipkan tugas ini?"
+
+msgid "Do you want to un archive this task?"
+msgstr "Apakah Anda ingin membatalkan arsip tugas ini?"
+
+msgid "Do you want Delete this Task ?"
+msgstr "Apakah Anda ingin Menghapus Tugas ini ?"
+
+#| msgid "rotating-shift-update"
+msgid "Time sheet"
+msgstr "Lembar Waktu"
+
+msgid "Do you want to delete this task?"
+msgstr "Apakah Anda ingin menghapus tugas ini?"
+
+#| msgid "user-request-view"
+msgid "Do you want to delete this timesheet?"
+msgstr "Apakah Anda ingin menghapus lembar waktu ini?"
+
+msgid "View Timesheet Chart"
+msgstr "Lihat Grafik Lembar Waktu"
+
+#| msgid "recruitment"
+msgid "Reallocate Shift"
+msgstr "Alokasikan Ulang Shift"
+
+msgid "Compensatory Leave"
+msgstr "Cuti Kompensasi"
+
+msgid "By enabling this compensatory leave feature will available on Leave."
+msgstr "Dengan mengaktifkan fitur cuti kompensasi ini, fitur akan tersedia pada Cuti."
+
+msgid "Total Vacancies"
+msgstr "Total Lowongan"
+
+#| msgid "recruitment"
+msgid "Ongoing Recruitments"
+msgstr "Rekrutmen Berjalan"
+
+msgid "Conversion Rate"
+msgstr "Tingkat Konversi"
+
+msgid "Conversion Rate = ( Total Hired Candidates / Total Candidates ) * 100"
+msgstr "Tingkat Konversi = ( Total Kandidat Diterima / Total Kandidat ) * 100"
+
+#| msgid "attendance-view"
+msgid "Offer Acceptance Rate"
+msgstr "Tingkat Penerimaan Tawaran"
+
+#| msgid "work-records"
+msgid "Talent Pool Status"
+msgstr "Status Kumpulan Talenta"
+
+#| msgid "recruitment"
+msgid "Candidate Offer Letter Status"
+msgstr "Status Surat Penawaran Kandidat"
+
+msgid "Joinings Per Month"
+msgstr "Karyawan Bergabung per Bulan"
+
+#| msgid "pipeline"
+msgid "Current Hiring Pipeline"
+msgstr "Alur Perekrutan Saat Ini"
+
+#| msgid "department-update"
+msgid "Ongoing Recruitments & Hiring Managers"
+msgstr "Rekrutmen Berjalan & Manajer Perekrutan"
+
+#| msgid "attendance-view"
+msgid "Candidates Per Stage"
+msgstr "Kandidat per Tahap"
+
+#| msgid "onboarding"
+msgid "My Onboarding Tasks"
+msgstr "Tugas Onboarding Saya"
+
+msgid "arrow-back-outline"
+msgstr "arrow-back-outline"
+
+#| msgid "employee"
+msgid "Total employee objectives"
+msgstr "Total tujuan karyawan"
+
+#| msgid "key-result-creation"
+msgid "Total key results"
+msgstr "Total hasil utama"
+
+msgid "Total feedbacks"
+msgstr "Total umpan balik"
+
+#| msgid "objective-list-view"
+msgid "Objective status"
+msgstr "Status tujuan"
+
+#| msgid "candidates-view"
+msgid "No objectives are available."
+msgstr "Tidak ada tujuan yang tersedia."
+
+#| msgid "key-result-creation"
+msgid "Key result status"
+msgstr "Status hasil utama"
+
+#| msgid "candidates-view"
+msgid "No key results are available."
+msgstr "Tidak ada hasil utama yang tersedia."
+
+#| msgid "feedback-creation"
+msgid "Feedback status"
+msgstr "Status umpan balik"
+
+#| msgid "candidates-view"
+msgid "No feedbacks are available."
+msgstr "Tidak ada umpan balik yang tersedia."
+
+#| msgid "objective-list-view"
+msgid "Objectives At-Risk"
+msgstr "Tujuan Berisiko"
+
+msgid "Total Projects"
+msgstr "Total Proyek"
+
+msgid "New Projects"
+msgstr "Proyek Baru"
+
+msgid "Projects in progress"
+msgstr "Proyek sedang berjalan"
+
+msgid "Project Status"
+msgstr "Status Proyek"
+
+msgid "Projects due in this month"
+msgstr "Proyek jatuh tempo bulan ini"
+
+msgid "Task Status"
+msgstr "Status Tugas"
+
+msgid "Dashboard Chart Select"
+msgstr "Pemilihan Grafik Dasbor"
+
+#| msgid "recruitment"
+msgid "Select All Charts"
+msgstr "Pilih Semua Grafik"
+
+#| msgid "recruitment"
+msgid "Unselect All Charts"
+msgstr "Batalkan Pilihan Semua Grafik"
+
+#| msgid "employee"
+msgid "Reorder Charts"
+msgstr "Urutkan Ulang Grafik"
+
+#| msgid "employee"
+msgid "Add New Employee"
+msgstr "Tambah Karyawan Baru"
+
+msgid "Enter the details to create a new employee profile."
+msgstr "Masukkan detail untuk membuat profil karyawan baru."
+
+#| msgid "employee"
+msgid "Employee photo"
+msgstr "Foto karyawan"
+
+msgid "Upload JPG, PNG or SVG"
+msgstr "Unggah JPG, PNG, atau SVG"
+
+msgid "max 5MB"
+msgstr "maks 5MB"
+
+msgid "Remove photo"
+msgstr "Hapus foto"
+
+#| msgid "onboarding"
+msgid "Save & Continue"
+msgstr "Simpan & Lanjutkan"
+
+#| msgid "configuration"
+msgid "Account Information"
+msgstr "Informasi Akun"
+
+msgid "Update employee information across all sections."
+msgstr "Perbarui informasi karyawan di semua bagian."
+
+#| msgid "department-update"
+msgid "Change Photo"
+msgstr "Ganti Foto"
+
+#| msgid "job-position-view"
+msgid "Position"
+msgstr "Posisi"
+
+#| msgid "employee"
+msgid "Employment Details"
+msgstr "Detail Pekerjaan"
+
+#| msgid "asset-request-allocation-view"
+msgid "Reporting & Location"
+msgstr "Atasan & Lokasi"
+
+#| msgid "configuration"
+msgid "Contact & Compensation"
+msgstr "Kontak & Kompensasi"
+
+msgid "Salary (from the contract)"
+msgstr "Gaji (dari kontrak)"
+
+#| msgid "employee"
+msgid "Open the contract"
+msgstr "Buka kontrak"
+
+#| msgid "recruitment"
+msgid "Edit in contract"
+msgstr "Edit di kontrak"
+
+#| msgid "monthly"
+msgid "Monthly CTC"
+msgstr "CTC Bulanan"
+
+msgid "No active contract. Pay is set on the employee's contract."
+msgstr "Tidak ada kontrak aktif. Gaji diatur pada kontrak karyawan."
+
+msgid "Create tags used to group and filter employees."
+msgstr "Buat tag yang digunakan untuk mengelompokkan dan memfilter karyawan."
+
+msgid "Manage employee categories such as permanent or contract."
+msgstr "Kelola kategori karyawan seperti permanen atau kontrak."
+
+msgid "Set up rotating shift patterns for employees."
+msgstr "Atur pola shift bergilir untuk karyawan."
+
+#| msgid "rotating-work-type-assign"
+msgid "Set up rotating work type patterns for employees."
+msgstr "Atur pola jenis kerja bergilir untuk karyawan."
+
+msgid "Configure day-wise schedules linked to each shift."
+msgstr "Konfigurasikan jadwal per hari yang terkait dengan setiap shift."
+
+msgid "Create and manage shift definitions used across the organization."
+msgstr "Buat dan kelola definisi shift yang digunakan di seluruh organisasi."
+
+msgid "Define work modes such as office, remote, or hybrid."
+msgstr "Tentukan mode kerja seperti kantor, jarak jauh, atau hibrida."
+
+#| msgid "feedback-answer-get"
+msgid "Feedback for"
+msgstr "Umpan balik untuk"
+
+msgid "Star"
+msgstr "Bintang"
+
+msgid "Strongly Disagree"
+msgstr "Sangat Tidak Setuju"
+
+msgid "Disagree"
+msgstr "Tidak Setuju"
+
+msgid "Neutral"
+msgstr "Netral"
+
+msgid "Agree"
+msgstr "Setuju"
+
+msgid "Strongly Agree"
+msgstr "Sangat Setuju"
+
+msgid "Perfect"
+msgstr "Sempurna"
+
+msgid "Good"
+msgstr "Baik"
+
+msgid "Average"
+msgstr "Cukup"
+
+msgid "Bad"
+msgstr "Buruk"
+
+#| msgid "update-deduction"
+msgid "Submit Feedback"
+msgstr "Kirim Umpan Balik"
+
+msgid "Unanswered questions will be skipped and cannot be answered later."
+msgstr "Pertanyaan yang tidak dijawab akan dilewati dan tidak dapat dijawab nanti."
+
+#| msgid "job-position-view"
+msgid "You have answered every question."
+msgstr "Anda telah menjawab semua pertanyaan."
+
+#| msgid "update-deduction"
+msgid "Submit Feedback?"
+msgstr "Kirim Umpan Balik?"
+
+#| msgid "employee"
+msgid "Answered"
+msgstr "Sudah Dijawab"
+
+msgid "Answers"
+msgstr "Jawaban"
+
+msgid "No answers have been submitted yet"
+msgstr "Belum ada jawaban yang dikirim"
+
+msgid "Loading more answers..."
+msgstr "Memuat lebih banyak jawaban..."
+
+msgid "Do you want archive this Feedback ?"
+msgstr "Apakah Anda ingin mengarsipkan Umpan Balik ini?"
+
+#| msgid "requested"
+msgid "Request feedback"
+msgstr "Minta umpan balik"
+
+#| msgid "requested"
+msgid "request"
+msgstr "permintaan"
+
+#| msgid "employee"
+msgid "Answered Employees"
+msgstr "Karyawan yang Sudah Menjawab"
+
+#| msgid "employee"
+msgid "Employees not answered yet"
+msgstr "Karyawan yang Belum Menjawab"
+
+msgid "Cyclic feedback period"
+msgstr "Periode umpan balik siklik"
+
+#| msgid "requested"
+msgid "Next feedback on"
+msgstr "Umpan balik berikutnya pada"
+
+#| msgid "feedback-answer-get"
+msgid "Feedback Answers"
+msgstr "Jawaban Umpan Balik"
+
+#| msgid "feedback-view"
+msgid "Feedback Overview"
+msgstr "Ikhtisar Umpan Balik"
+
+msgid "Not-completed"
+msgstr "Belum selesai"
+
+msgid "Answer View"
+msgstr "Tampilan Jawaban"
+
+msgid "Subordinates"
+msgstr "Bawahan"
+
+msgid "Colleague"
+msgstr "Rekan Kerja"
+
+#| msgid "employee"
+msgid "Other Employees"
+msgstr "Karyawan Lainnya"
+
+msgid "Link copied:"
+msgstr "Tautan disalin:"
+
+msgid "No answers yet."
+msgstr "Belum ada jawaban."
+
+msgid "Question Type"
+msgstr "Jenis Pertanyaan"
+
+msgid "Question"
+msgstr "Pertanyaan"
+
+#| msgid "recruitment"
+msgid "Create Asset Request"
+msgstr "Buat Permintaan Aset"
+
+#| msgid "view-reimbursement"
+msgid "Create Reimbursement"
+msgstr "Buat Penggantian Biaya"
+
+#| msgid "work-type-request-view"
+msgid "Create Work Type Request"
+msgstr "Buat Permintaan Jenis Kerja"
+
+msgid "Create Leave Request"
+msgstr "Buat Pengajuan Cuti"
+
+#| msgid "attendance"
+msgid "Create Attendance Request"
+msgstr "Buat Permintaan Kehadiran"
+
+#| msgid "recruitment"
+msgid "Create Announcement"
+msgstr "Buat Pengumuman"
+
+#| msgid "update-deduction"
+msgid "Quick Actions"
+msgstr "Tindakan Cepat"
+
+msgid "Forgot Password"
+msgstr "Lupa Kata Sandi"
+
+msgid "Type in your username or email to reset the password."
+msgstr "Ketik nama pengguna atau email Anda untuk mengatur ulang kata sandi."
+
+#| msgid "employee"
+msgid "Username or email"
+msgstr "Nama pengguna atau email"
+
+msgid "e.g. jane.doe@acme.com"
+msgstr "cth. jane.doe@acme.com"
+
+#| msgid "recruitment"
+msgid "Send reset link"
+msgstr "Kirim tautan reset"
+
+msgid "Reset link will be sent to your registered email"
+msgstr "Tautan reset akan dikirim ke email terdaftar Anda"
+
+#| msgid "settings"
+msgid "Search by field or value…"
+msgstr "Cari berdasarkan bidang atau nilai…"
+
+msgid "No changes match your filters."
+msgstr "Tidak ada perubahan yang cocok dengan filter Anda."
+
+#| msgid "type-update"
+msgid "Select this entry"
+msgstr "Pilih entri ini"
+
+msgid "more"
+msgstr "lainnya"
+
+#| msgid "employee"
+msgid "Show less"
+msgstr "Tampilkan lebih sedikit"
+
+msgid "Restore previous state"
+msgstr "Kembalikan ke keadaan sebelumnya"
+
+msgid "This will revert the object to a previous state."
+msgstr "Ini akan mengembalikan objek ke keadaan sebelumnya."
+
+msgid "Yes, revert it"
+msgstr "Ya, kembalikan"
+
+msgid "Revert"
+msgstr "Kembalikan"
+
+msgid "Show, hide, or reorder"
+msgstr "Tampilkan, sembunyikan, atau urutkan ulang"
+
+#| msgid "recruitment"
+msgid "Search columns"
+msgstr "Cari kolom"
+
+#| msgid "recruitment"
+msgid "Select all columns"
+msgstr "Pilih semua kolom"
+
+msgid "Drag rows to reorder columns"
+msgstr "Seret baris untuk mengurutkan ulang kolom"
+
+#| msgid "configuration"
+msgid "Delete Confirmation"
+msgstr "Konfirmasi Penghapusan"
+
+msgid "Deleting the record"
+msgstr "Menghapus catatan"
+
+msgid "would require managing the following related objects:"
+msgstr "akan memerlukan pengelolaan objek terkait berikut:"
+
+#| msgid "attendance"
+msgid "Protected Records"
+msgstr "Catatan yang Dilindungi"
+
+#| msgid "user-request-view"
+msgid "Other Related Records"
+msgstr "Catatan Terkait Lainnya"
+
+msgid "I have took manual action for the protected records"
+msgstr "Saya telah mengambil tindakan manual untuk catatan yang dilindungi"
+
+msgid "I acknowledge, I won't be able to revert this"
+msgstr "Saya mengakui, saya tidak akan dapat membatalkan ini"
+
+msgid "Confirming to delete the related and protected records"
+msgstr "Mengonfirmasi penghapusan catatan terkait dan yang dilindungi"
+
+msgid "Action Required"
+msgstr "Tindakan Diperlukan"
+
+#| msgid "employee"
+msgid "File name"
+msgstr "Nama file"
+
+msgid "Leave blank for the default name"
+msgstr "Kosongkan untuk nama default"
+
+#| msgid "type-update"
+msgid "Remove filter"
+msgstr "Hapus filter"
+
+msgid "Lookup"
+msgstr "Lookup"
+
+#| msgid "recruitment"
+msgid "Select a field first"
+msgstr "Pilih bidang terlebih dahulu"
+
+msgid "Save And Add Another"
+msgstr "Simpan dan Tambah Lagi"
+
+msgid "Assign Leave"
+msgstr "Tetapkan Cuti"
+
+#| msgid "employee-profile"
+msgid "View employee profile"
+msgstr "Lihat profil karyawan"
+
+#| msgid "department-update"
+msgid "Manage Tabs"
+msgstr "Kelola Tab"
+
+msgid "Items"
+msgstr "Item"
+
+#| msgid "roster"
+msgid "Import Records"
+msgstr "Impor Catatan"
+
+msgid "sub-group"
+msgstr "sub-grup"
+
+msgid "Shows a table of records"
+msgstr "Menampilkan tabel catatan"
+
+#| msgid "recruitment"
+msgid "Select field"
+msgstr "Pilih bidang"
+
+msgid "Show All"
+msgstr "Tampilkan Semua"
+
+msgid "Quick filter"
+msgstr "Filter cepat"
+
+#| msgid "recruitment"
+msgid "Reject request"
+msgstr "Tolak permintaan"
+
+#| msgid "recruitment"
+msgid "Last Activity"
+msgstr "Aktivitas Terakhir"
+
+#| msgid "assign-view"
+msgid "No tags assigned"
+msgstr "Belum ada tag yang ditugaskan"
+
+msgid "Forwarded to"
+msgstr "Diteruskan ke"
+
+msgid "Choose or Drop Files Here"
+msgstr "Pilih atau Letakkan File di Sini"
+
+#| msgid "type-update"
+msgid "Edit Ticket"
+msgstr "Edit Tiket"
+
+msgid "Toggle Rich Text"
+msgstr "Alihkan Teks Kaya"
+
+msgid "Write your message here..."
+msgstr "Tulis pesan Anda di sini..."
+
+#| msgid "user-request-view"
+msgid "Do you want to delete the automation?"
+msgstr "Apakah Anda ingin menghapus otomatisasi ini?"
+
+#| msgid "attendance"
+msgid "Todays's New Joiners"
+msgstr "Karyawan Bergabung Baru Hari Ini"
+
+#| msgid "type-view"
+msgid "Leave on today"
+msgstr "Cuti hari ini"
+
+msgid "Joining this week"
+msgstr "Bergabung minggu ini"
+
+#| msgid "update-deduction"
+msgid "Total Strength"
+msgstr "Total Karyawan"
+
+#| msgid "shift-request-view"
+msgid "Shift Requests to Approve"
+msgstr "Permintaan Shift yang Perlu Disetujui"
+
+#| msgid "shift-request-view"
+msgid "Work Type Requests to Approve"
+msgstr "Permintaan Jenis Kerja yang Perlu Disetujui"
+
+#| msgid "employee"
+msgid "Employee Work Information"
+msgstr "Informasi Kerja Karyawan"
+
+#| msgid "employee"
+msgid "Search Employee"
+msgstr "Cari Karyawan"
+
+msgid "Candidates Started Onboarding"
+msgstr "Kandidat yang Memulai Onboarding"
+
+#| msgid "shift-request-view"
+msgid "Asset Requests To Approve"
+msgstr "Permintaan Aset yang Perlu Disetujui"
+
+msgid "Overall Leave"
+msgstr "Cuti Keseluruhan"
+
+#| msgid "shift-request-view"
+msgid "Leave Requests To Approve"
+msgstr "Pengajuan Cuti yang Perlu Disetujui"
+
+#| msgid "leave-allocation-request-view"
+msgid "Leave Allocation Request To Approve"
+msgstr "Permintaan Alokasi Cuti yang Perlu Disetujui"
+
+#| msgid "feedback-answer-get"
+msgid "Feedback To Answers"
+msgstr "Umpan Balik untuk Dijawab"
+
+#| msgid "shift-request-view"
+msgid "No charts are available at the moment..."
+msgstr "Tidak ada grafik yang tersedia saat ini..."
+
+#| msgid "settings"
+msgid "Toggle theme"
+msgstr "Alihkan tema"
+
+msgid "Take a tour"
+msgstr "Ikuti tur"
+
+msgid "All Notifications"
+msgstr "Semua Notifikasi"
+
+#| msgid "employee"
+msgid "Reorder Dashboard Charts"
+msgstr "Urutkan Ulang Grafik Dasbor"
+
+msgid "Lock sidebar open"
+msgstr "Kunci sidebar terbuka"
+
+msgid "Unlock sidebar (auto-collapses on hover-out)"
+msgstr "Buka kunci sidebar (otomatis menciut saat hover keluar)"
+
+msgid "My Company"
+msgstr "Perusahaan Saya"
+
+#| msgid "onboarding"
+msgid "Main navigation"
+msgstr "Navigasi utama"
+
+#| msgid "horilla-theme"
+msgid "Horilla HR version"
+msgstr "Versi Horilla HR"
+
+#| msgid "employee-permission-assign"
+msgid "Version"
+msgstr "Versi"
+
+msgid "Select all users"
+msgstr "Pilih semua pengguna"
+
+#| msgid "horilla-theme"
+msgid "Horilla HRMS"
+msgstr "Horilla HRMS"
+
+msgid "Sign Up"
+msgstr "Daftar"
+
+msgid "Icon"
+msgstr "Ikon"
+
+msgid "Next Step"
+msgstr "Langkah Berikutnya"
+
+msgid "Skip"
+msgstr "Lewati"
+
+msgid "Go To Home"
+msgstr "Ke Beranda"
+
+msgid "Authentication"
+msgstr "Autentikasi"
+
+msgid "Database Authentication"
+msgstr "Autentikasi Database"
+
+msgid "Database authentication password"
+msgstr "Kata sandi autentikasi database"
+
+msgid "Please sign up to access the Horilla HRMS."
+msgstr "Silakan daftar untuk mengakses Horilla HRMS."
+
+msgid "e.g. Adam"
+msgstr "cth. Adam"
+
+msgid "e.g. Luis"
+msgstr "cth. Luis"
+
+msgid "e.g. adam.luis@horilla.com"
+msgstr "cth. adam.luis@horilla.com"
+
+msgid "e.g. 9865324512"
+msgstr "cth. 9865324512"
+
+msgid "e.g. PEP001"
+msgstr "cth. PEP001"
+
+msgid "Use alphanumeric characters"
+msgstr "Gunakan karakter alfanumerik"
+
+msgid "Secure Sign-up"
+msgstr "Pendaftaran Aman"
+
+msgid "Compensatory Leave Type"
+msgstr "Jenis Cuti Kompensasi"
+
+msgid "This leave type will be used for assigning compensatory leaves."
+msgstr "Jenis cuti ini akan digunakan untuk menetapkan cuti kompensasi."
+
+#| msgid "employee"
+msgid "Add Comments"
+msgstr "Tambahkan Komentar"
+
+#| msgid "leave-allocation-request-view"
+msgid "'s leave allocation request"
+msgstr "'s permintaan alokasi cuti"
+
+#| msgid "leave-allocation-request-view"
+msgid "No Comments have been added for this Leave Allocation Request"
+msgstr "Belum ada Komentar yang ditambahkan untuk Permintaan Alokasi Cuti ini"
+
+msgid "Requested Days"
+msgstr "Hari yang Diminta"
+
+msgid "You have No leave requests for this month."
+msgstr "Anda tidak memiliki Pengajuan Cuti untuk bulan ini."
+
+#| msgid "user-request-view"
+msgid "'s leave request"
+msgstr "'s pengajuan cuti"
+
+#| msgid "leave-allocation-request-view"
+msgid "No Comments have been added for this Leave request"
+msgstr "Belum ada Komentar yang ditambahkan untuk Pengajuan Cuti ini"
+
+msgid "Create Leave Type"
+msgstr "Buat Jenis Cuti"
+
+#| msgid "employee"
+msgid "Basic Details"
+msgstr "Detail Dasar"
+
+msgid "Name, payment and request rules."
+msgstr "Nama, pembayaran, dan aturan permintaan."
+
+#| msgid "objective-creation"
+msgid "Something on this step needs attention"
+msgstr "Ada yang perlu diperhatikan pada langkah ini"
+
+#| msgid "user-request-view"
+msgid "Leave Rules"
+msgstr "Aturan Cuti"
+
+msgid "Limits, reset, carryforward and exclusions."
+msgstr "Batasan, reset, carryforward, dan pengecualian."
+
+#| msgid "recruitment"
+msgid "Leave Payment"
+msgstr "Pembayaran Cuti"
+
+#| msgid "recruitment"
+msgid "Encashable"
+msgstr "Dapat Dicairkan"
+
+#| msgid "company"
+msgid "Remove Icon"
+msgstr "Hapus Ikon"
+
+msgid "Require Approval"
+msgstr "Memerlukan Persetujuan"
+
+msgid "Require Attachment"
+msgstr "Memerlukan Lampiran"
+
+msgid "Limit Leave Days"
+msgstr "Batasi Hari Cuti"
+
+#| msgid "assign-view"
+msgid "Reset Leave Balance"
+msgstr "Reset Saldo Cuti"
+
+msgid "Reset Period"
+msgstr "Periode Reset"
+
+msgid "How often the leave balance is reset."
+msgstr "Seberapa sering saldo cuti direset."
+
+msgid "Reset Month"
+msgstr "Bulan Reset"
+
+msgid "Reset Day"
+msgstr "Hari Reset"
+
+msgid "Reset Weekday"
+msgstr "Hari Reset Mingguan"
+
+msgid "Custom Reset Days"
+msgstr "Hari Reset Kustom"
+
+#| msgid ""
+#| "Number of days after which an announcement automatically expires when no "
+#| "expiry date is set."
+msgid "Number of days after which the leave balance is reset."
+msgstr "Jumlah hari setelah saldo cuti direset."
+
+msgid "Carryforward Type"
+msgstr "Jenis Carryforward"
+
+msgid "Carryforward Maximum"
+msgstr "Maksimum Carryforward"
+
+msgid "Carryforward Expires In"
+msgstr "Carryforward Kedaluwarsa Dalam"
+
+msgid "Carryforward Expiry Period"
+msgstr "Periode Kedaluwarsa Carryforward"
+
+msgid "The unit of time (days, months or years) for the carryforward expiry."
+msgstr "Satuan waktu (hari, bulan, atau tahun) untuk kedaluwarsa carryforward."
+
+msgid "Carryforward Expiry Date"
+msgstr "Tanggal Kedaluwarsa Carryforward"
+
+msgid "Exclude Company Weekoff"
+msgstr "Kecualikan Weekoff Perusahaan"
+
+msgid "Exclude Holidays"
+msgstr "Kecualikan Hari Libur"
+
+msgid "Update Leave Type"
+msgstr "Perbarui Jenis Cuti"
+
+msgid "Do you want to limit leave days for this leave type?"
+msgstr "Apakah Anda ingin membatasi hari cuti untuk jenis cuti ini?"
+
+msgid "Do you need to reset leaves based on conditions?"
+msgstr "Apakah Anda perlu mereset cuti berdasarkan kondisi?"
+
+msgid "The time period for the leave to reset."
+msgstr "Periode waktu untuk cuti direset."
+
+msgid "The conditions for carrying forward the balance of leave."
+msgstr "Kondisi untuk membawa saldo cuti ke depan."
+
+msgid "Carryforward Max"
+msgstr "Maks Carryforward"
+
+msgid "The maximum number of leave that can be carried forward."
+msgstr "Jumlah maksimum cuti yang dapat dibawa ke depan."
+
+msgid "Carryforward Expire In"
+msgstr "Kedaluwarsa Carryforward Dalam"
+
+msgid "The count of carryforward expire period"
+msgstr "Jumlah periode kedaluwarsa carryforward"
+
+msgid "Carryforward Expire Period"
+msgstr "Periode Kedaluwarsa Carryforward"
+
+msgid "The time period for the expiration of carryforward leave."
+msgstr "Periode waktu untuk kedaluwarsa cuti carryforward."
+
+msgid "Carryforward Expire Date"
+msgstr "Tanggal Kedaluwarsa Carryforward"
+
+#| msgid "employee"
+msgid "Choose Icon"
+msgstr "Pilih Ikon"
+
+msgid "Do you need to encash pending leave days?"
+msgstr "Apakah Anda perlu mencairkan hari cuti yang tertunda?"
+
+#| msgid "user-request-view"
+msgid "Total Leave Taken"
+msgstr "Total Cuti yang Diambil"
+
+msgid "Carried-forward leave lapses on this date"
+msgstr "Cuti yang dibawa ke depan kedaluwarsa pada tanggal ini"
+
+msgid "Carry Forward Expiry"
+msgstr "Kedaluwarsa Carryforward"
+
+#| msgid "shift-request-view"
+msgid "Nothing to expire"
+msgstr "Tidak ada yang kedaluwarsa"
+
+#| msgid "employee"
+msgid "Next scheduled leave reset"
+msgstr "Reset cuti terjadwal berikutnya"
+
+msgid "Next Leave Reset"
+msgstr "Reset Cuti Berikutnya"
+
+#| msgid "view-allowance"
+msgid "Balance after"
+msgstr "Saldo setelah"
+
+msgid "Welcome to"
+msgstr "Selamat datang di"
+
+msgid "HR"
+msgstr "HR"
+
+msgid "Please login to access the dashboard."
+msgstr "Silakan masuk untuk mengakses dasbor."
+
+msgid "Sign In"
+msgstr "Masuk"
+
+#| msgid "type-view"
+msgid "Initialize Database"
+msgstr "Inisialisasi Database"
+
+msgid "Load Demo Data"
+msgstr "Muat Data Demo"
+
+msgid "ago by "
+msgstr "lalu oleh "
+
+msgid "All Caught Up!"
+msgstr "Semua Sudah Terbaru!"
+
+#| msgid "shift-request-view"
+msgid "You have no new notifications at the moment"
+msgstr "Anda tidak memiliki notifikasi baru saat ini"
+
+msgid "Notifications"
+msgstr "Notifikasi"
+
+msgid "Notification Sound"
+msgstr "Suara Notifikasi"
+
+#| msgid "update-deduction"
+msgid "Mark All as Read"
+msgstr "Tandai Semua sebagai Dibaca"
+
+#| msgid "configuration"
+msgid "Clear Notifications"
+msgstr "Hapus Notifikasi"
+
+#| msgid "configuration"
+msgid "View all Notification"
+msgstr "Lihat semua Notifikasi"
+
+msgid "Anonymous"
+msgstr "Anonim"
+
+msgid "Exit Ratio"
+msgstr "Rasio Keluar"
+
+msgid "Archived Employees / Total Employees"
+msgstr "Karyawan yang Diarsipkan / Total Karyawan"
+
+msgid "Exiting to Joining Ratio"
+msgstr "Rasio Keluar terhadap Bergabung"
+
+msgid "Exiting Employees : Joining Employees"
+msgstr "Karyawan Keluar : Karyawan Bergabung"
+
+#| msgid "employee"
+msgid "Archived Employees"
+msgstr "Karyawan yang Diarsipkan"
+
+msgid "Joining and Offboarding Chart"
+msgstr "Grafik Bergabung dan Offboarding"
+
+msgid "Department - JobPosition Offboarding"
+msgstr "Departemen - Posisi Pekerjaan Offboarding"
+
+#| msgid "recruitment"
+msgid "Not Returned Assets"
+msgstr "Aset yang Belum Dikembalikan"
+
+#| msgid "onboarding"
+msgid "Offboarding Employees Feedbacks"
+msgstr "Umpan Balik Karyawan Offboarding"
+
+#| msgid "employee"
+msgid "'s Note"
+msgstr "'s Catatan"
+
+#| msgid "stage-view"
+msgid "stage"
+msgstr "tahap"
+
+#| msgid "attendance"
+msgid "Resignation Request"
+msgstr "Permintaan Pengunduran Diri"
+
+msgid "Start Value"
+msgstr "Nilai Awal"
+
+msgid "Target Value"
+msgstr "Nilai Target"
+
+msgid "Progress Percentage"
+msgstr "Persentase Kemajuan"
+
+msgid "Key Results"
+msgstr "Hasil Utama"
+
+#| msgid "key-result-creation"
+msgid "Add Key Result"
+msgstr "Tambah Hasil Utama"
+
+msgid "Do you want to un-archive this employee objective?"
+msgstr "Apakah Anda ingin membatalkan arsip tujuan karyawan ini?"
+
+msgid "Do you want to delete this employee objective?"
+msgstr "Apakah Anda ingin menghapus tujuan karyawan ini?"
+
+msgid "Albert Camus"
+msgstr "Albert Camus"
+
+msgid "field of "
+msgstr "bidang dari "
+
+#| msgid "key-result-creation"
+msgid "key result"
+msgstr "hasil utama"
+
+msgid "from"
+msgstr "dari"
+
+msgid "to"
+msgstr "ke"
+
+msgid "added a comment"
+msgstr "menambahkan komentar"
+
+#| msgid "department-update"
+msgid "updated objective details"
+msgstr "memperbarui detail tujuan"
+
+msgid "There are no assignees for this objective at the moment."
+msgstr "Tidak ada penerima tugas untuk tujuan ini saat ini."
+
+msgid "Oops..."
+msgstr "Ups..."
+
+msgid "Current Value Cannot be -ve"
+msgstr "Nilai Saat Ini Tidak Boleh Negatif"
+
+#| msgid "employee"
+msgid "Employee Onboarding"
+msgstr "Onboarding Karyawan"
+
+msgid "Login"
+msgstr "Masuk"
+
+msgid "Profile Setup"
+msgstr "Pengaturan Profil"
+
+msgid "Account number"
+msgstr "Nomor rekening"
+
+msgid "Country *"
+msgstr "Negara *"
+
+msgid "State *"
+msgstr "Provinsi *"
+
+msgid "Finish Onboarding"
+msgstr "Selesaikan Onboarding"
+
+msgid "DOB"
+msgstr "TTL"
+
+msgid "Emergency Contact Number"
+msgstr "Nomor Kontak Darurat"
+
+#| msgid "shift-request-view"
+msgid "No Tasks found."
+msgstr "Tidak ada Tugas yang ditemukan."
+
+#| msgid "employee-profile"
+msgid "Complete Profile"
+msgstr "Lengkapi Profil"
+
+msgid "Welcome Aboard"
+msgstr "Selamat Bergabung"
+
+msgid "User Photo"
+msgstr "Foto Pengguna"
+
+msgid "Welcome Aboard!"
+msgstr "Selamat Bergabung!"
+
+msgid "Hey there, welcome to our team. Let's get you started."
+msgstr "Halo, selamat datang di tim kami. Mari kita mulai."
+
+msgid "Zoom in"
+msgstr "Perbesar"
+
+msgid "Zoom out"
+msgstr "Perkecil"
+
+msgid "Pan up"
+msgstr "Geser ke atas"
+
+msgid "Pan left"
+msgstr "Geser ke kiri"
+
+msgid "Pan right"
+msgstr "Geser ke kanan"
+
+msgid "Pan down"
+msgstr "Geser ke bawah"
+
+#| msgid "candidates-view"
+msgid "No organization data available"
+msgstr "Tidak ada data organisasi yang tersedia"
+
+msgid "Employee Contribution"
+msgstr "Kontribusi Karyawan"
+
+msgid "Employer Contribution"
+msgstr "Kontribusi Pemberi Kerja"
+
+msgid "More info"
+msgstr "Info lebih lanjut"
+
+msgid "How this was worked out"
+msgstr "Cara perhitungan ini"
+
+msgid "Day by day"
+msgstr "Harian"
+
+msgid "Upper limit"
+msgstr "Batas atas"
+
+msgid "reached"
+msgstr "tercapai"
+
+#| msgid "recruitment"
+msgid "Unpaid days"
+msgstr "Hari tidak dibayar"
+
+msgid "Flat amount per day"
+msgstr "Jumlah tetap per hari"
+
+msgid "loss of pay = unpaid days × flat amount"
+msgstr "potongan gaji = hari tidak dibayar × jumlah tetap"
+
+msgid "Loss of pay"
+msgstr "Potongan gaji"
+
+msgid "Gross pay"
+msgstr "Gaji kotor"
+
+msgid "Basic pay"
+msgstr "Gaji pokok"
+
+#| msgid "task-all"
+msgid "Total days"
+msgstr "Total hari"
+
+msgid "per-day amount = wage ÷ total days"
+msgstr "jumlah per hari = upah ÷ total hari"
+
+msgid "(rounded for display)"
+msgstr "(dibulatkan untuk tampilan)"
+
+msgid "loss of pay = unpaid days × per-day amount"
+msgstr "potongan gaji = hari tidak dibayar × jumlah per hari"
+
+msgid "The exact daily rate isn't tracked for this contract's wage type."
+msgstr "Tarif harian yang tepat tidak dilacak untuk jenis upah kontrak ini."
+
+msgid "Loss of Pay"
+msgstr "Potongan Gaji"
+
+msgid "Do you want to send the payslip by mail?"
+msgstr "Apakah Anda ingin mengirim slip gaji melalui email?"
+
+msgid "Send via mail"
+msgstr "Kirim via email"
+
+#| msgid "user-request-view"
+msgid "A paid payslip cannot be edited"
+msgstr "Slip gaji yang sudah dibayar tidak dapat diedit"
+
+#| msgid "update-deduction"
+msgid "Edit or add components"
+msgstr "Edit atau tambah komponen"
+
+msgid "Total Deductions"
+msgstr "Total Potongan"
+
+#| msgid "view-allowance"
+msgid "Bank account"
+msgstr "Rekening bank"
+
+#| msgid "type-view"
+msgid "Hourly rate"
+msgstr "Tarif per jam"
+
+#| msgid "shift-request-view"
+msgid "Regular hours"
+msgstr "Jam reguler"
+
+msgid "paid at the rate"
+msgstr "dibayar dengan tarif"
+
+#| msgid "attendance"
+msgid "Week off OT"
+msgstr "Lembur Hari Libur"
+
+#| msgid "key-result-creation"
+msgid "Taxable gross"
+msgstr "Gaji kotor kena pajak"
+
+#| msgid "configuration"
+msgid "Contract Basic"
+msgstr "Pokok Kontrak"
+
+msgid "Adjusted Basic"
+msgstr "Pokok yang Disesuaikan"
+
+msgid "Why This Is Adjusted"
+msgstr "Mengapa Ini Disesuaikan"
+
+#| msgid "recruitment"
+msgid "Paid days"
+msgstr "Hari dibayar"
+
+msgid "What counts as paid"
+msgstr "Apa yang dihitung sebagai dibayar"
+
+msgid "Only the loss-of-pay figure beside it is excluded."
+msgstr "Hanya angka potongan gaji di sampingnya yang dikecualikan."
+
+msgid "Loss of pay days"
+msgstr "Hari potongan gaji"
+
+msgid "partly paid"
+msgstr "dibayar sebagian"
+
+#| msgid "settings"
+msgid "Earnings"
+msgstr "Pendapatan"
+
+msgid "Basic Pay"
+msgstr "Gaji Pokok"
+
+msgid "Where this comes from"
+msgstr "Sumber nilai ini"
+
+msgid "Loss of pay comes off this before anything else is worked out."
+msgstr "Potongan gaji dikurangi dari sini sebelum hal lain dihitung."
+
+msgid "Salary Adjustments"
+msgstr "Penyesuaian Gaji"
+
+msgid "Loss of Pay (LOP)"
+msgstr "Potongan Gaji (LOP)"
+
+msgid "Deducted from Basic Pay"
+msgstr "Dipotong dari Gaji Pokok"
+
+#| msgid "update-deduction"
+msgid "Leave Payment Reduction"
+msgstr "Pengurangan Pembayaran Cuti"
+
+#, python-format
+msgid "%(partial_pay_days)s day(s) on a partially paid leave type"
+msgstr "%(partial_pay_days)s hari pada jenis cuti yang dibayar sebagian"
+
+msgid "off basic pay"
+msgstr "dari gaji pokok"
+
+msgid "off gross pay"
+msgstr "dari gaji kotor"
+
+msgid "before tax"
+msgstr "sebelum pajak"
+
+msgid "Income Tax"
+msgstr "Pajak Penghasilan"
+
+#| msgid "payroll"
+msgid "off net pay"
+msgstr "dari gaji bersih"
+
+#| msgid "update-deduction"
+msgid "Deductions owed"
+msgstr "Potongan yang terutang"
+
+msgid "Capped at gross pay"
+msgstr "Dibatasi pada gaji kotor"
+
+msgid "cannot deduct more than was earned"
+msgstr "tidak dapat memotong lebih dari yang diperoleh"
+
+#| msgid "update-deduction"
+msgid "Deductions Taken"
+msgstr "Potongan yang Diambil"
+
+#| msgid "user-request-view"
+msgid "could not be deducted."
+msgstr "tidak dapat dipotong."
+
+#| msgid "On Leave"
+msgid "Partially paid leave"
+msgstr "Cuti dibayar sebagian"
+
+#| msgid "recruitment"
+msgid "'s reimbursement request"
+msgstr "'s permintaan penggantian biaya"
+
+#| msgid "leave-allocation-request-view"
+msgid "No Comments have been added for this reimbursement request"
+msgstr "Belum ada Komentar yang ditambahkan untuk permintaan penggantian biaya ini"
+
+msgid "Symbol shown for monetary values (e.g. $, €)."
+msgstr "Simbol yang ditampilkan untuk nilai moneter (cth. $, €)."
+
+msgid "Whether the symbol appears before (prefix) or after (suffix)."
+msgstr "Apakah simbol muncul sebelum (prefiks) atau setelah (sufiks)."
+
+msgid "Default Notice Period"
+msgstr "Masa Pemberitahuan Default"
+
+msgid " Set initial notice period (in days)"
+msgstr " Atur masa pemberitahuan awal (dalam hari)"
+
+msgid "No tax filing status has been recorded."
+msgstr "Belum ada status pelaporan pajak yang tercatat."
+
+msgid "Score"
+msgstr "Skor"
+
+#| msgid "configuration"
+msgid "Needs verification"
+msgstr "Perlu verifikasi"
+
+#| msgid "candidate-update"
+msgid "Candidate Added"
+msgstr "Kandidat Ditambahkan"
+
+#| msgid "recruitment"
+msgid "Create Candidate"
+msgstr "Buat Kandidat"
+
+#| msgid "user-request-view"
+msgid "Are you sure you want to delete this resume?"
+msgstr "Apakah Anda yakin ingin menghapus resume ini?"

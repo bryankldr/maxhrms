@@ -1,0 +1,530 @@
+msgid "An unexpected error occurred. Please refresh the page."
+msgstr "Terjadi kesalahan tak terduga. Silakan muat ulang halaman."
+
+msgid "Do you really want to validate all the selected attendances?"
+msgstr "Apakah Anda benar-benar ingin memvalidasi semua kehadiran yang dipilih?"
+
+msgid "No rows are selected from Validate Attendances."
+msgstr "Tidak ada baris yang dipilih dari Validasi Kehadiran."
+
+msgid "Do you really want to approve OT for all the selected attendances?"
+msgstr "Apakah Anda benar-benar ingin menyetujui lembur untuk semua kehadiran yang dipilih?"
+
+msgid "No rows are selected from OT Attendances."
+msgstr "Tidak ada baris yang dipilih dari Kehadiran Lembur."
+
+msgid "Do you really want to reject all the selected attendance requests?"
+msgstr "Apakah Anda benar-benar ingin menolak semua permintaan kehadiran yang dipilih?"
+
+msgid "Pending Attendance Update Request!"
+msgstr "Permintaan Pembaruan Kehadiran Tertunda!"
+
+msgid "View Request"
+msgstr "Lihat Permintaan"
+
+msgid "Employees Imported Successfully"
+msgstr "Karyawan Berhasil Diimpor"
+
+msgid "You have"
+msgstr "Anda memiliki"
+
+msgid "errors. Do you want to download the error list?"
+msgstr "kesalahan. Apakah Anda ingin mengunduh daftar kesalahan?"
+
+msgid "Download error list & Skip Import"
+msgstr "Unduh daftar kesalahan & Lewati Impor"
+
+msgid "Download error list & Continue Import"
+msgstr "Unduh daftar kesalahan & Lanjutkan Impor"
+
+msgid "Invalid File"
+msgstr "Berkas Tidak Valid"
+
+msgid "Please upload a valid XLSX file."
+msgstr "Silakan unggah berkas XLSX yang valid."
+
+msgid "Stage updated"
+msgstr "Tahap diperbarui"
+
+msgid "Failed to update sequence: "
+msgstr "Gagal memperbarui urutan: "
+
+msgid "Sequence updated"
+msgstr "Urutan diperbarui"
+
+msgid "Confirm Stage Change"
+msgstr "Konfirmasi Perubahan Tahap"
+
+msgid "Don't show this again in this session"
+msgstr "Jangan tampilkan ini lagi dalam sesi ini"
+
+msgid "Cannot Change Stage"
+msgstr "Tidak Dapat Mengubah Tahap"
+
+msgid "This move is not allowed."
+msgstr "Pemindahan ini tidak diizinkan."
+
+msgid "Employees"
+msgstr "Karyawan"
+
+msgid "Number of days"
+msgstr "Jumlah hari"
+
+msgid "Draft"
+msgstr "Draf"
+
+msgid "Review Ongoing"
+msgstr "Tinjauan Berlangsung"
+
+msgid "Confirmed"
+msgstr "Dikonfirmasi"
+
+msgid "Paid"
+msgstr "Dibayar"
+
+msgid "Leave count"
+msgstr "Jumlah cuti"
+
+msgid "Do you wish to create a Leave Report?"
+msgstr "Apakah Anda ingin membuat Laporan Cuti?"
+
+msgid "Do you want to reject the selected leave requests?"
+msgstr "Apakah Anda ingin menolak permintaan cuti yang dipilih?"
+
+msgid "Onboarding Candidates"
+msgstr "Kandidat Onboarding"
+
+msgid "Candidates per Stage"
+msgstr "Kandidat per Tahap"
+
+msgid "Number of Candidates"
+msgstr "Jumlah Kandidat"
+
+msgid "Do you want to send the payslip by mail?"
+msgstr "Apakah Anda ingin mengirim slip gaji melalui email?"
+
+msgid "Name of Employees"
+msgstr "Nama Karyawan"
+
+msgid "Amount"
+msgstr "Jumlah"
+
+msgid "Objective"
+msgstr "Tujuan"
+
+msgid "Key Result"
+msgstr "Hasil Utama"
+
+msgid "Feedback"
+msgstr "Umpan Balik"
+
+msgid "Upload Completed!"
+msgstr "Unggahan Selesai!"
+
+msgid "Imported Successfully!"
+msgstr "Berhasil Diimpor!"
+
+msgid "Please upload a file with the .xlsx extension only."
+msgstr "Silakan unggah berkas hanya dengan ekstensi .xlsx."
+
+msgid "Hired Candidates"
+msgstr "Kandidat yang Direkrut"
+
+msgid "Stage sequence updated"
+msgstr "Urutan tahap diperbarui"
+
+msgid "Dashboard"
+msgstr "Dasbor"
+
+msgid "Horilla dashboard section"
+msgstr "Bagian dasbor Horilla"
+
+msgid "Mark Attendance"
+msgstr "Tandai Kehadiran"
+
+msgid "Used to mark your attendance"
+msgstr "Digunakan untuk menandai kehadiran Anda"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Settings configurations"
+msgstr "Konfigurasi pengaturan"
+
+msgid "Notification"
+msgstr "Notifikasi"
+
+msgid "Notifications section"
+msgstr "Bagian notifikasi"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Multi-Language options"
+msgstr "Opsi multi-bahasa"
+
+msgid "Multi-Company"
+msgstr "Multi-Perusahaan"
+
+msgid "Multi-Company options"
+msgstr "Opsi multi-perusahaan"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile and change password options"
+msgstr "Opsi profil dan ubah kata sandi"
+
+msgid "Dashboard Tiles"
+msgstr "Ubin Dasbor"
+
+msgid "Horilla Dashboard Tiles"
+msgstr "Ubin Dasbor Horilla"
+
+msgid "Dashboard Actions"
+msgstr "Aksi Dasbor"
+
+msgid "Approve or Reject Options"
+msgstr "Opsi Setujui atau Tolak"
+
+msgid "Add announcement"
+msgstr "Tambahkan pengumuman"
+
+msgid "Create announcement from dashboard"
+msgstr "Buat pengumuman dari dasbor"
+
+msgid "Quick Actions"
+msgstr "Aksi Cepat"
+
+msgid "Create Quick Requests"
+msgstr "Buat Permintaan Cepat"
+
+msgid "Company"
+msgstr "Perusahaan"
+
+msgid "Your current company access"
+msgstr "Akses perusahaan Anda saat ini"
+
+msgid "App"
+msgstr "Aplikasi"
+
+msgid "Horilla Hr Apps. eg Dashboard"
+msgstr "Aplikasi Horilla HR, mis. Dasbor"
+
+msgid "Pipeline"
+msgstr "Pipeline"
+
+msgid "Recruitment pipeline management"
+msgstr "Manajemen pipeline rekrutmen"
+
+msgid "New Recruitment"
+msgstr "Rekrutmen Baru"
+
+msgid "Add new recruitment"
+msgstr "Tambahkan rekrutmen baru"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Pipeline filter option"
+msgstr "Opsi filter pipeline"
+
+msgid "Toggle View"
+msgstr "Alihkan Tampilan"
+
+msgid "Toggle view type"
+msgstr "Alihkan jenis tampilan"
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Search in candidate, recruitment and stage"
+msgstr "Cari pada kandidat, rekrutmen, dan tahap"
+
+msgid "Filter Tag"
+msgstr "Tag Filter"
+
+msgid "Filter tag option"
+msgstr "Opsi tag filter"
+
+msgid "Quick Filters"
+msgstr "Filter Cepat"
+
+msgid "Recruitment"
+msgstr "Rekrutmen"
+
+msgid "Add Stage"
+msgstr "Tambahkan Tahap"
+
+msgid "Add new stage to recruitment"
+msgstr "Tambahkan tahap baru ke rekrutmen"
+
+msgid "Stage"
+msgstr "Tahap"
+
+msgid "Recruitment stage"
+msgstr "Tahap rekrutmen"
+
+msgid "Add candidate"
+msgstr "Tambahkan kandidat"
+
+msgid "Add candidate to stage option"
+msgstr "Opsi menambahkan kandidat ke tahap"
+
+msgid "Candidate"
+msgstr "Kandidat"
+
+msgid "Candidate record"
+msgstr "Catatan kandidat"
+
+msgid "Rating"
+msgstr "Penilaian"
+
+msgid "Candidate rating option"
+msgstr "Opsi penilaian kandidat"
+
+msgid "Change Stage"
+msgstr "Ubah Tahap"
+
+msgid "Candidate change stage option"
+msgstr "Opsi ubah tahap kandidat"
+
+msgid "Options"
+msgstr "Opsi"
+
+msgid "Candidate management options"
+msgstr "Opsi manajemen kandidat"
+
+msgid "visible"
+msgstr "terlihat"
+
+msgid "bgcolor"
+msgstr "bgcolor"
+
+msgid "bordercolor"
+msgstr "bordercolor"
+
+msgid "borderwidth"
+msgstr "borderwidth"
+
+msgid "thickness"
+msgstr "ketebalan"
+
+msgid "autorange"
+msgstr "autorange"
+
+msgid "range"
+msgstr "rentang"
+
+msgid "x"
+msgstr "x"
+
+msgid "y"
+msgstr "y"
+
+msgid "minor"
+msgstr "minor"
+
+msgid "label"
+msgstr "label"
+
+msgid "arrowlen"
+msgstr "arrowlen"
+
+msgid "source"
+msgstr "sumber"
+
+msgid "target"
+msgstr "target"
+
+msgid "value"
+msgstr "nilai"
+
+msgid "line.color"
+msgstr "line.color"
+
+msgid "line.width"
+msgstr "line.width"
+
+msgid "hoverinfo"
+msgstr "hoverinfo"
+
+msgid "hovertemplate"
+msgstr "hovertemplate"
+
+msgid "color"
+msgstr "warna"
+
+msgid "hovercolor"
+msgstr "hovercolor"
+
+msgid "customdata"
+msgstr "customdata"
+
+msgid "All your company and base configurations"
+msgstr "Semua konfigurasi perusahaan dan dasar Anda"
+
+msgid "Settings Options"
+msgstr "Opsi Pengaturan"
+
+msgid "Settings menu bar"
+msgstr "Bilah menu pengaturan"
+
+msgid "Settings View"
+msgstr "Tampilan Pengaturan"
+
+msgid "Selected settings view"
+msgstr "Tampilan pengaturan yang dipilih"
+
+msgid "Project: "
+msgstr "Proyek: "
+
+msgid "watchFile"
+msgstr "watchFile"
+
+msgid "watchDirectory"
+msgstr "watchDirectory"
+
+msgid "getCompletionsAtPosition: getCompletionEntriesFromSymbols: "
+msgstr "getCompletionsAtPosition: getCompletionEntriesFromSymbols: "
+
+msgid "placeOpenBraceOnNewLineForControlBlocks"
+msgstr "placeOpenBraceOnNewLineForControlBlocks"
+
+msgid "placeOpenBraceOnNewLineForFunctions"
+msgstr "placeOpenBraceOnNewLineForFunctions"
+
+msgid "punc"
+msgstr "punc"
+
+msgid "name"
+msgstr "nama"
+
+msgid "keyword"
+msgstr "kata kunci"
+
+msgid "arrow"
+msgstr "panah"
+
+msgid "operator"
+msgstr "operator"
+
+msgid "Expected "
+msgstr "Diharapkan "
+
+msgid "I"
+msgstr "I"
+
+msgid "E"
+msgstr "E"
+
+msgid "X"
+msgstr "X"
+
+msgid "B"
+msgstr "B"
+
+msgid "Invalid generatedCharacter found"
+msgstr "generatedCharacter tidak valid ditemukan"
+
+msgid "Invalid sourceIndex found"
+msgstr "sourceIndex tidak valid ditemukan"
+
+msgid "Unsupported Format: No entries after sourceIndex"
+msgstr "Format Tidak Didukung: Tidak ada entri setelah sourceIndex"
+
+msgid "Invalid sourceLine found"
+msgstr "sourceLine tidak valid ditemukan"
+
+msgid "Unsupported Format: No entries after sourceLine"
+msgstr "Format Tidak Didukung: Tidak ada entri setelah sourceLine"
+
+msgid "Invalid sourceCharacter found"
+msgstr "sourceCharacter tidak valid ditemukan"
+
+msgid "Invalid nameIndex found"
+msgstr "nameIndex tidak valid ditemukan"
+
+msgid "Unsupported Error Format: Entries after nameIndex"
+msgstr "Format Kesalahan Tidak Didukung: Entri setelah nameIndex"
+
+msgid "collectAutoImports"
+msgstr "collectAutoImports"
+
+msgid "continuePreviousIncompleteResponse"
+msgstr "continuePreviousIncompleteResponse"
+
+msgid "TypeRoots version has changed; provide new program"
+msgstr "Versi TypeRoots telah berubah; berikan program baru"
+
+msgid "getIndentationAtPosition: getCurrentSourceFile: "
+msgstr "getIndentationAtPosition: getCurrentSourceFile: "
+
+msgid "getIndentationAtPosition: computeIndentation  : "
+msgstr "getIndentationAtPosition: computeIndentation  : "
+
+msgid "Program"
+msgstr "Program"
+
+msgid "BlockStatement"
+msgstr "BlockStatement"
+
+msgid "close"
+msgstr "tutup"
+
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Selected"
+msgstr "Dipilih"
+
+msgid "Uploading..."
+msgstr "Mengunggah..."
+
+msgid "No Records found"
+msgstr "Tidak Ada Catatan yang Ditemukan"
+
+msgid "Ok"
+msgstr "Oke"
+
+msgid "Do you want to download the excel file?"
+msgstr "Apakah Anda ingin mengunduh berkas excel?"
+
+msgid "Do you want to download the template?"
+msgstr "Apakah Anda ingin mengunduh templat?"
+
+msgid "No rows are selected from the records."
+msgstr "Tidak ada baris yang dipilih dari catatan."
+
+msgid "Do you really want to delete all the selected records?"
+msgstr "Apakah Anda benar-benar ingin menghapus semua catatan yang dipilih?"
+
+msgid "Do you really want to archive all the selected records?"
+msgstr "Apakah Anda benar-benar ingin mengarsipkan semua catatan yang dipilih?"
+
+msgid "Do you really want to approve all the selected requests?"
+msgstr "Apakah Anda benar-benar ingin menyetujui semua permintaan yang dipilih?"
+
+msgid "Do you really want to unarchive all the selected records?"
+msgstr "Apakah Anda benar-benar ingin mengeluarkan arsip semua catatan yang dipilih?"
+
+msgid "Total vacancy is %(vacancy)s."
+msgstr "Total lowongan adalah %(vacancy)s."
+
+msgid "Retry"
+msgstr "Coba Lagi"
+
+msgid "Something went wrong while loading this data."
+msgstr "Terjadi kesalahan saat memuat data ini."
+
+msgid "Request failed (status %(status)s)."
+msgstr "Permintaan gagal (status %(status)s)."
+
+msgid "The request took too long to respond."
+msgstr "Permintaan memakan waktu terlalu lama untuk merespons."

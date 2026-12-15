@@ -1,0 +1,987 @@
+[
+ {
+  "id": 59,
+  "title": "Pinjaman / Gaji di Muka",
+  "description": "Tur berpemandu pada halaman Pinjaman / Gaji di Muka — menerbitkan pinjaman, gaji di muka, dan denda, serta melacak potongan penggajian otomatis.",
+  "steps": [
+   {
+    "id": 416,
+    "seq": 1,
+    "title": "Pinjaman / Gaji di Muka",
+    "description": "Halaman ini mengelola bantuan keuangan karyawan — pinjaman yang dibayar dalam angsuran, pembayaran gaji di muka yang ditarik dari penghasilan mendatang, dan denda yang diterapkan atas pelanggaran kebijakan. Ketiganya dilacak di sini dan otomatis diperhitungkan dalam potongan penggajian."
+   },
+   {
+    "id": 417,
+    "seq": 2,
+    "title": "Tab Pinjaman",
+    "description": "Tab Pinjaman menampilkan semua pinjaman karyawan yang aktif dan selesai. Setiap catatan menunjukkan nama karyawan, jumlah pinjaman, jumlah angsuran, jumlah yang telah dibayar sejauh ini, dan sisa saldo."
+   },
+   {
+    "id": 418,
+    "seq": 3,
+    "title": "Tab Gaji di Muka",
+    "description": "Tab Gaji di Muka menampilkan permintaan gaji di muka — ketika karyawan mengambil sebagian gaji masa depannya lebih awal. Gaji di muka tersebut secara otomatis dipotong dari slip gaji berikutnya atau dibagi ke beberapa periode pembayaran."
+   },
+   {
+    "id": 419,
+    "seq": 4,
+    "title": "Tab Denda",
+    "description": "Tab Denda mencatat potongan penalti yang diterapkan pada karyawan — misalnya untuk pelanggaran kehadiran, pelanggaran kebijakan, atau tindakan disiplin. Denda dipotong dari slip gaji karyawan pada periode yang dikonfigurasi."
+   },
+   {
+    "id": 420,
+    "seq": 5,
+    "title": "Daftar Catatan",
+    "description": "Setiap baris pada tab aktif menunjukkan karyawan, jumlahnya, jadwal angsuran, dan status pembayaran saat ini. Klik baris mana pun untuk membuka tampilan detail lengkap termasuk riwayat pembayaran seluruhnya."
+   },
+   {
+    "id": 421,
+    "seq": 6,
+    "title": "Buat Pinjaman atau Gaji di Muka",
+    "description": "Klik Buat untuk menerbitkan pinjaman baru atau gaji di muka. Pilih karyawan, atur jumlah total, konfigurasikan jumlah angsuran dan tanggal mulai. Sistem akan otomatis menjadwalkan potongan pada periode penggajian yang ditentukan."
+   },
+   {
+    "id": 422,
+    "seq": 7,
+    "title": "Potongan Penggajian Otomatis",
+    "description": "Setelah pinjaman atau gaji di muka dibuat, jumlah angsuran secara otomatis dipotong dari slip gaji karyawan setiap periode hingga saldo lunas. Tidak perlu penyesuaian manual — penggajian menanganinya secara otomatis."
+   },
+   {
+    "id": 423,
+    "seq": 8,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 444,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Terapkan untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "title": "Reimbursement",
+  "description": "Tur berpemandu pada halaman Reimbursement — mengajukan, menyetujui, dan memproses reimbursement biaya, pencairan cuti, dan pencairan bonus.",
+  "steps": [
+   {
+    "id": 424,
+    "seq": 1,
+    "title": "Reimbursement",
+    "description": "Halaman ini mengelola reimbursement dan pencairan karyawan — biaya yang telah dibayar karyawan di muka oleh mereka sendiri yang kemudian diganti oleh perusahaan, serta pencairan cuti dan bonus. Semua jumlah yang disetujui secara otomatis dimasukkan ke slip gaji berikutnya."
+   },
+   {
+    "id": 425,
+    "seq": 2,
+    "title": "Tab Reimbursement",
+    "description": "Tab Reimbursement menampilkan semua permintaan reimbursement biaya — seperti klaim perjalanan, medis, atau peralatan. Setiap baris menunjukkan karyawan, jumlah yang diklaim, jenis reimbursement, dan status persetujuan saat ini."
+   },
+   {
+    "id": 426,
+    "seq": 3,
+    "title": "Tab Pencairan Cuti",
+    "description": "Tab Pencairan Cuti menampilkan permintaan untuk mengubah sisa hari cuti yang belum digunakan menjadi uang tunai. Karyawan dapat mencairkan saldo cuti yang memenuhi syarat berdasarkan kebijakan pencairan organisasi Anda."
+   },
+   {
+    "id": 427,
+    "seq": 4,
+    "title": "Tab Pencairan Bonus",
+    "description": "Tab Pencairan Bonus menampilkan permintaan untuk mencairkan poin bonus atau hak yang telah terakumulasi. Setelah disetujui, jumlah yang dicairkan ditambahkan ke slip gaji karyawan."
+   },
+   {
+    "id": 428,
+    "seq": 5,
+    "title": "Daftar Permintaan",
+    "description": "Setiap baris pada tab aktif menunjukkan karyawan, jumlah yang diminta, tanggal permintaan, dan status persetujuan. Klik baris mana pun untuk membuka tampilan detail lengkap termasuk struk atau dokumen pendukung yang dilampirkan."
+   },
+   {
+    "id": 429,
+    "seq": 6,
+    "title": "Buat Permintaan",
+    "description": "Klik Buat untuk mengajukan permintaan reimbursement baru. Pilih karyawan, pilih jenis reimbursement, masukkan jumlah, lampirkan struk pendukung jika ada, dan ajukan untuk persetujuan manajer."
+   },
+   {
+    "id": 430,
+    "seq": 7,
+    "title": "Persetujuan & Integrasi Slip Gaji",
+    "description": "Reimbursement yang disetujui secara otomatis ditambahkan ke slip gaji berikutnya karyawan sebagai tambahan yang tidak dikenakan pajak. Tidak perlu entri penggajian manual — setelah disetujui, jumlah tersebut mengalir ke proses penggajian berikutnya."
+   },
+   {
+    "id": 431,
+    "seq": 8,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan dengan cepat berdasarkan nama karyawan atau kata kunci. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 445,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Klik tombol Filter untuk membuka panel filter. Gunakan kolom yang tersedia untuk mempersempit hasil berdasarkan rentang tanggal, departemen, status, atau kriteria lain, lalu klik Terapkan untuk memperbarui daftar."
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "title": "Objective",
+  "description": "Tur berpemandu pada halaman Objective — membuat objective, menambahkan Key Result, melacak progres, dan mengelola OKR di seluruh organisasi Anda.",
+  "steps": [
+   {
+    "id": 446,
+    "seq": 1,
+    "title": "Objective",
+    "description": "Halaman Objective adalah tempat OKR (Objective and Key Result) organisasi Anda dikelola. Setiap objective menetapkan tujuan tingkat tinggi, dan Key Result mendefinisikan hasil yang dapat diukur untuk melacak progres menuju tujuan tersebut."
+   },
+   {
+    "id": 447,
+    "seq": 2,
+    "title": "Tab Objective yang Ditugaskan",
+    "description": "Tab Objective yang Ditugaskan menampilkan semua objective yang ditugaskan kepada Anda sebagai karyawan atau penerima tugas. Gunakan tab ini untuk melacak tujuan Anda sendiri dan memperbarui progres Key Result Anda."
+   },
+   {
+    "id": 448,
+    "seq": 3,
+    "title": "Tab Semua Objective",
+    "description": "Tab Semua Objective mencantumkan setiap objective dalam organisasi — termasuk yang Anda kelola. Manajer dan admin menggunakan tab ini untuk membuat objective baru, meninjau progres tim, dan mengelola penerima tugas."
+   },
+   {
+    "id": 449,
+    "seq": 4,
+    "title": "Daftar Objective",
+    "description": "Setiap baris menunjukkan satu objective — judulnya, manajer yang ditugaskan, jumlah Key Result, daftar penerima tugas, durasi, dan deskripsi singkat. Klik baris mana pun untuk memperluasnya dan melihat Key Result di bawahnya."
+   },
+   {
+    "id": 450,
+    "seq": 5,
+    "title": "Bilah Progres",
+    "description": "Bilah progres pada setiap baris objective menunjukkan persentase penyelesaian keseluruhan, dihitung otomatis dari progres semua Key Result yang terkait. Saat karyawan memperbarui nilai Key Result mereka, bilah diperbarui secara real time."
+   },
+   {
+    "id": 451,
+    "seq": 6,
+    "title": "Buat Objective",
+    "description": "Klik Buat untuk mendefinisikan objective baru. Atur judulnya, tambahkan deskripsi, tugaskan manajer dan karyawan, atur tanggal mulai dan berakhir, serta tambahkan Key Result yang akan mengukur keberhasilan."
+   },
+   {
+    "id": 452,
+    "seq": 7,
+    "title": "Tambahkan Key Result",
+    "description": "Klik tombol + pada baris objective mana pun untuk menambahkan Key Result. Setiap Key Result memiliki judul, nilai target, satuan ukuran (angka, persentase, mata uang), dan tanggal mulai serta berakhir. Progres diperbarui dengan memasukkan nilai saat ini."
+   },
+   {
+    "id": 453,
+    "seq": 8,
+    "title": "Aksi Baris",
+    "description": "Setiap baris objective memiliki tombol aksi — Lihat (ikon mata) untuk membuka detail lengkap, Aktivitas (ikon koran) untuk melihat log perubahan, dan menu tiga titik untuk Mengedit, Mengarsipkan, atau Menghapus objective."
+   },
+   {
+    "id": 454,
+    "seq": 9,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan objective dengan cepat berdasarkan judul. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 455,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit objective berdasarkan penerima tugas, key result, rentang tanggal, status, atau persentase progres. Bagian kedua memungkinkan Anda memfilter berdasarkan tanggal Key Result dan status jatuh tempo."
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "title": "Template Objective",
+  "description": "Tur berpemandu pada halaman Template Objective — membuat cetak biru objective yang dapat digunakan kembali dengan Key Result yang telah ditentukan, yang dapat diterapkan pada karyawan mana pun.",
+  "steps": [
+   {
+    "id": 456,
+    "seq": 1,
+    "title": "Template Objective",
+    "description": "Template Objective adalah cetak biru objective yang dapat digunakan kembali. Alih-alih membuat struktur objective yang sama dari awal setiap kuartal, Anda mendefinisikannya sekali sebagai template — dengan Key Result, durasi, dan deskripsi yang telah ditentukan — lalu menerapkannya untuk membuat objective nyata bagi karyawan mana pun."
+   },
+   {
+    "id": 457,
+    "seq": 2,
+    "title": "Daftar Template",
+    "description": "Setiap baris menunjukkan satu template — judulnya, manajer yang ditugaskan, Key Result yang terkandung di dalamnya, penerima tugas, dan durasinya. Klik baris mana pun untuk membuka detail template lengkap."
+   },
+   {
+    "id": 458,
+    "seq": 3,
+    "title": "Buat Template",
+    "description": "Klik Buat untuk mendefinisikan template objective baru. Atur judulnya, tambahkan deskripsi, lampirkan Key Result bawaan dengan nilai target dan satuan, lalu simpan. Template kemudian dapat digunakan kembali untuk dengan cepat membuat objective bagi anggota tim mana pun."
+   },
+   {
+    "id": 459,
+    "seq": 4,
+    "title": "Menerapkan Template",
+    "description": "Untuk menggunakan template, buka template tersebut dan tugaskan kepada seorang karyawan. Sistem membuat objective nyata dengan semua Key Result yang telah ditentukan sudah terhubung — menghemat waktu saat onboarding anggota tim baru atau menjalankan siklus tujuan berulang."
+   },
+   {
+    "id": 460,
+    "seq": 5,
+    "title": "Edit & Hapus",
+    "description": "Klik menu tiga titik pada baris template mana pun untuk Mengedit atau Menghapusnya. Mengedit template tidak memengaruhi objective yang sudah dibuat darinya — perubahan hanya berlaku untuk penggunaan template di masa depan."
+   },
+   {
+    "id": 461,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan template dengan cepat berdasarkan judul. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 462,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit template berdasarkan penerima tugas, key result, rentang tanggal, status, atau persentase progres."
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "title": "Feedback",
+  "description": "Tur berpemandu pada halaman Feedback — membuat siklus tinjauan 360 derajat, melacak status feedback, serta mengelola feedback mandiri, yang diminta, dan anonim.",
+  "steps": [
+   {
+    "id": 463,
+    "seq": 1,
+    "title": "Feedback",
+    "description": "Halaman Feedback adalah pusat untuk tinjauan kinerja 360 derajat. Karyawan dapat melihat feedback mereka sendiri, manajer dapat meninjau feedback yang diberikan kepada tim mereka, dan feedback anonim memungkinkan rekan kerja berbagi wawasan jujur tanpa identitas."
+   },
+   {
+    "id": 464,
+    "seq": 2,
+    "title": "Tab Feedback Mandiri",
+    "description": "Tab Feedback Mandiri menampilkan semua siklus feedback yang ditugaskan kepada Anda sebagai karyawan yang ditinjau. Setiap baris menunjukkan judul tinjauan, status, dan tanggal jatuh tempo. Klik baris untuk membuka detail feedback lengkap dan melihat pertanyaan serta jawabannya."
+   },
+   {
+    "id": 465,
+    "seq": 3,
+    "title": "Tab Feedback yang Diminta",
+    "description": "Tab Feedback yang Diminta menampilkan permintaan feedback di mana Anda diminta memberikan masukan — sebagai manajer, rekan kerja, bawahan, atau peninjau lainnya. Klik baris mana pun untuk membuka formulir feedback dan mengirimkan tanggapan Anda."
+   },
+   {
+    "id": 466,
+    "seq": 4,
+    "title": "Tab Feedback untuk Ditinjau",
+    "description": "Tab Feedback untuk Ditinjau tersedia bagi manajer dan admin. Tab ini menampilkan semua siklus feedback di seluruh bawahan langsung Anda sehingga Anda dapat memantau progres, memeriksa penyelesaian, dan mengambil tindakan pada tinjauan yang terlambat atau berisiko."
+   },
+   {
+    "id": 467,
+    "seq": 5,
+    "title": "Tab Feedback Anonim",
+    "description": "Tab Feedback Anonim menampilkan feedback yang dikirim tanpa mengungkap identitas penilai. Gunakan tombol Tambah Anonim untuk membuat entri feedback anonim untuk karyawan mana pun."
+   },
+   {
+    "id": 468,
+    "seq": 6,
+    "title": "Daftar Feedback",
+    "description": "Setiap baris menunjukkan karyawan yang ditinjau, judul siklus tinjauan, status saat ini (On Track, Behind, At Risk, Closed), tanggal mulai, dan tanggal jatuh tempo. Klik baris mana pun untuk membuka detail feedback lengkap."
+   },
+   {
+    "id": 469,
+    "seq": 7,
+    "title": "Status Feedback",
+    "description": "Setiap baris feedback memiliki batas kiri berwarna dan titik status — hijau untuk On Track, oranye untuk Behind, merah untuk At Risk, biru untuk Closed, dan abu-abu untuk Not Started. Klik titik status mana pun di header daftar untuk langsung memfilter berdasarkan status tersebut."
+   },
+   {
+    "id": 470,
+    "seq": 8,
+    "title": "Buat Feedback",
+    "description": "Klik Buat untuk menyiapkan siklus feedback baru. Pilih karyawan, pilih periode tinjauan, tugaskan manajer, rekan kerja, dan bawahan sebagai peninjau, serta pilih template pertanyaan. Setelah dibuat, sistem memberi tahu semua peninjau."
+   },
+   {
+    "id": 471,
+    "seq": 9,
+    "title": "Aksi",
+    "description": "Gunakan menu Aksi untuk Mengarsipkan atau Membuka Arsip siklus feedback yang dipilih, membuat Bulk Feedback untuk beberapa karyawan sekaligus, atau Menghapus entri yang dipilih."
+   },
+   {
+    "id": 472,
+    "seq": 10,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan siklus feedback dengan cepat berdasarkan nama karyawan atau judul tinjauan. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 473,
+    "seq": 11,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit siklus feedback berdasarkan karyawan, status, rentang tanggal, peninjau, atau kriteria lain."
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "title": "Rapat",
+  "description": "Tur berpemandu pada halaman Rapat — menjadwalkan rapat, mencatat Notulen Rapat (MoM), dan melacak percakapan manajer-karyawan.",
+  "steps": [
+   {
+    "id": 474,
+    "seq": 1,
+    "title": "Rapat",
+    "description": "Halaman Rapat adalah tempat rapat satu lawan satu dan rapat kelompok antara manajer dan karyawan dilacak. Setiap catatan rapat menyimpan agenda, peserta, tanggal, dan Notulen Rapat (MoM) — menciptakan catatan tertulis tentang apa yang dibahas dan disepakati."
+   },
+   {
+    "id": 475,
+    "seq": 2,
+    "title": "Daftar Rapat",
+    "description": "Setiap baris menunjukkan satu rapat — judulnya, karyawan yang diundang, manajer yang terlibat, tanggal rapat, dan indikator MoM (Notulen Rapat). Klik baris mana pun untuk membuka detail rapat lengkap dalam modal."
+   },
+   {
+    "id": 476,
+    "seq": 3,
+    "title": "Buat Rapat",
+    "description": "Klik Buat untuk menjadwalkan rapat baru. Atur judulnya, pilih manajer dan karyawan, tentukan tanggal, tambahkan agenda, dan jika diinginkan lampirkan template pertanyaan untuk diskusi terstruktur. Setelah rapat, Anda dapat mengisi MoM langsung dari tampilan detail."
+   },
+   {
+    "id": 477,
+    "seq": 4,
+    "title": "Notulen Rapat (MoM)",
+    "description": "Kolom MoM menunjukkan apakah notulen telah dicatat untuk setiap rapat. Setelah rapat, buka tampilan detail dan isi apa yang dibahas, keputusan yang diambil, dan butir tindakan yang ditugaskan. Entri MoM menjadi log yang dapat dicari dari percakapan tim Anda."
+   },
+   {
+    "id": 478,
+    "seq": 5,
+    "title": "Detail Rapat",
+    "description": "Klik baris rapat mana pun untuk membuka detail lengkap — peserta, agenda, tanggal, catatan MoM, dan respons tanya jawab yang terkait. Manajer dapat mengedit atau memperbarui catatan langsung dari tampilan ini."
+   },
+   {
+    "id": 479,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan rapat dengan cepat berdasarkan judul atau nama karyawan. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 480,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar rapat berdasarkan karyawan, manajer, rentang tanggal, atau status aktif."
+   }
+  ]
+ },
+ {
+  "id": 65,
+  "title": "Key Result",
+  "description": "Tur berpemandu pada halaman Key Result — membuat hasil yang dapat diukur, memahami jenis progres, dan menautkan Key Result ke Objective.",
+  "steps": [
+   {
+    "id": 481,
+    "seq": 1,
+    "title": "Key Result",
+    "description": "Halaman Key Result mencantumkan semua Key Result yang didefinisikan dalam sistem — hasil yang dapat diukur yang menentukan apakah sebuah Objective telah tercapai. Setiap Key Result memiliki jenis progres, nilai target, dan durasi, serta melacak progres aktual saat karyawan memperbarui nilai saat ini."
+   },
+   {
+    "id": 482,
+    "seq": 2,
+    "title": "Daftar Key Result",
+    "description": "Setiap baris menunjukkan satu Key Result — judulnya, jenis progres (persentase, angka, atau mata uang), nilai target, durasi, dan deskripsi. Klik baris mana pun untuk membuka tampilan detail lengkap dengan riwayat progres dan objective yang terkait."
+   },
+   {
+    "id": 483,
+    "seq": 3,
+    "title": "Buat Key Result",
+    "description": "Klik Buat untuk mendefinisikan Key Result baru. Atur judulnya, pilih jenis progres (persentase, angka, atau mata uang), masukkan nilai target, tambahkan deskripsi, dan atur tanggal mulai serta berakhir. Key Result kemudian dapat ditautkan ke satu atau lebih Objective."
+   },
+   {
+    "id": 484,
+    "seq": 4,
+    "title": "Jenis Progres",
+    "description": "Key Result mendukung tiga jenis progres — Persentase (0–100%), Angka (target numerik apa pun seperti unit terjual atau tiket yang ditutup), dan Mata Uang (target moneter seperti pendapatan atau penghematan biaya). Pilih jenis yang paling mewakili hasil yang Anda ukur."
+   },
+   {
+    "id": 485,
+    "seq": 5,
+    "title": "Tampilan Daftar & Kartu",
+    "description": "Gunakan tombol pengalih tampilan untuk beralih antara Tampilan Daftar dan Tampilan Kartu. Tampilan kartu memberikan gambaran visual ringkas setiap Key Result beserta pengaturan utama dan progresnya dalam sekali lihat."
+   },
+   {
+    "id": 486,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan Key Result dengan cepat berdasarkan judul atau deskripsi. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 487,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit Key Result berdasarkan jenis progres, rentang nilai target, durasi, atau status aktif."
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "title": "Poin Bonus Karyawan",
+  "description": "Tur berpemandu pada halaman Poin Bonus Karyawan — memberikan poin kepada karyawan, memahami cara poin dilacak, dan bagaimana poin dapat dicairkan melalui penggajian.",
+  "steps": [
+   {
+    "id": 488,
+    "seq": 1,
+    "title": "Poin Bonus Karyawan",
+    "description": "Halaman Poin Bonus Karyawan melacak poin bonus yang diberikan kepada karyawan — sistem pengakuan dan insentif kinerja. Poin dapat diberikan berdasarkan objective yang dicapai, feedback yang diterima, atau kriteria khusus apa pun, dan kemudian dapat dicairkan melalui modul Reimbursement."
+   },
+   {
+    "id": 489,
+    "seq": 2,
+    "title": "Daftar Poin Bonus",
+    "description": "Setiap baris menunjukkan entri poin bonus karyawan — nama karyawan, jumlah poin bonus yang diberikan, dan dasar pemberian poin (alasan atau kriteria). Klik baris mana pun untuk mengedit atau menghapus entri tersebut."
+   },
+   {
+    "id": 490,
+    "seq": 3,
+    "title": "Beri Poin Bonus",
+    "description": "Klik Buat untuk memberikan poin bonus kepada karyawan. Pilih karyawan, masukkan jumlah poin, dan tentukan dasar pemberian poin — misalnya objective yang dicapai, siklus feedback yang selesai, atau penghargaan khusus."
+   },
+   {
+    "id": 491,
+    "seq": 4,
+    "title": "Pencairan Poin",
+    "description": "Poin bonus yang terakumulasi dapat dicairkan menjadi pembayaran uang melalui modul Reimbursement. Setelah karyawan mengajukan pencairan, jumlah yang setara secara otomatis ditambahkan ke slip gaji berikutnya."
+   },
+   {
+    "id": 492,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan poin bonus dengan cepat berdasarkan nama karyawan. Daftar diperbarui saat Anda mengetik."
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "title": "Periode",
+  "description": "Tur berpemandu pada halaman Periode — membuat dan mengelola periode waktu yang digunakan untuk membatasi siklus OKR, objective, dan tinjauan kinerja.",
+  "steps": [
+   {
+    "id": 493,
+    "seq": 1,
+    "title": "Periode",
+    "description": "Halaman Periode mendefinisikan jendela waktu yang digunakan untuk siklus OKR dan tinjauan kinerja — misalnya Q1 2024, H1 2025, atau Tahunan 2024. Setiap periode memiliki tanggal mulai dan berakhir. Objective, Key Result, dan siklus feedback dibatasi ke periode ini sehingga progres dapat dilacak dalam kerangka waktu yang ditentukan."
+   },
+   {
+    "id": 494,
+    "seq": 2,
+    "title": "Daftar Periode",
+    "description": "Setiap baris menunjukkan satu periode yang didefinisikan — nama, tanggal mulai, dan tanggal berakhirnya. Klik baris mana pun untuk membuka detail periode lengkap di mana Anda dapat melihat semua objective yang terkait dengannya."
+   },
+   {
+    "id": 495,
+    "seq": 3,
+    "title": "Buat Periode",
+    "description": "Klik Buat untuk mendefinisikan periode kinerja baru. Beri nama deskriptif (mis. Q2 2025), atur tanggal mulai dan berakhir, lalu simpan. Objective dan Key Result kemudian dapat dibatasi ke periode ini saat dibuat."
+   },
+   {
+    "id": 496,
+    "seq": 4,
+    "title": "Edit & Hapus",
+    "description": "Klik baris periode mana pun untuk melihat detailnya. Gunakan aksi Edit untuk memperbarui nama atau tanggal, atau Hapus untuk menghapusnya. Menghapus periode tidak menghapus objective yang terkait dengannya — objective tersebut hanya kehilangan asosiasi periodenya."
+   },
+   {
+    "id": 497,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan periode dengan cepat berdasarkan nama. Daftar diperbarui saat Anda mengetik."
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "title": "Template Pertanyaan",
+  "description": "Tur berpemandu pada halaman Template Pertanyaan — membuat kumpulan pertanyaan tinjauan yang dapat digunakan kembali, yang dapat dilampirkan ke siklus feedback dan rapat.",
+  "steps": [
+   {
+    "id": 498,
+    "seq": 1,
+    "title": "Template Pertanyaan",
+    "description": "Template Pertanyaan adalah kumpulan pertanyaan tinjauan yang dapat digunakan kembali, dipakai dalam siklus Feedback dan Rapat. Alih-alih mengetik pertanyaan dari awal setiap kali, Anda mendefinisikan template sekali dan melampirkannya ke siklus feedback atau rapat mana pun — menjaga proses tinjauan Anda tetap konsisten di seluruh organisasi."
+   },
+   {
+    "id": 499,
+    "seq": 2,
+    "title": "Daftar Template",
+    "description": "Setiap baris menunjukkan satu template pertanyaan — judulnya dan jumlah total pertanyaan yang terkandung di dalamnya. Klik baris mana pun untuk membuka halaman detail template di mana Anda dapat melihat, menambah, atau mengedit pertanyaan individual."
+   },
+   {
+    "id": 500,
+    "seq": 3,
+    "title": "Buat Template",
+    "description": "Klik Buat untuk mendefinisikan template pertanyaan baru. Beri judul deskriptif dan simpan. Anda kemudian dapat membuka template untuk menambahkan pertanyaan — setiap pertanyaan dapat bertipe jawaban teks, penilaian, ya/tidak, atau pilihan ganda."
+   },
+   {
+    "id": 501,
+    "seq": 4,
+    "title": "Menambahkan Pertanyaan",
+    "description": "Klik baris template mana pun untuk membuka halaman detailnya. Dari sana Anda dapat menambah, mengedit, atau mengurutkan ulang pertanyaan. Setiap pertanyaan memiliki tipe — teks pendek, teks panjang, skala penilaian, ya/tidak, atau pilihan ganda — dan dapat ditandai sebagai wajib."
+   },
+   {
+    "id": 502,
+    "seq": 5,
+    "title": "Menggunakan Template",
+    "description": "Setelah dibuat, template pertanyaan dapat dilampirkan ke siklus Feedback atau Rapat. Saat peninjau membuka feedback atau rapat yang ditugaskan, pertanyaan dari template otomatis muncul untuk mereka jawab."
+   },
+   {
+    "id": 503,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan template pertanyaan dengan cepat berdasarkan judul. Daftar diperbarui saat Anda mengetik."
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "title": "Proses Keluar",
+  "description": "Tur berpemandu pada halaman Proses Keluar — menyiapkan alur offboarding, mengelola tahap, menugaskan karyawan, dan melacak tugas hingga clearance akhir.",
+  "steps": [
+   {
+    "id": 504,
+    "seq": 1,
+    "title": "Proses Keluar",
+    "description": "Halaman Proses Keluar mengelola offboarding karyawan melalui alur yang terstruktur. Setiap alur yang Anda definisikan mewakili alur kerja offboarding tertentu — misalnya offboarding departemen IT atau keluar permanen — dengan tahap khusus yang dilalui karyawan dari hari terakhir mereka hingga clearance."
+   },
+   {
+    "id": 505,
+    "seq": 2,
+    "title": "Tampilan Pipeline",
+    "description": "Area pipeline menampilkan semua alur kerja offboarding aktif sebagai tab. Pilih tab untuk melihat tahap dalam pipeline tersebut dan karyawan yang saat ini berada di setiap tahap. Gunakan tampilan daftar untuk tata letak tabel ringkas atau beralih ke tampilan kartu untuk papan Kanban visual."
+   },
+   {
+    "id": 506,
+    "seq": 3,
+    "title": "Tab Pipeline",
+    "description": "Setiap tab di bagian atas mewakili satu pipeline offboarding — misalnya Offboarding IT atau Keluar Penuh. Klik tab untuk memuat tahapnya dan melihat karyawan yang saat ini bergerak melalui pipeline tersebut."
+   },
+   {
+    "id": 507,
+    "seq": 4,
+    "title": "Aksi Pipeline",
+    "description": "Setiap tab pipeline memiliki menu Aksi. Gunakan untuk menambahkan tahap baru ke pipeline, mengelola urutan tahap, memperbarui pengaturan pipeline, atau menghapusnya."
+   },
+   {
+    "id": 508,
+    "seq": 5,
+    "title": "Buat Pipeline Offboarding",
+    "description": "Klik Buat untuk mendefinisikan pipeline offboarding baru. Beri judul, atur manajer yang bertanggung jawab, dan konfigurasikan apakah pipeline aktif. Setelah dibuat, Anda dapat menambahkan tahap dan mulai menugaskan karyawan yang menjalani proses offboarding tersebut."
+   },
+   {
+    "id": 509,
+    "seq": 6,
+    "title": "Tahap Pipeline",
+    "description": "Setiap pipeline dibagi menjadi tahap — langkah berurutan yang dilalui karyawan selama offboarding, seperti Masa Pemberitahuan, Dokumentasi, Pengembalian Aset, dan Clearance Akhir. Anda dapat menambah, mengurutkan ulang, dan mengedit tahap dari menu Aksi tahap. Tahap ditampilkan sebagai kolom pada tampilan kartu atau sebagai bagian yang dikelompokkan pada tampilan daftar."
+   },
+   {
+    "id": 510,
+    "seq": 7,
+    "title": "Menambahkan Karyawan",
+    "description": "Untuk memulai offboarding karyawan, klik Tambah Karyawan pada tahap pipeline yang relevan. Pilih karyawan dan atur hari kerja terakhir serta tanggal akhir masa pemberitahuan mereka. Catatan karyawan kemudian muncul di tahap tersebut dan bergerak maju seiring berlangsungnya offboarding."
+   },
+   {
+    "id": 511,
+    "seq": 8,
+    "title": "Tugas & Catatan Karyawan",
+    "description": "Setiap karyawan dalam pipeline dapat ditugaskan tugas — tindakan tertentu yang harus mereka atau HR selesaikan sebelum pindah ke tahap berikutnya, seperti mengembalikan peralatan atau menandatangani dokumen. Anda juga dapat menambahkan catatan dan mengirim email langsung dari kartu offboarding karyawan."
+   },
+   {
+    "id": 512,
+    "seq": 9,
+    "title": "Tampilan Daftar & Kartu",
+    "description": "Gunakan pengalih tampilan untuk beralih antara Tampilan Daftar (tabel ringkas karyawan yang dikelompokkan berdasarkan tahap) dan Tampilan Kartu (papan Kanban visual dengan pemindahan tahap drag-and-drop). Kedua tampilan menampilkan data yang sama — pilih tata letak yang sesuai dengan alur kerja Anda."
+   },
+   {
+    "id": 513,
+    "seq": 10,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit tampilan pipeline berdasarkan pipeline offboarding, tahap, karyawan, departemen, jabatan, atau tanggal masa pemberitahuan. Filter digabungkan — Anda dapat menumpuk beberapa kriteria untuk fokus pada karyawan yang tepat yang Anda butuhkan."
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "title": "Kategori Aset",
+  "description": "Tur berpemandu pada halaman Kategori Aset — mengatur aset ke dalam kategori, menambahkan aset di setiap kategori, dan mengelola inventaris berdasarkan jenis.",
+  "steps": [
+   {
+    "id": 514,
+    "seq": 1,
+    "title": "Kategori Aset",
+    "description": "Halaman Kategori Aset mengatur aset perusahaan Anda ke dalam kelompok logis — misalnya Laptop, Furnitur, Kendaraan, atau Peralatan IT. Setiap kategori berfungsi sebagai wadah untuk aset individual, memudahkan pelacakan inventaris, pembuatan laporan, dan pengelolaan penugasan berdasarkan jenis."
+   },
+   {
+    "id": 515,
+    "seq": 2,
+    "title": "Daftar Kategori",
+    "description": "Setiap baris mewakili satu kategori aset. Badge menunjukkan jumlah aset dalam kategori tersebut. Klik baris mana pun untuk memperluasnya dan melihat aset individual di dalamnya — ID pelacakan, status, karyawan yang ditugaskan, dan detail pembelian."
+   },
+   {
+    "id": 516,
+    "seq": 3,
+    "title": "Buat Kategori",
+    "description": "Klik Buat untuk menambahkan kategori aset baru. Berikan nama dan deskripsi opsional. Setelah kategori ada, Anda dapat mulai menambahkan aset individual ke dalamnya."
+   },
+   {
+    "id": 517,
+    "seq": 4,
+    "title": "Aset dalam Kategori",
+    "description": "Klik baris kategori mana pun untuk memperluasnya dan melihat semua aset dalam kelompok tersebut. Setiap entri aset menunjukkan ID pelacakan, status (Sedang Digunakan, Tersedia, Rusak, dll.), karyawan yang ditugaskan, dan tanggal pembelian. Klik baris aset untuk membuka tampilan detail lengkapnya."
+   },
+   {
+    "id": 518,
+    "seq": 5,
+    "title": "Aksi Kategori",
+    "description": "Setiap baris kategori memiliki menu Aksi — gunakan untuk Menambah Aset ke kategori tersebut, Mengedit nama atau deskripsi kategori, Menduplikasi struktur kategori, atau Menghapusnya. Menghapus kategori tidak menghapus aset di dalamnya — aset tersebut perlu ditugaskan ulang."
+   },
+   {
+    "id": 519,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan kategori atau aset dengan cepat berdasarkan nama atau ID pelacakan. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 520,
+    "seq": 7,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan nama kategori, nama aset, ID pelacakan, tanggal pembelian, biaya pembelian, nomor batch, kategori, atau status. Anda juga dapat mengimpor aset secara massal atau mengekspor daftar aset lengkap dari opsi Impor dan Ekspor di samping tombol Buat."
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "title": "Nomor Batch Aset",
+  "description": "Tur berpemandu pada halaman Nomor Batch Aset — membuat nomor lot, menautkan aset ke batch, dan melihat detail batch.",
+  "steps": [
+   {
+    "id": 521,
+    "seq": 1,
+    "title": "Nomor Batch Aset",
+    "description": "Halaman Nomor Batch Aset mengelola nomor lot aset — pengenal unik yang digunakan untuk mengelompokkan aset yang dibeli atau diterima bersama. Melacak aset berdasarkan batch memudahkan pengelolaan garansi, pengembalian, dan audit untuk seluruh kelompok pembelian sekaligus."
+   },
+   {
+    "id": 522,
+    "seq": 2,
+    "title": "Daftar Batch",
+    "description": "Setiap baris menunjukkan satu batch aset — nomor lot, jumlah aset yang tertaut ke batch tersebut, dan deskripsi opsional. Klik baris mana pun untuk membuka tampilan detail batch yang menampilkan semua aset dalam lot tersebut."
+   },
+   {
+    "id": 523,
+    "seq": 3,
+    "title": "Buat Nomor Batch",
+    "description": "Klik Buat untuk mendefinisikan batch aset baru. Masukkan nomor lot unik dan deskripsi opsional. Setelah dibuat, aset dapat ditugaskan ke batch ini saat ditambahkan ke sistem."
+   },
+   {
+    "id": 524,
+    "seq": 4,
+    "title": "Detail Batch",
+    "description": "Klik baris batch mana pun untuk membuka tampilan detailnya. Anda dapat melihat semua aset dalam lot tersebut — nama, kategori, status, dan karyawan yang ditugaskan. Gunakan tampilan ini untuk mengelola garansi atau pengembalian untuk seluruh kelompok pembelian."
+   },
+   {
+    "id": 525,
+    "seq": 5,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan batch dengan cepat berdasarkan nomor lot atau deskripsi. Daftar diperbarui saat Anda mengetik."
+   }
+  ]
+ },
+ {
+  "id": 72,
+  "title": "Aset",
+  "description": "Tur berpemandu pada halaman Aset — melihat aset yang ditugaskan, mengajukan permintaan, mengelola alokasi, dan memproses pengembalian.",
+  "steps": [
+   {
+    "id": 526,
+    "seq": 1,
+    "title": "Aset",
+    "description": "Halaman Aset adalah pusat utama untuk melacak penugasan, permintaan, dan alokasi aset di seluruh organisasi. Karyawan dapat melihat aset yang ditugaskan kepada mereka dan mengajukan permintaan di sini, sementara manajer dapat mengelola semua alokasi dan persetujuan."
+   },
+   {
+    "id": 527,
+    "seq": 2,
+    "title": "Tab Aset",
+    "description": "Tab Aset menampilkan semua aset yang saat ini ditugaskan kepada Anda. Setiap baris menampilkan nama aset, kategori, ID pelacakan, nomor batch, tanggal penugasan, dan status saat ini. Klik baris mana pun untuk melihat detail aset lengkap termasuk deskripsi dan informasi penugaskan."
+   },
+   {
+    "id": 528,
+    "seq": 3,
+    "title": "Tab Permintaan Aset",
+    "description": "Tab Permintaan Aset mencantumkan semua permintaan aset — milik Anda sebagai karyawan, dan permintaan dari bawahan Anda sebagai manajer. Manajer dapat menyetujui atau menolak permintaan langsung dari tab ini. Gunakan aksi Buat Permintaan di menu tab untuk mengajukan permintaan aset baru."
+   },
+   {
+    "id": 529,
+    "seq": 4,
+    "title": "Tab Alokasi Aset",
+    "description": "Tab Alokasi Aset menampilkan semua catatan alokasi — aset mana yang telah ditugaskan kepada karyawan mana, pada tanggal berapa, dan dengan tanggal pengembalian yang diharapkan kapan. Manajer dapat membuat alokasi baru, memperbarui alokasi yang ada, atau memproses pengembalian dari menu aksi tab."
+   },
+   {
+    "id": 530,
+    "seq": 5,
+    "title": "Daftar Catatan",
+    "description": "Daftar catatan diperbarui saat Anda beralih tab — menampilkan aset, permintaan, atau alokasi Anda tergantung pada tab yang aktif. Klik baris mana pun untuk membuka tampilan detail catatan aset, permintaan, atau alokasi tersebut."
+   },
+   {
+    "id": 531,
+    "seq": 6,
+    "title": "Aksi Tab",
+    "description": "Setiap tab memiliki menu Aksi untuk operasi yang relevan dengan tab tersebut — Buat Permintaan pada tab Permintaan Aset, dan Buat Alokasi atau Perpanjangan Aset pada tab Alokasi Aset. Klik tombol Aksi di samping tab aktif untuk melihat opsi yang tersedia."
+   },
+   {
+    "id": 532,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan aset, permintaan, atau alokasi dengan cepat berdasarkan nama karyawan, nama aset, atau ID pelacakan. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 533,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar berdasarkan kategori aset, karyawan, departemen, tanggal penugasan, tanggal pengembalian, atau status permintaan. Filter diterapkan pada tab yang saat ini aktif."
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "title": "Riwayat Aset",
+  "description": "Tur berpemandu pada halaman Riwayat Aset — meninjau jejak audit lengkap penugasan aset, pengembalian, dan status di seluruh organisasi.",
+  "steps": [
+   {
+    "id": 534,
+    "seq": 1,
+    "title": "Riwayat Aset",
+    "description": "Halaman Riwayat Aset menyediakan jejak audit lengkap semua penugasan aset di seluruh organisasi — menunjukkan aset mana yang ditugaskan kepada karyawan mana, kapan ditugaskan, kapan dikembalikan, dan status pengembaliannya. Ini adalah tampilan utama untuk melacak siklus hidup sebuah aset."
+   },
+   {
+    "id": 535,
+    "seq": 2,
+    "title": "Daftar Riwayat",
+    "description": "Setiap baris menunjukkan satu catatan penugasan — nama aset, karyawan yang menerimanya, tanggal penugasan, tanggal pengembalian, dan status pengembalian (dikembalikan, rusak, atau masih aktif). Klik baris mana pun untuk membuka detail penugasan lengkap."
+   },
+   {
+    "id": 536,
+    "seq": 3,
+    "title": "Detail Penugasan",
+    "description": "Mengklik baris membuka detail penugasan aset — menampilkan ID pelacakan, nomor batch, tanggal penugasan, status pengembalian, karyawan yang menugaskan, dan deskripsi aset. Gunakan ini untuk menyelidiki riwayat lengkap sebuah aset atau penugasan tertentu."
+   },
+   {
+    "id": 537,
+    "seq": 4,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan catatan riwayat dengan cepat berdasarkan nama aset atau nama karyawan. Daftar diperbarui saat Anda mengetik."
+   },
+   {
+    "id": 538,
+    "seq": 5,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit catatan riwayat berdasarkan aset, karyawan, departemen, rentang tanggal penugasan, rentang tanggal pengembalian, atau status pengembalian. Gabungkan filter untuk menunjukkan penugasan tertentu."
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "title": "Kategori FAQ",
+  "description": "Tur berpemandu pada halaman Kategori FAQ — membuat kategori, menambahkan pertanyaan, mengelola konten, dan membantu karyawan menemukan jawaban dengan cepat.",
+  "steps": [
+   {
+    "id": 539,
+    "seq": 1,
+    "title": "Kategori FAQ",
+    "description": "Halaman Kategori FAQ mengatur Pertanyaan yang Sering Diajukan (FAQ) perusahaan Anda ke dalam kelompok berbasis topik. Karyawan dapat mencari dan menjelajahi FAQ di sini untuk menemukan jawaban tanpa mengajukan tiket dukungan. Admin mengelola kategori dan pertanyaan di dalamnya."
+   },
+   {
+    "id": 540,
+    "seq": 2,
+    "title": "Kartu Kategori",
+    "description": "Setiap kartu mewakili satu kategori FAQ — menampilkan judul dan pertanyaan yang terkandung di dalamnya. Klik kartu kategori untuk memperluasnya dan membaca FAQ dalam topik tersebut. Kategori menjaga pertanyaan terkait tetap terkelompok sehingga karyawan dapat menjelajah berdasarkan subjek."
+   },
+   {
+    "id": 541,
+    "seq": 3,
+    "title": "Buat Kategori",
+    "description": "Klik Buat untuk menambahkan kategori FAQ baru. Beri judul yang jelas yang menjelaskan topiknya — misalnya Penggajian, Kebijakan Cuti, atau Dukungan IT. Setelah dibuat, Anda dapat menambahkan pertanyaan FAQ individual ke dalamnya."
+   },
+   {
+    "id": 542,
+    "seq": 4,
+    "title": "Menambahkan FAQ",
+    "description": "Klik Lihat FAQ pada kartu kategori mana pun untuk membuka kategori tersebut dan mengelola pertanyaannya. Gunakan tombol Tambah FAQ di dalamnya untuk membuat pertanyaan baru dan jawaban rich-text. Anda dapat menambahkan FAQ sebanyak yang diperlukan dalam satu kategori."
+   },
+   {
+    "id": 543,
+    "seq": 5,
+    "title": "Aksi Kategori",
+    "description": "Setiap kartu kategori memiliki menu aksi — klik ikon ellipsis pada kartu untuk Mengedit judul kategori atau Menghapusnya. Menghapus kategori akan menghapus semua FAQ di dalamnya, jadi pastikan untuk menugaskan ulang atau mencatat konten penting sebelum menghapus."
+   },
+   {
+    "id": 544,
+    "seq": 6,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan FAQ berdasarkan kata kunci di semua kategori. Saat Anda mengetik, pertanyaan yang cocok disarankan — pilih salah satu untuk langsung menuju jawabannya. Ini adalah cara tercepat bagi karyawan untuk mendapatkan jawaban sendiri."
+   }
+  ]
+ },
+ {
+  "id": 75,
+  "title": "Tiket",
+  "description": "Tur berpemandu pada papan helpdesk Tiket — mengajukan tiket, melacak status melalui pipeline, mengelola penugasan, dan menggunakan filter untuk tetap mengawasi permintaan yang terbuka.",
+  "steps": [
+   {
+    "id": 545,
+    "seq": 1,
+    "title": "Tiket",
+    "description": "Halaman Tiket adalah papan helpdesk bergaya kanban di mana karyawan mengajukan permintaan dukungan dan manajer melacak penyelesaiannya. Tiket diatur ke dalam kolom status — Baru, Sedang Diproses, Terselesaikan, dan sebagainya — sehingga seluruh tim dapat melihat apa yang terbuka, apa yang sedang dikerjakan, dan apa yang selesai."
+   },
+   {
+    "id": 546,
+    "seq": 2,
+    "title": "Pipeline Tiket",
+    "description": "Papan pipeline menampilkan tiket sebagai kartu yang tersusun dalam kolom status. Seret kartu tiket dari satu kolom ke kolom lain untuk memperbarui statusnya secara langsung. Klik kartu mana pun untuk membuka detail tiket lengkap — termasuk deskripsi, lampiran, agen yang ditugaskan, dan log aktivitas."
+   },
+   {
+    "id": 547,
+    "seq": 3,
+    "title": "Tiket Saya",
+    "description": "Tab Tiket Saya hanya menampilkan tiket yang telah Anda ajukan. Gunakan tab ini untuk melacak status permintaan dukungan Anda sendiri dan menindaklanjuti tiket yang menunggu respons dari Anda."
+   },
+   {
+    "id": 548,
+    "seq": 4,
+    "title": "Tiket yang Disarankan",
+    "description": "Tab Tiket yang Disarankan menampilkan tiket yang relevan bagi Anda berdasarkan peran, departemen, atau keahlian Anda — tiket yang dapat Anda bantu selesaikan meskipun tidak ditugaskan langsung kepada Anda."
+   },
+   {
+    "id": 549,
+    "seq": 5,
+    "title": "Semua Tiket",
+    "description": "Tab Semua Tiket memberi manajer dan administrator helpdesk tampilan lengkap setiap tiket dalam sistem, apa pun siapa yang mengajukan atau kepada siapa ditugaskan. Gunakan tab ini untuk memantau beban kerja keseluruhan, menugaskan ulang tiket, dan memastikan tidak ada yang terlewat."
+   },
+   {
+    "id": 550,
+    "seq": 6,
+    "title": "Buat Tiket",
+    "description": "Klik Buat untuk mengajukan tiket dukungan baru. Isi judulnya, pilih jenis dan prioritas tiket, tambahkan deskripsi, dan jika diinginkan lampirkan berkas. Tiket muncul di papan segera pada kolom Baru dan terlihat oleh tim yang relevan."
+   },
+   {
+    "id": 551,
+    "seq": 7,
+    "title": "Aksi Tiket",
+    "description": "Menu Aksi memungkinkan manajer melakukan operasi massal pada tiket yang dipilih — Mengarsipkan tiket yang sudah ditutup untuk menjaga papan tetap bersih, Membuka Arsip tiket yang perlu dibuka kembali, atau Menghapus tiket yang dibuat secara keliru."
+   },
+   {
+    "id": 552,
+    "seq": 8,
+    "title": "Tampilan Daftar & Kartu",
+    "description": "Beralih antara Tampilan Kartu kanban dan Tampilan Daftar tabular menggunakan pengalih tampilan. Tampilan kartu ideal untuk memvisualisasikan alur kerja antar status; tampilan daftar lebih baik untuk mengurutkan dan memindai banyak tiket sekaligus."
+   },
+   {
+    "id": 553,
+    "seq": 9,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit tiket berdasarkan status, prioritas, jenis tiket, agen yang ditugaskan, departemen, karyawan yang mengajukan, atau rentang tanggal. Gabungkan filter untuk fokus pada tiket yang tepat yang perlu Anda tinjau."
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "title": "Proyek",
+  "description": "Tur berpemandu pada halaman Proyek — membuat proyek, mengelola tugas dan tonggak, melacak progres, dan menggunakan filter untuk tetap mengawasi pekerjaan tim Anda.",
+  "steps": [
+   {
+    "id": 554,
+    "seq": 1,
+    "title": "Proyek",
+    "description": "Halaman Proyek adalah pusat utama untuk mengelola pekerjaan di seluruh organisasi. Manajer proyek dapat membuat proyek, menugaskan anggota tim, menetapkan tonggak, dan melacak progres — sementara anggota tim dapat melihat proyek yang mereka ikuti dan memantau tugas mereka."
+   },
+   {
+    "id": 555,
+    "seq": 2,
+    "title": "Daftar Proyek",
+    "description": "Setiap baris atau kartu mewakili satu proyek — menampilkan nama proyek, manajer yang ditugaskan, anggota, tanggal mulai dan berakhir, serta status saat ini. Klik proyek mana pun untuk membuka halaman detailnya di mana Anda dapat mengelola tugas, tonggak, anggota, dan aktivitas."
+   },
+   {
+    "id": 556,
+    "seq": 3,
+    "title": "Buat Proyek",
+    "description": "Klik Buat untuk memulai proyek baru. Masukkan nama proyek, deskripsi, pilih manajer dan anggota, atur tanggal mulai dan berakhir, dan pilih status awal. Setelah dibuat, proyek muncul dalam daftar dan Anda dapat mulai menambahkan tugas dan tonggak."
+   },
+   {
+    "id": 557,
+    "seq": 4,
+    "title": "Detail Proyek",
+    "description": "Mengklik proyek membuka halaman detailnya. Di sini Anda dapat mengelola tugas proyek, menetapkan tonggak, meninjau log aktivitas, memperbarui anggota, dan melacak persentase penyelesaian keseluruhan. Semua pekerjaan proyek — penugasan, pembaruan progres, dan komentar — terjadi di dalam tampilan detail."
+   },
+   {
+    "id": 558,
+    "seq": 5,
+    "title": "Aksi Proyek",
+    "description": "Menu Aksi menyediakan operasi massal dan data — Mengimpor proyek dari berkas, Mengekspor daftar, Mengarsipkan proyek yang selesai atau tidak aktif untuk menjaga tampilan tetap bersih, Membuka Arsip proyek yang perlu diaktifkan kembali, atau Menghapus proyek yang tidak lagi diperlukan."
+   },
+   {
+    "id": 559,
+    "seq": 6,
+    "title": "Tampilan Daftar & Kartu",
+    "description": "Beralih antara Tampilan Daftar tabular dan Tampilan Kartu visual menggunakan pengalih tampilan. Tampilan daftar paling baik untuk memindai banyak proyek dan mengurutkan berdasarkan tanggal atau status; tampilan kartu memberikan gambaran visual lebih jelas tentang setiap proyek dalam sekali lihat."
+   },
+   {
+    "id": 560,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan proyek berdasarkan nama. Daftar diperbarui saat Anda mengetik, memudahkan untuk menemukan proyek tertentu saat Anda memiliki banyak proyek aktif."
+   },
+   {
+    "id": 561,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit daftar proyek berdasarkan manajer, anggota tim, status, status aktif, atau rentang tanggal. Gabungkan filter untuk fokus pada proyek yang paling relevan bagi Anda — misalnya, semua proyek aktif yang Anda kelola yang berakhir kuartal ini."
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "title": "Tugas",
+  "description": "Tur berpemandu pada halaman Tugas — membuat dan melacak tugas di semua proyek, mengelola status dan penugasan, serta menggunakan filter untuk fokus pada pekerjaan yang paling penting.",
+  "steps": [
+   {
+    "id": 562,
+    "seq": 1,
+    "title": "Tugas",
+    "description": "Halaman Tugas memberi Anda tampilan terpadu semua tugas di setiap proyek yang Anda ikuti. Anda dapat membuat tugas mandiri, melacak progres berdasarkan status, dan memfilter di seluruh proyek, tahap, dan anggota tim — semua tanpa harus membuka halaman proyek individual."
+   },
+   {
+    "id": 563,
+    "seq": 2,
+    "title": "Daftar Tugas",
+    "description": "Setiap baris menunjukkan satu tugas — judul tugas, proyek tempatnya berada, tahap saat ini, anggota yang ditugaskan, prioritas, tanggal jatuh tempo, dan status penyelesaian. Indikator warna menunjukkan apakah tugas berstatus Harus Dikerjakan, Sedang Diproses, Selesai, atau Kedaluwarsa dalam sekali lihat."
+   },
+   {
+    "id": 564,
+    "seq": 3,
+    "title": "Buat Tugas",
+    "description": "Klik Buat untuk menambahkan tugas baru. Isi judulnya, pilih proyek dan tahap, tugaskan anggota tim, atur prioritas dan tanggal jatuh tempo, serta tambahkan deskripsi. Setelah disimpan, tugas muncul dalam daftar dan terlihat oleh semua anggota yang ditugaskan."
+   },
+   {
+    "id": 565,
+    "seq": 4,
+    "title": "Detail Tugas",
+    "description": "Klik baris tugas mana pun untuk membuka tampilan detailnya. Di sini Anda dapat memperbarui status, menugaskan ulang anggota, menambahkan subtugas, mencatat komentar, dan melacak riwayat aktivitas untuk tugas tersebut. Tampilan detail adalah tempat pekerjaan sehari-hari pada sebuah tugas dicatat."
+   },
+   {
+    "id": 566,
+    "seq": 5,
+    "title": "Aksi Tugas",
+    "description": "Menu Aksi menyediakan operasi massal pada tugas yang dipilih — Mengarsipkan tugas yang selesai tetapi perlu disimpan untuk referensi, Membuka Arsip tugas yang perlu dibawa kembali ke tampilan aktif, atau Menghapus tugas yang tidak lagi relevan."
+   },
+   {
+    "id": 567,
+    "seq": 6,
+    "title": "Tampilan Daftar & Kartu",
+    "description": "Beralih antara Tampilan Daftar tabular dan Tampilan Kartu visual. Tampilan daftar lebih baik untuk mengurutkan dan memindai banyak tugas; tampilan kartu menyajikan setiap tugas sebagai ubin visual, memudahkan untuk mendapatkan gambaran cepat beban kerja di seluruh tim."
+   },
+   {
+    "id": 568,
+    "seq": 7,
+    "title": "Pencarian",
+    "description": "Gunakan bilah pencarian untuk menemukan tugas berdasarkan judul. Daftar diperbarui saat Anda mengetik, memudahkan untuk menemukan tugas tertentu di semua proyek Anda tanpa menggulir."
+   },
+   {
+    "id": 569,
+    "seq": 8,
+    "title": "Filter",
+    "description": "Klik Filter untuk mempersempit tugas berdasarkan proyek, tahap, status, prioritas, anggota yang ditugaskan, atau rentang tanggal jatuh tempo. Gunakan opsi Group By untuk mengatur ulang daftar berdasarkan proyek, tahap, atau status demi tampilan terstruktur distribusi beban kerja."
+   }
+  ]
+ }
+]
