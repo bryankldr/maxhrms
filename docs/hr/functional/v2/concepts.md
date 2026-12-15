@@ -1,4 +1,4 @@
-# **How Horilla HR Fits Together**
+# **How MAX HRMS Fits Together**
 
 This page explains the ideas that appear in every chapter. It is written for an administrator setting up the system for the first time.
 

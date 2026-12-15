@@ -1,7 +1,7 @@
 
 # Methods Documentation
 
-This document provides detailed descriptions and usage guidelines for the methods implemented in `horilla_views/methods.py` within the Horilla project. These methods serve various purposes, including managing user permissions, handling CSRF tokens, rendering templates, and processing querysets. Each method is accompanied by its signature, a brief overview of its functionality, and examples of how to utilize it effectively in your application.
+This document provides detailed descriptions and usage guidelines for the methods implemented in `horilla_views/methods.py` within the MAX HRMS project. These methods serve various purposes, including managing user permissions, handling CSRF tokens, rendering templates, and processing querysets. Each method is accompanied by its signature, a brief overview of its functionality, and examples of how to utilize it effectively in your application.
 
 
 

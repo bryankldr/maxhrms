@@ -1,35 +1,35 @@
 
-# Horilla Deployment using a Single Service File on Linux
+# MAX HRMS Deployment using a Single Service File on Linux
 
-## Step 1: Set Up the Horilla Application
+## Step 1: Set Up the MAX HRMS Application
 
-1. **Pull the Horilla Source Code**  
-   Clone or pull the Horilla source code to `/opt/Horilla_Main`:
+1. **Pull the MAX HRMS Source Code**  
+   Clone or pull the MAX HRMS source code to `/opt/MAX_HRMS`:
 
    ```bash
    sudo git pull https://github.com/horilla-opensource/horilla.git master
    ```
 
 2. **Set Directory Ownership**  
-   Change the ownership of the `/opt/Horilla_Main` directory to `ec2-user`:
+   Change the ownership of the `/opt/MAX_HRMS` directory to `ec2-user`:
 
    ```bash
-   sudo chown -R ec2-user:ec2-user /opt/Horilla_Main
+   sudo chown -R ec2-user:ec2-user /opt/MAX_HRMS
    ```
 
 3. **Create a Virtual Environment**  
-   Navigate to the project directory and create a virtual environment for Horilla:
+   Navigate to the project directory and create a virtual environment for MAX HRMS:
 
    ```bash
-   cd /opt/Horilla_Main
-   python3 -m venv horillavenv
+   cd /opt/MAX_HRMS
+   python3 -m venv maxhrmsvenv
    ```
 
 4. **Activate the Virtual Environment and Install Dependencies**  
    Activate the virtual environment and install the necessary dependencies from `requirements.txt`:
 
    ```bash
-   source horillavenv/bin/activate
+   source maxhrmsvenv/bin/activate
    pip install -r requirements.txt
    ```
 
@@ -37,10 +37,10 @@ After completing these steps, continue with setting up the systemd service.
 
 ---
 
-## Step 2: Create a Service File for Horilla
+## Step 2: Create a Service File for MAX HRMS
 
 1. **Create the Service File**  
-   Create a systemd service file to manage the Horilla application:
+   Create a systemd service file to manage the MAX HRMS application:
 
    ```bash
    sudo nano /etc/systemd/system/horilla.service
@@ -51,25 +51,25 @@ After completing these steps, continue with setting up the systemd service.
 
    ```ini
    [Unit]
-   Description=Horilla Development Server
+   Description=MAX HRMS Development Server
    After=network.target
 
    [Service]
    User=ec2-user
    Group=ec2-user
-   WorkingDirectory=/opt/Horilla_Main
+   WorkingDirectory=/opt/MAX_HRMS
    Environment="DJANGO_SETTINGS_MODULE=horilla.settings"
 
-   ExecStart=/opt/Horilla_Main/horillavenv/bin/python3 manage.py runserver 0.0.0.0:8000
+   ExecStart=/opt/MAX_HRMS/maxhrmsvenv/bin/python3 manage.py runserver 0.0.0.0:8000
    Restart=always
 
    [Install]
    WantedBy=multi-user.target
    ```
 
-## Step 3: Reload Systemd and Start the Horilla Service
+## Step 3: Reload Systemd and Start the MAX HRMS Service
 
-Reload systemd to recognize the new service file, enable the service to start on boot, and start the Horilla service:
+Reload systemd to recognize the new service file, enable the service to start on boot, and start the MAX HRMS service:
 
 ```bash
 sudo systemctl daemon-reload
@@ -77,7 +77,7 @@ sudo systemctl enable horilla.service
 sudo systemctl start horilla.service
 ```
 
-To check if Horilla is running correctly:
+To check if MAX HRMS is running correctly:
 
 ```bash
 sudo systemctl status horilla.service
@@ -87,11 +87,11 @@ sudo systemctl status horilla.service
 
 ## Step 4: Activate the Virtual Environment and Collect Static Files
 
-If Horilla is running successfully, activate the virtual environment and collect static files.
+If MAX HRMS is running successfully, activate the virtual environment and collect static files.
 
 ```bash
-cd /opt/Horilla_Main
-. horillavenv/bin/activate
+cd /opt/MAX_HRMS
+. maxhrmsvenv/bin/activate
 python3 manage.py collectstatic
 ```
 
@@ -151,9 +151,9 @@ If media files are not loading, add a route in `urls.py` to serve them.
 
 ---
 
-## Step 7: Restart the Horilla Service
+## Step 7: Restart the MAX HRMS Service
 
-After making all changes, restart the Horilla service to apply updates:
+After making all changes, restart the MAX HRMS service to apply updates:
 
 ```bash
 sudo systemctl restart horilla.service
@@ -163,4 +163,4 @@ sudo systemctl restart horilla.service
 
 ## Summary
 
-This guide should set up Horilla as a systemd service with static and media file serving in a production-like environment. You should now have Horilla running on your specified port, ready to handle requests.
+This guide should set up MAX HRMS as a systemd service with static and media file serving in a production-like environment. You should now have MAX HRMS running on your specified port, ready to handle requests.

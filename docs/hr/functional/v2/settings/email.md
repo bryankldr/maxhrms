@@ -1,10 +1,10 @@
 # **Email Servers, Templates and Automations**
 
-These three pages decide how Horilla sends mail and what it says. **Email Servers** holds the connection to your mail provider, **Email Templates** holds the wording, and **Email Automations** says when a template goes to whom. The [Candidate Portal](/hr/functional/v2/settings/candidate-portal) is related because candidates get their portal link by email (a *Candidate Portal Login* template exists for it), although its menu entry sits under **Settings → Recruitment**.
+These three pages decide how MAX HRMS sends mail and what it says. **Email Servers** holds the connection to your mail provider, **Email Templates** holds the wording, and **Email Automations** says when a template goes to whom. The [Candidate Portal](/hr/functional/v2/settings/candidate-portal) is related because candidates get their portal link by email (a *Candidate Portal Login* template exists for it), although its menu entry sits under **Settings → Recruitment**.
 
 ## **Email Servers**
 
-Go to **Settings → Email → Email Servers** (`/settings/mail-server-conf/`). This is where you tell Horilla which outgoing (SMTP) mail server to use for everything it emails: invitations, password messages, leave and payslip notices and automations. It only sends mail. It does not read your inbox.
+Go to **Settings → Email → Email Servers** (`/settings/mail-server-conf/`). This is where you tell MAX HRMS which outgoing (SMTP) mail server to use for everything it emails: invitations, password messages, leave and payslip notices and automations. It only sends mail. It does not read your inbox.
 
 As the administrator you see the page. The three other accounts we tried (Ravi, Sofia and Tom) are sent back to their dashboard when they type the address, and they have no Email group in Settings. Behind this, the page needs the *view mail server* permission. The Create button needs *add*, the edit icon needs *change* and the delete icon needs *delete* (read from the product code). The test-mail icon shows to everyone who can open the list.
 
@@ -41,11 +41,11 @@ The list has three columns: **Host User** (the login name), **Host** (the server
 | **Display Name** (required) | The name shown beside the sender address, for example "Lakeside Works HR". |
 | **Email Authentication Password** (required) | The SMTP password. See the warning below. |
 | **Use TLS** | Encrypts the connection with STARTTLS. On by default. |
-| **Use SSL** | Encrypts the connection from the first byte. Off by default. TLS and SSL cannot both be on. Horilla refuses to save and says they are mutually exclusive (read from the product code). |
+| **Use SSL** | Encrypts the connection from the first byte. Off by default. TLS and SSL cannot both be on. MAX HRMS refuses to save and says they are mutually exclusive (read from the product code). |
 | **Fail Silently** | When on, errors while sending are swallowed, so a failed mail shows no message. It is off by default on a new server but on in the sample, which means a broken connection there would go unnoticed. Switch it off while you are setting things up. (After 2.4.0 the **Test email** button ignores this switch, so the test always shows the real result.) |
-| **Primary Mail Server** | Marks the fallback server. Horilla uses the server set up for the signed-in person's company and falls back to the primary one when the company has none. Marking a server as primary clears the flag on the others, and the very first server saved becomes primary on its own (read from the product code). |
+| **Primary Mail Server** | Marks the fallback server. MAX HRMS uses the server set up for the signed-in person's company and falls back to the primary one when the company has none. Marking a server as primary clears the flag on the others, and the very first server saved becomes primary on its own (read from the product code). |
 | **Use Dynamic Display Name** | The info icon explains it: the display name is taken from the person who triggered the mail. With it on, a leave notice goes out as "Maya Chen &lt;her work email>" and replies go to her, instead of "Lakeside Works HR". On by default. Some mail providers refuse to send from an address other than the one you log in with. If mail is rejected, switch this off. |
-| **Email Send Timeout (Seconds)** (required) | How long Horilla waits for the server before giving up. The sample uses 5. |
+| **Email Send Timeout (Seconds)** (required) | How long MAX HRMS waits for the server before giving up. The sample uses 5. |
 
 The company is filled in for you and is hidden. A company can have only one server. Saving a second one for the same company is refused with "A mail server is already set up for this company. Edit the existing one instead." (read from the product code). The delete icon asks you to confirm. You cannot delete the only server ("You have only 1 Mail server configuration that can't be deleted"), and deleting the primary one first asks you to pick a replacement (also read from the product code; we did not delete anything).
 
@@ -85,7 +85,7 @@ Each template is a card with its title, a preview of its body and a **View Templ
 Deleting a template also deletes every automation that uses it, because the automation is tied to the template (read from the product code; we did not delete anything).
 :::
 
-When you save, Horilla cleans the body and keeps only basic formatting: paragraphs, bold, italic, underline, lists, line breaks, rules, tables, links and coloured text. Other markup, such as pictures, headings and scripts, is stripped (read from the product code). Send yourself a test through an automation before you rely on a fancy layout.
+When you save, MAX HRMS cleans the body and keeps only basic formatting: paragraphs, bold, italic, underline, lists, line breaks, rules, tables, links and coloured text. Other markup, such as pictures, headings and scripts, is stripped (read from the product code). Send yourself a test through an automation before you rely on a fancy layout.
 
 ## **Email Automations**
 
@@ -125,7 +125,7 @@ The picture shows the sample automation "Time off approved: notify the employee"
 | Field | What it does |
 |---|---|
 | **Title** (required, unique) | The name in the list, and also the **subject line** of the email. It can contain placeholders, for example <code v-pre>Review Leave Request - {{ instance.employee_id }}</code>. In the title, `instance` is the changed record itself (read from the product code). |
-| **Model** (required) | The kind of record to watch, such as LeaveRequest, Employee, Payslip or Candidate. The list covers almost every record type in Horilla. Picking one fills the next fields. |
+| **Model** (required) | The kind of record to watch, such as LeaveRequest, Employee, Payslip or Candidate. The list covers almost every record type in MAX HRMS. Picking one fills the next fields. |
 | **Mail To** (required) | Who receives it. The choices come from the people linked to that record, for example *(LeaveRequest) Employee's mail*, *Reporting Manager's mail* or *Created by's mail*. You can pick several. |
 | **Mail Details** (required) | Which record fills `instance` in the template, for example *Employee (Template context)*. A choice ending in "(As a mail template)" uses a long-text field of the record, such as *Description*, as the email body itself (read from the product code). |
 | **Trigger Condition** (required) | **On Create**, **On Update** or **On Delete**. See the warning below about On Delete. |
@@ -142,7 +142,7 @@ The picture shows the sample automation "Time off approved: notify the employee"
 Two rules from the product code are worth knowing:
 
 - A record that does not match the condition sends nothing, and a condition is required, so there is no "send for everything" option.
-- For **On Update**, Horilla sends only when a value used in the condition has changed since before the save. Approving a leave request fires "Time off approved" once, not on every later edit.
+- For **On Update**, MAX HRMS sends only when a value used in the condition has changed since before the save. Approving a leave request fires "Time off approved" once, not on every later edit.
 
 ::: warning On Delete does nothing
 The Trigger Condition list offers **On Delete**, but the product connects automations only to saves, so no mail is sent when a record is deleted (read from the product code; we did not test a deletion). Do not build a process on it.
@@ -157,4 +157,4 @@ The Trigger Condition list offers **On Delete**, but the product connects automa
 1. A ready-made automation card with its tick box
 2. The Add button
 
-**Actions → Load Automations** opens the ready-made automations that ship with Horilla: leave request review, leave allocation review, new candidate, interview, recruitment manager, stage manager and more. Tick the ones you want and press **Add**. Horilla adds each automation, and its template if you do not have one with the same title yet. An automation with the same title as one you already have is skipped with the message "already exists" (read from the product code). We opened the window and closed it without pressing Add.
+**Actions → Load Automations** opens the ready-made automations that ship with MAX HRMS: leave request review, leave allocation review, new candidate, interview, recruitment manager, stage manager and more. Tick the ones you want and press **Add**. MAX HRMS adds each automation, and its template if you do not have one with the same title yet. An automation with the same title as one you already have is skipped with the message "already exists" (read from the product code). We opened the window and closed it without pressing Add.

@@ -37,7 +37,7 @@ Click **Create** to add a company.
 
 | Field | What to enter |
 |---|---|
-| Logo | Optional. A picture of the company. JPG, JPEG, PNG, WEBP or SVG, up to 5 MB (read from the product code). Without one, a default Horilla image is shown. |
+| Logo | Optional. A picture of the company. JPG, JPEG, PNG, WEBP or SVG, up to 5 MB (read from the product code). Without one, a default MAX HRMS image is shown. |
 | Name | Required, up to 50 characters. |
 | Hq | A switch that marks the company as the headquarters. |
 | Address | Required. |

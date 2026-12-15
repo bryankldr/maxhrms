@@ -3,7 +3,7 @@
 The first item in the sidebar is **Dashboard**, and it is the page you land on after you sign in. What you see depends on who you are. Managers, HR and administrators get an **analytics dashboard** with company numbers and charts. Everyone else is sent to **My Dashboard**, a personal page with their own attendance, leave requests and goals.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees. We signed in as administrators, a reporting manager, an HR user and plain employees to see each view. Some statements were first tested on an earlier test copy with 173 employees, and the text says so where it matters. Where something was read from the product code and not run, the text says so too. The demo holds ordinary sample data, so some cards look quiet: nobody had checked in on the day of the screenshots, so Checked In Today reads 0. We show what was really on the screen.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees. We signed in as administrators, a reporting manager, an HR user and plain employees to see each view. Some statements were first tested on an earlier test copy with 173 employees, and the text says so where it matters. Where something was read from the product code and not run, the text says so too. The demo holds ordinary sample data, so some cards look quiet: nobody had checked in on the day of the screenshots, so Checked In Today reads 0. We show what was really on the screen.
 :::
 
 ## **What is new in 2.4.0**
@@ -20,7 +20,7 @@ If you used an older version, these are the changes you will notice first.
 
 ## **Which dashboard you see**
 
-Horilla picks one of four views for you each time you open Dashboard. The first rule that matches wins.
+MAX HRMS picks one of four views for you each time you open Dashboard. The first rule that matches wins.
 
 | You are | You get |
 |---|---|
@@ -32,7 +32,7 @@ Horilla picks one of four views for you each time you open Dashboard. The first 
 
 A person who only has the recruitment permission lands on My Dashboard. Recruitment access on its own does not open the analytics page.
 
-If you land on the wrong one, use the switch button at the top right. If you are sent to My Dashboard and open `/dashboard/` yourself, Horilla sends you back to My Dashboard; the only way in is to add `?view=analytics` to the address (read from the product code; we did not run it). Staff and superusers can preview another view by adding `?home_role=manager`, `hr` or `leadership` to the address (read from the product code; we did not run it).
+If you land on the wrong one, use the switch button at the top right. If you are sent to My Dashboard and open `/dashboard/` yourself, MAX HRMS sends you back to My Dashboard; the only way in is to add `?view=analytics` to the address (read from the product code; we did not run it). Staff and superusers can preview another view by adding `?home_role=manager`, `hr` or `leadership` to the address (read from the product code; we did not run it).
 
 ## **Pages in this chapter**
 

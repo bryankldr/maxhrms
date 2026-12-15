@@ -1,9 +1,9 @@
-# **Horilla HR Functional Guide**
+# **MAX HRMS Functional Guide**
 
-This guide explains how to use Horilla HR day to day: what each screen is for, what each control does, and what to expect afterwards. It is written for people who run and use the product, not for developers. For installation, settings files and architecture, see the [technical documentation](/hr/technical/v2.0/).
+This guide explains how to use MAX HRMS day to day: what each screen is for, what each control does, and what to expect afterwards. It is written for people who run and use the product, not for developers. For installation, settings files and architecture, see the [technical documentation](/hr/technical/v2.0/).
 
 ::: info Version reviewed
-This guide is written for **Horilla HR 2.4.0**, the version shown at the bottom of the sidebar. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees, and the figures in them are that demo's sample data. A few screens that need a sent mail, a saved record or a one-time link are from an earlier test copy, and their captions say so. Where something was read from the product code and not run, the text says so too.
+This guide is written for **MAX HRMS 2.4.0**, the version shown at the bottom of the sidebar. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees, and the figures in them are that demo's sample data. A few screens that need a sent mail, a saved record or a one-time link are from an earlier test copy, and their captions say so. Where something was read from the product code and not run, the text says so too.
 :::
 
 ## **Who this guide is written for**
@@ -12,11 +12,11 @@ Most pages describe a screen as an administrator sees it. Employees, managers an
 
 ## **How to read this guide**
 
-If you are new to Horilla, read in this order:
+If you are new to MAX HRMS, read in this order:
 
 1. [Getting started](/hr/functional/v2/getting-started): sign in, find your way around, and use the top bar.
 2. [Dashboard](/hr/functional/v2/dashboard): the page you land on, and what each number and chart means.
-3. The module you need, from the sidebar of this guide. The sidebar follows the same order as the Horilla menu.
+3. The module you need, from the sidebar of this guide. The sidebar follows the same order as the MAX HRMS menu.
 
 ## **Conventions used**
 
@@ -46,5 +46,5 @@ If you are new to Horilla, read in this order:
 
 ## **Also in this guide**
 
-- [How Horilla HR Fits Together](/hr/functional/v2/concepts)
+- [How MAX HRMS Fits Together](/hr/functional/v2/concepts)
 - [Glossary](/hr/functional/v2/glossary)

@@ -50,7 +50,7 @@ Go to this link [https://business.facebook.com/latest/settings/business\_users/]
 
 Note: Copy and save the permanent token somewhere safe. After closing this tab, you will not be able to get the generated token.
 
-## **Connecting to Horilla**
+## **Connecting to MAX HRMS**
 
 Now log on to horilla, and go to settings.  
 And add the credentials to the whatsapp credentials menu  
@@ -85,7 +85,7 @@ You want to set the callback URL and token in the form.
 * Callback URL: The callback URL is the webhook URL to which the meta sends the details of messages when a user sends the message to the company's phone number.  
   * **Callback URL**: **{YOUR\_IP\_ADDRESS}/whatsapp/**  (needs https connection)  
 * Verify token: This token is to verify the webhook connection to the server. The connection will be successful only if this token matches the token from the server  
-  * **Verify token**: The token set in the **whatsapp credentials page in Horilla settings**.
+  * **Verify token**: The token set in the **whatsapp credentials page in MAX HRMS settings**.
 
 Then click on the verify and save button. If the connection is successful, the page refreshes to show the webhook fields.
 
@@ -101,9 +101,9 @@ After testing the sample message, click on the “create template and flows” b
 
 After all these steps you are ready and successfully connected to the whatapp.
 
-## **Benefits of WhatsApp Integration in Horilla**
+## **Benefits of WhatsApp Integration in MAX HRMS**
 
-Integrating WhatsApp with Horilla offers key advantages:
+Integrating WhatsApp with MAX HRMS offers key advantages:
 
 * Notifications can be sent directly to whatsapp. It will ensure that you won't miss another important notification as whatsapp is more accessible to employees.  
 * All new announcements can be sent directly to the employees(This is optional).  

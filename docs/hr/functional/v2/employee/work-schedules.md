@@ -55,7 +55,7 @@ The **Roster Planner** plans shifts and week-offs day by day for a date range. I
 
 *Everything in this part is read from the source of 2 December 2026 (33 changes after the 2.4.0 release). The demo workspace does not run it yet, so the screenshot above is from before these changes and the planner may look a little different. We have not run these screens.*
 
-In 2.4.0 the roster was a planning board next to the real shift data. In the latest source it **is** the real shift data. For every person and every day, Horilla works out one answer: working (on which shift, from what time to what time, with how many minimum hours), week off, holiday or weekly off day. It picks the first rule that fits:
+In 2.4.0 the roster was a planning board next to the real shift data. In the latest source it **is** the real shift data. For every person and every day, MAX HRMS works out one answer: working (on which shift, from what time to what time, with how many minimum hours), week off, holiday or weekly off day. It picks the first rule that fits:
 
 1. **A roster entry you made by hand** (a shift or a day off) and published. It wins over everything, even a holiday.
 2. **A holiday** that applies to everyone, or that lists the person.

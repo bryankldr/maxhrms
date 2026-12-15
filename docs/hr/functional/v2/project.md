@@ -5,7 +5,7 @@ The Project module tracks projects, the tasks under them, and the hours people l
 Access is wider than a single permission check. The **Project** menu appears for anyone who holds a `project.*` permission, **or** manages any project, **or** manages any task, **or** is a member of any task. Each submenu then adds its own condition (see Permissions, in short), so someone who is only a task member sees Projects, Tasks and Timesheet but not the Dashboard.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", signed in as an HR administrator. Everything was checked against the 2.4.0 product code, and every Project screen has also been seen in the running demo, including the Import Project pop-up, the bulk-archive confirmation and the filter panels for Projects, Tasks and Timesheets. What an action does when you click it, such as creating, deleting, importing or archiving, is described from the product code.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", signed in as an HR administrator. Everything was checked against the 2.4.0 product code, and every Project screen has also been seen in the running demo, including the Import Project pop-up, the bulk-archive confirmation and the filter panels for Projects, Tasks and Timesheets. What an action does when you click it, such as creating, deleting, importing or archiving, is described from the product code.
 :::
 
 ## **What is new in 2.4.0**

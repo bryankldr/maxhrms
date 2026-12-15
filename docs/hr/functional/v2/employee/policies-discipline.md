@@ -56,7 +56,7 @@ Use this tab to record warnings, suspensions or dismissals. One action can apply
 5. Attachment
 6. Save
 
-The **Action** list comes from the action types in [Configuration](/hr/functional/v2/employee/configuration). If an action type has **Login Block** on, Horilla enforces it:
+The **Action** list comes from the action types in [Configuration](/hr/functional/v2/employee/configuration). If an action type has **Login Block** on, MAX HRMS enforces it:
 
 - A **suspension** blocks the employee's login for the number of days or hours chosen, then restores it.
 - A **dismissal** blocks the login from the start date onward.

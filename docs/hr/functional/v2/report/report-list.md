@@ -68,7 +68,7 @@ The seven recruitment reports need *view recruitment*.
 |---|---|---|---|
 | Asset Register | `asset-register` | Assets by status and how long each assigned asset has been held. Useful as an offboarding recovery check. | Assets tracked, Currently assigned, Held over 180 days, In use |
 | Audit Activity | `audit-activity` | The volume of the global audit log by action and model. It is not limited to one company. | Log entries, Models touched, Action types, Deletes |
-| Contracts & Document Expiry | `visa-contract-expiry` | Contracts that are ending and documents with an expiry date. Horilla guesses *visa-like* from the document title, so it is not a legal visa register. | Contracts ending, Visa-like documents, Other expiring documents, Rows listed |
+| Contracts & Document Expiry | `visa-contract-expiry` | Contracts that are ending and documents with an expiry date. MAX HRMS guesses *visa-like* from the document title, so it is not a legal visa register. | Contracts ending, Visa-like documents, Other expiring documents, Rows listed |
 | Document Expiry Aging | `document-expiry-aging` | Overdue and upcoming document expiries in age buckets, with a 90-day look ahead. | Items tracked, Overdue, Due ≤30 days, Listed below |
 
 Two older report names still work if you have them in a bookmark or an old saved schedule: `ot-concentration` opens Overtime Analysis and `document-expiry` opens Document Expiry Aging (read from the product code; we did not run it).

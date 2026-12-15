@@ -21,7 +21,7 @@ The tab is gone from Configuration. The page still works at `/pms/objective-temp
 Set the current value to the target and the key result closes by itself. A value above the target is refused.
 
 ## **Who can see anonymous feedback?**
-Horilla does not record who wrote it. On our workspace an administrator saw all six entries and a plain employee saw none.
+MAX HRMS does not record who wrote it. On our workspace an administrator saw all six entries and a plain employee saw none.
 
 ## **Why does My Objectives show "0 Key results"?**
 On the earlier local test copy the My Objectives list showed 0 in the Key Results column even when the employee had key results (an objective showed 0 for an employee who had three), while All Objectives showed the right count. On the demo workspace the column shows the right number (3 for "Launch the new Customer Portal"), so the problem depends on how the objective was assigned. If you see 0, open the objective to see its key results.

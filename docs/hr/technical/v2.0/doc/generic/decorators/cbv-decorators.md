@@ -1,7 +1,7 @@
 
 # CBV Decorators
 
-This document provides detailed descriptions and usage guidelines for the class based decorators implemented in `horilla_views/methods.py` within the Horilla project. These methods serve various purposes, including managing user permissions,  and processing requests. Each decorator method is accompanied by its signature, a brief overview of its functionality.
+This document provides detailed descriptions and usage guidelines for the class based decorators implemented in `horilla_views/methods.py` within the MAX HRMS project. These methods serve various purposes, including managing user permissions,  and processing requests. Each decorator method is accompanied by its signature, a brief overview of its functionality.
 
 
 

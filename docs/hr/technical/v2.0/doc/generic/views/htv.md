@@ -1,5 +1,5 @@
 
-# Horilla Tab View (HTV)
+# MAX HRMS Tab View (HTV)
 
 `HorillaTabView` is a Django `TemplateView` class designed to manage a tabbed interface with support for caching, dynamic tabs, and user-specific tab tracking.
 
@@ -13,7 +13,7 @@
 
 ## Usage Example
 
-Here’s how to use `HTV` in Horilla:
+Here’s how to use `HTV` in MAX HRMS:
 
 ```python
 from horilla_views.generic.cbv.views import HorillaTabView

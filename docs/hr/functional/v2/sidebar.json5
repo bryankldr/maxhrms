@@ -275,7 +275,7 @@
     collapsed: true,
     text: "Reference",
     items: [
-      { text: "How Horilla HR Fits Together", link: "/hr/functional/v2/concepts" },
+      { text: "How MAX HRMS Fits Together", link: "/hr/functional/v2/concepts" },
       { text: "Glossary", link: "/hr/functional/v2/glossary" },
     ],
   },

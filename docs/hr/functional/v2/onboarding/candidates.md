@@ -60,7 +60,7 @@ Being shortlisted and being in onboarding are two separate steps, so HR can revi
 
 *We picked a template only for the picture; nothing was sent.*
 
-**Send the portal link.** Click the link icon (*Send Portal / Start onboarding*) on a row, or tick several rows and use **Actions → Send Portal**. A window titled **Attachments (Optional)** opens. You can attach a mail template (it is turned into a PDF, for example an offer letter) and other files. Click **Send Portal Link**. Horilla then:
+**Send the portal link.** Click the link icon (*Send Portal / Start onboarding*) on a row, or tick several rows and use **Actions → Send Portal**. A window titled **Attachments (Optional)** opens. You can attach a mail template (it is turned into a PDF, for example an offer letter) and other files. Click **Send Portal Link**. MAX HRMS then:
 
 1. Makes a one-time secret link for the candidate.
 2. Emails the candidate a "Congratulations on your selection!" message with a **Complete Profile** button for that link, with any attachments.

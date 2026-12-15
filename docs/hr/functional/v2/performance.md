@@ -3,7 +3,7 @@
 The Performance module is where a company sets goals and checks how they are going. It covers four things: **objectives** with measurable **key results** (often called OKRs), **360° feedback** from colleagues, **meetings** with notes, and **bonus points** for good work. A dashboard pulls the numbers together. Open it from **Performance** in the sidebar.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees. We looked at it as an administrator, as a reporting manager and as a plain employee. Some behaviour, such as the automatic bonus rules, the repeating-feedback job and what the create and add-assignee requests allow, was tested earlier on a test copy of the product and was not tried again in the demo, because it would change shared data. Where something was read from the product code but not run, the text says so.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees. We looked at it as an administrator, as a reporting manager and as a plain employee. Some behaviour, such as the automatic bonus rules, the repeating-feedback job and what the create and add-assignee requests allow, was tested earlier on a test copy of the product and was not tried again in the demo, because it would change shared data. Where something was read from the product code but not run, the text says so.
 :::
 
 ## **What is new in 2.4.0**

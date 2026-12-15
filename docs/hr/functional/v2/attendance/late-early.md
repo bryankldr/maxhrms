@@ -1,6 +1,6 @@
 # **Late Arrival & Early Departure**
 
-This page lists the late arrivals and early departures that Horilla flags, and is where a manager can add a penalty.
+This page lists the late arrivals and early departures that MAX HRMS flags, and is where a manager can add a penalty.
 
 ![Late Arrival & Early Departure list](media/late-early.png)
 

@@ -3,7 +3,7 @@
 The Payroll module turns contracts, attendance and leave into payslips. You set up what each person earns and what is taken off (the **components**), group them into **salary structures**, run payroll for a period as a **batch**, review the results, and mark the batch paid. Loans, reimbursements, encashments and income tax feed into the same payslips. Open it from **Payroll** in the sidebar.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees, three salary structures, four income tax rules and payroll batches from August to December 2026 (August to October paid, November in review). Earlier checks of the behaviour were made on a separate test copy with 200 employees; where a statement rests on that copy, or was read from the product code but not run, the text says so. Money shows a `$` before the figure in the demo; on the earlier test copy the symbol came after it, which is a currency setting, not a fault.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees, three salary structures, four income tax rules and payroll batches from August to December 2026 (August to October paid, November in review). Earlier checks of the behaviour were made on a separate test copy with 200 employees; where a statement rests on that copy, or was read from the product code but not run, the text says so. Money shows a `$` before the figure in the demo; on the earlier test copy the symbol came after it, which is a currency setting, not a fault.
 :::
 
 ## **What is new in 2.4.0**

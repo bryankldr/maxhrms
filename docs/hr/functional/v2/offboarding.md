@@ -19,7 +19,7 @@ Access is mixed, and the menu appears for more people than you might expect:
   parent menu does.
 
 ::: info About these pages
-Written for Horilla 2.4.0. There was no earlier version of this chapter to compare with, so it was written from the 2.4.0 product code. The screenshots come from a demo company, "Lakeside Works Inc.", signed in as an HR administrator. Almost every screen was also checked on screen: the dashboard, the Resignation Letters list, its row icons, the create form, the detail pop-up, the comments panel and the Approve, Reject and Cancel Request dialogs, the employee-profile tab, the Exit Process list and card views, the Create Offboarding wizard, the stage, task and Add Employee forms, the Notes panel and the Offboarding Rules page. What happens after you submit the **Change the Designations** dialog was read from the product code and not run.
+Written for MAX HRMS 2.4.0. There was no earlier version of this chapter to compare with, so it was written from the 2.4.0 product code. The screenshots come from a demo company, "Lakeside Works Inc.", signed in as an HR administrator. Almost every screen was also checked on screen: the dashboard, the Resignation Letters list, its row icons, the create form, the detail pop-up, the comments panel and the Approve, Reject and Cancel Request dialogs, the employee-profile tab, the Exit Process list and card views, the Create Offboarding wizard, the stage, task and Add Employee forms, the Notes panel and the Offboarding Rules page. What happens after you submit the **Change the Designations** dialog was read from the product code and not run.
 :::
 
 ## **What is new in 2.4.0**

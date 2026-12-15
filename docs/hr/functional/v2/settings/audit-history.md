@@ -1,12 +1,12 @@
 # **Audit and History**
 
-**Audit & History** has two jobs: the labels people can attach to history entries, and the choice of which records Horilla keeps a change history for.
+**Audit & History** has two jobs: the labels people can attach to history entries, and the choice of which records MAX HRMS keeps a change history for.
 
 **Where:** Settings → General → Audit & History (`/settings/audit-history/`).
 
 **Who:** The page opens for any signed-in person, but each part shows only with its permission: **History Tags** needs permission to view audit tags and **Audit Tracking** needs permission to view audit tracking settings. Ravi, Sofia and Tom opened the address and saw only the heading and one line of description, because they hold neither. The menu entry itself only shows to people who hold one of the two permissions.
 
-The page has two jobs: the labels people can attach to history entries, and the choice of which records Horilla keeps a change history for.
+The page has two jobs: the labels people can attach to history entries, and the choice of which records MAX HRMS keeps a change history for.
 
 ![Audit and History with History Tags and Audit Tracking](media/settings-audit-history.png)
 

@@ -1,4 +1,4 @@
-# Horilla Detailed View (HDV)
+# MAX HRMS Detailed View (HDV)
 
 `HorillaDetailedView` is a Django `DetailView` class that provides a detailed view of an instance with support for navigation, actions, and caching.
 
@@ -8,7 +8,7 @@
 | ----------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | **title**         | `str`  | Title of the view, shown in the template. Default is `"Detailed View"`.                                                                   |
 | **template_name** | `str`  | Template used for rendering the view. Default is `"generic/horilla_detailed_view.html"`.                                                  |
-| **header**        | `dict` | Dictionary containing `title` and `subtitle` for the view header. Default is `{"title": "Horilla", "subtitle": "Horilla Detailed View"}`. |
+| **header**        | `dict` | Dictionary containing `title` and `subtitle` for the view header. Default is `{"title": "MAX HRMS", "subtitle": "MAX HRMS Detailed View"}`. |
 | **body**          | `list` | List defining the content of the body section, can be customized with specific content sections.                                          |
 | **action_method** | `list` | Custom model method that render actions section for HDV                                                                                   |
 | **actions**       | `list` | List of actions available for the view. Each action can include details like name, accessibility, and attributes.                         |
@@ -16,7 +16,7 @@
 
 ## Usage Example
 
-Here’s how to use `HDV` in Horilla:
+Here’s how to use `HDV` in MAX HRMS:
 
 ```python
 from horilla_views.generic.cbv.views import HorillaDetailedView

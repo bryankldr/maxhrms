@@ -1,13 +1,13 @@
 # **Forecasted Leave**
 
-How Horilla decides whether a request fits the balance, and what a forecasted leave is.
+How MAX HRMS decides whether a request fits the balance, and what a forecasted leave is.
 
 Leave is judged against the balance the employee will have on the day the leave **ends**. That lets someone book time off after a reset, for example asking in December for leave that runs into January.
 
-For a request ending on a given date, Horilla stops at the first of these that fits:
+For a request ending on a given date, MAX HRMS stops at the first of these that fits:
 
 1. **The balance held now.** If today's balance (available plus carried-forward days) covers the request, the days come off it, however far ahead the dates are.
-2. **The balance after a reset.** If today's balance is too small, Horilla looks at each reset before the end date, in order, including any carryforward expiry on the way. The first reset that leaves enough is the **cycle the leave is charged to**.
+2. **The balance after a reset.** If today's balance is too small, MAX HRMS looks at each reset before the end date, in order, including any carryforward expiry on the way. The first reset that leaves enough is the **cycle the leave is charged to**.
 3. **No fit.** The request is refused with *Does not have sufficient leave balance for the requested dates.*
 
 A request that only fits after a reset is a **forecasted leave**. Some details:

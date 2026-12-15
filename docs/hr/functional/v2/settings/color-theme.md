@@ -1,10 +1,10 @@
 # **Color Theme**
 
-**Color Theme** changes the main colour of Horilla for the company you are working in.
+**Color Theme** changes the main colour of MAX HRMS for the company you are working in.
 
 **Settings → Appearance → Color Theme** (`/theme/color-theme-view/`). Open Settings with the gear icon in the top bar; the groups are listed on the left.
 
-This page changes the main colour of Horilla (buttons, highlights, the active menu item) for the company you are working in. It does not change layouts, fonts or logos.
+This page changes the main colour of MAX HRMS (buttons, highlights, the active menu item) for the company you are working in. It does not change layouts, fonts or logos.
 
 ![Color Theme page with the company banner, a theme card and the active theme](media/settings-color-theme.png)
 

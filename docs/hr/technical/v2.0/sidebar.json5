@@ -75,7 +75,7 @@
         ]
     },
     {
-        text: 'Horilla API',
+        text: 'MAX HRMS API',
         collapsed: true,
         items: [
             {

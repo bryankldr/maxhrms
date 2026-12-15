@@ -14,7 +14,7 @@ Go to **Recruitment → Recruitment Pipeline**. There is one tab per open job op
 6. A stage column header
 7. A candidate card
 
-The default view is cards, one column per stage. The switch at the top right changes to the list view, and Horilla remembers your choice.
+The default view is cards, one column per stage. The switch at the top right changes to the list view, and MAX HRMS remembers your choice.
 
 ## **Stage types**
 
@@ -42,7 +42,7 @@ The pill beside the opening title shows places filled, for example **1 / 2 Fille
 3. The Selected, Positions Filled and Places Left boxes
 4. The table by job position
 
-The table lists, for each job position, the Vacancy, how many Applied, how many Selected and how many are Left. If more candidates are shortlisted than there are places, a red **Over Selected** badge appears. It is a warning only; Horilla does not block you. Dropping a candidate into Shortlisted when every place is already taken shows a **Vacancy is filled** message.
+The table lists, for each job position, the Vacancy, how many Applied, how many Selected and how many are Left. If more candidates are shortlisted than there are places, a red **Over Selected** badge appears. It is a warning only; MAX HRMS does not block you. Dropping a candidate into Shortlisted when every place is already taken shows a **Vacancy is filled** message.
 
 ## **Actions for the whole opening**
 
@@ -58,7 +58,7 @@ Click **Actions** above the stage columns.
 - **Add Stage** adds a column. Enter a title, choose the **Stage Managers** and the **Stage Type**.
 - **Edit** opens the opening in the wizard.
 - **Resume Shortlisting** ranks uploaded resumes against the opening's skills (see below).
-- **Close** and **Delete** act on the whole opening. Horilla asks you to confirm before closing or reopening.
+- **Close** and **Delete** act on the whole opening. MAX HRMS asks you to confirm before closing or reopening.
 
 ![Add Stage window with title, stage managers and stage type](media/pipeline-add-stage.png)
 
@@ -142,4 +142,4 @@ This is for a pile of resumes before anyone has applied. Choose **Actions → Re
 
 *The Account Executive opening on the demo already has six resumes uploaded. Each scores 4 against the opening's skills. Three show a red person icon and three a green tick; the ticked file names match candidates who are already in the pipeline (Derek Sutton, Fatima Rahman and Wes Garrison). The red trash icon removes a resume.*
 
-Horilla reads each PDF, looks for the opening's **Skills** in the text and ranks the resumes by how many it finds. Scanned (image-only) PDFs cannot be read and are flagged. Choose **Create candidate** on a resume to open the application form pre-filled with the name, email, phone and address Horilla found. The result is kept for a short time and refreshes when you change the opening's skills. Add skills to the opening first, otherwise there is nothing to rank against.
+MAX HRMS reads each PDF, looks for the opening's **Skills** in the text and ranks the resumes by how many it finds. Scanned (image-only) PDFs cannot be read and are flagged. Choose **Create candidate** on a resume to open the application form pre-filled with the name, email, phone and address MAX HRMS found. The result is kept for a short time and refreshes when you change the opening's skills. Add skills to the opening first, otherwise there is nothing to rank against.

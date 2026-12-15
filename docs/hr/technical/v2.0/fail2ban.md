@@ -1,5 +1,5 @@
-# Fail2Ban with Horilla (Ubuntu OS)
-This doc outlines how to configure Fail2Ban on Ubuntu to protect your Horilla HRMS instance from brute-force login attempts. Fail2Ban monitors failed login attempts, logs them, and bans malicious IPs temporarily.
+# Fail2Ban with MAX HRMS (Ubuntu OS)
+This doc outlines how to configure Fail2Ban on Ubuntu to protect your MAX HRMS instance from brute-force login attempts. Fail2Ban monitors failed login attempts, logs them, and bans malicious IPs temporarily.
 
 ## 1. Install Fail2Ban
 Install Fail2Ban using the package manager:
@@ -10,14 +10,14 @@ sudo apt update
 sudo apt install fail2ban -y
 ```
 
-## 2. Ensure Compatible Horilla Version
-Make sure you're using a Horilla version that supports Fail2Ban integration.
+## 2. Ensure Compatible MAX HRMS Version
+Make sure you're using a MAX HRMS version that supports Fail2Ban integration.
 
 Required commit or latest:
 `d9a4dbc7031cfea388cb3a4309e45f043fe8d5fd`
 
 ```bash
-cd /opt/Horilla_Main #navigate to Horilla base dir
+cd /opt/MAX_HRMS #navigate to MAX HRMS base dir
 ```
 Confirm the presence of `log_login_failed` signal and `Fail2BanMiddleware` inside `base/signals.py`
 
@@ -64,7 +64,7 @@ If you already configured another loggings for horilla then you can add the `sec
 
 ## 5. Fail2Ban Filter Configuration
 
-Create a custom filter that matches Horilla's security log pattern:
+Create a custom filter that matches MAX HRMS's security log pattern:
 ```bash
 sudo nano /etc/fail2ban/filter.d/horilla-auth.conf
 ```
@@ -86,7 +86,7 @@ Add the following block
 enabled = true
 filter = horilla-auth
 # path to installed horilla Base dir's security log
-logpath = /opt/Horilla_Main/security.log 
+logpath = /opt/MAX_HRMS/security.log 
 maxretry = 3
 findtime = 600
 bantime = 600
@@ -110,7 +110,7 @@ sudo fail2ban-client status horilla-auth
 
 ## 8. Make Log File Writable by Ubuntu User & Readable by Fail2Ban
 This section is for giving the permission to the files while use in production area.
-Ensure `security.log` exists inside Horilla base directory and has correct permissions after navigating to the dir:
+Ensure `security.log` exists inside MAX HRMS base directory and has correct permissions after navigating to the dir:
 ```
 sudo touch security.log
 sudo chown www-data:www-data security.log
@@ -133,7 +133,7 @@ Status for the jail: horilla-auth
 |- Filter
 |  |- Currently failed: 2
 |  |- Total failed: 5
-|  `- File list:    /opt/Horilla_Main/security.log
+|  `- File list:    /opt/MAX_HRMS/security.log
 `- Actions
    |- Currently banned: 1
    |- Total banned: 2

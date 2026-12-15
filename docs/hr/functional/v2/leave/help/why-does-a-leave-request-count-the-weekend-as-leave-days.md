@@ -31,7 +31,7 @@ Verified for Maya Chen (administrator) and Lena Fischer (employee).
 
 ## Why this happens
 
-Horilla counts every calendar day between the start date and the end date unless the leave type says otherwise. Two things must both be in place before a day is skipped:
+MAX HRMS counts every calendar day between the start date and the end date unless the leave type says otherwise. Two things must both be in place before a day is skipped:
 
 - The company has defined its weekly off days, in **Settings → Organization → Weekly Off Days**. The sample company has none.
 - The leave type has **Exclude Company Weekoff** on. Its hint reads: "When on, company weekoff days that fall within the leave dates are not counted as leave days." In the sample company it is off for Annual Leave.

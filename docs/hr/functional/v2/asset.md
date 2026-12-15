@@ -14,7 +14,7 @@ their own assets and raise requests. The other four submenus are gated (see
 [Permissions, in short](/hr/functional/v2/asset#permissions-in-short)).
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.". Everything here was checked against the 2.4.0 code, and every Asset screen was also seen in the running demo. The Dashboard was captured with the period set to **This Year**. Asset Renewal and the Reassign pop-up were captured after one allocated asset's warranty date was moved to the next few weeks, because no allocated asset had a warranty ending within 30 days. On the demo, the **Asset Return** form opened from the Asset Allocation tab showed **Add Fine** and **Save** but no **Add Report** button. The text says Add Report is on this form, as read from the code, so it was not seen on the screen.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.". Everything here was checked against the 2.4.0 code, and every Asset screen was also seen in the running demo. The Dashboard was captured with the period set to **This Year**. Asset Renewal and the Reassign pop-up were captured after one allocated asset's warranty date was moved to the next few weeks, because no allocated asset had a warranty ending within 30 days. On the demo, the **Asset Return** form opened from the Asset Allocation tab showed **Add Fine** and **Save** but no **Add Report** button. The text says Add Report is on this form, as read from the code, so it was not seen on the screen.
 :::
 
 ## **What is new in 2.4.0**

@@ -36,7 +36,7 @@ The default period is **This month**, and on a quiet month there may be no data.
 In 2.4.0 these two reports use one company calendar (Monday to Friday, holidays and company leave taken out). The source of 2 December 2026 changes them to follow each person's roster. See the note under [What is new in 2.4.0](/hr/functional/v2/report#what-is-new-in-2-4-0).
 
 ## **I tried "Export selected" and nothing came by email. Why?**
-Horilla shows *queued* straight away without checking the answer. The file only arrives if your account has an email address, the company's outgoing email is set up and fewer than four exports are running. Check your account's email address first.
+MAX HRMS shows *queued* straight away without checking the answer. The file only arrives if your account has an email address, the company's outgoing email is set up and fewer than four exports are running. Check your account's email address first.
 
 ## **My schedule never arrived. Why?**
 Check these, in order: the schedule is **Active** on the Schedule tab; at least one recipient has an email address; the company's outgoing email is configured; the hourly background job (`manage.py run_scheduler`) is running; and the schedule's owner still has view and export access. **Send now** from the schedule's detail window is a quick test.

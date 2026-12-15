@@ -13,7 +13,7 @@ The panels on the right of the analytics dashboard: Announcements, Birthdays & A
 
 **Announcements** lists announcements that have not expired, newest first (up to 20), with the date and when each expires. A red number beside the title is the count. Click one to read it in full. People with permission to add announcements see a **+** button that opens the announcement form; the list refreshes when you save. This panel shows every active announcement. It does not filter them by employee.
 
-**Birthdays & Anniversaries** lists birthdays and work anniversaries that fall in the current month, closest to today first. It shows the first eight. A pink **Today** tag marks today's. Work anniversaries show the number of years. If your organisation has restricted who may see birthdays through Horilla's accessibility setting, the birthdays do not appear (read from the product code).
+**Birthdays & Anniversaries** lists birthdays and work anniversaries that fall in the current month, closest to today first. It shows the first eight. A pink **Today** tag marks today's. Work anniversaries show the number of years. If your organisation has restricted who may see birthdays through MAX HRMS's accessibility setting, the birthdays do not appear (read from the product code).
 
 ## **Pending Approvals**
 

@@ -14,7 +14,7 @@ Biometric Devices manages the fingerprint, card and face devices that record att
 
 With the switch off, every biometric address redirects with "Please activate the biometric attendance feature in the settings menu."
 
-**Horilla only pulls from devices.** It reads their punches by a manual **Fetch Logs**, on a schedule, or by live capture. There is no push or webhook address for a device to call.
+**MAX HRMS only pulls from devices.** It reads their punches by a manual **Fetch Logs**, on a schedule, or by live capture. There is no push or webhook address for a device to call.
 
 ## **The page**
 
@@ -62,11 +62,11 @@ Each result appears as a pop-up message.
 
 ## **Employees on a device**
 
-A device only records punches for people it knows. **Employee** on a card opens that device's **Employees** page (it needs `biometric.view_biometricemployees`), which maps people in Horilla to users on the device.
+A device only records punches for people it knows. **Employee** on a card opens that device's **Employees** page (it needs `biometric.view_biometricemployees`), which maps people in MAX HRMS to users on the device.
 
-- **ZKTeco** and **COSEC** pages read the device live. If it cannot be reached, you are sent back to the device list with "Failed to establish a connection. Please verify the accuracy of the IP Address , Port No. and Password of the device." **Add** opens **Add Employee**, where you pick employees and Horilla **creates the user on the physical device**. On ZKTeco the device user ID starts at 1000. On COSEC the user ID is the employee's **Badge ID**, and someone without a usable badge fails with no message. **Delete** removes the user **from the device** as well as the mapping. COSEC users can also be edited (name, active, VIP, validity end date, by-pass biometric) and given face recognition.
-- **Dahua** and **e-Time Office** pages only hold mappings. **Add** (Dahua) creates a card user on the device with a **Card Number**, **User ID**, **Card Status**, **Card Type**, **Password** and valid dates. **Map Employee** links an employee to a user that already exists on the device, by **User ID** (Dahua) or **Emp Code** (e-Time Office). **Delete** removes only the mapping in Horilla.
-- **Anviz** needs no mapping. Horilla matches the **Badge ID** to the Anviz employee number.
+- **ZKTeco** and **COSEC** pages read the device live. If it cannot be reached, you are sent back to the device list with "Failed to establish a connection. Please verify the accuracy of the IP Address , Port No. and Password of the device." **Add** opens **Add Employee**, where you pick employees and MAX HRMS **creates the user on the physical device**. On ZKTeco the device user ID starts at 1000. On COSEC the user ID is the employee's **Badge ID**, and someone without a usable badge fails with no message. **Delete** removes the user **from the device** as well as the mapping. COSEC users can also be edited (name, active, VIP, validity end date, by-pass biometric) and given face recognition.
+- **Dahua** and **e-Time Office** pages only hold mappings. **Add** (Dahua) creates a card user on the device with a **Card Number**, **User ID**, **Card Status**, **Card Type**, **Password** and valid dates. **Map Employee** links an employee to a user that already exists on the device, by **User ID** (Dahua) or **Emp Code** (e-Time Office). **Delete** removes only the mapping in MAX HRMS.
+- **Anviz** needs no mapping. MAX HRMS matches the **Badge ID** to the Anviz employee number.
 
 ![A Dahua device's Employees page](media/device-employees.png)
 

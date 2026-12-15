@@ -111,7 +111,7 @@ You can only ask once per leave. If the cancellation is rejected you cannot ask 
 
 Click a row to see its details. Before you ask to cancel, the **Cancel** button is active. After you ask, it reads **Cancellation Requested** and cannot be pressed, and **Edit** and **Delete** are disabled too. The arrows at the top move to the previous or next request. A rejection reason, an attachment and a list of approvers show here too, when the request has them.
 
-When you press **Submit** on the cancellation window, Horilla asks you to confirm: *Submit a cancellation request to your manager? The leave stays approved until it is accepted.* Press **Confirm** to send it.
+When you press **Submit** on the cancellation window, MAX HRMS asks you to confirm: *Submit a cancellation request to your manager? The leave stays approved until it is accepted.* Press **Confirm** to send it.
 
 ## **See also**
 

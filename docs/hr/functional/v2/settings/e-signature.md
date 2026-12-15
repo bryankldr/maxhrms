@@ -1,12 +1,12 @@
 # **E-Signature**
 
-The **E-Signature** group holds one page, **Firma E-Signature**, which connects Horilla to an online e-signature service so offer letters can be sent to candidates for signature.
+The **E-Signature** group holds one page, **Firma E-Signature**, which connects MAX HRMS to an online e-signature service so offer letters can be sent to candidates for signature.
 
 ::: info After 2.4.0: switched off in the latest source
 Firma was added on 26 November 2026, and on 1 December 2026 it was taken out of the list of loaded apps ("still under testing and not ready to be enabled by default"). In the source of 2 December 2026 there is no **E-Signature** group in the Settings menu, no `/firma/settings/` page and no E-Signatures tab on candidates. The screenshot and text below come from the demo workspace, which was built while Firma was still loaded. Treat this section as a preview: it applies only to a build that still has the Firma app, and it will not be in a standard installation until the app is switched back on.
 :::
 
-**Settings → E-Signature → Firma E-Signature** (`/firma/settings/`). It connects Horilla to Firma (firma.dev), an online e-signature service, so offer letters can be sent to candidates for signature. The signed document is stored on the candidate's **E-Signatures** tab. Maya (administrator) sees this page; Sofia is sent back to the dashboard (checked).
+**Settings → E-Signature → Firma E-Signature** (`/firma/settings/`). It connects MAX HRMS to Firma (firma.dev), an online e-signature service, so offer letters can be sent to candidates for signature. The signed document is stored on the candidate's **E-Signatures** tab. Maya (administrator) sees this page; Sofia is sent back to the dashboard (checked).
 
 ![Firma E-Signature settings](media/settings-firma-esignature.png)
 
@@ -21,7 +21,7 @@ Firma was added on 26 November 2026, and on 1 December 2026 it was taken out of 
 
 **The fields**
 
-- **Webhook URL** (1). Read-only address Firma must call. It is built from the address you opened Horilla with.
+- **Webhook URL** (1). Read-only address Firma must call. It is built from the address you opened MAX HRMS with.
 - **Enable Firma E-Signature** (3). A tick box; off in this workspace.
 - **Default Expiration (Hours)** (4). How long a signing request stays open. 168 (seven days) here. The help line says to leave it empty to use Firma's own expiration.
 - **Firma Api Key** and **Webhook Signing Secret** (5). Password boxes. Leave them empty to keep the saved values.

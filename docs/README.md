@@ -27,6 +27,10 @@ Vendored dari upstream — mencakup semua modul HR v2.0:
 
 Versi online: https://docs.horilla.com/technical/v2.0/
 
+### Versi Bahasa Indonesia
+
+Terjemahan lengkap user guide (155 file): [hr-id/functional/v2/](hr-id/functional/v2/) — index di [hr-id/functional/v2/index.md](hr-id/functional/v2/index.md), sidebar di `sidebar.json5`. Gambar/media memakai symlink ke versi English.
+
 ## Dokumentasi Teknis (resmi, English)
 
 Vendored dari upstream — API, deployment, generic views, integrasi:

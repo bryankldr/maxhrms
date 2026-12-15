@@ -2,7 +2,7 @@
 
 The full report page has the filters, the comparison, the charts and the click-through to people. It has no link in the catalog, so this page starts with how to reach it.
 
-The report page has the filters, the comparison, the charts, the detail table and the drill-down. It is a different page from the print window, and the catalog does not link to it. You open it by its address: type this after your Horilla web address and press Enter.
+The report page has the filters, the comparison, the charts, the detail table and the drill-down. It is a different page from the print window, and the catalog does not link to it. You open it by its address: type this after your MAX HRMS web address and press Enter.
 
 ```
 /report/standard/<address ending>/

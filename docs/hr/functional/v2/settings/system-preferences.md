@@ -32,7 +32,7 @@ Each row has its own **Save** button. Save only the row you changed.
 | **Prefix** | Text put in front of every new badge ID (the sample company uses `LW-`). | Up to 5 characters, required. See the [Employee chapter](/hr/functional/v2/employee). |
 | **Currency Symbol** | The symbol shown next to money amounts, such as `$` or the euro sign. It is part of the Payroll settings for the company. | Up to 5 characters, required. |
 | **Position** | Whether the symbol goes before the amount (**Prefix**) or after it (**Suffix**). | Prefix or Suffix. The sample uses Prefix. |
-| **Date Format** | How dates are written everywhere in Horilla for the selected company. | Eleven formats, from `30-12-2023` and `12/30/2023` to `Monday, January 1, 2023`. The field shows a row of dashes when nobody has chosen a format yet, which is the case in the sample company. |
+| **Date Format** | How dates are written everywhere in MAX HRMS for the selected company. | Eleven formats, from `30-12-2023` and `12/30/2023` to `Monday, January 1, 2023`. The field shows a row of dashes when nobody has chosen a format yet, which is the case in the sample company. |
 | **Time Format** | How times are written. | **12 Hr.** (`06:00 PM`) or **24 Hr.** (`18:00`). Dashes until someone picks one. |
 
 Date Format and Time Format only show to people who may change companies. Both save with their own **Save** button and apply to the selected company; with All Company selected, they are written to every company (read from the product code).
@@ -60,4 +60,4 @@ Read from the product code: the language icon in the top bar appears only when *
 
 ## **About**
 
-A small card with the Horilla version (here **Horilla HR 2.4.0**) and a **Release notes** link to the matching release on GitHub. Quote the version when you report a problem. Everyone who can open Settings sees it.
+A small card with the MAX HRMS version (here **MAX HRMS 2.4.0**) and a **Release notes** link to the matching release on GitHub. Quote the version when you report a problem. Everyone who can open Settings sees it.

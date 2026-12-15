@@ -3,7 +3,7 @@
 The Surveys module lets HR ask employees questions and see the answers charted. You build a questionnaire, choose who gets it, open it, and every person in the audience receives a **personal link** that works without logging in. Answers are saved as people type, and can be anonymous while HR still sees who has answered. Open it from **Surveys** in the sidebar.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", where we built an Open, a Draft and a Closed survey, collected answers from several employees and loaded the three standard questionnaires. Almost every screen was checked in the running app and against the product code. The **Select (n)** bulk button on the Surveys list was read from the product code and not run, and the text says so. The screenshots are full-page captures without numbered markers.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", where we built an Open, a Draft and a Closed survey, collected answers from several employees and loaded the three standard questionnaires. Almost every screen was checked in the running app and against the product code. The **Select (n)** bulk button on the Surveys list was read from the product code and not run, and the text says so. The screenshots are full-page captures without numbered markers.
 :::
 
 ## **What is new in 2.4.0**
@@ -45,7 +45,7 @@ These behaviours are as the product works today.
 
 - **Nothing closes a survey by itself.** After **Closes at** the status still reads **Open**, the personal link says "This survey is not open right now", and **Remind** is refused until a manager clicks **Close**.
 - **Invitations go out when you click Open and send**, even if **Opens at** is in the future.
-- **Sent is stamped even when nothing was delivered.** An employee without a user account gets no Horilla notification, one without an e-mail address gets no mail, and without a mail server only the notification is sent. The invitation still shows as sent.
+- **Sent is stamped even when nothing was delivered.** An employee without a user account gets no MAX HRMS notification, one without an e-mail address gets no mail, and without a mail server only the notification is sent. The invitation still shows as sent.
 - **The personal link is a credential.** Anyone who has it can answer as that employee, and there is no button to re-send or revoke it.
 - **To invite people who joined the audience later**, close the survey and reopen it. **Remind** only reaches people who already have an invitation, so the hint on the Audience tab of a draft survey is misleading.
 - **Managers are not notified** that they were named. A manager without module permission reaches the survey only through its link.

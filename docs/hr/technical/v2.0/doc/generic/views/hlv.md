@@ -1,6 +1,6 @@
-# Horilla List View (HLV)
+# MAX HRMS List View (HLV)
 
-`HorillaListView` is a class-based view that extends Django's `ListView`. It provides advanced functionalities for managing lists in the Horilla application. This includes filtering, bulk actions, export features, and more.
+`HorillaListView` is a class-based view that extends Django's `ListView`. It provides advanced functionalities for managing lists in the MAX HRMS application. This includes filtering, bulk actions, export features, and more.
 
 ## Key Attributes
 

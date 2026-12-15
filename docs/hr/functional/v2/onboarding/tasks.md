@@ -20,7 +20,7 @@ A new opening starts with one stage called **Initial**. The openings on the demo
 
 *The table is wider than the screen: it scrolls sideways inside its frame, the Actions column stays in place at the right, and the third task column and the + Task button sit further right, out of view in this picture.*
 
-The **list view** has an accordion for each stage with a table of the candidates in it. Each candidate row shows their email, a **Stage** drop-down and one column for every task in the stage, each with its own status drop-down. The switch at the top right changes between the list and the **card view**, and Horilla remembers your choice.
+The **list view** has an accordion for each stage with a table of the candidates in it. Each candidate row shows their email, a **Stage** drop-down and one column for every task in the stage, each with its own status drop-down. The switch at the top right changes between the list and the **card view**, and MAX HRMS remembers your choice.
 
 ![Pipeline in card view with one column for each stage](media/pipeline-card-view.png)
 
@@ -103,7 +103,7 @@ A candidate's task has one of five statuses: **Todo**, **Scheduled**, **Ongoing*
 
 ### **Required tasks hold a candidate back**
 
-When you drag a card to the next stage in the card view, Horilla checks the candidate's required tasks.
+When you drag a card to the next stage in the card view, MAX HRMS checks the candidate's required tasks.
 
 ![Cannot Change Stage message naming the outstanding required task](media/pipeline-required-task-block.png)
 

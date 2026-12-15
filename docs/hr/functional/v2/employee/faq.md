@@ -12,7 +12,7 @@ A random one that nobody knows. Click **Send Invitation** so they can set their 
 Yes. Use Actions → Import, download the template, fill it in and upload it. Choose Create New, Update Existing or Create or Update. Nothing is saved until you confirm.
 
 ## **Why can't I archive a manager?**
-Horilla will not archive someone who is still another person's reporting manager or a stage manager. Use the Replace Employee window to hand those over first.
+MAX HRMS will not archive someone who is still another person's reporting manager or a stage manager. Use the Replace Employee window to hand those over first.
 
 ## **Where did the Disciplinary Action Type tab go?**
 It moved from Policies & Discipline to Employee → Configuration.

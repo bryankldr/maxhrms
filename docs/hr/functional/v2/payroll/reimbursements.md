@@ -35,7 +35,7 @@ A **reimbursement** is an expense claim with an attachment. When it is approved,
 
 A **leave encashment** turns unused leave days into cash. Once an employee is chosen, the form fills in the leave type and shows a table of the employee's available and carry-forward days (in the screenshot, Daniel Okafor has 24 days of Executive Leave and none carried forward). The balance table can take several seconds to appear after you pick the employee, so wait for it before you fill in the rest. A **bonus encashment** turns bonus points into cash and shows the employee's available points at the top of the form.
 
-On approval Horilla checks the balance. If the employee does not have enough leave or points, the request goes back to *Requested* with a short message instead of being approved. When it goes through, the amount is paid on the payslip for that date and the days or points are taken off the balance.
+On approval MAX HRMS checks the balance. If the employee does not have enough leave or points, the request goes back to *Requested* with a short message instead of being approved. When it goes through, the amount is paid on the payslip for that date and the days or points are taken off the balance.
 
 The rate per leave day and per bonus point is set in [Settings that affect payroll](/hr/functional/v2/payroll/reimbursements#settings-that-affect-payroll).
 

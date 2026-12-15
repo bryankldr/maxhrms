@@ -74,9 +74,9 @@ Choose **Actions → Import**. This opens the **Master Data Import** wizard with
 
 1. Click **Download Template** and fill it in. The job position must already exist, and a recruitment named in the sheet that does not exist yet is created for that position.
 2. Drop the CSV or Excel file (up to 10 MB). Nothing is saved yet.
-3. Match your columns to Horilla's, fix anything flagged, and confirm the import.
+3. Match your columns to MAX HRMS's, fix anything flagged, and confirm the import.
 
-If you leave the stage blank, Horilla uses the opening's initial stage.
+If you leave the stage blank, MAX HRMS uses the opening's initial stage.
 
 ## **Export candidates**
 
@@ -161,7 +161,7 @@ Click **Convert To Employee** on a row.
 2. The confirmation
 3. Confirm
 
-Horilla creates an employee from the candidate's name, email, phone, gender, job position, department and company, and copies their documents across. It is blocked if the candidate is archived or rejected, was already converted, or if a user with that email exists. This is a direct route that skips the onboarding portal.
+MAX HRMS creates an employee from the candidate's name, email, phone, gender, job position, department and company, and copies their documents across. It is blocked if the candidate is archived or rejected, was already converted, or if a user with that email exists. This is a direct route that skips the onboarding portal.
 
 ## **Candidate profile**
 

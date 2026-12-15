@@ -110,7 +110,7 @@ An employee who already has a balance of this type is skipped with a message.
 
 *The Run missed resets window, with the message and the **Confirm** and **Cancel** buttons.*
 
-The window says how many balances need a reset. Confirm and Horilla applies every overdue reset and expiry for that leave type. It then reports how many were **Reset**, **Not due** and **Failed**, with each person's balance before and after. One failure does not stop the others. These resets are recorded as **Manual**. It needs permission to change leave types.
+The window says how many balances need a reset. Confirm and MAX HRMS applies every overdue reset and expiry for that leave type. It then reports how many were **Reset**, **Not due** and **Failed**, with each person's balance before and after. One failure does not stop the others. These resets are recorded as **Manual**. It needs permission to change leave types.
 
 ### **Eligibility conditions**
 

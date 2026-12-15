@@ -1,4 +1,4 @@
-# Horilla Form View (HFV)
+# MAX HRMS Form View (HFV)
 
 `HorillaFormView` is a Django `FormView` class designed to manage and streamline the form submission process with added support for dynamic fields, customized button attributes, and caching.
 
@@ -23,7 +23,7 @@
 
 ## Usage Example
 
-Here’s how to use `HFV` in Horilla:
+Here’s how to use `HFV` in MAX HRMS:
 
 ```python
 class DepartmentCreateForm(HorillaFormView):

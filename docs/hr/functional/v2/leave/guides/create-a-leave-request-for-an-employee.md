@@ -7,7 +7,7 @@ reviewed_against: "2.4.0"
 
 # Create a leave request for an employee
 
-On a working day in November 2026, Priya Nair, a developer at Lakeside Works, phones in sick and has no time to open Horilla. Daniel Okafor, the HR Manager, records one day of Sick Leave for her from **Leave Requests**. Verified for Daniel (HR Manager), Maya Chen (administrator) and Sofia Rossi (engineering manager). Daniel's walk was complete; Maya and Sofia each saved one request for another employee.
+On a working day in November 2026, Priya Nair, a developer at Lakeside Works, phones in sick and has no time to open MAX HRMS. Daniel Okafor, the HR Manager, records one day of Sick Leave for her from **Leave Requests**. Verified for Daniel (HR Manager), Maya Chen (administrator) and Sofia Rossi (engineering manager). Daniel's walk was complete; Maya and Sofia each saved one request for another employee.
 
 ## Before you start
 

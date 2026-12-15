@@ -1,8 +1,8 @@
 # Installation using Shell
 
-You can also run the Horilla application using a shell script.
+You can also run the MAX HRMS application using a shell script.
 <div class="responsive-iframe">
-    <iframe width="840" height="500" src="https://www.youtube.com/embed/bJ6r6yyd4u8" title="How to Install Horilla in MacOS: Ubuntu using shell script? | Horilla HR Software #opensource" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="840" height="500" src="https://www.youtube.com/embed/bJ6r6yyd4u8" title="How to Install MAX HRMS in MacOS: Ubuntu using shell script? | MAX HRMS Software #opensource" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ## Windows
@@ -16,12 +16,12 @@ For Windows: [Click Here To Download](https://www.horilla.com/wp-content/uploads
    install.bat
    ```
 4. The installation process will begin, and you may be prompted to enter information. Follow the prompts and provide the necessary details.
-5. If everything runs correctly, the server will be started automatically, and you can access the Horilla app by going to:
+5. If everything runs correctly, the server will be started automatically, and you can access the MAX HRMS app by going to:
    ```
    http://localhost:8000/
    ```
    
-Alternatively, you can manually run the server by navigating to the Horilla directory and executing the following command:
+Alternatively, you can manually run the server by navigating to the MAX HRMS directory and executing the following command:
 ```bash
 python manage.py runserver
 ```
@@ -54,12 +54,12 @@ python manage.py runserver
    ./horilla_install_macOS.sh
    ```
 
-After running the script, if everything runs correctly, the server will be started automatically, and you can access the Horilla app by going to:
+After running the script, if everything runs correctly, the server will be started automatically, and you can access the MAX HRMS app by going to:
 ```
 http://localhost:8000/
 ```
 
-Alternatively, you can manually run the server by navigating to the Horilla directory and executing the following command:
+Alternatively, you can manually run the server by navigating to the MAX HRMS directory and executing the following command:
 ```bash
 python manage.py runserver
 ```

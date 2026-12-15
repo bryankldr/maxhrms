@@ -22,9 +22,9 @@ The icons in the **Actions** column are, from left to right:
 | Archive | Hides the opening without deleting it. Candidates and history stay. |
 | Close | Marks the opening as closed. Closed openings leave the career page and the pipeline. |
 | Edit | Opens the same three-step wizard. |
-| Delete | Removes the opening. Horilla refuses if candidates are attached; archive it instead. |
+| Delete | Removes the opening. MAX HRMS refuses if candidates are attached; archive it instead. |
 
-Filtering works like everywhere else in Horilla. The filter panel offers Recruitment, Managers, Company, Closed, Published, Start Date From, Till End Date and Active, and an **Advanced** option for your own conditions.
+Filtering works like everywhere else in MAX HRMS. The filter panel offers Recruitment, Managers, Company, Closed, Published, Start Date From, Till End Date and Active, and an **Advanced** option for your own conditions.
 
 ## **Create an opening**
 
@@ -74,7 +74,7 @@ If the LinkedIn integration is switched on, two more fields appear: **Post on Li
 - The total of all lines becomes the opening's vacancy.
 - The table also shows **Total Applied** and **Selected** for each position, which become useful when you edit a live opening.
 
-**Headcount.** A job position can have a headcount set on it. If it does, Horilla will not let the open vacancies go past the free places. The free places are the headcount, less the active employees already in that position, less the vacancies on other open openings for it. Hover over the vacancy box to see the working. On the earlier test copy, where a position had a headcount, it read *Headcount 28 · In Position 20 · Already Open 0 → Free 8*. A position with no headcount, such as every position in the demo, shows *No Headcount Set: No Limit*, as in the screenshot below.
+**Headcount.** A job position can have a headcount set on it. If it does, MAX HRMS will not let the open vacancies go past the free places. The free places are the headcount, less the active employees already in that position, less the vacancies on other open openings for it. Hover over the vacancy box to see the working. On the earlier test copy, where a position had a headcount, it read *Headcount 28 · In Position 20 · Already Open 0 → Free 8*. A position with no headcount, such as every position in the demo, shows *No Headcount Set: No Limit*, as in the screenshot below.
 
 ![Vacancy step showing the headcount tooltip beside the vacancy box](media/wizard-step2-headcount-tooltip.png)
 
@@ -121,7 +121,7 @@ Drag a stage by its handle to reorder it, rename it, change its type, or remove 
 - **Applied, Shortlisted and Rejected can each be used only once** in a pipeline, and the pipeline must have an Applied stage.
 - A stage that still has candidates cannot be deleted. Move the candidates first.
 
-Click **Save** to create the opening. Horilla takes you to its pipeline.
+Click **Save** to create the opening. MAX HRMS takes you to its pipeline.
 
 ## **Edit, close, archive and delete**
 

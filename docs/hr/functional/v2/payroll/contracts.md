@@ -56,4 +56,4 @@ Click **Create**.
 | Daily Leave Amount From / Divided By | Which amount to use and how many days to divide it by. |
 | Loss Of Pay Is Pre-Tax | Whether the unpaid leave amount reduces taxable pay. |
 
-An employee can have only one active contract. Horilla refuses a second one with the message "An active contract already exists for this employee." End or terminate the old one first. When a contract becomes active, its basic salary is also copied to the employee's work information.
+An employee can have only one active contract. MAX HRMS refuses a second one with the message "An active contract already exists for this employee." End or terminate the old one first. When a contract becomes active, its basic salary is also copied to the employee's work information.

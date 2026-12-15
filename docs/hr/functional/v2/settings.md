@@ -1,11 +1,11 @@
 # **Settings**
 
-Settings is the control room of Horilla. It is where an administrator decides who can see and do what, how dates and money are shown, which departments and job titles exist, how email goes out, how each module's rules work, and which outside services Horilla talks to. It sits behind the gear icon in the top bar, not in the sidebar.
+Settings is the control room of MAX HRMS. It is where an administrator decides who can see and do what, how dates and money are shown, which departments and job titles exist, how email goes out, how each module's rules work, and which outside services MAX HRMS talks to. It sits behind the gear icon in the top bar, not in the sidebar.
 
 These pages cover every page of the 2.4.0 Settings menu, in the order of the menu on the left. Each page says where to find it, who can open it, what every field does and what changing it affects elsewhere. A screenshot's numbered list matches the red markers on it. Many Settings switches save the moment you click them, and some forms save as you pick a value, so read the **Careful** notes before you try anything on a live company. Some Settings pages also belong to a module with its own chapter: the [Employee chapter](/hr/functional/v2/employee) covers the badge prefix and the login and profile-edit switches, and the [Payroll chapter](/hr/functional/v2/payroll) covers payroll settings. They are mentioned here only where they matter.
 
 ::: info About these pages
-Written for Horilla 2.4.0 (Docker image `horilla/horilla-hr:2.4.0`). The screenshots come from a demo workspace for a sample company, "Lakeside Works Inc.", with 35 employees. We opened each page as an administrator and as people with smaller roles, and we read the product code for what each setting really does. Nothing was saved while these pages were written: pages were opened, forms were opened or filled in, and then closed. Where a statement comes from the product code and was not run, the text says "read from the product code". Notes labelled **After 2.4.0** come from the source of 2 December 2026 and were not run; they describe changes made after the 2.4.0 release.
+Written for MAX HRMS 2.4.0 (Docker image `horilla/horilla-hr:2.4.0`). The screenshots come from a demo workspace for a sample company, "Lakeside Works Inc.", with 35 employees. We opened each page as an administrator and as people with smaller roles, and we read the product code for what each setting really does. Nothing was saved while these pages were written: pages were opened, forms were opened or filled in, and then closed. Where a statement comes from the product code and was not run, the text says "read from the product code". Notes labelled **After 2.4.0** come from the source of 2 December 2026 and were not run; they describe changes made after the 2.4.0 release.
 :::
 
 ## **Pages in this chapter**
@@ -46,7 +46,7 @@ Written for Horilla 2.4.0 (Docker image `horilla/horilla-hr:2.4.0`). The screens
 
 ## **Open Settings and move around**
 
-Settings is where administrators change how Horilla behaves for the whole company: who may do what, how dates and money are shown, which departments and job titles exist, and how each module works. It is not in the sidebar. It sits behind the gear icon in the top bar.
+Settings is where administrators change how MAX HRMS behaves for the whole company: who may do what, how dates and money are shown, which departments and job titles exist, and how each module works. It is not in the sidebar. It sits behind the gear icon in the top bar.
 
 ![Dashboard top bar with the gear icon and the company switcher](settings/media/settings-open-gear.png)
 
@@ -63,13 +63,13 @@ The gear appears only for people who hold at least one settings permission. On t
 |---|---|---|---|
 | Maya Chen (administrator) | Yes | Yes | Fourteen menu groups and every page described in this chapter |
 | Tom Becker (finance and payroll lead) | Yes | No | A short menu (System Preferences, Attendance Rules, Leave Rules, Encashment Settings, Offboarding Rules). System Preferences shows only the Prefix and Currency settings. |
-| Ravi Menon, Sofia Rossi | No | No | Nothing. If they type the address `/settings/` themselves, the page opens with an empty menu and only the "About" card with the Horilla version. |
+| Ravi Menon, Sofia Rossi | No | No | Nothing. If they type the address `/settings/` themselves, the page opens with an empty menu and only the "About" card with the MAX HRMS version. |
 
-Every Settings page checks the person's permission again when it opens. When Ravi, Sofia or Tom tried the Companies, Departments, Job Positions, Job Roles, Weekly Off Days, Menu Access Restrictions or Roles and Permissions address, Horilla sent them straight back to their dashboard. The Audit & History address opened for all three, but as an empty page with only the heading. Roles and Permissions is stricter than the rest: it is for superusers only, even if a person has every other permission.
+Every Settings page checks the person's permission again when it opens. When Ravi, Sofia or Tom tried the Companies, Departments, Job Positions, Job Roles, Weekly Off Days, Menu Access Restrictions or Roles and Permissions address, MAX HRMS sent them straight back to their dashboard. The Audit & History address opened for all three, but as an empty page with only the heading. Roles and Permissions is stricter than the rest: it is for superusers only, even if a person has every other permission.
 
 ### **The Settings page**
 
-Click the gear. Horilla opens **Settings → General → System Preferences** first, because `/settings/` simply redirects there.
+Click the gear. MAX HRMS opens **Settings → General → System Preferences** first, because `/settings/` simply redirects there.
 
 ![Settings page with the notice bar, the search box, the menu groups and the page title](settings/media/settings-overview.png)
 

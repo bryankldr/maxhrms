@@ -23,7 +23,7 @@ To give points by hand, click **Create**, pick the employee, enter the points an
 
 ## **Automatic rules**
 
-You can ask Horilla to award points by itself. The rules live in **Configuration → Bonus Point Settings**.
+You can ask MAX HRMS to award points by itself. The rules live in **Configuration → Bonus Point Settings**.
 
 ![The Bonus Point Settings tab with three rules](media/bonus-settings-list.png)
 

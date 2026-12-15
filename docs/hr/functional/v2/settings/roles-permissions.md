@@ -1,12 +1,12 @@
 # **Roles and Permissions**
 
-**Roles and Permissions** controls what each person is allowed to do in Horilla. You build named roles, put people into them and, when needed, give a person extra permissions directly.
+**Roles and Permissions** controls what each person is allowed to do in MAX HRMS. You build named roles, put people into them and, when needed, give a person extra permissions directly.
 
 **Where:** Settings → General → Roles and Permissions (`/settings/user-group-view/`).
 
 **Who:** Superusers only. The administrator sees it; Ravi, Sofia and Tom were sent back to their dashboard, even though Tom holds payroll permissions.
 
-This page controls what each person is allowed to do in Horilla. It has two tabs:
+This page controls what each person is allowed to do in MAX HRMS. It has two tabs:
 
 - **Roles** is where you build named sets of permissions (the product's user groups) and put people into them. This is the normal way to give access.
 - **Permissions** lists people who already have access and lets you give an individual extra permissions on top of their roles.
@@ -59,7 +59,7 @@ Read from the product code: the **Companies** part only exists when the installa
 
 ## **The Permissions tab of a role**
 
-Open a role and click its **Permissions** tab. Horilla says: "Pick a module on the left, then turn Create / View / Edit / Delete on. Use View only or Full access for faster setup. Changes save automatically."
+Open a role and click its **Permissions** tab. MAX HRMS says: "Pick a module on the left, then turn Create / View / Edit / Delete on. Use View only or Full access for faster setup. Changes save automatically."
 
 ![Permissions of the HR Manager role, Employee module](media/settings-roles-permissions-matrix.png)
 

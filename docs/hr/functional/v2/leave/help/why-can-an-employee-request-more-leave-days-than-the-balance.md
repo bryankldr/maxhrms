@@ -7,7 +7,7 @@ reviewed_against: "2.4.0"
 
 # Why can an employee request more leave days than the balance?
 
-Ravi Menon, a developer at Lakeside Works, holds 18 days of Annual Leave and already has a request waiting for 23 and 24 November. He sends two more requests, 16 days and 1 day. That makes 19 days waiting against a balance of 18, and Horilla accepts all three:
+Ravi Menon, a developer at Lakeside Works, holds 18 days of Annual Leave and already has a request waiting for 23 and 24 November. He sends two more requests, 16 days and 1 day. That makes 19 days waiting against a balance of 18, and MAX HRMS accepts all three:
 
 ```text
 Annual Leave   2026-12-11   2026-12-11   1.0    Requested
@@ -36,7 +36,7 @@ Verified for Ravi Menon (employee), Lena Fischer (employee) and Daniel Okafor (H
 
 ## Why this happens
 
-Horilla takes days off the balance when a request is approved, not when it is sent. When someone saves a request, it checks that one request against **Available Days** only. A single request longer than the balance is refused: Lena Fischer, who holds 18 days, tried 1 to 19 December 2026 (19 days) and the dialog showed:
+MAX HRMS takes days off the balance when a request is approved, not when it is sent. When someone saves a request, it checks that one request against **Available Days** only. A single request longer than the balance is refused: Lena Fischer, who holds 18 days, tried 1 to 19 December 2026 (19 days) and the dialog showed:
 
 ```text
 Does not have sufficient leave balance for the requested dates.
@@ -66,7 +66,7 @@ Check: the balance on the employee's **Annual Leave** card reads 0.0 and **Total
 
 ## How to prevent it
 
-Horilla has no setting that adds up pending requests when they are saved, so the check is a habit of the approver: look at the employee's other *Requested* rows before approving. Tell employees that a request does not hold days for them until it is approved.
+MAX HRMS has no setting that adds up pending requests when they are saved, so the check is a habit of the approver: look at the employee's other *Requested* rows before approving. Tell employees that a request does not hold days for them until it is approved.
 
 ::: info Not tested
 Editing the request that did not fit, requests of another leave type, requests that start in a different reset period, a request canceled after approval, whether multiple-approval rules change the result, and approving through **Bulk Approve** were not exercised. Reporting managers were not walked for this article; Daniel approved as HR Manager. Whether the check described in #751 is in another release was not checked.

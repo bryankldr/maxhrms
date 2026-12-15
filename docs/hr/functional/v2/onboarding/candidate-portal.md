@@ -25,7 +25,7 @@ The link in the invitation opens a short wizard with four steps. It needs no log
 
 **Step 2: Profile Setup.** A welcome screen shows the candidate's name and email.
 
-A warning from our test: in the Docker image, which runs several worker processes, **Next Step** on this screen sent us back to step 1 with the message "Please create your account first before continuing employee creation", many times in a row. The account made in step 1 is held in the memory of one worker. If candidates meet this, check how many workers the server runs, and tell your Horilla administrator. We got past it by creating the login account first from the server shell.
+A warning from our test: in the Docker image, which runs several worker processes, **Next Step** on this screen sent us back to step 1 with the message "Please create your account first before continuing employee creation", many times in a row. The account made in step 1 is held in the memory of one worker. If candidates meet this, check how many workers the server runs, and tell your MAX HRMS administrator. We got past it by creating the login account first from the server shell.
 
 ![Portal step 3 top section with name, phone, address and country](media/portal-step3-personal-top.png)
 
@@ -40,7 +40,7 @@ A warning from our test: in the Docker image, which runs several worker processe
 2. Emergency contact
 3. Next Step
 
-**Step 3: Personal Details.** The form is filled in with what Horilla already knows. The candidate adds anything missing: first and last name, phone (required), address, country, state, zip, date of birth, gender, qualification, experience, marital status, children and an emergency contact. **Submitting this step creates the Employee record** and signs the candidate in.
+**Step 3: Personal Details.** The form is filled in with what MAX HRMS already knows. The candidate adds anything missing: first and last name, phone (required), address, country, state, zip, date of birth, gender, qualification, experience, marital status, children and an emergency contact. **Submitting this step creates the Employee record** and signs the candidate in.
 
 ![Portal step 4 Bank Details with bank, address and codes](media/portal-step4-bank.png)
 
@@ -68,6 +68,6 @@ After the last step:
 - Documents they already uploaded in Recruitment are copied to the employee (read from the product code).
 - The candidate is marked as converted, and their tasks show on the employee's Onboarding tab.
 
-**Allocations create a placeholder.** If you open **Allocations** for a candidate before they finish the portal, Horilla quietly creates an employee record for them with the login switched off. This is useful for setting up leave and pay in advance. But in our test, a candidate who already had a placeholder could not complete the portal: step 3 answered "Employee with email id already exists" and then showed a *Page not found* error. Do the allocations after the candidate has finished the portal, or remove the placeholder first.
+**Allocations create a placeholder.** If you open **Allocations** for a candidate before they finish the portal, MAX HRMS quietly creates an employee record for them with the login switched off. This is useful for setting up leave and pay in advance. But in our test, a candidate who already had a placeholder could not complete the portal: step 3 answered "Employee with email id already exists" and then showed a *Page not found* error. Do the allocations after the candidate has finished the portal, or remove the placeholder first.
 
 Moving a candidate into the final stage records their onboarding end date (read from the product code; we did not run it).

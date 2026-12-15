@@ -45,9 +45,9 @@ Click **Create**, or use *Schedule Interview* on a card or in a profile.
 
 - Choose the candidate first; the interviewer list follows from it. You can pick more than one interviewer.
 - On a new interview the date cannot be in the past, and today's time cannot be earlier than now.
-- If an interviewer has an approved leave request on that date, Horilla stops you and names them. This check needs the Leave module.
+- If an interviewer has an approved leave request on that date, MAX HRMS stops you and names them. This check needs the Leave module.
 - Every interviewer receives a notification with the candidate, date and time.
 
 Editing an interview does not repeat the date check. An interviewer can edit their own interviews. Interviewers also see the interview in the **Scheduled Interviews** tab of their employee profile, and the dashboard panel lists upcoming ones.
 
-If the Google Meet integration (the *horilla_meet* app) is switched on, rows also show **Join Meeting** and **Send Meeting Link**. Without it the interview is a record only, and Horilla does not send calendar invitations.
+If the Google Meet integration (the *horilla_meet* app) is switched on, rows also show **Join Meeting** and **Send Meeting Link**. Without it the interview is a record only, and MAX HRMS does not send calendar invitations.

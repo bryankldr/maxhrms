@@ -1,5 +1,5 @@
 
-# Horilla Deployment Guide: Using Gunicorn and Nginx in Ubuntu
+# MAX HRMS Deployment Guide: Using Gunicorn and Nginx in Ubuntu
 
 ## Prerequisites
 - A server running Ubuntu.
@@ -23,12 +23,12 @@ sudo apt-get upgrade
 Create a directory for your project where all files will be stored.
 
 ```bash
-sudo mkdir /opt/Horilla_Main
-cd /opt/Horilla_Main
+sudo mkdir /opt/MAX_HRMS
+cd /opt/MAX_HRMS
 ```
 
-- `sudo mkdir /opt/Horilla_Main`: Creates a new directory.
-- `cd /opt/Horilla_Main`: Changes the current directory to the new directory.
+- `sudo mkdir /opt/MAX_HRMS`: Creates a new directory.
+- `cd /opt/MAX_HRMS`: Changes the current directory to the new directory.
 
 ## Step 3: Clone Your Repository
 Initialize a Git repository and pull your project code:
@@ -48,13 +48,13 @@ Install `python3-venv` and create a virtual environment:
 
 ```bash
 sudo apt-get install python3-venv
-sudo python3 -m venv horillavenv
-source horillavenv/bin/activate
+sudo python3 -m venv maxhrmsvenv
+source maxhrmsvenv/bin/activate
 ```
 
 - `sudo apt-get install python3-venv`: Installs the Python virtual environment package.
-- `sudo python3 -m venv horillavenv`: Creates a virtual environment named `horillavenv`.
-- `source horillavenv/bin/activate`: Activates the virtual environment.
+- `sudo python3 -m venv maxhrmsvenv`: Creates a virtual environment named `maxhrmsvenv`.
+- `source maxhrmsvenv/bin/activate`: Activates the virtual environment.
 
 ## Step 5: Install Project Dependencies
 Change ownership to avoid permission issues and install dependencies:
@@ -178,8 +178,8 @@ After=network.target
 [Service]
 User=ubuntu # change this to your logged-in user
 Group=www-data
-WorkingDirectory=/opt/Horilla_Main
-ExecStart=/opt/Horilla_Main/horillavenv/bin/gunicorn \
+WorkingDirectory=/opt/MAX_HRMS
+ExecStart=/opt/MAX_HRMS/maxhrmsvenv/bin/gunicorn \
 --access-logfile - \
 --workers 1 \
 --bind unix:/run/gunicorn.sock \
@@ -248,7 +248,7 @@ server {
     }
 
     location /media/ {
-        alias /opt/Horilla_Main/media/;
+        alias /opt/MAX_HRMS/media/;
     }
 
     location / {

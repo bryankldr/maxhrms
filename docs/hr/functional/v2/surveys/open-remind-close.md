@@ -15,10 +15,10 @@ and then:
 2. Sets the status to **Open**.
 3. Creates an **invitation** for every active employee in the audience who
    doesn't have one yet.
-4. For each new invitation, sends a **Horilla notification** ("You are invited
+4. For each new invitation, sends a **MAX HRMS notification** ("You are invited
    to the survey ...") that opens the personal link, and an **e-mail** with the
    link. The e-mail needs a configured mail server; without one the message
-   "No mail server is set up - employees were notified in Horilla only" is
+   "No mail server is set up - employees were notified in MAX HRMS only" is
    shown. An employee without a user account gets no notification, and one
    without an e-mail address gets no mail.
 

@@ -38,7 +38,7 @@ In November 2026, Maya Chen, the HR administrator at Lakeside Works, gives **Unp
 
 A green message reads `Leave types assigned successfully.` **Select** above the list goes from 76 to 94, which is 18 new balances, and the new rows have **Assigned Date** set to today's date (2026-11-19 in the screenshots, the day they were taken).
 
-Type `Ravi` in **Search** and press Enter. The list groups by leave type, and Ravi Menon now has an **Unpaid Leave** row next to **Annual Leave** (18.0 days) and **Sick Leave**. Its **Available Days** and **Total Leave Days** read 100000.0, and **Carryforward Days** reads 0.0. Unpaid Leave has no limit, and Horilla stores "no limit" as 100000 days.
+Type `Ravi` in **Search** and press Enter. The list groups by leave type, and Ravi Menon now has an **Unpaid Leave** row next to **Annual Leave** (18.0 days) and **Sick Leave**. Its **Available Days** and **Total Leave Days** read 100000.0, and **Carryforward Days** reads 0.0. Unpaid Leave has no limit, and MAX HRMS stores "no limit" as 100000 days.
 
 ![Leave Balances grouped by leave type for Ravi Menon, with the Unpaid Leave row highlighted at 100000.0 days](../media/leave-balances-ravi-unpaid-leave.png)
 *Ravi holds Unpaid Leave. The row shows 100000.0 days, which stands for no limit. Sample data.*

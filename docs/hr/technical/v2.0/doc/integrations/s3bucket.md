@@ -2,13 +2,13 @@
 outline: [2, 3]
 ---
 
-# **Horilla private media file configuration with AWS s3 bucket**
+# **MAX HRMS private media file configuration with AWS s3 bucket**
 
-When managing media files like employee photos, resumes, attachments, etc. in your existing HRMS, Horilla, it can be challenging to ensure security and accessibility. Utilizing AWS S3 for private media storage offers a scalable, secure, and reliable solution. In this guide, we’ll show you how to configure Horilla to store media files in a private S3 bucket, ensuring that data remains secure and accessible only through your application.
+When managing media files like employee photos, resumes, attachments, etc. in your existing HRMS, MAX HRMS, it can be challenging to ensure security and accessibility. Utilizing AWS S3 for private media storage offers a scalable, secure, and reliable solution. In this guide, we’ll show you how to configure MAX HRMS to store media files in a private S3 bucket, ensuring that data remains secure and accessible only through your application.
 
 ## **Step 1: Setting up AWS S3 Bucket and User**
 
-Before integrating AWS S3 with Horilla, let's first configure the necessary components in AWS.
+Before integrating AWS S3 with MAX HRMS, let's first configure the necessary components in AWS.
 
 ### **1.1 Create an AWS IAM User**
 
@@ -16,7 +16,7 @@ Before integrating AWS S3 with Horilla, let's first configure the necessary comp
 2. Create a new IAM user with **AmazonS3FullAccess** permission. This ensures the user has full access to manage S3 buckets and objects.![alt text](./media/image-3.png)
 3. Once the user is created, navigate to the **Security Credentials** tab in the user's details view.![alt text](./media/image-4.png)
 4. Generate a new **Access Key**. Choose the “Local Code” option for best practices.![alt text](./media/image-5.png)
-5. Make sure to note down the **Access Key ID** and **Secret Access Key**, as these will be used later in the Horilla configurations.![alt text](./media/image-6.png)
+5. Make sure to note down the **Access Key ID** and **Secret Access Key**, as these will be used later in the MAX HRMS configurations.![alt text](./media/image-6.png)
 
 ### **1.2 Create an S3 Bucket**
 
@@ -25,9 +25,9 @@ Before integrating AWS S3 with Horilla, let's first configure the necessary comp
 3. Take note of the bucket name and region, as these will also be required later.  
    
 
-## **Step 2: Configuring Horilla HRMS**
+## **Step 2: Configuring MAX HRMS**
 
-Now that AWS is set up, it's time to configure Horilla to use the S3 bucket for storing media files. This involves modifying your `settings.py` file and creating a custom storage backend for handling private media.
+Now that AWS is set up, it's time to configure MAX HRMS to use the S3 bucket for storing media files. This involves modifying your `settings.py` file and creating a custom storage backend for handling private media.
 
 ### **2.1 Install Packages**
 
@@ -38,7 +38,7 @@ pip install boto3 botocore django-storages
 ```
 ### **2.2 Update `settings.py`**
 
-In Horilla's `settings.py`, remove any existing media root configuration, and replace it with the following AWS-specific settings:
+In MAX HRMS's `settings.py`, remove any existing media root configuration, and replace it with the following AWS-specific settings:
 
 ```python
 # horilla/settings.py
@@ -96,4 +96,4 @@ models.ImageField.storage = PrivateMediaStorage()
 
 This ensures that any files uploaded via the `profile_picture` or `resume` fields will be stored securely in your S3 bucket.
 
-By following these steps, you’ve successfully configured Horilla HRMS to use AWS S3 for private media storage. This setup ensures that sensitive media files are stored securely and can only be accessed via the application, keeping your users’ data protected.
+By following these steps, you’ve successfully configured MAX HRMS to use AWS S3 for private media storage. This setup ensures that sensitive media files are stored securely and can only be accessed via the application, keeping your users’ data protected.

@@ -28,7 +28,7 @@ In this workspace the switches for LinkedIn, Google Meet and WhatsApp are off an
 
 **The fields**
 
-- **OAuth Credentials File** (2). The JSON file you downloaded. When you save, Horilla checks that it is valid JSON and has a `web` section with a `client_id` and a `client_secret`; otherwise it says "Please provide a valid OAuth credentials file". After the first save the page shows the stored file name and a "Change" drop zone.
+- **OAuth Credentials File** (2). The JSON file you downloaded. When you save, MAX HRMS checks that it is valid JSON and has a `web` section with a `client_id` and a `client_secret`; otherwise it says "Please provide a valid OAuth credentials file". After the first save the page shows the stored file name and a "Change" drop zone.
 - **Google Drive Folder ID** (3). Required. The ID of the folder that will hold the backups.
 - **Access Token, Refresh Token, Token Expiry** (4). Marked "automatically managed". You never type these.
 - **Backup Media** (5) and **Backup Db** (6). What to copy. Pick at least one ("Please select any backup option"). The database is dumped with `pg_dump` and uploaded as `backupdb.dump`. The media folder is zipped and uploaded as `media.zip`.
@@ -46,7 +46,7 @@ In this workspace the page holds a sample configuration: Backup Db on, Fixed at 
 
 ## **LinkedIn**
 
-**Settings → Integrations → LinkedIn** (`/recruitment/linkedin-integration-setting/`). It lets a job opening be posted to a LinkedIn profile from Horilla.
+**Settings → Integrations → LinkedIn** (`/recruitment/linkedin-integration-setting/`). It lets a job opening be posted to a LinkedIn profile from MAX HRMS.
 
 ![LinkedIn page with the switch off](media/settings-linkedin.png)
 
@@ -74,15 +74,15 @@ In this workspace the page holds a sample configuration: Backup Db on, Fixed at 
 - **Active.** Turn off to keep the account but stop using it.
 - **Company** appears when there is more than one company.
 
-**What Save does.** Saving calls LinkedIn once with the token. If LinkedIn refuses it you get "Check the credentials". If the token's e-mail differs from the Email you typed you get "Email mismatched". On success Horilla remembers the member's LinkedIn ID.
+**What Save does.** Saving calls LinkedIn once with the token. If LinkedIn refuses it you get "Check the credentials". If the token's e-mail differs from the Email you typed you get "Email mismatched". On success MAX HRMS remembers the member's LinkedIn ID.
 
-**What it changes elsewhere.** With LinkedIn on, the job opening form shows **Publish in LinkedIn** and a choice of account. Saving an opening with that box ticked posts it to the member's feed with a link to the application form. Saving it again deletes the old post and posts a new one, and deleting the job opening removes the post. If LinkedIn rejects the post (for example because the token has expired), Horilla quietly unticks the publish box and shows no error. With LinkedIn off, the publish fields are hidden.
+**What it changes elsewhere.** With LinkedIn on, the job opening form shows **Publish in LinkedIn** and a choice of account. Saving an opening with that box ticked posts it to the member's feed with a link to the application form. Saving it again deletes the old post and posts a new one, and deleting the job opening removes the post. If LinkedIn rejects the post (for example because the token has expired), MAX HRMS quietly unticks the publish box and shows no error. With LinkedIn off, the publish fields are hidden.
 
 **Who can use it.** *View LinkedIn account* for the page, *add* for Create, *change* for Edit and the Active switch, *delete* for Delete. Sofia is sent back to the dashboard (checked).
 
 ## **Google Meet**
 
-**Settings → Integrations → Google Meet** (`/meet/gmeet-setting/`). It lets Horilla create Google Meet links for interviews and meetings.
+**Settings → Integrations → Google Meet** (`/meet/gmeet-setting/`). It lets MAX HRMS create Google Meet links for interviews and meetings.
 
 ![Google Meet page with the switch off](media/settings-google-meet.png)
 
@@ -97,12 +97,12 @@ In this workspace the page holds a sample configuration: Backup Db on, Fixed at 
 
 - **Project ID.** The Google Cloud project, optional.
 - **Client ID** and **Client Secret.** From an OAuth client of type **Web application** in the Google Cloud project.
-- **Redirect URIs.** Comma separated. It must include `https://<your Horilla address>/meet/auth-callback/`, and the same address must be registered on the OAuth client in Google.
+- **Redirect URIs.** Comma separated. It must include `https://<your MAX HRMS address>/meet/auth-callback/`, and the same address must be registered on the OAuth client in Google.
 - **Company.** Whose credentials these are.
 
-On the Google side, enable the Google Calendar API and the Google Meet API for the project (inferred from the scopes Horilla requests: `calendar` and `meetings.space.created`).
+On the Google side, enable the Google Calendar API and the Google Meet API for the project (inferred from the scopes MAX HRMS requests: `calendar` and `meetings.space.created`).
 
-**How people connect.** Each person connects once. When someone first creates a meeting, Horilla sends them to Google to approve access, and the approval is stored for that employee. The meeting is then created in that person's calendar.
+**How people connect.** Each person connects once. When someone first creates a meeting, MAX HRMS sends them to Google to approve access, and the approval is stored for that employee. The meeting is then created in that person's calendar.
 
 **What it changes elsewhere.** With the switch on, interview actions in Recruitment and meetings in Performance get Google Meet buttons. With it off, or with no credential saved for the company, those buttons are missing or the connect step reports "Google Cloud Credential not found."
 
@@ -110,7 +110,7 @@ On the Google side, enable the Google Calendar API and the Google Meet API for t
 
 ## **WhatsApp**
 
-**Settings → Integrations → WhatsApp** (`/whatsapp/whatsapp-credential-view/`). It connects the WhatsApp Business Cloud API of Meta so Horilla can send messages and answer employees' messages.
+**Settings → Integrations → WhatsApp** (`/whatsapp/whatsapp-credential-view/`). It connects the WhatsApp Business Cloud API of Meta so MAX HRMS can send messages and answer employees' messages.
 
 ![WhatsApp page with the switch off](media/settings-whatsapp.png)
 
@@ -125,13 +125,13 @@ On the Google side, enable the Google Calendar API and the Google Meet API for t
 - **Meta Token.** The access token of your WhatsApp Business app.
 - **Meta Business ID**, **Meta Phone Number ID** and **Meta Phone Number.** Copied from the WhatsApp section of the Meta developer console.
 - **Webhook Token.** Any secret word you choose; Meta sends it back when it checks the webhook.
-- **App Secret.** From the Meta app's basic settings. Without it every incoming message is rejected, because Horilla uses it to prove a message really came from Meta.
+- **App Secret.** From the Meta app's basic settings. Without it every incoming message is rejected, because MAX HRMS uses it to prove a message really came from Meta.
 - **Company** (several allowed) and **Is Primary.** A company can have one primary credential; the first credential of a company becomes primary on its own.
 
-In Meta's console, register Horilla's webhook address `https://<your Horilla address>/whatsapp/` and use the same Webhook Token.
+In Meta's console, register MAX HRMS's webhook address `https://<your MAX HRMS address>/whatsapp/` and use the same Webhook Token.
 
 **Buttons in the list.** The list shows phone number, phone number ID, business ID, a short webhook token and the start of the Meta token. **Edit**, **Delete**, **Send Test Message** (sends "This is a test message" to a number you type) and **Create Message Template and Flows** (creates the standard templates and request forms in the WhatsApp Manager once; the button is greyed out afterwards).
 
-**What it changes elsewhere.** When on, every in-app notification Horilla creates is also sent as a WhatsApp text to the **phone number on the employee's record**. Employees can also write to the business number (for example "leave", "shift", "asset", "help") and get a form back that files the request in Horilla. Check that employee phone numbers are correct and that people agree to receive messages before you switch it on.
+**What it changes elsewhere.** When on, every in-app notification MAX HRMS creates is also sent as a WhatsApp text to the **phone number on the employee's record**. Employees can also write to the business number (for example "leave", "shift", "asset", "help") and get a form back that files the request in MAX HRMS. Check that employee phone numbers are correct and that people agree to receive messages before you switch it on.
 
 **Who can use it.** The menu entry shows to those with *add WhatsApp credentials*. The page frame opens for any logged-in person (Sofia can open it) but its list and forms refuse anyone without permission.

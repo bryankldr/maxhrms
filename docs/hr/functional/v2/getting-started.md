@@ -1,14 +1,14 @@
 # **Getting Started**
 
-This page covers signing in, finding your way around, and the controls in the top bar. Everything here is the same on every page of Horilla.
+This page covers signing in, finding your way around, and the controls in the top bar. Everything here is the same on every page of MAX HRMS.
 
 ::: info About this page
-Written for Horilla 2.4.0. The screenshots were taken on the demo company, "Lakeside Works Inc.", signed in as the administrator. Where something was read from the product code and not run, the text says so.
+Written for MAX HRMS 2.4.0. The screenshots were taken on the demo company, "Lakeside Works Inc.", signed in as the administrator. Where something was read from the product code and not run, the text says so.
 :::
 
 ## **Signing in**
 
-Open your Horilla address in a browser.
+Open your MAX HRMS address in a browser.
 
 ![The sign-in page](getting-started/media/sign-in.png)
 
@@ -31,7 +31,7 @@ The sidebar on the left is the main way to move around. It lists one entry per m
 
 Click a module to open its pages, for example **Leave** opens **Dashboard, My Leave Requests, Leave Requests** and so on. Which pages appear depends on your permissions.
 
-At the top of the sidebar a lock icon pins it open or lets it collapse when the pointer leaves it. The bottom of the sidebar shows the Horilla version (**Version 2.4.0** in the demo), which is worth quoting when you contact support.
+At the top of the sidebar a lock icon pins it open or lets it collapse when the pointer leaves it. The bottom of the sidebar shows the MAX HRMS version (**Version 2.4.0** in the demo), which is worth quoting when you contact support.
 
 ## **The top bar**
 
@@ -56,7 +56,7 @@ At the top of the sidebar a lock icon pins it open or lets it collapse when the 
 A tour that is open can be closed with **Esc**.
 
 ::: tip First visit
-The first time you open the dashboard, Horilla may show a short **Welcome** tour. Press **Esc** to close it. You can reopen it any time from the help icon.
+The first time you open the dashboard, MAX HRMS may show a short **Welcome** tour. Press **Esc** to close it. You can reopen it any time from the help icon.
 :::
 
 ### **Notifications**
@@ -71,7 +71,7 @@ The first time you open the dashboard, Horilla may show a short **Welcome** tour
 
 ![Company switcher](getting-started/media/company-switcher.png)
 
-1. The list of companies. One Horilla installation can hold several companies. In the demo they are **All Company** and **Lakeside Works Inc.**; a tick marks the company you are working in. The dashboard repeats the choice as **Company: Lakeside Works Inc.** under the page title.
+1. The list of companies. One MAX HRMS installation can hold several companies. In the demo they are **All Company** and **Lakeside Works Inc.**; a tick marks the company you are working in. The dashboard repeats the choice as **Company: Lakeside Works Inc.** under the page title.
 
 ### **Your profile menu**
 

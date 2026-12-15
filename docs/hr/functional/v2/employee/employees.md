@@ -41,7 +41,7 @@ The card view shows the same people as cards with a photo, name, badge ID, email
 The **Work Info** group filters by email, company, reporting manager, department, job position, shift, employee tag, active status, currently working, present on a date and attendance status (on time, late arrival or early departure). **Advanced** lets you build your own conditions, and **Group By** groups the list by job position, department, shift, work type, job role, reporting manager or company, nested if you like.
 
 ::: info After 2.4.0: saved filters
-Read from the source of 2 December 2026; the demo workspace does not run it yet. Once you have a filter you like, click the **Save filter** icon in the row of filter tags. A small window asks for a **Title** (up to 20 characters), a **Colour** and a **Default** tick box. The saved filter then shows as a coloured chip on that page and on its tabs, and nowhere else. Tick **Default** and Horilla applies that filter for you each time you open the page, as long as you have not typed or picked a filter yourself. Only one filter per page can be the default, and a new default replaces the old one. **Clear all** still shows everyone, so a default filter never traps you. Saved filters belong to you; other people do not see them. The same works on every list and card page, not only Employees.
+Read from the source of 2 December 2026; the demo workspace does not run it yet. Once you have a filter you like, click the **Save filter** icon in the row of filter tags. A small window asks for a **Title** (up to 20 characters), a **Colour** and a **Default** tick box. The saved filter then shows as a coloured chip on that page and on its tabs, and nowhere else. Tick **Default** and MAX HRMS applies that filter for you each time you open the page, as long as you have not typed or picked a filter yourself. Only one filter per page can be the default, and a new default replaces the old one. **Clear all** still shows everyone, so a default filter never traps you. Saved filters belong to you; other people do not see them. The same works on every list and card page, not only Employees.
 :::
 
 ### **Select several employees**
@@ -53,7 +53,7 @@ Tick rows to select them. Three buttons appear above the table: **Unselect**, **
 1. The selection buttons
 2. The selected rows
 
-**Update** opens a form that changes one or more fields for everyone selected, such as department, job position, shift, work type, reporting manager and several personal details. Horilla creates a missing work information or bank record for you first.
+**Update** opens a form that changes one or more fields for everyone selected, such as department, job position, shift, work type, reporting manager and several personal details. MAX HRMS creates a missing work information or bank record for you first.
 
 ### **The Actions menu**
 
@@ -85,7 +85,7 @@ Click **Create** on the Employees page. You need the *add employee* permission. 
 2. Cancel
 3. Save & Continue
 
-Click **Save & Continue**. This saves the person. Horilla also creates their login at the same time:
+Click **Save & Continue**. This saves the person. MAX HRMS also creates their login at the same time:
 
 - The username is their email address.
 - The password is random, so nobody knows it yet.
@@ -108,7 +108,7 @@ Click **Save & Continue**. This saves the person. Horilla also creates their log
 
 Here you add the work email and phone, the **Joining Date** and an optional **Contract End Date**. Basic Salary, Monthly CTC and Salary Per Hour are shown but cannot be typed in. They come from the employee's contract. Use **Edit in contract** to change them.
 
-When you save work information on an existing employee, Horilla asks why.
+When you save work information on an existing employee, MAX HRMS asks why.
 
 ![Why this change dialog with title, description, highlight and tag](media/employee-save-reason.png)
 
@@ -158,7 +158,7 @@ Choose **Actions → Import**. This opens the **Master Data Import** wizard with
 1. Click **Download Template**. It covers personal details, work information and bank details together. Open the **Fields** list to see them (it showed 41 fields on the demo workspace); the required ones are highlighted.
 2. Pick a mode: **Create New** (existing badge IDs and emails are skipped), **Update Existing**, or **Create or Update**.
 3. Drop the CSV or Excel file (up to 10 MB). Nothing is saved yet.
-4. Match your columns to Horilla's, fix whatever it flags and confirm.
+4. Match your columns to MAX HRMS's, fix whatever it flags and confirm.
 
 Import needs the *change employee* permission. A note on the page reminds you that rows without a company go to the company you are working in, and rows that name another company are rejected. **Settings → Master Data → Import History** lists earlier imports.
 
@@ -180,7 +180,7 @@ Type a file name or leave it blank, choose **Excel, CSV or PDF**, tick the field
 
 **Archive** removes an employee from the lists but keeps all their records, and stops them from signing in. **Un-Archive** brings them back. **Delete** removes them for good and may be refused when other records depend on the employee.
 
-Archiving is blocked while the person still holds a responsibility, such as being someone's reporting manager, or a recruitment or onboarding stage manager. Horilla then shows a **Can't Archive** window and asks you to choose a replacement.
+Archiving is blocked while the person still holds a responsibility, such as being someone's reporting manager, or a recruitment or onboarding stage manager. MAX HRMS then shows a **Can't Archive** window and asks you to choose a replacement.
 
 ![Can't Archive window with a Replace Employee choice](media/employees-archive-blocked.png)
 
@@ -188,6 +188,6 @@ Archiving is blocked while the person still holds a responsibility, such as bein
 2. The Replace Employee table
 3. Cancel / Submit
 
-Pick the person who takes over and click **Submit**. Then the archive goes ahead. Horilla also stops you from archiving the last superuser.
+Pick the person who takes over and click **Submit**. Then the archive goes ahead. MAX HRMS also stops you from archiving the last superuser.
 
 This one screenshot comes from the earlier local copy (so the names differ from the rest of these pages). Opening the window means pressing Archive, and we did not want to archive anyone on the shared demo workspace.

@@ -2,7 +2,7 @@
 
 The Explorer builds pivot tables and charts from a module's data. It is the tool for slicing data your own way when no standard report answers the question.
 
-The **Explorer** is a pivot tool: you choose the rows and the columns and Horilla counts the data. Use a standard report when one already answers your question. Use the Explorer to slice a module's data your own way. Open it from **Reports → Explorer**, or from **Open in Explorer** on a report page.
+The **Explorer** is a pivot tool: you choose the rows and the columns and MAX HRMS counts the data. Use a standard report when one already answers your question. Use the Explorer to slice a module's data your own way. Open it from **Reports → Explorer**, or from **Open in Explorer** on a report page.
 
 ## **Pick a module**
 
@@ -65,7 +65,7 @@ A **template** remembers an arrangement of fields so you do not have to build it
 2. Save Current Arrangement
 3. The list of templates
 
-The Employee explorer comes with six ready-made templates: **Company Overview**, **Headcount by Job Position**, **Diversity Snapshot**, **Workforce Composition**, **Headcount by state** and **Headcount by department and gender**. Click one to apply it. The other explorers have their own set. A small bin beside each template removes it; Horilla does not let you remove or overwrite the ready-made ones (read from the product code; we did not run it).
+The Employee explorer comes with six ready-made templates: **Company Overview**, **Headcount by Job Position**, **Diversity Snapshot**, **Workforce Composition**, **Headcount by state** and **Headcount by department and gender**. Click one to apply it. The other explorers have their own set. A small bin beside each template removes it; MAX HRMS does not let you remove or overwrite the ready-made ones (read from the product code; we did not run it).
 
 ![The Employee explorer after applying the Headcount by department and gender template](media/report-explorer-pivot.png)
 

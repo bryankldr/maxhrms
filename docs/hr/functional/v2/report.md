@@ -3,7 +3,7 @@
 The **Reports** menu has two tools. **Standard Reports** is a catalog of 34 ready-made reports, each with key figures, charts and a table. **Explorer** is a pivot tool where you drag fields around to build your own table or chart. Use a standard report when one already answers your question, and the Explorer when you need to slice a module's data your own way.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees. We signed in as the administrator and walked through the pages. We did not download any file, send any email or save anything, because the demo is shared. Where something was read from the product code and not run, the text says so. Where something only exists in the source of 2 December 2026, it is labelled **After 2.4.0** and has no screenshot. The demo holds ordinary sample data, so we widened the period (Last 90 days or All time) where the default period was empty.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees. We signed in as the administrator and walked through the pages. We did not download any file, send any email or save anything, because the demo is shared. Where something was read from the product code and not run, the text says so. Where something only exists in the source of 2 December 2026, it is labelled **After 2.4.0** and has no screenshot. The demo holds ordinary sample data, so we widened the period (Last 90 days or All time) where the default period was empty.
 :::
 
 ## **What is new in 2.4.0**

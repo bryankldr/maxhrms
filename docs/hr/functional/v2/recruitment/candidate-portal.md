@@ -22,14 +22,14 @@ In our earlier test the candidate login worked while both switches were off, so 
 
 ## **Give a candidate access**
 
-Click **Send Invitation** (the key icon) on a row. Horilla asks you to confirm.
+Click **Send Invitation** (the key icon) on a row. MAX HRMS asks you to confirm.
 
 ![Confirmation to email the candidate a new tracking login password](media/candidates-send-invitation-confirm.png)
 
 1. The confirmation
 2. Confirm
 
-The candidate receives an email with the login link, their email and a ten-character password. Sending again creates a new password and the old one stops working. The password is only changed once the email has been sent. Horilla stores only a scrambled version, so you cannot read it back.
+The candidate receives an email with the login link, their email and a ten-character password. Sending again creates a new password and the old one stops working. The password is only changed once the email has been sent. MAX HRMS stores only a scrambled version, so you cannot read it back.
 
 ## **What the candidate sees**
 

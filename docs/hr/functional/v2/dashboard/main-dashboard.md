@@ -28,7 +28,7 @@ Every card and chart loads on its own, so you may see a short loading moment whe
 
 ## **The setup checklist**
 
-On a new installation, a red banner called **Get started with Horilla HR** appears above the cards.
+On a new installation, a red banner called **Get started with MAX HRMS** appears above the cards.
 
 ![The setup checklist banner with eight steps and a Next step card](media/dashboard-setup-checklist.png)
 

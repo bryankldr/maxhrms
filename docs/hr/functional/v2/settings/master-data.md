@@ -1,10 +1,10 @@
 # **Master Data: Import Data and Import History**
 
-The Master Data group brings people, candidates, leave balances and assets into Horilla from a file, and keeps a log of every import.
+The Master Data group brings people, candidates, leave balances and assets into MAX HRMS from a file, and keeps a log of every import.
 
 ## **Import Data**
 
-**Settings → Master Data → Import Data** (`/master-import/`). A three-step wizard for bringing people, candidates, leave balances and assets into Horilla from a CSV or Excel file. Nothing is saved until the last step.
+**Settings → Master Data → Import Data** (`/master-import/`). A three-step wizard for bringing people, candidates, leave balances and assets into MAX HRMS from a CSV or Excel file. Nothing is saved until the last step.
 
 ![Master Data Import start page](media/settings-import-data.png)
 
@@ -50,9 +50,9 @@ The three modes: **Create New** adds records and skips ones that already exist. 
 5. The Matched or Skipped state
 6. The columns not used
 
-Horilla matches your columns to its fields by name and by common alternatives ("sex" for Gender, "dept" for Department) and shows an example value from your file. Change any choice, or choose "Don't Import". Required fields must be matched before Continue works. For Employees, a single Full Name column can replace First Name and Last Name. In Update and Both modes you also tick which fields find the person (Badge ID, Email, Phone); all ticked fields must agree.
+MAX HRMS matches your columns to its fields by name and by common alternatives ("sex" for Gender, "dept" for Department) and shows an example value from your file. Change any choice, or choose "Don't Import". Required fields must be matched before Continue works. For Employees, a single Full Name column can replace First Name and Last Name. In Update and Both modes you also tick which fields find the person (Badge ID, Email, Phone); all ticked fields must agree.
 
-**Step 3 — Confirm and Import** (read from the product code; we did not run a check). Horilla checks every row and shows the rows that will be created or updated, the rows with a problem and why, and anything it will create along the way (companies, departments, job positions, categories, batches). You can correct a cell on the page, leave a row out, and download the valid, error or skipped rows as a sheet. Rows with a problem do not stop the others. **Import** then writes the good rows in one go; if something fails unexpectedly the job is marked Failed and nothing is saved. Employees without a Password column get a random password that nobody knows, so they cannot sign in until you send an invitation or reset the password; a password you do give in the sheet is hidden in every downloaded file. The uploaded file is deleted after a successful import, so corrections must be uploaded again.
+**Step 3 — Confirm and Import** (read from the product code; we did not run a check). MAX HRMS checks every row and shows the rows that will be created or updated, the rows with a problem and why, and anything it will create along the way (companies, departments, job positions, categories, batches). You can correct a cell on the page, leave a row out, and download the valid, error or skipped rows as a sheet. Rows with a problem do not stop the others. **Import** then writes the good rows in one go; if something fails unexpectedly the job is marked Failed and nothing is saved. Employees without a Password column get a random password that nobody knows, so they cannot sign in until you send an invitation or reset the password; a password you do give in the sheet is hidden in every downloaded file. The uploaded file is deleted after a successful import, so corrections must be uploaded again.
 
 **Who can use it.** Administrators and people with the permissions above. Sofia is sent back to the dashboard (checked). Jobs belong to the person who started them: a person only sees and continues their own, an administrator sees all.
 

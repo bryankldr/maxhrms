@@ -3,7 +3,7 @@
 The Employee module is the master record of everyone in the company. It holds each person's details, their work and bank information, who they report to, which shift and work type they follow, and the policies and disciplinary records that apply to them. Almost every other module (Leave, Attendance, Payroll, Recruitment and more) reads from it. Open it from **Employee** in the sidebar.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees, so the names, numbers and dates you see belong to that sample company. The behaviour statements were first tested on an earlier local copy, and every screen was then retaken on the demo workspace on 2 December 2026. One exception, the Can't Archive window, is explained where it appears. Parts marked "After 2.4.0" were read from the product source of 2 December 2026 and have not been run in the demo. Where something was read from the product code but not run, the text says so.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees, so the names, numbers and dates you see belong to that sample company. The behaviour statements were first tested on an earlier local copy, and every screen was then retaken on the demo workspace on 2 December 2026. One exception, the Can't Archive window, is explained where it appears. Parts marked "After 2.4.0" were read from the product source of 2 December 2026 and have not been run in the demo. Where something was read from the product code but not run, the text says so.
 :::
 
 ## **What is new in 2.4.0**
@@ -66,7 +66,7 @@ A few words are used all through the module:
 - **Rotating shifts and the roster (after 2.4.0):** a job that runs every night at 00:10 extends every rotation 60 days ahead, starts permanent shift requests that are due, and tells each employee whose shift changes today. The older jobs that switched shifts every four hours are switched off in the latest source.
 - **Notifications:** employees are told when a disciplinary action is taken against them, and managers when a request needs approval.
 
-These jobs need Horilla's scheduler process to be running.
+These jobs need MAX HRMS's scheduler process to be running.
 
 ## **Who can do what**
 

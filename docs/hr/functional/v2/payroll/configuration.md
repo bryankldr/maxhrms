@@ -169,4 +169,4 @@ Each company has one pay period setting. In the demo, Lakeside Works Inc. uses t
 
 - **Period Runs** is either the *calendar month* (starting on the 1st) or a cycle that starts on a day you choose.
 - **Pay Day** is the last day of the period or a fixed day.
-- **Generate Payslips Automatically**, when on, creates Draft payslips for the company's employees on the day after each period ends. A period is claimed before it is generated, so two runs never produce the same period. Needs Horilla's scheduler process to be running.
+- **Generate Payslips Automatically**, when on, creates Draft payslips for the company's employees on the day after each period ends. A period is claimed before it is generated, so two runs never produce the same period. Needs MAX HRMS's scheduler process to be running.

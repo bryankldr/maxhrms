@@ -31,7 +31,7 @@ Go to **Employee → Configuration**. It has nine tabs.
 2. Grace Time
 3. Save
 
-**Grace Time** is how late a person may clock in before Horilla counts them late. The grace times are created in the Attendance module.
+**Grace Time** is how late a person may clock in before MAX HRMS counts them late. The grace times are created in the Attendance module.
 
 ![Shift Schedule tab showing a shift with its days](media/configuration-shift-schedule.png)
 

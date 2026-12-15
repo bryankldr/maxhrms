@@ -2,7 +2,7 @@
 
 Below the cards, the analytics dashboard shows up to ten charts. This page explains each one.
 
-Below the cards, the charts sit in two columns. Every chart has a title and a short line under it that says what it counts and for which dates. Most charts are clickable: click a slice or a bar and Horilla opens the matching list, filtered. The clicks need the permission for that list.
+Below the cards, the charts sit in two columns. Every chart has a title and a short line under it that says what it counts and for which dates. Most charts are clickable: click a slice or a bar and MAX HRMS opens the matching list, filtered. The clicks need the permission for that list.
 
 | Chart | What it shows | Needs |
 |---|---|---|

@@ -1,7 +1,7 @@
 # Database Setup
 By default an SQLite database will be set up for the project, in case you wish to change the database of your choice, please use the below reference to do the same.
 <div class="responsive-iframe">
-    <iframe width="840" height="500" src="https://www.youtube.com/embed/VA9S5bib4TU" title="How to load demo database in Horilla? | Horilla HR Software #opensource" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="840" height="500" src="https://www.youtube.com/embed/VA9S5bib4TU" title="How to load demo database in MAX HRMS? | MAX HRMS Software #opensource" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ## Supported Databases

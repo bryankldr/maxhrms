@@ -3,14 +3,14 @@
 The Recruitment module takes a hiring need from a job opening to a selected candidate. You publish an opening, collect applications on a public career page, move candidates through stages, schedule interviews, and finally either shortlist the person for onboarding or convert them to an employee. Open it from **Recruitment** in the sidebar.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees, three open job openings and 47 active candidates. A few screens that need a sent mail, a saved application or a changed setting are from an earlier test copy, and their captions say so. Where something was read from the product code and not run, the text says so.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees, three open job openings and 47 active candidates. A few screens that need a sent mail, a saved application or a changed setting are from an earlier test copy, and their captions say so. Where something was read from the product code and not run, the text says so.
 :::
 
 ## **What is new in 2.4.0**
 
 If you used an older version, these are the changes you will notice first.
 
-- **Vacancy is now set per job position.** A job opening can cover several positions, each with its own number of places, and a job position can have a **headcount** that Horilla will not let you exceed.
+- **Vacancy is now set per job position.** A job opening can cover several positions, each with its own number of places, and a job position can have a **headcount** that MAX HRMS will not let you exceed.
 - **A filled-places indicator** sits next to each opening in the pipeline, with a pop-up that shows the numbers for every position.
 - **The opening wizard has three steps:** Recruitment, Vacancy and Pipeline. The pipeline is built (and later edited) inside the wizard, so the old Stages tab in Configuration and the *Manage Stage Order* action are gone.
 - **Stage types were renamed.** *Hired* is now **Shortlisted** and *Cancelled* is now **Rejected**.
@@ -71,8 +71,8 @@ The other route is **Convert To Employee**, which creates the employee record im
 
 ## **Things that happen automatically**
 
-- **Auto-close:** a scheduled job runs every hour and closes openings whose end date is today, and takes them off the career page. It needs Horilla's scheduler process to be running. After an end date, check that the opening has closed and use **Close** if it has not.
-- **Converted flag:** every five minutes Horilla marks a candidate as converted if a user with the same email already exists.
+- **Auto-close:** a scheduled job runs every hour and closes openings whose end date is today, and takes them off the career page. It needs MAX HRMS's scheduler process to be running. After an end date, check that the opening has closed and use **Close** if it has not.
+- **Converted flag:** every five minutes MAX HRMS marks a candidate as converted if a user with the same email already exists.
 - **Notifications:** interviewers are told when they are scheduled; stage managers are told when they are added to a stage or when a candidate is dragged into their stage; staff are told when a candidate adds a note in the portal.
 - **Automations:** the general Automations app can send email or notifications when a candidate is created, changed or deleted. Stage managers and recruitment managers are available as recipients.
 

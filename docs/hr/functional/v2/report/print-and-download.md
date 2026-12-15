@@ -25,7 +25,7 @@ Click any report in the catalog and the **Print** window opens. It is the quicke
 
 ## **Custom range**
 
-Choose **Custom range** and two date boxes appear. Both must be filled in, and the end date cannot be before the start date. Until then Horilla shows a red message and keeps the download buttons grey.
+Choose **Custom range** and two date boxes appear. Both must be filled in, and the end date cannot be before the start date. Until then MAX HRMS shows a red message and keeps the download buttons grey.
 
 ![The print window with Custom range chosen and the message about missing dates](media/report-print-custom-dates.png)
 

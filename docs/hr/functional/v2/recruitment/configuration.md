@@ -34,4 +34,4 @@ Go to **Settings → Integrations → LinkedIn**.
 
 1. The Enable Linkedin switch
 
-Turn it on to post openings to LinkedIn from Horilla. Add your LinkedIn account in the same settings area. Horilla checks the access token against LinkedIn and the email must match. After that, an opening's step 1 shows **Post on LinkedIn** and **LinkedIn Account**. We did not post to a live LinkedIn account in our test, so this part is described from the product code.
+Turn it on to post openings to LinkedIn from MAX HRMS. Add your LinkedIn account in the same settings area. MAX HRMS checks the access token against LinkedIn and the email must match. After that, an opening's step 1 shows **Post on LinkedIn** and **LinkedIn Account**. We did not post to a live LinkedIn account in our test, so this part is described from the product code.

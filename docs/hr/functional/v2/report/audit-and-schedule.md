@@ -117,6 +117,6 @@ Saving a schedule does not send anything. Sending is done by a background job th
 - The form has no period choice. Each time, the report is run with the standard settings, so for most reports it covers **This month** up to the day it is sent. Turnover (All Exits) always covers its rolling six months.
 - The schedule's owner must **still** have permission to view and download that report when it runs. If not, nothing is sent.
 - The company's outgoing email must be configured, and at least one recipient must have an email address on the employee record.
-- The email subject is *[Horilla]* followed by the schedule name, and the file is attached.
+- The email subject is *[MAX HRMS]* followed by the schedule name, and the file is attached.
 
 If a schedule never arrives, see the [FAQ](/hr/functional/v2/report/faq).

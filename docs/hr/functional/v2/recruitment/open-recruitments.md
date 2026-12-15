@@ -35,7 +35,7 @@ The form asks for the name, email, phone (required), job position, portfolio, ge
 
 When an applicant submits:
 
-1. The candidate is created at once in the opening's **Applied** stage. Horilla makes one if the pipeline has none. The source is marked as the application form.
+1. The candidate is created at once in the opening's **Applied** stage. MAX HRMS makes one if the pipeline has none. The source is marked as the application form.
 2. The same email cannot apply twice to the same opening.
 3. If the opening has survey templates, the applicant goes to the survey page.
 
@@ -58,4 +58,4 @@ When an applicant submits:
 
 *Earlier test copy.*
 
-Horilla does not send an automatic thank-you email for applications. Use **Send Mail** or an automation if you want one.
+MAX HRMS does not send an automatic thank-you email for applications. Use **Send Mail** or an automation if you want one.

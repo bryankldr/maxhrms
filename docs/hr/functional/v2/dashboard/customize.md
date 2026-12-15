@@ -29,6 +29,6 @@ The starting set is:
 
 Each chart still needs its own permission, so a manager without leave access sees fewer than five. The Open Tickets charts are not part of either list, so they appear for anyone who is allowed to see helpdesk tickets. You can switch any of them off.
 
-**Your layout is kept in two places.** Your browser remembers it, and your Horilla account does too. When the page opens, the browser's copy is used first and the account copy is only used if the browser has none. So if you change the layout on one computer and then change it differently on another, the first computer keeps showing its own layout. Resetting on one computer does not change the other.
+**Your layout is kept in two places.** Your browser remembers it, and your MAX HRMS account does too. When the page opens, the browser's copy is used first and the account copy is only used if the browser has none. So if you change the layout on one computer and then change it differently on another, the first computer keeps showing its own layout. Resetting on one computer does not change the other.
 
 The picks you make in a chart legend (for example, which departments are ticked) are also remembered in the browser.

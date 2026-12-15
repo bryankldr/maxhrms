@@ -49,7 +49,7 @@ Creating a feedback cycle needs the *add feedback* permission, or being someone'
 
 ## **Repeating cycles**
 
-When a cycle is **cyclic**, Horilla works out the next start and end dates by adding the repeat period. A job that runs every day at 8 in the morning looks for cycles whose next start date is today. We ran that job by hand on the earlier local test copy (not on the demo workspace). It:
+When a cycle is **cyclic**, MAX HRMS works out the next start and end dates by adding the repeat period. A job that runs every day at 8 in the morning looks for cycles whose next start date is today. We ran that job by hand on the earlier local test copy (not on the demo workspace). It:
 
 - created a new cycle with the title "(old title) - cyclic (old start date)", the status Not Started, and the new dates,
 - copied the manager and the question template,
@@ -120,4 +120,4 @@ Anonymous feedback is a separate, lighter feature. Click **Create** to open the 
 3. Feedback Description
 4. Save
 
-**Based On** points the feedback at one target: General (the whole company), an Employee, a Department or a Job Position. The saved entry has no author field, so Horilla does not record who wrote it. An administrator saw all six entries on our workspace. A plain employee saw none.
+**Based On** points the feedback at one target: General (the whole company), an Employee, a Department or a Job Position. The saved entry has no author field, so MAX HRMS does not record who wrote it. An administrator saw all six entries on our workspace. A plain employee saw none.

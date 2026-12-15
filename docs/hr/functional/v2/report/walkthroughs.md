@@ -8,7 +8,7 @@ Five reports, one or two from each corner of the catalog, walked through on the 
 
 **What it answers:** how many people joined and left lately, and who they were.
 
-**Open it.** Type `/report/standard/turnover-attrition/` after your Horilla address.
+**Open it.** Type `/report/standard/turnover-attrition/` after your MAX HRMS address.
 
 **Read the heading.** It says **Rolling 6 months** with the dates, here 1 July to 3 December 2026, and a yellow note: *Fixed rolling 6-month window. This report ignores the selected start date so the turnover rate stays comparable between runs.* So changing the period does not change this report's window.
 
@@ -49,7 +49,7 @@ On the demo workspace there were two exits in October 2026, and one hire and one
 2. The close button
 3. The Open link of the first person
 
-The panel lists each person with their department, **exit date**, **tenure (years)** and **source**. The source tells you where Horilla found the exit: an approved resignation, an offboarding record (*Offboarding (archived)*), or an inactive employee whose contract ended (*inactive_contract_end*), which is the *inactive fallback* in the description. **Open** takes you to the person's profile. Close the panel with the cross.
+The panel lists each person with their department, **exit date**, **tenure (years)** and **source**. The source tells you where MAX HRMS found the exit: an approved resignation, an offboarding record (*Offboarding (archived)*), or an inactive employee whose contract ended (*inactive_contract_end*), which is the *inactive fallback* in the description. **Open** takes you to the person's profile. Close the panel with the cross.
 
 **Good to know.** The description says *no voluntary split*: the report cannot tell a resignation from a dismissal. **Filter** still lets you narrow by department, job position and so on.
 

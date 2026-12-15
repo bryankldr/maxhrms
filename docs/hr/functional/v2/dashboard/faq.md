@@ -3,7 +3,7 @@
 Short answers to questions that come up often about the Dashboard.
 
 ## **Why do I land on My Dashboard and not the company dashboard?**
-Horilla sends people to My Dashboard unless they are a superuser or staff user, an HR user with the employee and leave permissions, or someone's reporting manager. Ask your administrator to give you the right permission or make you a reporting manager.
+MAX HRMS sends people to My Dashboard unless they are a superuser or staff user, an HR user with the employee and leave permissions, or someone's reporting manager. Ask your administrator to give you the right permission or make you a reporting manager.
 
 ## **Why does my manager see 18 employees in the card and 35 in Department Headcount?**
 The cards are limited to the manager's team, but Department Headcount and Gender Distribution show the whole company. This is how 2.4.0 works. Do not use those two charts to describe a team.

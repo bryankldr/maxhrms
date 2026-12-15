@@ -2,7 +2,7 @@
 
 **Income Tax** holds the filing statuses: the named tax rules that payroll applies to each contract. Open it from **Payroll → Income Tax**.
 
-Go to **Payroll → Income Tax**. A **filing status** is a named tax rule. Assign one to a contract and Horilla works out that person's income tax on every payslip.
+Go to **Payroll → Income Tax**. A **filing status** is a named tax rule. Assign one to a contract and MAX HRMS works out that person's income tax on every payslip.
 
 ![Filing statuses list with summary figures and a table of rules](media/income-tax-list.png)
 

@@ -3,7 +3,7 @@
 The Leave module decides who can be away, for how long and with what pay. It holds each person's leave balances, takes their requests, sends them to the right approver and keeps a record of every day that was added or taken. Attendance and Payroll read from it, so an approved leave shows up there too. Open it from **Leave** in the sidebar.
 
 ::: info About these pages
-Written for Horilla 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees. We added sample records where a detail view needed to show every option, for example the Executive Leave type. Where something was read from the product code but not run, the text says so.
+Written for MAX HRMS 2.4.0. The screenshots come from a demo company, "Lakeside Works Inc.", with 35 employees. We added sample records where a detail view needed to show every option, for example the Executive Leave type. Where something was read from the product code but not run, the text says so.
 :::
 
 ## **What is new in 2.4.0**
@@ -89,7 +89,7 @@ A few words are used all through the module:
 - **Auto-approval.** A leave type that needs no approval is approved and deducted the moment the request is saved.
 - **Attendance.** Approved leave shows in attendance. A leave with a pending cancellation still counts as leave there.
 
-The reset job needs Horilla's scheduler process to be running.
+The reset job needs MAX HRMS's scheduler process to be running.
 
 ## **Who can do what**
 

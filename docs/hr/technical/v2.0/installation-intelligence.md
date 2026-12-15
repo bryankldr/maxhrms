@@ -1,11 +1,11 @@
 # Installation Intelligence (Telemetry)
 
-Horilla can optionally send **anonymous technical metadata** so the Horilla project can see which versions and environments are in use. This helps decide which Python, Django and database versions to keep supporting.
+MAX HRMS can optionally send **anonymous technical metadata** so the MAX HRMS project can see which versions and environments are in use. This helps decide which Python, Django and database versions to keep supporting.
 
 It is **opt-in and off by default**. A fresh install sends nothing until a superuser explicitly enables it, and no HR data is ever transmitted.
 
 ::: tip Looking for the privacy notice?
-This page is the operator guide — what is sent, and how to control or disable it. For the legal notice (data controller, legal basis, retention and your erasure rights), see the Horilla privacy notice at [horilla.com/privacy](https://horilla.com/privacy).
+This page is the operator guide — what is sent, and how to control or disable it. For the legal notice (data controller, legal basis, retention and your erasure rights), see the MAX HRMS privacy notice at [horilla.com/privacy](https://horilla.com/privacy).
 :::
 
 ## 1. What is sent
@@ -58,7 +58,7 @@ Installs running with `DEBUG=True` never send anything unless `HORILLA_TELEMETRY
 
 ## 4. Version and security notices
 
-Separately from telemetry, Horilla can check for version and security notices. This is **off by default** and sends **no installation ID** — it is an anonymous GET, not a heartbeat.
+Separately from telemetry, MAX HRMS can check for version and security notices. This is **off by default** and sends **no installation ID** — it is an anonymous GET, not a heartbeat.
 
 ```bash
 HORILLA_VERSION_CHECK=1      # Enable notices
@@ -70,7 +70,7 @@ Notice links are allowlisted to `horilla.com`, `docs.horilla.com` and `github.co
 
 The scheduler runs in **one process per machine**, chosen by a file lock in the temp directory. This matters in a few deployments:
 
-- **`gunicorn --preload`** is handled automatically. The master defers rather than starting a scheduler thread that would never fire, and the first worker to serve a request starts it instead. Horilla's own `docker/gunicorn.conf.py` sets `preload_app = False`, so this only affects custom invocations.
+- **`gunicorn --preload`** is handled automatically. The master defers rather than starting a scheduler thread that would never fire, and the first worker to serve a request starts it instead. MAX HRMS's own `docker/gunicorn.conf.py` sets `preload_app = False`, so this only affects custom invocations.
 - **Containers and Kubernetes pods** do not share a temp directory, so the lock cannot coordinate across them. An N-pod deployment sends N heartbeats a week. Install counts stay correct — every pod reports the same database-held `installation_id`, and the service upserts on it — only the ping rate is multiplied. To avoid that, set `HORILLA_TELEMETRY_SCHEDULER=0` on all but one replica, or on all of them plus a single CronJob.
 - **Platforms without file locking** (notably Windows) start no scheduler at all, rather than one per worker. Use the cron route below.
 
@@ -89,7 +89,7 @@ python manage.py telemetry advisories  # version notices, if enabled
 
 ## 6. Firewall
 
-Allow outbound HTTPS to `telemetry.horilla.com` only if you opt in. If the host is unreachable, Horilla keeps working normally — the send fails silently and is retried on the next weekly run.
+Allow outbound HTTPS to `telemetry.horilla.com` only if you opt in. If the host is unreachable, MAX HRMS keeps working normally — the send fails silently and is retried on the next weekly run.
 
 The endpoint is hardcoded in the Community client; it cannot be pointed at a different URL.
 

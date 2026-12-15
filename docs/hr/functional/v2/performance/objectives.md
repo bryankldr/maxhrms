@@ -47,7 +47,7 @@ Click the **+** on a row.
 2. Start date
 3. Save
 
-Pick one or more employees and a start date, then **Save**. For each person Horilla:
+Pick one or more employees and a start date, then **Save**. For each person MAX HRMS:
 
 1. Adds them to the objective.
 2. Creates their own copy of the objective, with its own status and progress. The end date is the start date plus the objective's duration.

@@ -1,5 +1,5 @@
 
-# Horilla Navigation View (HNV)
+# MAX HRMS Navigation View (HNV)
 
 `HorillaNavView` is a Django `TemplateView` class that enables the creation of a navigation-based interface with search, filtering, grouping, and actions, all with caching support.
 
@@ -24,7 +24,7 @@
 
 ## Usage Example
 
-Here’s how to use `HNV` in Horilla:
+Here’s how to use `HNV` in MAX HRMS:
 
 ```python
 from horilla_views.generic.cbv.views import HorillaNavView
