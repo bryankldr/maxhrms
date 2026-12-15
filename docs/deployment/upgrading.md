@@ -3,7 +3,7 @@
 ## Sebelum upgrade
 
 1. **Backup dulu** — database + media + `.env` (lihat [database-backup.md](database-backup.md)). Upgrade tidak bisa di-undo tanpa backup.
-2. Baca [CHANGELOG.md](../../CHANGELOG.md) untuk versi yang dilewati — perhatikan breaking changes & migrasi manual.
+2. Baca [CHANGELOG.md](https://github.com/bryankldr/maxhrms/blob/main/CHANGELOG.md) untuk versi yang dilewati — perhatikan breaking changes & migrasi manual.
 3. Catat versi saat ini: `git -C /path/maxhrms describe --tags` atau cek `horilla/__version__.py`.
 
 ## Upgrade via Docker Compose (cara utama)

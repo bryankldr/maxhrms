@@ -1,0 +1,19 @@
+{
+  "name": "maxhrms-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MAX HRMS documentation site (VitePress)",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "dependencies": {
+    "jquery": "^3.7.1",
+    "lenis": "^1.3.30"
+  },
+  "devDependencies": {
+    "json5": "^2.2.3",
+    "vitepress": "^1.6.3"
+  }
+}

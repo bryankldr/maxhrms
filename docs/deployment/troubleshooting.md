@@ -51,6 +51,6 @@ docker stats
 
 ## Masih stuck?
 
-- [docker/README.md](../../docker/README.md) — troubleshooting Docker lengkap
-- [SECURITY.md](../../SECURITY.md) — security policy
+- [docker/README.md](https://github.com/bryankldr/maxhrms/blob/main/docker/README.md) — troubleshooting Docker lengkap
+- [SECURITY.md](https://github.com/bryankldr/maxhrms/blob/main/SECURITY.md) — security policy
 - GitHub Issues: https://github.com/bryankldr/maxhrms/issues

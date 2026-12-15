@@ -103,6 +103,16 @@ services:
       timeout: 5s
       retries: 5
 
+  # Documentation site (VitePress) — builds docs/ and serves the static
+  # site on port 8080. Starts automatically with the stack.
+  docs:
+    build:
+      context: .
+      dockerfile: docs/Dockerfile
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
   nginx:
     image: nginx:alpine
     ports:

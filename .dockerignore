@@ -92,3 +92,7 @@ CODEBASE_INDEX.md
 
 # Claude/AI
 .claude/
+
+# VitePress build artifacts
+docs/.vitepress/dist/
+docs/.vitepress/cache/

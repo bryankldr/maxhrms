@@ -2,7 +2,7 @@
 
 Panduan lengkap langkah-demi-langkah untuk Windows 10 ada di file terpisah:
 
-👉 **[PANDUAN_INSTALL_WINDOWS.md](../../PANDUAN_INSTALL_WINDOWS.md)**
+👉 **[PANDUAN_INSTALL_WINDOWS.md](https://github.com/bryankldr/maxhrms/blob/main/PANDUAN_INSTALL_WINDOWS.md)**
 
 ## Ringkasan
 
