@@ -2,6 +2,8 @@
 # Built automatically as part of the `docs` compose service.
 
 FROM node:20-alpine AS build
+# git needed by VitePress lastUpdated/git-based features
+RUN apk add --no-cache git
 WORKDIR /app
 
 COPY package.json package-lock.json ./

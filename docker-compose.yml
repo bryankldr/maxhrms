@@ -18,6 +18,7 @@ services:
       - media:/app/media
     environment:
       - DEBUG=1
+      - HORILLA_ENV=development
       - DB_HOST=db
       # Believe X-Forwarded-For only from the nginx service (horilla/client_ip.py)
       - HORILLA_TRUSTED_PROXIES=nginx
@@ -53,6 +54,7 @@ services:
       - media:/app/media
     environment:
       - DEBUG=1
+      - HORILLA_ENV=development
       - DB_HOST=db
       # Believe X-Forwarded-For only from the nginx service (horilla/client_ip.py)
       - HORILLA_TRUSTED_PROXIES=nginx
