@@ -1,9 +1,12 @@
-# Horilla HRMS
+# MAX HRMS
 
 [![License: LGPL v2.1](https://img.shields.io/badge/License-LGPL%20v2.1-blue.svg)](https://www.gnu.org/licenses/lgpl-2.1)
 [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![Django](https://img.shields.io/badge/django-5.2-green.svg)](https://www.djangoproject.com/)
+
 > **A comprehensive, free, and open-source Human Resource Management System (HRMS) designed to streamline HR operations and enhance organizational efficiency.**
+
+MAX HRMS is a rebranded distribution of Horilla HRMS with Indonesian + English localization, `Asia/Jakarta` default timezone, multi-location branches with server-side geofencing, and a MAX-branded PWA/mobile experience.
 
 ## 🚀 Features
 
@@ -11,8 +14,9 @@
 - 👥 **Employee Management** - Centralized workforce data with LDAP integration
 - 🎯 **Recruitment** - End-to-end hiring process from job posting to onboarding
 - 📋 **Onboarding & Offboarding** - Structured workflows for employee lifecycle
-- ⏰ **Attendance & Time Tracking** - Biometric integration and automated check-in/out
-- 🏖️ **Leave Management** - Policy enforcement, approvals, and balance tracking
+- ⏰ **Attendance & Time Tracking** - Biometric integration, automated check-in/out, and multi-branch geofencing
+- � **Multi-Location Branches** - Branch master data, per-employee branch assignment, attendance recorded per branch
+- �🏖️ **Leave Management** - Policy enforcement, approvals, and balance tracking
 - 💰 **Payroll** - Automated salary processing, tax calculations, and compliance
 - 📊 **Performance Management** - Goal setting, reviews, and continuous feedback
 - 🏢 **Asset Management** - Track and manage company resources
@@ -24,147 +28,99 @@
 
 ### Platform & Integrations
 - 🔌 **REST API** - Token-based API used by the mobile app
+- 📱 **Mobile App + PWA** - Flutter companion app and installable PWA with MAX HRMS branding
 - ✉️ **Automations** - Email and in-app notifications sent when records are created, updated or deleted
 - 🔗 **Integrations** - LDAP, Google Meet, Google Drive backup and WhatsApp
 - 🧩 **Optional add-on apps** - Geofencing, Face Detection and Outlook (Microsoft 365) mail ship in the repository but are not enabled by default
-
-
-## 📋 Table of Contents
-
-- [Which Branch Do I Want?](#-which-branch-do-i-want)
-- [Quick Start](#-quick-start)
-- [Installation](#-installation)
-- [Deployment](#-deployment)
-- [Upgrading](#-upgrading)
-- [Contributing](#-contributing)
-- [Security](#-security)
-- [Support](#-support)
-- [License](#-license)
-
-## 🌳 Which Branch Do I Want?
-
-- **`2.0`** (default) — the latest stable v2 snapshot. This is what a plain `git clone` gives you. Use it to run or deploy Horilla.
-- **`dev/v2.0`** — the active integration branch. If you want to contribute code, branch from and open PRs against this, not `2.0`.
-- **`1.0`/`master`** — v1, now deprioritized (fixes considered case-by-case, no guaranteed schedule). Not deleted, but no longer where active development happens.
-
-See [Discussion #1127](https://github.com/horilla/horilla-hr/discussions/1127) for full background on this transition.
+- 🌐 **Localization** - English and Indonesian (`id`) UI; Indonesian is the default language
 
 ## ⚡ Quick Start
 
-### Using the official Docker image (Recommended)
+### Using Docker Compose (Recommended)
 
-Published for `linux/amd64` and `linux/arm64` as
-[`horilla/horilla-hr`](https://hub.docker.com/r/horilla/horilla-hr):
-
-```bash
-docker pull horilla/horilla-hr:2.4.0
-```
-
-Pin an exact version in production rather than `latest`, so a deploy cannot
-pick up a new release unattended; see
-[all tags](https://hub.docker.com/r/horilla/horilla-hr/tags) for the current
-one. The
-[repository overview](https://hub.docker.com/r/horilla/horilla-hr) documents
-every environment variable, the volumes to back up, and a working Compose file.
-
-First boot applies the full migration set before the web server binds, which
-takes a few minutes on an empty database.
-
-### Building from source with Docker
+Requires **Docker Desktop** (Windows/macOS) or Docker Engine + Compose v2 (Linux). First boot applies the full migration set before the web server binds — a few minutes on an empty database.
 
 ```bash
-# Clone the repository (defaults to the stable 2.0 branch)
-git clone https://github.com/horilla/horilla-hr.git
-cd horilla-hr
+# Clone the repository
+git clone https://github.com/bryankldr/maxhrms.git
+cd maxhrms
 
-# Start with Docker Compose
-docker compose up -d
+# Development stack (web + scheduler + PostgreSQL + Redis)
+docker compose up --build
 
 # Access the application
 open http://localhost:8000
 ```
 
-Full Docker guide, including production deployment: [docker/README.md](docker/README.md)
+The Compose project is named `maxhrms`; PostgreSQL and Redis credentials default to `maxhrms_user` / `maxhrms_pass` for local development.
+
+#### Production
+
+```bash
+cp .env.dist .env   # set strong SECRET_KEY, passwords, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
+```
+
+Nginx serves the app on port 80. Full Docker guide: [docker/README.md](docker/README.md)
 
 ### Manual Installation
 
-Requires **Python 3.12, 3.13 or 3.14**, and pip 21.3 or newer. Python 3.15 is
-not usable yet: `spacy` declares `Requires-Python <3.15` and is imported at
-module scope, so the app cannot start on it.
+Requires **Python 3.12 or 3.13** (3.14 works on Linux; on Windows prefer 3.12/3.13 — some compiled packages lack wheels there), and pip 21.3 or newer. Python 3.15 is not usable yet: `spacy` declares `Requires-Python <3.15`.
 
 ```bash
-# Clone and setup (defaults to the stable 2.0 branch)
-git clone https://github.com/horilla/horilla-hr.git
-cd horilla-hr
+# Clone and setup
+git clone https://github.com/bryankldr/maxhrms.git
+cd maxhrms
 
 # Create virtual environment
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python -m venv venv
+source venv/bin/activate          # Linux/macOS
+# .\venv\Scripts\Activate.ps1     # Windows PowerShell
 
-# Upgrade pip FIRST. A venv inherits the system pip, and an older one does not
-# recognise current manylinux wheel tags -- it then tries to compile packages
-# like cryptography and PyMuPDF from source, which needs a C toolchain most
-# machines do not have. The Docker build already does this; do the same here.
+# Upgrade pip FIRST (a venv inherits the system pip; older pip cannot
+# read current wheel tags and falls back to compiling from source)
 python -m pip install --upgrade pip
 
 # Install dependencies
 pip install -r requirements.txt
 
-# Setup environment
+# Setup environment — .env ships in dual mode (production active, dev block commented)
 cp .env.dist .env
-# Edit .env with your configuration
+# Edit .env: uncomment the DEV MODE block for local SQLite + runserver
 
-# Initialize database
+# Initialize database (run via ./start.sh on Linux/macOS, or directly on Windows)
 python manage.py migrate
 python manage.py compilemessages
-python manage.py collectstatic
+python manage.py collectstatic --noinput
 
 # Run development server
-python manage.py runserver
+python manage.py runserver 0.0.0.0:8000
 
 # In a second terminal: run the background scheduler
 python manage.py run_scheduler
 ```
 
-On a new database the sign-in page shows an **Initialize Database** button. It
-asks for the `DB_INIT_PASSWORD` from your `.env`, then lets you create the first
-administrator.
+> **Windows 10 users:** see [PANDUAN_INSTALL_WINDOWS.md](PANDUAN_INSTALL_WINDOWS.md) for a step-by-step guide (Docker or native install, Git Bash notes, troubleshooting).
 
-> **Run the scheduler.** Scheduled jobs (for example automatic payslips, leave resets, work
-> records, shift rotation, contract expiry, document and asset reminders, clearing
-> expired sessions, trimming old job-run history) only run while `run_scheduler` is
-> running. The Docker Compose file starts it for you as the `scheduler` service.
+On a new database the sign-in page shows an **Initialize Database** button. It asks for the `DB_INIT_PASSWORD` from your `.env`, then lets you create the first administrator.
 
+> **Run the scheduler.** Scheduled jobs (automatic payslips, leave resets, work records, shift rotation, contract expiry, document and asset reminders, clearing expired sessions, trimming old job-run history) only run while `run_scheduler` is running. The Docker Compose file starts it for you as the `scheduler` service.
 
 ## 🛠 Installation
 
-For detailed installation instructions, configuration guides, and platform-specific setup instructions, please visit our comprehensive documentation:
+- **Docker (dev):** `docker compose up --build` → http://localhost:8000
+- **Docker (prod):** `cp .env.dist .env`, set secrets, `docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d`
+- **Native/Linux:** `start.sh` wraps migrate + compilemessages + collectstatic, then runs the given command (`./start.sh python manage.py runserver 0.0.0.0:8000`)
+- **Windows 10:** [PANDUAN_INSTALL_WINDOWS.md](PANDUAN_INSTALL_WINDOWS.md)
 
-### 📖 [Complete Installation Guide → docs.horilla.com/technical/v2.0/ ](https://docs.horilla.com/technical/v2.0/)
-
-Our documentation includes:
-- **Step-by-step installation** for all supported platforms
-- **Database configuration** guides
-- **Environment setup** instructions
-- **Production deployment** best practices
-- **Troubleshooting** common issues
-- **Advanced configuration** options
-
-<!-- Need help? Check out the [Installation FAQ](https://docs.horilla.com) or reach out to our [community support](#-support). -->
-
-## 🚀 Deployment
-
-For production deployment guides including Nginx, Apache, and cloud platforms:
-### 📖 [Deployment Guide → docs.horilla.com/technical/v2.0/doc/deployment/nginx-gunicorn](https://docs.horilla.com/technical/v2.0/doc/deployment/nginx-gunicorn)
-
+Environment variables are documented in [.env.dist](.env.dist) — it is a dual-mode template (production active, development block included).
 
 ## 🔄 Upgrading
 
-1. Read [CHANGELOG.md](CHANGELOG.md) and the [GitHub releases](https://github.com/horilla/horilla-hr/releases) for the versions you are skipping.
+1. Read [CHANGELOG.md](CHANGELOG.md) for the versions you are skipping.
 2. Back up the database and the media volume.
-3. **Docker image:** change the pinned tag in your Compose file, then `docker compose pull && docker compose up -d`. Migrations are applied automatically when the container starts.
-4. **Docker Compose from this repository** (it builds the image locally): `git pull`, then `docker compose up -d --build`.
-5. **From source:** `git pull`, `pip install -r requirements.txt`, `python manage.py migrate`, `python manage.py compilemessages`, `python manage.py collectstatic`, then restart the web server and the scheduler.
+3. **Docker Compose from this repository** (it builds the image locally): `git pull`, then `docker compose up -d --build`.
+4. **From source:** `git pull`, `pip install -r requirements.txt`, `python manage.py migrate`, `python manage.py compilemessages`, `python manage.py collectstatic`, then restart the web server and the scheduler.
 
 ## 🤝 Contributing
 
@@ -174,16 +130,13 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 
 ```bash
 # Fork and clone your fork
-git clone -b dev/v2.0 https://github.com/YOUR_USERNAME/horilla-hr.git
-cd horilla-hr
-
-# Add upstream remote
-git remote add upstream https://github.com/horilla/horilla-hr.git
+git clone -b dev/v2.0 https://github.com/YOUR_USERNAME/maxhrms.git
+cd maxhrms
 
 # Create feature branch
 git checkout -b feature/your-feature-name
 
-# Install development dependencies
+# Install dependencies
 pip install -r requirements.txt
 
 # Enable the formatting and lint hooks (Black, isort, ruff)
@@ -192,18 +145,14 @@ pre-commit install
 
 # Run the tests for the app you changed
 python manage.py test employee
-
-# Submit pull request
 ```
-
-> **Note:** `2.0` is the repo default, so GitHub pre-selects it as your PR base. Before submitting, change the base branch to `dev/v2.0` — that's where active development and reviews happen, not `2.0`.
 
 ### Code Standards
 
 - Follow [PEP 8](https://pep8.org/) for Python code
 - Format with [Black](https://black.readthedocs.io/) and sort imports with isort (`--profile black`); the pre-commit hooks above also run [ruff](https://docs.astral.sh/ruff/)
 - Write tests for new features, and run the tests of the apps you changed (`make test-smoke` runs the full CI smoke set)
-- New user-visible strings go through Django's translation functions
+- New user-visible strings go through Django's translation functions (`__`, `{% trans %}`) — English and Indonesian catalogs must both be updated
 - Update documentation for user-facing changes
 
 ## 🔒 Security
@@ -218,39 +167,31 @@ python manage.py test employee
 
 ### Reporting Security Issues
 
-Please report security vulnerabilities via [GitHub Private Vulnerability Reporting](https://github.com/horilla/horilla-hr/security/advisories/new), not email. Do not create public GitHub issues for security vulnerabilities. See [SECURITY.md](SECURITY.md) for full details.
+Please report security vulnerabilities via [GitHub Private Vulnerability Reporting](https://github.com/bryankldr/maxhrms/security/advisories/new), not email. Do not create public GitHub issues for security vulnerabilities. See [SECURITY.md](SECURITY.md) for full details.
 
 ### Security Best Practices
 
 - Always use HTTPS in production
 - Regularly update dependencies
 - Use strong passwords and enable the optional two-factor login
+- Never commit `.env` or secrets — the repo `.gitignore` already excludes them
 - Monitor logs for suspicious activities
 
 ## 📞 Support
 
 ### Community Support
 
-- 📖 **Documentation**: [docs.horilla.com](https://docs.horilla.com)
-- 💬 **GitHub Discussions**: [GitHub Discussions](https://github.com/horilla/horilla-hr/discussions)
-- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/horilla/horilla-hr/issues)
-- ✨ **Feature Requests**: [GitHub Issues](https://github.com/horilla/horilla-hr/issues), or share an idea in [GitHub Discussions](https://github.com/horilla/horilla-hr/discussions/categories/ideas)
-
-### Professional Support
-
-For enterprise support, custom development, and consulting services:
-- 📧 **Email**: support@horilla.com
-- 🌐 **Website**: [www.horilla.com](https://www.horilla.com)
-
+- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/bryankldr/maxhrms/issues)
+- ✨ **Feature Requests**: [GitHub Issues](https://github.com/bryankldr/maxhrms/issues)
 
 ## 📄 License
 
-This project is licensed under the [LGPL-2.1 License](LICENSE) - see the LICENSE file for details.
+This project is licensed under the [LGPL-2.1 License](LICENSE) - see the LICENSE file for details. MAX HRMS is derived from Horilla HRMS (LGPL-2.1); upstream copyright notices are retained.
 
 <div align="center">
 
-**Made with ❤️ by the Horilla Team**
+**Made with ❤️ for MAX HRMS**
 
-[⭐ Star us on GitHub](https://github.com/horilla/horilla-hr) | [🐛 Report Bug](https://github.com/horilla/horilla-hr/issues) | [💡 Request Feature](https://github.com/horilla/horilla-hr/issues)
+[⭐ Star us on GitHub](https://github.com/bryankldr/maxhrms) | [🐛 Report Bug](https://github.com/bryankldr/maxhrms/issues) | [💡 Request Feature](https://github.com/bryankldr/maxhrms/issues)
 
 </div>
