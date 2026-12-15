@@ -106,6 +106,7 @@ def _get_setup_checklist_context(request):
     from django.conf import settings
 
     from base.models import (
+        Branch,
         Company,
         Department,
         DynamicEmailConfiguration,
@@ -171,6 +172,15 @@ def _get_setup_checklist_context(request):
             "description": _("Add your company profile — name, logo and timezone."),
             "url": _safe_url("company-view"),
             "done": _has_company(),
+        },
+        {
+            "key": "branch",
+            "title": _("Branches"),
+            "description": _("Add your office locations — address, city and phone."),
+            "url": _safe_url("branch-view"),
+            "done": (
+                _exists_for_company(Branch, company_pk) if company_pk else False
+            ),
         },
         {
             "key": "department",
