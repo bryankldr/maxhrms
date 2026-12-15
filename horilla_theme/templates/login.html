@@ -147,8 +147,18 @@
                                 window.matchMedia('(display-mode: fullscreen)').matches ||
                                 window.navigator.standalone === true ||
                                 (document.referrer || '').indexOf('android-app://') === 0;
-                            var android = /Android/i.test(navigator.userAgent || '');
-                            if (android && !standalone) {
+                            var ua = navigator.userAgent || '';
+                            var uad = navigator.userAgentData || {};
+                            var android = /Android/i.test(ua) ||
+                                (uad.mobile && /Android/i.test(uad.platform || ''));
+                            var ios = /iPad|iPhone|iPod/i.test(ua) ||
+                                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                            // Fallback for Android tablets/browsers in desktop-UA mode:
+                            // coarse pointer + small screen, but never iOS (APK can't install).
+                            var coarseMobile = !ios &&
+                                window.matchMedia('(pointer: coarse)').matches &&
+                                Math.min(window.innerWidth, window.innerHeight) <= 1024;
+                            if ((android || coarseMobile) && !standalone) {
                                 var offer = document.getElementById('mobileAppOffer');
                                 if (offer) offer.classList.remove('hidden');
                             }
