@@ -11,5 +11,6 @@ COPY docs ./docs
 RUN npm run docs:build
 
 FROM nginx:alpine
+COPY docs/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/docs/.vitepress/dist /usr/share/nginx/html
 EXPOSE 80
