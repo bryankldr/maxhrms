@@ -147,6 +147,10 @@ def gdrive_accessibility(request, submenu, user_perms, *args, **kwargs):
     return request.user.has_perm("horilla_backup.view_googledrivebackup")
 
 
+def local_backup_accessibility(request, submenu, user_perms, *args, **kwargs):
+    return request.user.has_perm("horilla_backup.view_localbackup")
+
+
 def linkedin_accessibility(request, submenu, user_perms, *args, **kwargs):
     return request.user.has_perm("recruitment.view_linkedinaccount")
 
@@ -604,6 +608,31 @@ class IntegrationsSettings:
     title = _("Integrations")
     order = 11
     items = [
+        {
+            "label": _("Local Backup"),
+            "url": reverse_lazy("local"),
+            "accessibility": local_backup_accessibility,
+            "search_entries": [
+                {
+                    "text": _("Local Backup"),
+                    "description": _(
+                        "Back up the database and media to the server disk"
+                    ),
+                },
+                {
+                    "text": _("Backup Path"),
+                    "description": _("Server directory where backup files are kept"),
+                },
+                {
+                    "text": _("Retention"),
+                    "description": _("How many recent backup sets to keep"),
+                },
+                {
+                    "text": _("Restore"),
+                    "description": _("Restore the database from a backup run"),
+                },
+            ],
+        },
         {
             "label": _("Google Drive Backup"),
             "url": reverse_lazy("gdrive"),

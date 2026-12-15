@@ -13,26 +13,116 @@
     </div>
 </div>
 {% endif %}
+
+{% if config %}
+<div class="oh-wrapper mb-3">
+    <div class="oh-card">
+        <div class="oh-card__body">
+            <p class="text-sm">
+                {% trans "Status" %}:
+                {% if active %}
+                    <span class="text-success font-semibold">{% trans "Active" %}</span>
+                {% else %}
+                    <span class="text-warning font-semibold">{% trans "Paused" %}</span>
+                {% endif %}
+                {% if config.last_run_at %}
+                    &nbsp;|&nbsp; {% trans "Last run" %}: {{ config.last_run_at }}
+                    {% if config.last_status == "success" %}
+                        <span class="text-success">({% trans "success" %})</span>
+                    {% else %}
+                        <span class="text-danger">({% trans "failed" %}: {{ config.last_error }})</span>
+                    {% endif %}
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
 <form method="post" action="{% url 'local' %}">
     {% csrf_token %}
     {{form.as_p}}
-  </form>
+</form>
 
- <script>
+{% if show %}
+<div class="oh-wrapper mt-4">
+    <div class="oh-card">
+        <div class="oh-card__header d-flex justify-content-between align-items-center">
+            <h5 class="oh-card__title">{% trans "Backup History" %}</h5>
+            <div class="d-flex">
+                <a class="oh-btn oh-btn--secondary mr-2" href="{% url 'backup_run_now' %}">{% trans "Run Now" %}</a>
+                {% if active %}
+                <a class="oh-btn oh-btn--danger mr-2" href="{% url 'start_stop' %}" title="Stop">{% trans "Stop" %}</a>
+                {% else %}
+                <a class="oh-btn oh-btn--success mr-2" href="{% url 'start_stop' %}" title="Start">{% trans "Start" %}</a>
+                {% endif %}
+                <a class="oh-btn oh-btn--danger" href="{% url 'backup_delete' %}" title="Remove">
+                    <ion-icon name="trash-outline" role="img" class="md hydrated" aria-label="{% trans 'trash outline'|escapejs %}"></ion-icon>
+                </a>
+            </div>
+        </div>
+        <div class="oh-card__body">
+            <div class="oh-table__responsive">
+                <table class="oh-table">
+                    <thead>
+                        <tr>
+                            <th>{% trans "Date" %}</th>
+                            <th>{% trans "Trigger" %}</th>
+                            <th>{% trans "Status" %}</th>
+                            <th>{% trans "Size" %}</th>
+                            <th>{% trans "Files" %}</th>
+                            <th>{% trans "Actions" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for run in runs %}
+                        <tr>
+                            <td>{{ run.created_at }}</td>
+                            <td>{{ run.trigger }}</td>
+                            <td>
+                                {% if run.status == "success" %}
+                                    <span class="text-success">{% trans "Success" %}</span>
+                                {% else %}
+                                    <span class="text-danger" title="{{ run.error }}">{% trans "Failed" %}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ run.size_bytes|filesizeformat }}</td>
+                            <td>
+                                {% if run.db_file %}<span class="oh-badge oh-badge--secondary">DB</span>{% endif %}
+                                {% if run.media_file %}<span class="oh-badge oh-badge--secondary">Media</span>{% endif %}
+                            </td>
+                            <td>
+                                {% if run.db_file %}
+                                <a class="oh-btn oh-btn--secondary oh-btn--xs" href="{% url 'backup_download' run.id %}?file={{ run.db_file }}">{% trans "DB" %}</a>
+                                {% endif %}
+                                {% if run.media_file %}
+                                <a class="oh-btn oh-btn--secondary oh-btn--xs" href="{% url 'backup_download' run.id %}?file={{ run.media_file }}">{% trans "Media" %}</a>
+                                {% endif %}
+                                {% if run.status == "success" and run.db_file %}
+                                <form method="post" action="{% url 'backup_restore' run.id %}" class="d-inline" onsubmit="return confirm('{% trans "Restore this backup? The current database will be replaced." %}')">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="confirm" value="yes">
+                                    <button type="submit" class="oh-btn oh-btn--warning oh-btn--xs">{% trans "Restore" %}</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center text-muted">{% trans "No backups yet." %}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<script>
     $(document).ready(function() {
-        $('#id_backup_path').parent().removeClass('col-md-6')
-        $('.oh-payslip__header').append(`<div class="d-flex">
-            {% if show %}
-            {% if active %}
-            <a class="oh-btn oh-btn--danger mr-2" href="{% url 'start_stop' %}" title="Stop">Stop</a>
-            {% else %}
-            <a class="oh-btn oh-btn--success mr-2" href="{% url 'start_stop' %}" title="Start">Start</a>
-            {% endif %}
-            <a class="oh-btn oh-btn--danger" href="{% url 'backup_delete' %}" title="Remove">
-                <ion-icon name="trash-outline" role="img" class="md hydrated" aria-label="{% trans 'trash outline'|escapejs %}"></ion-icon>
-            </a>
-            {% endif %}
-        </div>`)
+        if ($('#id_backup_path').length) {
+            $('#id_backup_path').parent().removeClass('col-md-6')
+        }
         if (!$('#id_interval').is(':checked')) {
             $('#id_seconds').parent().hide();
         }
@@ -46,7 +136,6 @@
                 $('#id_hour').parent().hide();
                 $('#id_minute').parent().hide();
                 $('#id_seconds').parent().show();
-
             } else {
                 $('#id_seconds').parent().hide();
             }

@@ -70,6 +70,7 @@ RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         libpq5 \
+        postgresql-client \
         libjpeg62-turbo \
         zlib1g \
         libcairo2 \

@@ -1,166 +1,65 @@
-import os
+"""
+Scheduled local backups.
 
-from apscheduler.schedulers.background import BackgroundScheduler
-from django.core.management import call_command
+Registers a lightweight tick job with ``horilla.scheduling`` so the real
+execution lives in the single ``manage.py run_scheduler`` process — not in
+every gunicorn worker (the old per-process BackgroundScheduler this replaces
+also read fields that no longer exist and crashed on first run).
 
-from horilla import settings
+The tick fires every few minutes and decides from the LocalBackup config
+whether a backup is actually due: either ``interval`` mode (seconds elapsed
+since last_run_at) or ``fixed`` mode (daily at hour:minute, project
+timezone). Config is read fresh on every tick, so UI changes take effect
+without restarting the scheduler.
+"""
 
-from .gdrive import *
+import logging
+from datetime import datetime, time, timedelta
 
-# from horilla.settings import DBBACKUP_STORAGE_OPTIONS
-from .models import *
-from .pgdump import *
-from .zip import *
+from django.utils import timezone
 
-# ponytail: still a per-process BackgroundScheduler, unlike the jobs moved to
-# horilla.scheduling. This one is reconfigured at runtime from views.py (an
-# admin editing the Google Drive backup config calls start/stop directly), so it
-# needs a mutable live scheduler rather than a static registry. It therefore
-# still runs one copy per gunicorn worker. Fix by moving job control behind the
-# DjangoJobStore -- run_scheduler owns execution, views only write config rows.
-scheduler = BackgroundScheduler()
+from horilla.scheduling import register_job
 
-# def backup_database():
-#     folder_path = DBBACKUP_STORAGE_OPTIONS['location']
-#     local_backup = LocalBackup.objects.first()
-#     if folder_path and local_backup:
-#         DBBACKUP_STORAGE_OPTIONS['location'] = local_backup.backup_path
-#         folder_path = DBBACKUP_STORAGE_OPTIONS['location']
-#         if local_backup.backup_db:
-#             call_command('dbbackup')
-#         if local_backup.backup_media:
-#             call_command("mediabackup")
-#         files = sorted(os.listdir(folder_path), key=lambda x: os.path.getctime(os.path.join(folder_path, x)))
+from .engine import create_backup
+from .models import LocalBackup
 
-#         # Remove all files except the last two
-#         if len(files) > 2:
-#             for file_name in files[:-2]:
-#                 file_path = os.path.join(folder_path, file_name)
-#                 if os.path.isfile(file_path):
-#                     try:
-#                         os.remove(file_path)
-#                     except:
-#                         pass
+logger = logging.getLogger(__name__)
+
+TICK_MINUTES = 5
 
 
-# def start_backup_job():
-#     """
-#     Start the backup job based on the LocalBackup configuration.
-#     """
-#     # Check if any LocalBackup object exists
-#     if LocalBackup.objects.exists():
-#         local_backup = LocalBackup.objects.first()
-
-#             # Remove existing job if it exists
-#         try:
-#             scheduler.remove_job('backup_job')
-#         except:
-#             pass
-
-#         # Add new job based on LocalBackup configuration
-#         if local_backup.interval:
-#             scheduler.add_job(backup_database, 'interval', seconds=local_backup.seconds, id='backup_job')
-#         else:
-#             scheduler.add_job(backup_database, trigger='cron', hour=local_backup.hour, minute=local_backup.minute, id='backup_job')
-#         # Start the scheduler if it's not already running
-#         if not scheduler.running:
-#             scheduler.start()
-#     else:
-#         stop_backup_job()
+def _is_due(config, now):
+    if not config.active:
+        return False
+    last = config.last_run_at
+    if config.interval:
+        seconds = config.seconds or 0
+        if seconds <= 0:
+            return False
+        if last is None:
+            return True
+        return (now - last).total_seconds() >= seconds
+    if config.fixed:
+        if config.hour is None or config.minute is None:
+            return False
+        today_at = timezone.make_aware(
+            datetime.combine(now.date(), time(config.hour, config.minute))
+        )
+        # Due once today's scheduled time has passed and we haven't run since.
+        return now >= today_at and (last is None or last < today_at)
+    return False
 
 
-# def stop_backup_job():
-#     """
-#     Stop the backup job if it exists.
-#     """
-#     try:
-#         scheduler.remove_job('backup_job')
-#     except:
-#         pass
+def backup_tick():
+    config = LocalBackup.objects.first()
+    if config is None or not config.active:
+        return
+    now = timezone.now()
+    if _is_due(config, now):
+        logger.info("Scheduled local backup is due; running.")
+        run = create_backup(trigger="scheduled")
+        if run.status != "success":
+            logger.error("Scheduled backup failed: %s", run.error)
 
 
-# def restart_backup_job():
-#     """
-#     Restart the backup job by stopping it and starting it again.
-#     """
-#     stop_backup_job()
-#     start_backup_job()
-
-
-def google_drive_backup():
-    if GoogleDriveBackup.objects.exists():
-        google_drive = GoogleDriveBackup.objects.first()
-        service_account_file = google_drive.service_account_file.path
-        gdrive_folder_id = google_drive.gdrive_folder_id
-        if google_drive.backup_db:
-            db = settings.DATABASES["default"]
-            dump_postgres_db(
-                db_name=db["NAME"],
-                username=db["USER"],
-                output_file="backupdb.dump",
-                password=db["PASSWORD"],
-            )
-            upload_file("backupdb.dump", service_account_file, gdrive_folder_id)
-            os.remove("backupdb.dump")
-        if google_drive.backup_media:
-            folder_to_zip = settings.MEDIA_ROOT
-            output_zip_file = "media.zip"
-            zip_folder(folder_to_zip, output_zip_file)
-            upload_file("media.zip", service_account_file, gdrive_folder_id)
-            os.remove("media.zip")
-
-
-def start_gdrive_backup_job():
-    """
-    Start the backup job based on the LocalBackup configuration.
-    """
-    # Check if any Gdrive Backup object exists
-    if GoogleDriveBackup.objects.exists():
-        gdrive_backup = GoogleDriveBackup.objects.first()
-
-        # Remove existing job if it exists
-        try:
-            scheduler.remove_job("backup_job")
-        except:
-            pass
-        # Add new job based on Gdrive Backup configuration
-        if gdrive_backup.interval:
-            scheduler.add_job(
-                google_drive_backup,
-                "interval",
-                seconds=gdrive_backup.seconds,
-                id="gdrive_backup_job",
-            )
-        else:
-            scheduler.add_job(
-                google_drive_backup,
-                trigger="cron",
-                hour=gdrive_backup.hour,
-                minute=gdrive_backup.minute,
-                id="gdrive_backup_job",
-            )
-
-        # Start the scheduler if it's not already running
-        if not scheduler.running:
-            scheduler.start()
-
-    else:
-        stop_gdrive_backup_job()
-
-
-def stop_gdrive_backup_job():
-    """
-    Stop the backup job if it exists.
-    """
-    try:
-        scheduler.remove_job("gdrive_backup_job")
-    except:
-        pass
-
-
-# def restart_gdrive_backup_job():
-#     """
-#     Restart the backup job by stopping it and starting it again.
-#     """
-#     stop_gdrive_backup_job()
-#     start_gdrive_backup_job()
+register_job(backup_tick, "interval", minutes=TICK_MINUTES)

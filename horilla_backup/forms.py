@@ -32,7 +32,12 @@ class LocalBackupSetupForm(ModelForm):
 
     class Meta:
         model = LocalBackup
-        exclude = ["active"]
+        exclude = [
+            "active",
+            "last_run_at",
+            "last_status",
+            "last_error",
+        ]
 
     def as_p(self):
         """

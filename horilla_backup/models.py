@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 # Create your models here.
@@ -16,6 +17,13 @@ class LocalBackup(models.Model):
     seconds = models.IntegerField(blank=True, null=True)
     hour = models.IntegerField(blank=True, null=True)
     minute = models.IntegerField(blank=True, null=True)
+    keep_count = models.IntegerField(
+        default=5,
+        help_text=_("How many recent backup sets to keep on disk."),
+    )
+    last_run_at = models.DateTimeField(blank=True, null=True)
+    last_status = models.CharField(max_length=20, blank=True, default="")
+    last_error = models.TextField(blank=True, default="")
     active = models.BooleanField(default=False)
 
     def save(self, *args, **kwargs):
@@ -99,3 +107,38 @@ class GoogleDriveBackup(models.Model):
             # If no existing instance, proceed with regular save
             super(GoogleDriveBackup, self).save(*args, **kwargs)
             return self
+
+
+class BackupRun(models.Model):
+    """
+    One row per executed backup: which files were produced, whether it
+    succeeded, and what triggered it. Powers the restore/download UI and
+    retention cleanup.
+    """
+
+    STATUS_CHOICES = [
+        ("success", _("Success")),
+        ("failed", _("Failed")),
+    ]
+
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+    run_key = models.CharField(
+        max_length=40,
+        blank=True,
+        default="",
+        help_text=_("Folder name under backup_path holding this run's files."),
+    )
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES)
+    trigger = models.CharField(max_length=10, default="manual")  # manual|scheduled
+    db_file = models.CharField(max_length=255, blank=True, default="")
+    media_file = models.CharField(max_length=255, blank=True, default="")
+    size_bytes = models.BigIntegerField(default=0)
+    error = models.TextField(blank=True, default="")
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = _("Backup Run")
+        verbose_name_plural = _("Backup Runs")
+
+    def __str__(self):
+        return f"{self.created_at:%Y-%m-%d %H:%M} {self.status}"
