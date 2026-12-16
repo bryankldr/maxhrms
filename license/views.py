@@ -49,4 +49,9 @@ def activate_view(request):
         messages.error(request, result.get("error", "Aktivasi gagal."))
         return redirect("license:activate")
 
-    return render(request, "license/activate.html", _context(request))
+    template = (
+        "license/settings_activate.html"
+        if request.user.is_authenticated
+        else "license/activate.html"
+    )
+    return render(request, template, _context(request))

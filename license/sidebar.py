@@ -26,7 +26,6 @@ class LicenseSettings:
             "label": _("Aktivasi License"),
             "url": reverse_lazy("license:activate"),
             "accessibility": license_accessibility,
-            "full_page": True,
             "search_entries": [
                 {
                     "text": _("Aktivasi License"),

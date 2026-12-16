@@ -1,0 +1,144 @@
+{% extends 'settings.html' %}
+{% block settings %}
+    {% load i18n %}
+
+    <div class="mb-4">
+        <h4 class="text-base font-semibold text-[#333]">{% trans "Lisensi" %}</h4>
+        <p class="text-xs text-gray-500 mt-1">
+            {% trans "Status lisensi MAX HRMS, aktivasi, dan info mesin untuk registrasi ke vendor." %}
+        </p>
+    </div>
+
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="border rounded-md px-4 py-3 mb-4 text-sm {% if msg.tags == 'error' %}bg-red-50 border-red-200 text-red-700{% else %}bg-green-50 border-green-200 text-green-700{% endif %}">
+                {{ msg }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {# ---------------- Status lisensi ---------------- #}
+    <div class="border border-[#ebebeb] rounded-md overflow-hidden mb-5">
+        <h5 class="text-sm font-semibold bg-[#f3f3f3] px-4 py-3 text-[#333]">
+            {% trans "Status Lisensi" %}
+        </h5>
+        <div class="p-4 text-sm">
+            <div class="flex items-center flex-wrap gap-2 mb-3">
+                <span class="text-gray-500">{% trans "Status:" %}</span>
+                {% if status.state == 'trial' %}
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                        {% blocktrans with days=status.days_left|floatformat:0 %}Trial — {{ days }} hari tersisa{% endblocktrans %}
+                    </span>
+                {% elif status.state == 'trial_expiring' %}
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                        {% blocktrans with days=status.days_left|floatformat:0 %}Trial hampir habis — {{ days }} hari{% endblocktrans %}
+                    </span>
+                {% elif status.state == 'trial_grace' or status.state == 'expired_grace' %}
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                        {% trans "Masa tenggang — segera aktifkan" %}
+                    </span>
+                {% elif status.state == 'active' %}
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                        {% trans "Aktif" %}{% if status.payload.expires_at %} — {% blocktrans with exp=status.payload.expires_at %}hingga {{ exp }}{% endblocktrans %}{% endif %}
+                    </span>
+                {% elif status.state == 'expiring' %}
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                        {% blocktrans with days=status.days_left|floatformat:0 %}Segera berakhir — {{ days }} hari{% endblocktrans %}
+                    </span>
+                {% else %}
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                        {% trans "Terkunci — aktivasi diperlukan" %}
+                    </span>
+                {% endif %}
+            </div>
+            {% if status.payload.customer %}
+                <div class="mb-1"><span class="text-gray-500">{% trans "Customer:" %}</span> {{ status.payload.customer }}</div>
+                {% if status.payload.type %}<div class="mb-1"><span class="text-gray-500">{% trans "Tipe:" %}</span> {{ status.payload.type }} — {{ status.payload.edition }}</div>{% endif %}
+            {% endif %}
+            {% if 'hardware_changed' in license_warnings %}
+                <div class="text-red-600 mt-2">⚠ {% trans "Hardware berubah sejak aktivasi — hubungi vendor untuk re-issue key." %}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    {# ---------------- Info mesin ---------------- #}
+    <div class="border border-[#ebebeb] rounded-md overflow-hidden mb-5">
+        <h5 class="text-sm font-semibold bg-[#f3f3f3] px-4 py-3 text-[#333]">
+            {% trans "Identitas Instalasi" %}
+        </h5>
+        <div class="p-4 text-sm">
+            <p class="text-xs text-gray-500 mb-3">
+                {% trans "Kirim ID Mesin dan Fingerprint berikut ke vendor untuk mendapatkan kode aktivasi." %}
+            </p>
+            <div class="mb-3">
+                <div class="text-xs text-gray-500 mb-1">{% trans "ID Mesin" %}</div>
+                <div class="flex items-center gap-2">
+                    <code class="oh-input oh-input--readonly flex-1 text-xs" id="license-install-id" style="font-family:monospace">{{ install_id }}</code>
+                    <button type="button" class="oh-btn oh-btn--secondary oh-btn--small" onclick="copyLicenseField('license-install-id')">{% trans "Copy" %}</button>
+                </div>
+            </div>
+            <div>
+                <div class="text-xs text-gray-500 mb-1">{% trans "Fingerprint" %}</div>
+                <div class="flex items-center gap-2">
+                    <code class="oh-input oh-input--readonly flex-1 text-xs" id="license-machine-fp" style="font-family:monospace;word-break:break-all">{{ machine_fp }}</code>
+                    <button type="button" class="oh-btn oh-btn--secondary oh-btn--small" onclick="copyLicenseField('license-machine-fp')">{% trans "Copy" %}</button>
+                </div>
+            </div>
+            <p class="text-xs text-gray-400 mt-3">
+                {% blocktrans with d=license_dir %}Data lisensi tersimpan di: {{ d }}{% endblocktrans %}
+            </p>
+        </div>
+    </div>
+
+    {# ---------------- Aktivasi ---------------- #}
+    <div class="border border-[#ebebeb] rounded-md overflow-hidden mb-5">
+        <h5 class="text-sm font-semibold bg-[#f3f3f3] px-4 py-3 text-[#333]">
+            {% trans "Aktivasi License" %}
+        </h5>
+        <div class="p-4">
+            <form method="post" enctype="multipart/form-data" hx-boost="false">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="text-sm text-gray-600 block mb-1">{% trans "Kode Aktivasi" %}</label>
+                    <textarea
+                        id="license_key"
+                        name="license_key"
+                        rows="4"
+                        class="oh-input w-100"
+                        style="font-family:monospace;font-size:12px"
+                        placeholder="MHMR-XXXX-..."
+                        {% if status.state == 'active' %}disabled{% endif %}
+                    ></textarea>
+                    <p class="text-xs text-gray-400 mt-1">
+                        {% trans "Atau upload file .lic dari vendor." %}
+                        {% trans "License terikat ke instalasi ini — key tidak bisa dipakai di server lain." %}
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <input type="file" name="license_file" accept=".lic,.json,.txt" class="text-sm">
+                    <button
+                        type="submit"
+                        class="oh-btn oh-btn--secondary"
+                        {% if status.state == 'active' %}disabled{% endif %}
+                    >{% trans "Aktifkan License" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function copyLicenseField(id) {
+            var el = document.getElementById(id);
+            var text = el ? el.innerText.trim() : '';
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text);
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = text; document.body.appendChild(ta);
+                ta.select(); document.execCommand('copy'); ta.remove();
+            }
+            if (window.horilla && horilla.toast) horilla.toast.success('{% trans "Disalin" %}');
+        }
+    </script>
+{% endblock settings %}
