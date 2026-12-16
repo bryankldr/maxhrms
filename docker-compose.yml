@@ -42,6 +42,7 @@ services:
       # check, so a shorter window makes a fresh `make prod` abort as unhealthy.
       start_period: 10m
       retries: 3
+    restart: unless-stopped
 
   # Background jobs run here, NOT in the web workers. Keep this at exactly one
   # replica: the jobs are not idempotent, so a second copy means a second
@@ -88,6 +89,7 @@ services:
       POSTGRES_PASSWORD: maxhrms_pass
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U maxhrms_user -d maxhrms_db"]
       interval: 5s
@@ -99,6 +101,7 @@ services:
     command: redis-server --appendonly yes --requirepass maxhrms_pass
     volumes:
       - redis_data:/data
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "-a", "maxhrms_pass", "ping"]
       interval: 5s
@@ -127,6 +130,7 @@ services:
     depends_on:
       web:
         condition: service_healthy
+    restart: unless-stopped
     profiles: ["production"]
 
 volumes:

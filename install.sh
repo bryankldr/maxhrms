@@ -71,8 +71,10 @@ build_docs() {
     fi
     info "Build dokumentasi (VitePress)..."
     npm ci --no-audit --no-fund
-    npm run docs:build
-    info "Docs site siap di docs/.vitepress/dist"
+    # base /docs/ — Django serves this dist at /docs/ (horilla.urls.docs_view);
+    # a "/" base would 404 every asset, same bug as the Docker image had.
+    DOCS_BASE=/docs/ npm run docs:build
+    info "Docs site siap di docs/.vitepress/dist → http://localhost:8000/docs/"
 }
 
 # ---------------------------------------------------------------------------
@@ -158,7 +160,7 @@ install_native() {
     # Background: scheduler + docs preview (butuh node_modules hasil build_docs)
     if [ -d docs/.vitepress/dist ]; then
         (npx vitepress preview docs --port 8080 >/tmp/maxhrms-docs.log 2>&1 &)
-        info "Docs → http://localhost:8080 (log: /tmp/maxhrms-docs.log)"
+        info "Docs preview → http://localhost:8080/docs/ (canonical: http://localhost:8000/docs/)"
     fi
     python manage.py run_scheduler >/tmp/maxhrms-scheduler.log 2>&1 &
     SCHED_PID=$!
@@ -169,10 +171,24 @@ install_native() {
     info "App → http://localhost:8000"
     warn "Buka app → Initialize Database → masukkan DB_INIT_PASSWORD dari .env"
     echo
-    warn "CATATAN PRODUKSI (native 24/7): proses di atas berhenti saat terminal ditutup."
-    warn "Untuk server produksi gunakan systemd — lihat docs/deployment/production.md"
-    warn "atau mode Docker (service scheduler auto-restart). Tidak ada cron OS yang"
-    warn "diperlukan — semua scheduled jobs ditangani run_scheduler (APScheduler)."
+
+    # Offer systemd autostart — the right answer for anything that must
+    # survive reboots without a logged-in session.
+    if [ "$(id -u)" != "0" ] && command -v systemctl >/dev/null 2>&1; then
+        read -rp "Install systemd service agar MAX HRMS auto-start saat boot? [Y/n]: " svc_choice
+        if [ "${svc_choice:-Y}" != "n" ] && [ "${svc_choice:-Y}" != "N" ]; then
+            info "Butuh sudo untuk menulis unit systemd — mungkin akan diminta password."
+            sudo "$ROOT/deploy/install-service.sh" "$ROOT" || \
+                warn "systemd install dilewati/gagal — app tetap bisa jalan manual seperti di bawah."
+        fi
+    fi
+
+    warn "Mode manual (proses berhenti saat terminal ditutup):"
+    warn "  Jalankan ulang dengan:  ./start.sh manage.py runserver 0.0.0.0:8000"
+    warn "  Untuk produksi 24/7 tanpa systemd gunakan mode Docker"
+    warn "  (service scheduler auto-restart) atau install systemd di atas."
+    warn "  Tidak ada cron OS yang diperlukan — semua scheduled jobs ditangani"
+    warn "  run_scheduler (APScheduler)."
     echo
     exec python manage.py runserver 0.0.0.0:8000
 }

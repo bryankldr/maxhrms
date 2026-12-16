@@ -2077,6 +2077,16 @@ urlpatterns = [
         views.mobile_app_apk_download,
         name="mobile-app-apk-download",
     ),
+    path(
+        "mobile-app/version/",
+        views.mobile_app_version,
+        name="mobile-app-version",
+    ),
+    path(
+        ".well-known/assetlinks.json",
+        views.assetlinks_json,
+        name="assetlinks-json",
+    ),
     path("sw.js", views.service_worker, name="service-worker"),
 ]
 

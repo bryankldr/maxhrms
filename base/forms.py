@@ -3870,7 +3870,12 @@ class MobileAppConfigForm(ModelForm):
 
     class Meta:
         model = MobileAppConfig
-        fields = ["apk_file", "version_label"]
+        fields = [
+            "apk_file",
+            "version_label",
+            "force_update",
+            "app_link_fingerprints",
+        ]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

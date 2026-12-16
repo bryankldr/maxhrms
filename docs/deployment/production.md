@@ -71,6 +71,33 @@ Buka `http://<domain-anda>/` → **Initialize Database** → masukkan `DB_INIT_P
 
 Lihat [upgrading.md](upgrading.md). Ringkasnya: `git pull` → `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build` → migrasi jalan otomatis saat boot.
 
+## 6. Produksi native (non-Docker, Linux)
+
+Untuk server Linux tanpa Docker, install sebagai service systemd agar auto-start saat boot + auto-restart saat crash:
+
+```bash
+# Setelah install.sh mode Native (venv + .env siap)
+sudo ./deploy/install-service.sh /path/ke/project
+```
+
+Membuat 2 unit:
+
+| Unit | Fungsi |
+|---|---|
+| `maxhrms-web.service` | gunicorn :8000 via `start.sh` (migrate + compilemessages + collectstatic dulu), `Restart=always` |
+| `maxhrms-scheduler.service` | `run_scheduler` background jobs, `Restart=always` |
+
+Perintah:
+
+```bash
+systemctl status maxhrms-web maxhrms-scheduler   # status
+journalctl -u maxhrms-web -f                     # log live
+systemctl restart maxhrms-web                    # restart setelah update kode
+systemctl stop maxhrms-web maxhrms-scheduler     # stop total
+```
+
+> Native production tetap butuh `.env` production (DEBUG=0, HORILLA_ENV=production, SECRET_KEY kuat, ALLOWED_HOSTS domain). SQLite **tidak direkomendasikan** untuk multi-user — pakai PostgreSQL via `DATABASE_URL`/`DB_*`.
+
 ## Catatan environment
 
 - `DATABASE_URL` dan `POSTGRES_*` **harus sinkron** — keduanya dipakai (yang satu oleh Django, satunya oleh container postgres).

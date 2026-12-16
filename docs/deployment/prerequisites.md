@@ -14,10 +14,13 @@
 | Software | Versi min. | Cek |
 |---|---|---|
 | Docker Engine | 24.0+ | `docker --version` |
-| Docker Compose | v2.20+ (plugin `docker compose`) | `docker compose version` |
+| Docker Compose | **v2.24+** (plugin `docker compose`) | `docker compose version` |
 | Git | 2.30+ | `git --version` |
+| Node.js | 20+ (opsional) | `node --version` — hanya untuk build docs site (`npm run docs:build`) |
 
-> Docker Compose **V2 wajib** — `docker-compose.prod.yml` memakai merge `!override`/`!reset` (butuh Compose ≥ 2.24).
+> Docker Compose **V2.24+ wajib** — `docker-compose.prod.yml` memakai merge `!override`/`!reset`.
+>
+> **Windows tanpa Docker:** portable bundle (`MAX-HRMS-Portable.zip`) butuh **nol instalasi** — Python, PostgreSQL, dan dependencies sudah embedded. Lihat [windows.md](windows.md).
 
 ## Port yang dipakai
 
@@ -26,6 +29,7 @@
 | 80 | nginx (prod) | HTTP publik |
 | 443 | reverse proxy eksternal | HTTPS (jika pakai SSL di luar container) |
 | 8000 | web | Dev: publik. Prod: hanya `127.0.0.1` (localhost) |
+| 8080 | docs (dev) | VitePress docs site — opsional, service `docs` di compose |
 | 5432 | db | Internal container network — tidak diekspos |
 | 6379 | redis | Internal container network — tidak diekspos |
 
@@ -47,3 +51,5 @@ sudo ufw enable
 - PostgreSQL 16+ (atau biarkan SQLite untuk dev)
 - Redis 7+ (opsional)
 - Akses `start.sh` butuh bash (Linux/macOS/Git Bash di Windows)
+- **systemd** (opsional, Linux) — untuk auto-start + auto-restart via `sudo ./deploy/install-service.sh`
+- **Node.js 20+** (opsional) — untuk build docs site (`npm run docs:build` → disajikan di `/docs/`)

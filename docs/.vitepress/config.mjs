@@ -33,6 +33,9 @@ const deploymentSidebar = [
 ];
 
 export default defineConfig({
+  // Served under /docs/ by Django (docs_view) in app deployments; the
+  // standalone docs compose service keeps base "/". DOCS_BASE env selects.
+  base: process.env.DOCS_BASE || "/",
   title: "MAX HRMS Docs",
   description: "Documentation for MAX HRMS — HRMS server + user guide (English & Bahasa Indonesia)",
   cleanUrls: true,
@@ -40,7 +43,7 @@ export default defineConfig({
   ignoreDeadLinks: [/^https?:\/\/localhost/],
 
   head: [
-    ["link", { rel: "icon", type: "image/png", href: "/logo.png" }],
+    ["link", { rel: "icon", type: "image/png", href: "%BASE_URL%logo.png" }],
     ["meta", { name: "theme-color", content: "#4f46e5" }],
   ],
 

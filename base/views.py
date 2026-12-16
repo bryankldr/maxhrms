@@ -6261,6 +6261,60 @@ def mobile_app_apk_download(request):
     )
 
 
+def mobile_app_version(request):
+    """
+    Public JSON endpoint consumed by the mobile app for version-check.
+    Returns the uploaded APK's parsed versionCode/versionName plus the
+    download URL and update policy flags. Unauthenticated: the app calls
+    this before/without sign-in on cold start.
+    """
+    config = MobileAppConfig.objects.first()
+    if config is None or not config.has_apk:
+        return JsonResponse({"available": False})
+
+    info = config.apk_version_info()
+    version_code = info.get("version_code")
+    version_name = info.get("version_name") or config.version_label or ""
+
+    apk_url = request.build_absolute_uri(
+        reverse("mobile-app-apk-download")
+    )
+    return JsonResponse(
+        {
+            "available": True,
+            "version_name": version_name,
+            "version_code": version_code,
+            "force_update": bool(config.force_update),
+            "apk_url": apk_url,
+            "release_notes": "",
+        }
+    )
+
+
+def assetlinks_json(request):
+    """
+    Serve /.well-known/assetlinks.json for verified Android App Links.
+    Fingerprints come from MobileAppConfig.app_link_fingerprints (one
+    SHA-256 per line, colon-separated hex as produced by keytool/apksigner).
+    """
+    config = MobileAppConfig.objects.first()
+    fingerprints = config.app_link_sha256_list() if config else []
+    package_name = getattr(settings, "MOBILE_APP_PACKAGE_NAME", "com.max.hrm")
+    statements = []
+    if fingerprints:
+        statements.append(
+            {
+                "relation": ["delegate_permission/common.handle_all_urls"],
+                "target": {
+                    "namespace": "android_app",
+                    "package_name": package_name,
+                    "sha256_cert_fingerprints": fingerprints,
+                },
+            }
+        )
+    return JsonResponse(statements, safe=False)
+
+
 SERVICE_WORKER_JS = """\
 // Minimal service worker: enables PWA installability without caching
 // anything itself -- every fetch falls through to the network.

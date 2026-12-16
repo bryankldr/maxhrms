@@ -107,7 +107,9 @@ where npm >nul 2>&1
 if not errorlevel 1 (
     echo [*] Building docs ^(VitePress^)...
     call npm ci --no-audit --no-fund
+    set "DOCS_BASE=/docs/"
     call npm run docs:build
+    set "DOCS_BASE="
 ) else (
     echo [!] Node.js not found - docs skipped. Install Node.js 20+ for docs.
 )
@@ -118,7 +120,8 @@ if exist docs\.vitepress\dist (
     where npm >nul 2>&1
     if not errorlevel 1 (
         start /b "" cmd /c "npx vitepress preview docs --port 8080 > docs-server.log 2>&1"
-        echo      Docs -^> http://localhost:8080 ^(log: docs-server.log^)
+        echo      Docs -^> http://localhost:8080/docs/ ^(canonical: http://localhost:8000/docs/^)
+        echo      ^(log: docs-server.log^)
     )
 )
 

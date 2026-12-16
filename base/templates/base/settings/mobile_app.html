@@ -54,6 +54,25 @@
                             {% trans "Optional label shown in settings, e.g. 1.0.0" %}
                         </p>
                     </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <label class="oh-label">{% trans "Force Update" %}</label>
+                        <div class="pt-2">{{ form.force_update }}</div>
+                        <p class="text-xs text-gray-500 mt-1">
+                            {% trans "Blocking update dialog in the app when the installed versionCode is older." %}
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 gap-4 mt-4">
+                    <div class="col-span-12">
+                        <label class="oh-label">{% trans "App Link SHA-256 Fingerprints" %}</label>
+                        {{ form.app_link_fingerprints }}
+                        <p class="text-xs text-gray-500 mt-1">
+                            {% trans "One SHA-256 certificate fingerprint per line (from keytool/apksigner). Enables verified Android App Links via /.well-known/assetlinks.json." %}
+                        </p>
+                        {% if form.app_link_fingerprints.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ form.app_link_fingerprints.errors }}</p>
+                        {% endif %}
+                    </div>
                 </div>
                 <div class="mt-4">
                     <button type="submit" class="oh-btn oh-btn--secondary">{% trans "Save" %}</button>

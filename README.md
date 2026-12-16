@@ -108,10 +108,26 @@ On a new database the sign-in page shows an **Initialize Database** button. It a
 
 ## 🛠 Installation
 
+**Paling mudah — installer interaktif** (Linux/macOS/Git Bash):
+
+```bash
+./install.sh    # menu: [1] Docker stack  atau  [2] Native (venv + SQLite)
+```
+
+Mode Native menawarkan install **systemd service** di akhir (auto-start saat boot, auto-restart crash) via `sudo ./deploy/install-service.sh`.
+
 - **Docker (dev):** `docker compose up --build` → http://localhost:8000
 - **Docker (prod):** `cp .env.dist .env`, set secrets, `docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d`
-- **Native/Linux:** `start.sh` wraps migrate + compilemessages + collectstatic, then runs the given command (`./start.sh python manage.py runserver 0.0.0.0:8000`)
-- **Windows 10:** [PANDUAN_INSTALL_WINDOWS.md](PANDUAN_INSTALL_WINDOWS.md)
+- **Native/Linux:** `start.sh` wraps migrate + compilemessages + collectstatic, then runs the given command (`./start.sh python manage.py runserver 0.0.0.0:8000`); systemd units di `deploy/` untuk autostart
+- **Windows 10 — portable bundle (non-teknis):** extract `MAX-HRMS-Portable.zip` → `setup.bat` → pilih SQLite/PostgreSQL + mode Service/Autostart/Manual. Detail: [PANDUAN_INSTALL_WINDOWS.md](PANDUAN_INSTALL_WINDOWS.md) Opsi C
+- **Windows 10 — dari source:** [PANDUAN_INSTALL_WINDOWS.md](PANDUAN_INSTALL_WINDOWS.md) Opsi A/B, atau `install.bat`
+
+## 💾 Backup & Restore
+
+- **Docker:** `horilla_backup` app — Settings → Backup di UI (pg_dump + media zip, retensi `keep_count`), atau `docker compose exec db pg_dump`
+- **Native SQLite:** copy file `*.sqlite3` (stop app dulu)
+- **Native PostgreSQL / Bundle PG:** `pg_dump`/`pg_restore` tersedia; Bundle menyertakan full PostgreSQL binaries
+- **Restore:** UI Settings → Backup → Restore, atau manual via `pg_restore`/file copy
 
 Environment variables are documented in [.env.dist](.env.dist) — it is a dual-mode template (production active, development block included).
 

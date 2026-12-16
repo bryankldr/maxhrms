@@ -289,6 +289,14 @@ if REDIS_URL:
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+
+# Built VitePress documentation site, served at /docs/ by horilla.urls.docs_view.
+# The dist folder is a build artifact (not in git): produced by `npm run
+# docs:build`, the docs/ Dockerfile, or the Dockerfile's docs stage. When the
+# directory is absent the /docs/ view redirects to the GitHub docs folder.
+DOCS_ROOT = env(
+    "DOCS_ROOT", default=os.path.join(BASE_DIR, "docs", ".vitepress", "dist")
+)
 # STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},

@@ -1,0 +1,25 @@
+# MAX HRMS - systemd unit for the background scheduler (APScheduler jobs:
+# backups, reminders, report generation, etc). Exactly ONE instance — the
+# jobs are not idempotent.
+#
+# Install via deploy/install-service.sh or copy manually after replacing
+# __APP_DIR__ / __RUN_USER__.
+
+[Unit]
+Description=MAX HRMS scheduler (background jobs)
+After=network-online.target maxhrms-web.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__RUN_USER__
+Group=__RUN_USER__
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=-__APP_DIR__/.env
+Environment=HORILLA_SKIP_RELEASE_TASKS=1
+ExecStart=__APP_DIR__/start.sh python manage.py run_scheduler
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

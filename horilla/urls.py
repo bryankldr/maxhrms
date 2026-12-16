@@ -134,6 +134,79 @@ def metrics(request):
     return HttpResponse(scheduler_metrics(), content_type="text/plain; version=0.0.4")
 
 
+def docs_view(request, path=""):
+    """
+    Serve the built VitePress documentation site (docs/.vitepress/dist)
+    under /docs/ on the same domain — the "Documentation" link in Settings
+    opens this in a new tab instead of sending users to GitHub.
+
+    VitePress emits clean URLs (/hr/foo/bar) backed by .html files, so a
+    request path is resolved by trying, in order: exact file, <path>.html,
+    <path>/index.html. Everything is contained under DOCS_ROOT; traversal
+    attempts 404.
+    """
+    import mimetypes
+    from pathlib import Path
+
+    from django.http import FileResponse
+
+    if request.method not in ("GET", "HEAD"):
+        raise Http404
+
+    root = Path(getattr(settings, "DOCS_ROOT", "")).resolve()
+    if not root.is_dir():
+        # Docs site not built into this deployment — point at the repo docs.
+        from django.shortcuts import redirect
+
+        return redirect("https://github.com/bryankldr/maxhrms/tree/main/docs")
+
+    rel = path.strip("/")
+    candidates = []
+    if not rel:
+        candidates = [root / "index.html"]
+    else:
+        base = (root / rel).resolve()
+        if root != base and root not in base.parents:
+            raise Http404
+        candidates = [
+            base,
+            root / (rel + ".html"),
+            base / "index.html",
+        ]
+
+    for candidate in candidates:
+        candidate = candidate.resolve()
+        if candidate.is_file() and (
+            candidate == root or root in candidate.parents
+        ):
+            content_type, _ = mimetypes.guess_type(str(candidate))
+            if candidate.suffix == ".html":
+                content_type = "text/html; charset=utf-8"
+            elif candidate.suffix in (".js", ".mjs"):
+                content_type = "application/javascript"
+            elif candidate.suffix == ".css":
+                content_type = "text/css"
+            elif candidate.suffix == ".json":
+                content_type = "application/json"
+            elif candidate.suffix == ".svg":
+                content_type = "image/svg+xml"
+            elif candidate.suffix in (".woff2", ".woff"):
+                content_type = "font/woff2" if candidate.suffix == ".woff2" else "font/woff"
+            elif candidate.suffix in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"):
+                content_type = mimetypes.guess_type(str(candidate))[0] or "application/octet-stream"
+            return FileResponse(
+                open(candidate, "rb"),
+                content_type=content_type or "application/octet-stream",
+            )
+
+    not_found = root / "404.html"
+    if not_found.is_file():
+        return FileResponse(
+            open(not_found, "rb"), content_type="text/html; charset=utf-8", status=404
+        )
+    raise Http404
+
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     # django.contrib.auth.urls is here for the password_reset_* routes its forms
@@ -163,6 +236,8 @@ urlpatterns = [
     path("health/", health_check),
     path("ready/", readiness_check),
     path("metrics/", metrics),
+    path("docs/", docs_view, name="docs-home"),
+    path("docs/<path:path>", docs_view, name="docs-view"),
 ]
 
 # if settings.DEBUG:

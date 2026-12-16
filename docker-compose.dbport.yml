@@ -1,0 +1,6 @@
+# Temporary override: expose Postgres to host so the native (non-Docker)
+# dev server can share the same database. Not committed — local use only.
+services:
+  db:
+    ports:
+      - "5432:5432"

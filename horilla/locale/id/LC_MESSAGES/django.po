@@ -7180,6 +7180,9 @@ msgstr "Sebutkan versi ini saat melaporkan masalah."
 msgid "Release notes"
 msgstr "Catatan rilis"
 
+msgid "Documentation"
+msgstr "Dokumentasi"
+
 msgid "HR setup checklist"
 msgstr "Daftar periksa penyiapan HR"
 

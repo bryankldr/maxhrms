@@ -136,8 +136,8 @@ dmypy.json
 #!**/migrations
 #!**/migrations/__init__.py
 
-# media file
-media/
+# media file (root only — docs/**/media/ holds doc screenshots that must be tracked)
+/media/
 
 #collected static files
 staticfiles/

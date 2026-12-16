@@ -3502,6 +3502,23 @@ class MobileAppConfig(HorillaModel):
     version_label = models.CharField(
         max_length=50, blank=True, verbose_name=_("Version")
     )
+    force_update = models.BooleanField(
+        default=False,
+        verbose_name=_("Force Update"),
+        help_text=_(
+            "When enabled, the mobile app shows a blocking update dialog "
+            "if its versionCode is older than the uploaded APK."
+        ),
+    )
+    app_link_fingerprints = models.TextField(
+        blank=True,
+        verbose_name=_("App Link SHA-256 Fingerprints"),
+        help_text=_(
+            "SHA-256 certificate fingerprints of the APK signing key, one "
+            "per line. Used to serve assetlinks.json for verified Android "
+            "App Links."
+        ),
+    )
     objects = models.Manager()
 
     @classmethod
@@ -3513,7 +3530,42 @@ class MobileAppConfig(HorillaModel):
 
     @property
     def has_apk(self):
-        return bool(self.apk_file)
+        """
+        True only when the field is set AND the file actually exists on
+        disk. A DB record can outlive its file (volume reset, manual
+        cleanup, partial restore) — without this check the download
+        endpoint 500s and the login page offers a broken link.
+        """
+        if not self.apk_file:
+            return False
+        try:
+            return self.apk_file.storage.exists(self.apk_file.name)
+        except Exception:  # noqa: BLE001 - storage errors mean "no apk"
+            return False
+
+    def apk_version_info(self):
+        """
+        Parse versionCode/versionName from the uploaded APK's binary
+        AndroidManifest. Returns {} on any failure — callers must treat
+        missing keys as "unknown", never crash.
+        """
+        if not self.has_apk:
+            return {}
+        try:
+            from .apk_version import parse_apk_version
+
+            return parse_apk_version(self.apk_file.path)
+        except Exception:  # noqa: BLE001 - version info is best-effort
+            return {}
+
+    def app_link_sha256_list(self):
+        """Parsed list of SHA-256 fingerprints for assetlinks.json."""
+        raw = (self.app_link_fingerprints or "").replace(",", "\n")
+        return [
+            line.strip().upper()
+            for line in raw.splitlines()
+            if line.strip()
+        ]
 
 
 # User.add_to_class("is_new_employee", models.BooleanField(default=False))

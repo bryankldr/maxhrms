@@ -1,0 +1,38 @@
+# MAX HRMS - systemd unit templates for native (non-Docker) installs.
+#
+# Install via deploy/install-service.sh (recommended) or copy manually:
+#   sudo cp deploy/maxhrms-web.service /etc/systemd/system/
+#   sudo cp deploy/maxhrms-scheduler.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now maxhrms-web maxhrms-scheduler
+#
+# Replace __APP_DIR__ and __RUN_USER__ before installing (install-service.sh
+# does this automatically).
+
+[Unit]
+Description=MAX HRMS web server (gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__RUN_USER__
+Group=__RUN_USER__
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=-__APP_DIR__/.env
+# start.sh runs migrate + compilemessages + collectstatic, then execs gunicorn.
+ExecStart=__APP_DIR__/start.sh gunicorn horilla.wsgi:application --bind 0.0.0.0:8000 --config docker/gunicorn.conf.py
+Restart=always
+RestartSec=5
+# Give gunicorn time to finish release tasks on boot.
+TimeoutStartSec=600
+
+# Hardening (uncomment if the app doesn't need these — some features like
+# face-detection model loading and media writes are already covered by
+# WorkingDirectory permissions):
+# NoNewPrivileges=true
+# ProtectSystem=full
+# ReadWritePaths=__APP_DIR__/media __APP_DIR__/staticfiles
+
+[Install]
+WantedBy=multi-user.target

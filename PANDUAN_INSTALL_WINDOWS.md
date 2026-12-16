@@ -9,15 +9,17 @@ Dokumen ini menjawab dua pertanyaan utama:
 
 ## Perbandingan singkat
 
-| Aspek | A. Docker | B. Native Windows |
-|---|---|---|
-| Komponen dibutuhkan | Docker Desktop saja | Python 3.12–3.13 + Git Bash (+ PostgreSQL opsional, Redis opsional) |
-| Database | PostgreSQL 16 (otomatis via container) | SQLite (default, nol instalasi) atau PostgreSQL manual |
-| Redis | Otomatis via container | Opsional — cache saja, tidak wajib |
-| Cocok untuk | Development & production | Development / pilot kecil |
-| Replikasi environment | Paling akurat | Bergantung setup manual |
+| Aspek | A. Docker | B. Native Windows | C. Portable Bundle |
+|---|---|---|---|
+| Komponen dibutuhkan | Docker Desktop saja | Python 3.12–3.13 + Git Bash (+ PostgreSQL opsional, Redis opsional) | **Tidak ada** — semua sudah embedded |
+| Database | PostgreSQL 16 (otomatis via container) | SQLite (default) atau PostgreSQL manual | **Pilih saat setup**: SQLite (ringan) atau PostgreSQL embedded (tangguh) |
+| Cocok untuk | Development & production | Development / pilot kecil | **User non-teknis, production 1 PC** |
+| Auto-start | Docker daemon | Manual / Task Scheduler manual | **Task Scheduler built-in** (jalan sebelum login, auto-restart crash) |
 
-> **Rekomendasi:** pakai **Docker** jika tujuannya production atau tim ≥ beberapa user. Pakai **Native + SQLite** untuk evaluasi/pengembangan cepat di satu PC Windows.
+> **Rekomendasi:**
+> - **User non-teknis / mau langsung jalan** → **Opsi C (Portable Bundle)** — extract zip, `setup.bat`, selesai.
+> - **Development / tim teknis** → Docker atau Native.
+> - **Production server** → Docker (Linux) atau Native + systemd.
 
 ---
 
@@ -99,6 +101,16 @@ Service `nginx` (profile `production`) akan melayani di port 80. Detail lengkap:
 ## Opsi B — Instalasi Native di Windows 10
 
 > Cocok untuk development/pilot kecil. Untuk production tetap disarankan Docker atau Linux server.
+
+### B.0 Cara termudah: installer interaktif
+
+Daripada langkah manual B.1–B.7, jalankan installer yang sudah disediakan:
+
+```powershell
+.\install.bat    # Windows — pilih [1] Docker atau [2] Native
+```
+
+Installer otomatis: deteksi Python, buat venv, install dependencies, generate `.env` (SQLite), migrasi + collectstatic, lalu menawarkan install **systemd service** (Linux) / berjalan di foreground (Windows). Di Linux/macOS pakai `./install.sh` dengan menu yang sama.
 
 ### B.1 Prasyarat
 
@@ -217,6 +229,14 @@ python -m gunicorn horilla.wsgi:application --bind 0.0.0.0:8000 --workers 3
 > Catatan: `run_scheduler` (background jobs) perlu dijalankan di terminal terpisah:
 > `python manage.py run_scheduler`
 
+**Auto-start / service (Linux):** untuk produksi native 24/7 tanpa Docker, install systemd service:
+
+```bash
+sudo ./deploy/install-service.sh /path/ke/project
+# membuat maxhrms-web.service + maxhrms-scheduler.service (auto-start saat boot,
+# auto-restart jika crash). Stop: systemctl stop maxhrms-web maxhrms-scheduler
+```
+
 ### B.8 Akses aplikasi
 
 Buka **http://localhost:8000** → setup wizard membuat akun admin pertama.
@@ -233,6 +253,65 @@ Buka **http://localhost:8000** → setup wizard membuat akun admin pertama.
 | Port 8000 dipakai | App lain jalan | Ganti port: `runserver 0.0.0.0:8080` dan sesuaikan `ALLOWED_HOSTS`/`CSRF_TRUSTED_ORIGINS` |
 | Docker Desktop gagal start | WSL2 belum aktif / virtualisasi mati | Aktifkan *Virtualization* di BIOS + `wsl --install` |
 | Static files 404 | `collectstatic` belum jalan | Jalankan `python manage.py collectstatic --noinput` |
+
+---
+
+## Opsi C — Portable Bundle (termudah, tanpa instalasi)
+
+> **Untuk user non-teknis.** Tidak perlu install Python, PostgreSQL, atau apa pun — semuanya sudah embedded dalam satu ZIP.
+
+### C.1 Isi bundle
+
+```
+MAX-HRMS-Portable.zip
+├── setup.bat          ← jalankan ini pertama kali
+├── start.bat          ← start manual (jika autostart tidak dipilih)
+├── stop.bat           ← MATIKAN total (instant)
+├── install-service.bat    ← install Windows Service (Task Scheduler)
+├── uninstall-service.bat  ← hapus service
+├── autostart-on.bat / autostart-off.bat  ← toggle autostart saat login
+├── python\    ← Python 3.12 embedded
+├── postgres\  ← PostgreSQL embedded (OPSIONAL)
+├── deps\      ← semua library Python
+└── app\       ← source code MAX HRMS + media (APK mobile)
+```
+
+### C.2 Instalasi (3 langkah)
+
+1. **Extract** ZIP ke folder pilihan, misal `C:\MAX-HRMS`
+2. **Double-click `setup.bat`** → pilih database:
+   - `ENTER` = **SQLite** (ringan, tanpa service database — recommended untuk 1 PC / tim kecil)
+   - `pg` + `ENTER` = **PostgreSQL** (lebih tangguh untuk multi-user / data besar)
+3. **Pilih mode jalan** saat ditanya:
+   - `[S]` **Service** — RECOMMENDED untuk produksi: jalan saat boot **sebelum login**, auto-restart jika crash (butuh Administrator, UAC sekali)
+   - `[L]` Autostart saat login user — cukup double-click, tanpa admin
+   - `[N]` Manual — jalankan `start.bat` setiap hari
+
+Setup otomatis: generate `.env` + password acak, migrasi database, collectstatic.
+
+### C.3 Akses & penggunaan
+
+- App: **http://localhost:8001** (atau `http://<IP-KOMPUTER>:8001` dari HP/PC lain)
+- Login → wizard membuat admin pertama (`DB_INIT_PASSWORD` digenerate otomatis, ada di `app\.env`)
+- **APK Android** bisa didownload langsung dari halaman login di HP/tablet
+
+### C.4 Backup & restore
+
+- **SQLite**: copy file `data\maxhrms.sqlite3` (stop app dulu)
+- **PostgreSQL**: `postgres\bin\pg_dump.exe` tersedia, atau via UI **Settings → Backup**
+- Restore via UI **Settings → Backup → Restore** (support `.dump` PostgreSQL & `.sqlite3`)
+
+### C.5 Menghentikan / mematikan
+
+- **`stop.bat`** — matikan total instant (web + postgres + task service)
+- Service mode: task akan auto-start lagi saat boot — hapus permanen via `uninstall-service.bat`
+
+### C.6 Catatan penting
+
+- Jangan hapus folder `python\`, `postgres\`, `deps\`, `app\`
+- `data\` berisi database — **backup berkala**
+- Mode Service berjalan sebagai `SYSTEM` — file di `data\` dimiliki SYSTEM (perlu admin untuk edit manual)
+- Update bundle = extract ZIP baru di folder baru, lalu migrasi data lama via backup/restore
 
 ---
 

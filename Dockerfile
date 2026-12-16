@@ -55,6 +55,18 @@ RUN pip show en_core_web_sm | grep -qx "Version: ${SPACY_MODEL_VERSION}" \
     || { echo "ERROR: expected en_core_web_sm ${SPACY_MODEL_VERSION}, got:"; \
          pip show en_core_web_sm | grep -i version; exit 1; }
 
+# Docs stage - builds the VitePress site served by Django at /docs/
+# (horilla.urls.docs_view). Skipped content is cheap: npm ci is cached
+# unless package*.json or docs/ change.
+FROM node:20-alpine AS docs
+WORKDIR /app
+RUN apk add --no-cache git
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY docs ./docs
+# Django serves this at /docs/ — asset URLs must be prefixed accordingly.
+RUN DOCS_BASE=/docs/ npm run docs:build
+
 # Production stage - minimal runtime image
 FROM python:3.12-slim AS production
 
@@ -113,6 +125,9 @@ COPY --chown=appuser:appuser . .
 # compiles them, so without this every non-English locale silently renders
 # English. Plain msgfmt, so no Django settings/DB are needed at build time.
 RUN find . -name '*.po' -execdir sh -c 'msgfmt "$1" -o "${1%.po}.mo"' _ {} \;
+
+# Built VitePress docs -> served by Django at /docs/ (docs_view).
+COPY --from=docs --chown=appuser:appuser /app/docs/.vitepress/dist ./docs/.vitepress/dist
 
 # Copy entrypoint script
 COPY --chown=appuser:appuser docker/entrypoint.sh /entrypoint.sh

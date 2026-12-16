@@ -2,8 +2,8 @@
 This page handles the cbv methods for Biometric app
 """
 
+import logging
 from typing import Any
-from venv import logger
 
 from apscheduler.schedulers.background import BackgroundScheduler
 from django.conf import settings
@@ -31,6 +31,8 @@ from horilla_views.generic.cbv.views import (
     HorillaFormView,
     HorillaNavView,
 )
+
+logger = logging.getLogger(__name__)
 
 
 @method_decorator(login_required, name="dispatch")
