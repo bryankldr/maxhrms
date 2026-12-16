@@ -45,9 +45,25 @@ MAX-HRMS-Portable.zip
 
 Setup otomatis: generate `.env` + password acak, migrasi database, collectstatic.
 
+### Akses dari perangkat lain (LAN)
+
+Setelah `setup.bat`, aplikasi **otomatis bisa diakses dari HP/PC lain** di jaringan yang sama:
+
+- URL: `http://<IP-KOMPUTER>:8001` — IP otomatis dideteksi dan ditulis ke `ALLOWED_HOSTS` saat setup
+- `setup.bat` menjalankan `enable-lan.bat` yang menambah **Windows Firewall rule** untuk port 8001 (butuh Administrator sekali via UAC)
+- Install existing (sebelum fitur ini): jalankan `enable-lan.bat` manual — memperbarui firewall + `.env` dengan IP saat ini, lalu restart app
+- Jika IP komputer berubah (DHCP), jalankan `enable-lan.bat` lagi untuk memperbarui `ALLOWED_HOSTS`
+- Android: buka `http://<IP-KOMPUTER>:8001` di browser HP → download APK dari halaman login
+
+### Aktivasi License
+
+Aplikasi berjalan **Trial 30 hari** otomatis. Untuk aktivasi penuh, buka
+`http://localhost:8001/license/` → kirim ID Mesin + Fingerprint ke vendor →
+paste kode `MHMR-...`. Detail: [license.md](./license).
+
 ### Akses & penggunaan
 
-- App: **http://localhost:8001** (atau `http://<IP-KOMPUTER>:8001` dari HP/PC lain)
+- App: `http://localhost:8001` (lokal) atau `http://<IP-KOMPUTER>:8001` (LAN)
 - Login → wizard membuat admin pertama (`DB_INIT_PASSWORD` digenerate otomatis, ada di `app\.env`)
 - **APK Android** bisa didownload langsung dari halaman login di HP/tablet
 - Dokumentasi web tersedia di **`/docs/`** pada domain yang sama
@@ -110,6 +126,8 @@ docker compose up --build
 - Migrasi + collectstatic otomatis saat first boot (±5 menit)
 - Dokumentasi web: **http://localhost:8080** (service `docs`)
 
+**Akses LAN (dev compose):** `ALLOWED_HOSTS=*` sudah aktif di dev compose → buka `http://<IP-KOMPUTER>:8000` dari perangkat lain langsung bisa. Docker Desktop mempublish port ke interface Windows — tinggal pastikan **Windows Firewall** mengizinkan port 8000 (Docker Desktop biasanya sudah prompt otomatis; jika tidak: `netsh advfirewall firewall add rule name="MAX-HRMS-8000" dir=in action=allow protocol=TCP localport=8000` sebagai Administrator). Untuk production overlay, set `ALLOWED_HOSTS` di `.env` ke IP/domain server.
+
 ### Perintah berguna
 
 ```powershell
@@ -138,7 +156,9 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
 .\install.bat    # pilih [1] Docker atau [2] Native
 ```
 
-Installer otomatis: deteksi Python, buat venv, install dependencies, generate `.env` (SQLite), migrasi + collectstatic.
+Installer otomatis: deteksi Python, buat venv, install dependencies, generate `.env` (SQLite), migrasi + collectstatic, **dan menjalankan `enable-lan.bat`** — firewall rule port 8000 + `ALLOWED_HOSTS` diisi IP LAN PC secara otomatis.
+
+**Akses LAN:** setelah install, buka `http://<IP-KOMPUTER>:8000` dari HP/PC lain — sudah langsung bisa. Jika install lama atau IP berubah, jalankan `enable-lan.bat` manual (sekali sebagai Administrator untuk firewall).
 
 ### Manual
 

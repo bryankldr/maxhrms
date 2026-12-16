@@ -1,0 +1,22 @@
+{% load i18n %}
+{# License status banner — shown on trial/expiring/grace states. #}
+{% if license_status == 'trial' or license_status == 'trial_expiring' %}
+<div class="oh-alert oh-alert--warning" style="margin:8px auto;max-width:1200px;padding:10px 16px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+  <span>⚠ {% trans "Mode Trial" %} — {% blocktrans with days=license_days_left|floatformat:0 %}sisa {{ days }} hari{% endblocktrans %}. {% trans "Aktifkan license untuk penggunaan penuh." %}</span>
+  <a href="{% url 'license:activate' %}" style="color:#92400e;font-weight:600;white-space:nowrap;margin-left:12px;">{% trans "Aktivasi" %} →</a>
+</div>
+{% elif license_status == 'trial_grace' or license_status == 'expired_grace' %}
+<div class="oh-alert oh-alert--danger" style="margin:8px auto;max-width:1200px;padding:10px 16px;border-radius:8px;background:#fee2e2;color:#991b1b;font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+  <span>⛔ {% trans "Masa tenggang berakhir segera" %} — {% trans "aktivasi license diperlukan untuk melanjutkan." %}</span>
+  <a href="{% url 'license:activate' %}" style="color:#991b1b;font-weight:600;white-space:nowrap;margin-left:12px;">{% trans "Aktivasi sekarang" %} →</a>
+</div>
+{% elif license_status == 'expiring' %}
+<div class="oh-alert oh-alert--warning" style="margin:8px auto;max-width:1200px;padding:10px 16px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+  <span>⚠ {% blocktrans with days=license_days_left|floatformat:0 %}License berakhir dalam {{ days }} hari{% endblocktrans %} — {% trans "hubungi vendor untuk renewal." %}</span>
+  <a href="{% url 'license:activate' %}" style="color:#92400e;font-weight:600;white-space:nowrap;margin-left:12px;">{% trans "Perbarui" %} →</a>
+</div>
+{% elif 'hardware_changed' in license_warnings %}
+<div class="oh-alert oh-alert--warning" style="margin:8px auto;max-width:1200px;padding:10px 16px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:13px;">
+  ⚠ {% trans "Hardware server berubah sejak aktivasi license — hubungi vendor untuk re-issue key." %}
+</div>
+{% endif %}

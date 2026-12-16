@@ -238,6 +238,7 @@ urlpatterns = [
     path("metrics/", metrics),
     path("docs/", docs_view, name="docs-home"),
     path("docs/<path:path>", docs_view, name="docs-view"),
+    path("license/", include("license.urls")),
 ]
 
 # if settings.DEBUG:

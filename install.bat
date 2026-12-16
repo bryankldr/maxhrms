@@ -96,6 +96,13 @@ if defined NEED_ENV (
     echo [!] .env already exists - not overwritten. Make sure dev mode is active.
 )
 
+echo [*] Enabling LAN access ^(firewall + ALLOWED_HOSTS^)...
+if exist enable-lan.bat (
+    call enable-lan.bat
+) else (
+    echo [--] enable-lan.bat tidak ditemukan - akses LAN manual via .env ALLOWED_HOSTS.
+)
+
 echo [*] Running migrations + collectstatic...
 python manage.py migrate --noinput
 python manage.py compilemessages

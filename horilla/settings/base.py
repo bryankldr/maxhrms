@@ -36,6 +36,14 @@ DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = env("CSRF_TRUSTED_ORIGINS")
 HORILLA_ENV = env("HORILLA_ENV", default="")
+
+# --- License activation (offline Ed25519-signed keys) ---
+LICENSE_REQUIRED = env.bool("LICENSE_REQUIRED", default=True)
+LICENSE_TRIAL_DAYS = env.int("LICENSE_TRIAL_DAYS", default=30)
+LICENSE_GRACE_DAYS = env.int("LICENSE_GRACE_DAYS", default=14)
+# Directory for install_id / state.json / license.lic — must persist
+# across deploys. Defaults to MEDIA_ROOT/license inside the app.
+LICENSE_DIR = env("LICENSE_DIR", default=None)
 REDIS_URL = env("REDIS_URL", default=None)
 
 # Default site ID for django.contrib.sites framework.
@@ -73,6 +81,7 @@ INSTALLED_APPS = [
     "horilla_auth",
     THEME_APP,
     "base",
+    "license",
     "employee",
     "recruitment",
     "leave",
@@ -197,6 +206,7 @@ MIDDLEWARE = [
     # ones from middleware below -- carries the correlation id.
     "horilla.observability.RequestIDMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "license.middleware.LicenseMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.gzip.GZipMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -365,6 +375,7 @@ TEMPLATES = [
                 "base.context_processors.first_day_of_week",
                 "horilla_tour.context_processors.pending_tours_flag",
                 "horilla_crumbs.context_processors.breadcrumbs",
+                "license.context_processors.license_context",
             ],
             "loaders": [("django.template.loaders.cached.Loader", _TEMPLATE_LOADERS)],
         },

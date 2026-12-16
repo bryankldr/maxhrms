@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aktivasi License — MAX HRMS</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 40px; max-width: 560px; width: 100%; }
+  .logo { font-size: 28px; font-weight: 700; color: #38bdf8; margin-bottom: 4px; }
+  .sub { color: #94a3b8; font-size: 14px; margin-bottom: 28px; }
+  .status-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 24px; font-size: 14px; line-height: 1.7; }
+  .status-box .label { color: #94a3b8; }
+  .badge { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-left: 8px; }
+  .badge-trial { background: #854d0e; color: #fef3c7; }
+  .badge-active { background: #14532d; color: #bbf7d0; }
+  .badge-warn { background: #7f1d1d; color: #fecaca; }
+  .fp { font-family: monospace; font-size: 12px; background: #0f172a; padding: 8px 12px; border-radius: 6px; word-break: break-all; color: #7dd3fc; }
+  label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; margin-top: 16px; }
+  textarea, input[type=file] { width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #e2e8f0; padding: 12px; font-family: monospace; font-size: 13px; resize: vertical; }
+  textarea:focus, input[type=file]:focus { outline: none; border-color: #38bdf8; }
+  button { margin-top: 24px; width: 100%; background: #0284c7; color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #0369a1; }
+  .msg { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
+  .msg-error { background: #7f1d1d; color: #fecaca; }
+  .msg-success { background: #14532d; color: #bbf7d0; }
+  .hint { font-size: 12px; color: #64748b; margin-top: 8px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">MAX HRMS</div>
+  <div class="sub">Aktivasi License — MAX HRMS</div>
+
+  {% if messages %}
+    {% for msg in messages %}
+      <div class="msg {% if msg.tags == 'error' %}msg-error{% else %}msg-success{% endif %}">{{ msg }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="status-box">
+    <div><span class="label">Status:</span>
+      {% if status.state == 'trial' %}<span class="badge badge-trial">Trial — {{ status.days_left|floatformat:0 }} hari tersisa</span>
+      {% elif status.state == 'trial_expiring' %}<span class="badge badge-warn">Trial hampir habis — {{ status.days_left|floatformat:0 }} hari</span>
+      {% elif status.state == 'trial_grace' or status.state == 'expired_grace' %}<span class="badge badge-warn">Masa tenggang — segera aktifkan</span>
+      {% elif status.state == 'active' %}<span class="badge badge-active">Aktif{% if status.payload.expires_at %} hingga {{ status.payload.expires_at }}{% endif %}</span>
+      {% elif status.state == 'expiring' %}<span class="badge badge-warn">Segera berakhir — {{ status.days_left|floatformat:0 }} hari</span>
+      {% else %}<span class="badge badge-warn">Terkunci — aktivasi diperlukan</span>{% endif %}
+    </div>
+    {% if status.payload.customer %}<div><span class="label">Customer:</span> {{ status.payload.customer }}</div>{% endif %}
+    {% if 'hardware_changed' in license_warnings %}<div style="color:#fca5a5">⚠ Hardware berubah sejak aktivasi — hubungi vendor untuk re-issue key.</div>{% endif %}
+    <div style="margin-top:10px"><span class="label">ID Mesin:</span> <span class="fp">{{ install_id }}</span></div>
+    <div style="margin-top:6px"><span class="label">Fingerprint:</span> <span class="fp">{{ machine_fp }}</span></div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="license_key">Kode Aktivasi</label>
+    <textarea id="license_key" name="license_key" rows="4" placeholder="Paste kode MHMR-XXXX-... di sini" {% if status.state == 'active' %}disabled{% endif %}></textarea>
+    <div class="hint">Atau upload file <code>.lic</code> dari vendor.</div>
+    <input type="file" name="license_file" accept=".lic,.json,.txt" style="margin-top:10px">
+    <button type="submit" {% if status.state == 'active' %}disabled{% endif %}>Aktifkan License</button>
+  </form>
+
+  <div class="hint" style="margin-top:20px">
+    Kirim <strong>ID Mesin</strong> dan <strong>Fingerprint</strong> di atas ke vendor untuk mendapatkan kode aktivasi.
+    License terikat ke instalasi ini — key tidak bisa dipakai di server lain.
+  </div>
+</div>
+</body>
+</html>

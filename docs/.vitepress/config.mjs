@@ -28,6 +28,7 @@ const deploymentSidebar = [
       { text: "Security", link: "/deployment/security" },
       { text: "Troubleshooting", link: "/deployment/troubleshooting" },
       { text: "Windows", link: "/deployment/windows" },
+      { text: "License Activation", link: "/deployment/license" },
     ],
   },
 ];
