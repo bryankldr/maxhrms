@@ -305,25 +305,23 @@ class EmployeeForm(ModelForm):
                 return None
             return match.group(1), int(match.group(2)), len(match.group(2))
 
-        matching = [b for b in badge_ids if b.upper().startswith(prefix.upper())]
-        pool = matching if matching else badge_ids
-
-        best = None  # (num, badge_prefix, width)
-        for bid in pool:
+        # Hanya badge_id yang cocok dengan prefix dari konfigurasi
+        # "Awalan" (System Preferences) yang dihitung — tanpa fallback.
+        best = None  # (num, width)
+        for bid in badge_ids:
+            if not bid.upper().startswith(prefix.upper()):
+                continue
             parts = _split(bid)
             if not parts:
                 continue
-            p, num, width = parts
+            _, num, width = parts
             if best is None or num > best[0]:
-                best = (num, p, width)
+                best = (num, width)
 
         if best is None:
             return f"{prefix}0001"
-        num, badge_prefix, width = best
-        # Keep the configured prefix when the matching series uses it;
-        # otherwise continue the existing badge series' own prefix.
-        out_prefix = prefix if matching else badge_prefix
-        return f"{out_prefix}{num + 1:0{width}d}"
+        num, width = best
+        return f"{prefix}{num + 1:0{width}d}"
 
     def clean_badge_id(self):
         """
