@@ -227,6 +227,7 @@ class EmployeeForm(ModelForm):
         }
 
     def __init__(self, *args, **kwargs):
+        self._request = kwargs.pop("request", None)
         super().__init__(*args, **kwargs)
         self.fields["email"].widget.attrs["autocomplete"] = "email"
         self.fields["phone"].widget.attrs["autocomplete"] = "phone"
@@ -290,7 +291,9 @@ class EmployeeForm(ModelForm):
         """
         from base.context_processors import get_initial_prefix
 
-        prefix = get_initial_prefix(None)["get_initial_prefix"] or "PEP"
+        prefix = (
+            get_initial_prefix(self._request)["get_initial_prefix"] or "PEP"
+        )
         badge_ids = list(
             Employee.objects.entire()
             .exclude(badge_id__isnull=True)

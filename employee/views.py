@@ -1646,7 +1646,7 @@ def employee_view_new(request):
     """
     This method is used to render form to create a new employee.
     """
-    form = EmployeeForm()
+    form = EmployeeForm(request=request)
     work_form = EmployeeWorkInformationForm()
     bank_form = EmployeeBankDetailsForm()
     filter_obj = EmployeeFilter(queryset=Employee.objects.all())

@@ -417,9 +417,27 @@ def get_default_probation_period(request):
 
 def get_initial_prefix(request):
     """
-    This method is used to get the initial prefix
+    This method is used to get the initial prefix.
+
+    EmployeeGeneralSetting is per-company: resolve the row matching the
+    request's selected company first, then the global (company_id NULL)
+    row, then any row as last resort.
     """
-    settings = EmployeeGeneralSetting.objects.first()
+    company = None
+    if request is not None:
+        selected_company = request.session.get("selected_company")
+        if selected_company and selected_company != "all":
+            company = selected_company
+
+    queryset = EmployeeGeneralSetting.objects.all()
+    settings = None
+    if company is not None:
+        settings = queryset.filter(company_id=company).first()
+    if settings is None:
+        settings = queryset.filter(company_id__isnull=True).first()
+    if settings is None:
+        settings = queryset.first()
+
     instance_id = None
     prefix = "PEP"
     if settings:
