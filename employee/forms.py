@@ -291,24 +291,39 @@ class EmployeeForm(ModelForm):
         from base.context_processors import get_initial_prefix
 
         prefix = get_initial_prefix(None)["get_initial_prefix"] or "PEP"
-        max_num = 0
-        width = 4
-        badge_ids = (
+        badge_ids = list(
             Employee.objects.entire()
             .exclude(badge_id__isnull=True)
             .exclude(badge_id="")
             .values_list("badge_id", flat=True)
         )
-        for badge_id in badge_ids:
-            if not badge_id.upper().startswith(prefix.upper()):
-                continue
-            match = re.search(r"(\d+)$", badge_id)
+
+        def _split(bid):
+            """Return (alpha_prefix, number, width) or None."""
+            match = re.match(r"^(.*?)(\d+)$", (bid or "").strip())
             if not match:
+                return None
+            return match.group(1), int(match.group(2)), len(match.group(2))
+
+        matching = [b for b in badge_ids if b.upper().startswith(prefix.upper())]
+        pool = matching if matching else badge_ids
+
+        best = None  # (num, badge_prefix, width)
+        for bid in pool:
+            parts = _split(bid)
+            if not parts:
                 continue
-            digits = match.group(1)
-            width = max(width, len(digits))
-            max_num = max(max_num, int(digits))
-        return f"{prefix}{max_num + 1:0{width}d}"
+            p, num, width = parts
+            if best is None or num > best[0]:
+                best = (num, p, width)
+
+        if best is None:
+            return f"{prefix}0001"
+        num, badge_prefix, width = best
+        # Keep the configured prefix when the matching series uses it;
+        # otherwise continue the existing badge series' own prefix.
+        out_prefix = prefix if matching else badge_prefix
+        return f"{out_prefix}{num + 1:0{width}d}"
 
     def clean_badge_id(self):
         """
