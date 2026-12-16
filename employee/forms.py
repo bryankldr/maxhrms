@@ -242,6 +242,13 @@ class EmployeeForm(ModelForm):
             kwargs["initial"] = initial
         else:
             self.initial = {"badge_id": self.get_next_badge_id()}
+            # Badge ID diisi otomatis — user tidak perlu input manual.
+            # Server tetap assign ulang bila field kosong saat submit.
+            self.fields["badge_id"].required = False
+            self.fields["badge_id"].widget.attrs["readonly"] = "readonly"
+            self.fields["badge_id"].help_text = _(
+                "ID Lencana diisi otomatis (increment)."
+            )
 
     def as_p(self, *args, **kwargs):
         context = {"form": self}
@@ -277,60 +284,41 @@ class EmployeeForm(ModelForm):
 
     def get_next_badge_id(self):
         """
-        This method is used to generate badge id
+        Generate the next badge id: <prefix> + zero-padded increment.
+        Scans every existing badge_id that starts with the configured
+        prefix and takes max(trailing number) + 1.
         """
         from base.context_processors import get_initial_prefix
-        from employee.methods.methods import get_ordered_badge_ids
 
-        prefix = get_initial_prefix(None)["get_initial_prefix"]
-        data = get_ordered_badge_ids()
-        result = []
-        try:
-            for sublist in data:
-                for item in sublist:
-                    if isinstance(item, str) and item.lower().startswith(
-                        prefix.lower()
-                    ):
-                        # Find the index of the item in the sublist
-                        index = sublist.index(item)
-                        # Check if there is a next item in the sublist
-                        if index + 1 < len(sublist):
-                            result = sublist[index + 1]
-                            result = re.findall(r"[a-zA-Z]+|\d+|[^a-zA-Z\d\s]", result)
-
-            if result:
-                prefix = []
-                incremented = False
-                for item in reversed(result):
-                    total_letters = len(item)
-                    total_zero_leads = 0
-                    for letter in item:
-                        if letter == "0":
-                            total_zero_leads = total_zero_leads + 1
-                            continue
-                        break
-
-                    if total_zero_leads:
-                        item = item[total_zero_leads:]
-                    if isinstance(item, list):
-                        item = item[-1]
-                    if not incremented and isinstance(eval_validate(str(item)), int):
-                        item = int(item) + 1
-                        incremented = True
-                    if isinstance(item, int):
-                        item = "{:0{}d}".format(item, total_letters)
-                    prefix.insert(0, str(item))
-                prefix = "".join(prefix)
-        except Exception as e:
-            logger.exception(e)
-            prefix = get_initial_prefix(None)["get_initial_prefix"]
-        return prefix
+        prefix = get_initial_prefix(None)["get_initial_prefix"] or "PEP"
+        max_num = 0
+        width = 4
+        badge_ids = (
+            Employee.objects.entire()
+            .exclude(badge_id__isnull=True)
+            .exclude(badge_id="")
+            .values_list("badge_id", flat=True)
+        )
+        for badge_id in badge_ids:
+            if not badge_id.upper().startswith(prefix.upper()):
+                continue
+            match = re.search(r"(\d+)$", badge_id)
+            if not match:
+                continue
+            digits = match.group(1)
+            width = max(width, len(digits))
+            max_num = max(max_num, int(digits))
+        return f"{prefix}{max_num + 1:0{width}d}"
 
     def clean_badge_id(self):
         """
         This method is used to clean the badge id
         """
         badge_id = self.cleaned_data["badge_id"]
+        if not badge_id and not self.instance.pk:
+            # Auto-assign next badge id when left empty on create.
+            badge_id = self.get_next_badge_id()
+            self.cleaned_data["badge_id"] = badge_id
         if badge_id:
             all_employees = Employee.objects.entire()
             queryset = all_employees.filter(badge_id=badge_id).exclude(
