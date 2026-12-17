@@ -804,7 +804,7 @@ def _write_cover(wb, payload: dict[str, Any], meta: Optional[dict] = None):
         column=1,
         value=(
             "Confidential — for internal use only. "
-            "Figures are aggregated server-side from Horilla HR source data."
+            "Figures are aggregated server-side from MAX HRMS source data."
         ),
     )
     footer.font = styles["footer_font"]
@@ -1127,9 +1127,9 @@ def export_xlsx(
     _write_chart_sheet(wb, payload, meta=meta)
 
     props = wb.properties
-    props.title = str(payload.get("title") or "Horilla Report")
+    props.title = str(payload.get("title") or "MAX HRMS Report")
     company = _company_from_meta(meta)
-    props.creator = company.get("name") or "Horilla HR"
+    props.creator = company.get("name") or "MAX HRMS"
     props.description = (
         f"Standard report export · {(payload.get('slug') or '')} · "
         f"{_period_label(payload.get('period') or {})}"
@@ -1398,7 +1398,7 @@ def export_pdf(
                 "dense": len(headers) > 8,
                 "report_ref": payload.get("slug") or meta.get("slug") or "",
                 "product_name": meta.get("product_name")
-                or "Horilla HR · Standard Reports",
+                or "MAX HRMS · Standard Reports",
                 "generated_at": generated_str,
                 "generated_by": meta.get("user") or "",
             },
