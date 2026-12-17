@@ -165,3 +165,7 @@ CLAUDE.md
 .claudeignore
 .specify/
 .env.prod
+
+# secrets
+.env.backup
+credential.md
