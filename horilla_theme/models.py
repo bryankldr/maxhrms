@@ -15,9 +15,9 @@ from horilla.models import HorillaModel
 
 THEMES_DATA = [
     {
-        "name": "Coral Red Theme (Default)",
+        "name": "Coral Red Theme",
         "description": "Warm coral-red based theme",
-        "is_default": True,
+        "is_default": False,
         "primary_50": "#f6f6f6",
         "primary_100": "#FFF5F1",  # f0f0f0
         "primary_200": "#FEF6F5",
@@ -80,6 +80,7 @@ THEMES_DATA = [
     {
         "name": "Forest Green Theme",
         "description": "Calm and growth-oriented with natural green tones",
+        "is_default": True,
         "primary_50": "#f0fdf4",
         "primary_100": "#f0fdf4",
         "primary_200": "#dcfce7",
@@ -577,7 +578,7 @@ class HorillaColorTheme(HorillaModel):
         default_theme = cls.objects.filter(is_default=True).first()
         if default_theme:
             return default_theme
-        return cls.objects.filter(name="Coral Red Theme (Default)").first()
+        return cls.objects.filter(name="Forest Green Theme").first()
 
 
 class CompanyTheme(HorillaModel):
