@@ -1589,8 +1589,12 @@ class AttendanceLateComeEarlyOut(HorillaModel):
         return self.penaltyaccounts_set.count()
 
     def save(self, *args, **kwargs) -> None:
-        super().save(*args, **kwargs)
-        self.employee_id = self.attendance_id.employee_id
+        # Auto-fill employee from the attendance before the single save --
+        # calling super().save() twice propagated force_insert=True from
+        # create()/get_or_create() into a second INSERT, violating the
+        # (attendance_id, type) unique constraint.
+        if not self.employee_id_id and self.attendance_id_id:
+            self.employee_id = self.attendance_id.employee_id
         super().save(*args, **kwargs)
 
     class Meta:

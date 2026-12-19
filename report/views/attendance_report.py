@@ -6,6 +6,7 @@ from django.db.models import CharField, Q, Value
 from django.db.models.functions import Concat
 from django.http import JsonResponse
 from django.shortcuts import render
+from django.utils.translation import gettext as _
 
 if apps.is_installed("attendance"):
 
@@ -59,6 +60,7 @@ if apps.is_installed("attendance"):
     # is really two underlying columns (first/last name).
     DYNAMIC_FILTER_FIELD_PATHS = {
         "department": "employee_id__employee_work_info__department_id__department",
+        "branch": "employee_id__employee_work_info__branch_id__name",
         "shift": "shift_id__employee_shift",
         "company": "employee_id__employee_work_info__company_id__company",
         "job_position": "employee_id__employee_work_info__job_position_id__job_position",
@@ -391,6 +393,7 @@ if apps.is_installed("attendance"):
                 "employee_id__email",
                 "employee_id__phone",
                 "employee_id__employee_work_info__department_id__department",
+                "employee_id__employee_work_info__branch_id__name",
                 "employee_id__employee_work_info__job_role_id__job_role",
                 "employee_id__employee_work_info__job_position_id__job_position",
                 "employee_id__employee_work_info__employee_type_id__employee_type",
@@ -400,34 +403,39 @@ if apps.is_installed("attendance"):
             )
         )
         DAY = {
-            "monday": "Monday",
-            "tuesday": "Tuesday",
-            "wednesday": "Wednesday",
-            "thursday": "Thursday",
-            "friday": "Friday",
-            "saturday": "Saturday",
-            "sunday": "Sunday",
+            "monday": _("Monday"),
+            "tuesday": _("Tuesday"),
+            "wednesday": _("Wednesday"),
+            "thursday": _("Thursday"),
+            "friday": _("Friday"),
+            "saturday": _("Saturday"),
+            "sunday": _("Sunday"),
         }
         choice_gender = {
-            "male": "Male",
-            "female": "Female",
-            "other": "Other",
+            "male": _("Male"),
+            "female": _("Female"),
+            "other": _("Other"),
         }
         data_list = [
             {
-                "Name": f"{item['employee_id__employee_first_name']} {item['employee_id__employee_last_name']}",
-                "Badge Id": item["employee_id__badge_id"] or "-",
-                "Gender": choice_gender.get(item["employee_id__gender"]),
-                "Email": item["employee_id__email"],
-                "Phone": item["employee_id__phone"],
-                "Department": (
+                _("Name"): f"{item['employee_id__employee_first_name']} {item['employee_id__employee_last_name']}",
+                _("Badge Id"): item["employee_id__badge_id"] or "-",
+                _("Gender"): choice_gender.get(item["employee_id__gender"]),
+                _("Email"): item["employee_id__email"],
+                _("Phone"): item["employee_id__phone"],
+                _("Department"): (
                     item["employee_id__employee_work_info__department_id__department"]
                     if item[
                         "employee_id__employee_work_info__department_id__department"
                     ]
                     else "-"
                 ),
-                "Job Position": (
+                _("Branch"): (
+                    item["employee_id__employee_work_info__branch_id__name"]
+                    if item["employee_id__employee_work_info__branch_id__name"]
+                    else "-"
+                ),
+                _("Job Position"): (
                     item[
                         "employee_id__employee_work_info__job_position_id__job_position"
                     ]
@@ -436,35 +444,35 @@ if apps.is_installed("attendance"):
                     ]
                     else "-"
                 ),
-                "Job Role": (
+                _("Job Role"): (
                     item["employee_id__employee_work_info__job_role_id__job_role"]
                     if item["employee_id__employee_work_info__job_role_id__job_role"]
                     else "-"
                 ),
-                "Work Type": (
+                _("Work Type"): (
                     item["work_type_id__work_type"]
                     if item["work_type_id__work_type"]
                     else "-"
                 ),
-                "Shift": (
+                _("Shift"): (
                     item["shift_id__employee_shift"]
                     if item["shift_id__employee_shift"]
                     else "-"
                 ),
-                "Experience": item["employee_id__employee_work_info__experience"],
-                "Attendance Date": item["attendance_date"],
-                "Attendance Day": DAY.get(item["attendance_day__day"]),
+                _("Experience"): item["employee_id__employee_work_info__experience"],
+                _("Attendance Date"): item["attendance_date"],
+                _("Attendance Day"): DAY.get(item["attendance_day__day"]),
                 "Clock-in": format_time(item["attendance_clock_in"]),
                 "Clock-out": format_time(item["attendance_clock_out"]),
-                "At Work": format_seconds_to_time(item["at_work_second"]),
-                "Minimum Hour": item["minimum_hour"],
-                "Overtime": item["attendance_overtime"],
-                "Batch": (
+                _("At Work"): format_seconds_to_time(item["at_work_second"]),
+                _("Minimum Hour"): item["minimum_hour"],
+                _("Overtime"): item["attendance_overtime"],
+                _("Batch"): (
                     item["batch_attendance_id__title"]
                     if item["batch_attendance_id__title"]
                     else "-"
                 ),
-                "Company": item["employee_id__employee_work_info__company_id__company"],
+                _("Company"): item["employee_id__employee_work_info__company_id__company"],
                 # For correct total
                 "Clock-in Decimal": convert_time_to_decimal(
                     item["attendance_clock_in"]

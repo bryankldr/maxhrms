@@ -323,6 +323,64 @@
         $slot.append($select);
     }
 
+    // PivotTable.js labels its renderer/aggregator/sorter <select> options
+    // with hardcoded English strings that never go through the i18n trans
+    // tag. Option VALUES must stay English (the library reads them), so only the
+    // displayed text is swapped here. Runs from onRefresh because the pivot
+    // UI rebuilds these selects on every render.
+    var PIVOT_OPTION_LABELS = {
+        // renderers (pivotUtilities.renderers + plotlyRenderers)
+        "Table": "{% trans 'Table'|escapejs %}",
+        "Table Barchart": "{% trans 'Table Barchart'|escapejs %}",
+        "Heatmap": "{% trans 'Heatmap'|escapejs %}",
+        "Row Heatmap": "{% trans 'Row Heatmap'|escapejs %}",
+        "Col Heatmap": "{% trans 'Col Heatmap'|escapejs %}",
+        "Line Chart": "{% trans 'Line Chart'|escapejs %}",
+        "Bar Chart": "{% trans 'Bar Chart'|escapejs %}",
+        "Stacked Bar Chart": "{% trans 'Stacked Bar Chart'|escapejs %}",
+        "Area Chart": "{% trans 'Area Chart'|escapejs %}",
+        "Scatter Chart": "{% trans 'Scatter Chart'|escapejs %}",
+        "Sankey Diagram": "{% trans 'Sankey Diagram'|escapejs %}",
+        "Treemap": "{% trans 'Treemap'|escapejs %}",
+        // aggregators
+        "Count": "{% trans 'Count'|escapejs %}",
+        "Sum": "{% trans 'Sum'|escapejs %}",
+        "Average": "{% trans 'Average'|escapejs %}",
+        "Median": "{% trans 'Median'|escapejs %}",
+        "Sample Variance": "{% trans 'Sample Variance'|escapejs %}",
+        "Sample Standard Deviation": "{% trans 'Sample Standard Deviation'|escapejs %}",
+        "Minimum": "{% trans 'Minimum'|escapejs %}",
+        "Maximum": "{% trans 'Maximum'|escapejs %}",
+        // sorters
+        "Ascending": "{% trans 'Ascending'|escapejs %}",
+        "Descending": "{% trans 'Descending'|escapejs %}",
+        "Ascending natural": "{% trans 'Ascending natural'|escapejs %}",
+        "Descending natural": "{% trans 'Descending natural'|escapejs %}",
+    };
+    function translatePivotSelects() {
+        $("#pivot-container select.pvtRenderer, #oh-report-view-slot select.pvtRenderer, " +
+          "#pivot-container select.pvtAggregator, #pivot-container select.pvtSorter")
+            .find("option").each(function () {
+                var label = PIVOT_OPTION_LABELS[$(this).text()];
+                if (label) $(this).text(label);
+            });
+    }
+
+    // pivotTable.js chrome strings (axis titles, drag hint, panel labels)
+    // live in $.pivotUtilities.localeStrings -- hardcoded English unless
+    // overridden here. Set once globally; every pivotUI() call after this
+    // picks it up.
+    $.pivotUtilities.localeStrings = {
+        renderers: "{% trans 'Renderers'|escapejs %}",
+        aggregators: "{% trans 'Aggregators'|escapejs %}",
+        sorters: "{% trans 'Sorters'|escapejs %}",
+        rows: "{% trans 'Rows'|escapejs %}",
+        columns: "{% trans 'Columns'|escapejs %}",
+        values: "{% trans 'Values'|escapejs %}",
+        filters: "{% trans 'Filters'|escapejs %}",
+        dragDrop: "{% trans 'Drag fields between the boxes below to change how this report is grouped.'|escapejs %}",
+    };
+
     // PivotTable.js always labels the grand-total row/column header
     // "Totals" (a static localeStrings string), no matter which
     // aggregator is actually selected -- misleading once anything other
@@ -400,6 +458,7 @@
                 onRefresh: function (refreshConfig) {
                     setupFieldsCollapse();
                     relocateRendererSelect();
+                    translatePivotSelects();
                     updateTotalsLabel(refreshConfig.aggregatorName);
                     var currentRenderer = refreshConfig.rendererName;
                     if (currentRenderer === "Table" || currentRenderer === "Table Barchart" ||
@@ -640,7 +699,7 @@
 
                     // Initialize pivot table with Plotly enabled
                     $("#pivot-container").pivotUI(data, {
-                        rows: ["Badge Id","Name","Phone","Department","Shift","Attendance Date","Attendance Day","At Work"], // Default rows
+                        rows: ["{% trans 'Badge Id'|escapejs %}","{% trans 'Name'|escapejs %}","{% trans 'Phone'|escapejs %}","{% trans 'Department'|escapejs %}","{% trans 'Shift'|escapejs %}","{% trans 'Attendance Date'|escapejs %}","{% trans 'Attendance Day'|escapejs %}","{% trans 'At Work'|escapejs %}"], // Default rows
                         cols: [],                  // Default columns
                         aggregatorName: "Count",            // Default aggregator
                         rendererName: "Table",            // Default view as Table
@@ -680,11 +739,11 @@
 
                             // Hide fields from dropdown but keep them available in the table
                             let hiddenFields = [
-                                "Clock-in",
-                                "Clock-out",
-                                "Minimum Hour",
-                                "Overtime",
-                                "At Work"
+                                "{% trans 'Clock-in'|escapejs %}",
+                                "{% trans 'Clock-out'|escapejs %}",
+                                "{% trans 'Minimum Hour'|escapejs %}",
+                                "{% trans 'Overtime'|escapejs %}",
+                                "{% trans 'At Work'|escapejs %}"
                             ];
 
                             setTimeout(function () {
@@ -719,7 +778,7 @@
 
                 // Initialize pivot table with Plotly enabled
                 $("#pivot-container").pivotUI(data, {
-                    rows: ["Badge Id","Name","Phone","Department","Shift","Attendance Date","Attendance Day","At Work"], // Default rows
+                    rows: ["{% trans 'Badge Id'|escapejs %}","{% trans 'Name'|escapejs %}","{% trans 'Phone'|escapejs %}","{% trans 'Department'|escapejs %}","{% trans 'Shift'|escapejs %}","{% trans 'Attendance Date'|escapejs %}","{% trans 'Attendance Day'|escapejs %}","{% trans 'At Work'|escapejs %}"], // Default rows
                     cols: [],                  // Default columns
                     aggregatorName: "Count",            // Default aggregator
                     rendererName: "Table",            // Default view as Table
@@ -759,11 +818,11 @@
 
                         // Hide fields from dropdown but keep them available in the table
                         let hiddenFields = [
-                            "Clock-in",
-                            "Clock-out",
-                            "Minimum Hour",
-                            "Overtime",
-                            "At Work"
+                            "{% trans 'Clock-in'|escapejs %}",
+                            "{% trans 'Clock-out'|escapejs %}",
+                            "{% trans 'Minimum Hour'|escapejs %}",
+                            "{% trans 'Overtime'|escapejs %}",
+                            "{% trans 'At Work'|escapejs %}"
                         ];
 
                         setTimeout(function () {
@@ -1288,6 +1347,7 @@
             { value: "email", label: "{% trans 'Email'|escapejs %}", type: "dropdown" },
             { value: "experience", label: "{% trans 'Experience'|escapejs %}", type: "number" },
             { value: "department", label: "{% trans 'Department'|escapejs %}", type: "dropdown" },
+            { value: "branch", label: "{% trans 'Branch'|escapejs %}", type: "dropdown" },
             { value: "job_position", label: "{% trans 'Job Position'|escapejs %}", type: "dropdown" },
             { value: "job_role", label: "{% trans 'Job Role'|escapejs %}", type: "dropdown" },
             { value: "shift", label: "{% trans 'Shift'|escapejs %}", type: "dropdown" },

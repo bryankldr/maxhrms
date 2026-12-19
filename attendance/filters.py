@@ -26,7 +26,14 @@ from attendance.models import (
     strtime_seconds,
 )
 from base.filters import FilterSet
-from base.models import Company, Department, EmployeeShift, JobPosition, WorkType
+from base.models import (
+    Branch,
+    Company,
+    Department,
+    EmployeeShift,
+    JobPosition,
+    WorkType,
+)
 from employee.filters import EmployeeFilter
 from employee.models import Employee
 from horilla.filters import HorillaFilterSet, filter_by_name, filter_name_or_badge_terms
@@ -759,6 +766,13 @@ class AttendanceFilters(HorillaFilterSet):
             "search_fields": ["department"],
             "placeholder": _("Select department..."),
         },
+        "employee_id__employee_work_info__branch_id": {
+            "key": "attendance-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id__employee_work_info__company_id": {
             "key": "attendance-company",
             "queryset_fn": lambda request: Company.objects.all(),
@@ -1003,6 +1017,7 @@ class AttendanceFilters(HorillaFilterSet):
             "id",
             "employee_id",
             "employee_id__employee_work_info__department_id",
+            "employee_id__employee_work_info__branch_id",
             "employee_id__employee_work_info__company_id",
             "employee_id__employee_work_info__job_position_id",
             "employee_id__employee_work_info__location",

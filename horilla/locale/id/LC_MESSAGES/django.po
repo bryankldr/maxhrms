@@ -1469,7 +1469,7 @@ msgid "Min Hour"
 msgstr "Jam Minimum"
 
 msgid "At Work"
-msgstr "Sedang Bekerja"
+msgstr "Durasi Kerja"
 
 msgid "Overtime"
 msgstr "Lembur"
@@ -15240,7 +15240,7 @@ msgid "Good"
 msgstr "Baik"
 
 msgid "Average"
-msgstr "Cukup"
+msgstr "Rata-rata"
 
 msgid "Bad"
 msgstr "Buruk"
@@ -34800,3 +34800,99 @@ msgstr "Belum ada paket aplikasi mobile yang diunggah."
 
 msgid "Upload the Android APK offered to mobile browsers on the login page"
 msgstr "Unggah APK Android yang ditawarkan ke browser mobile di halaman login"
+
+msgid "Attendance Daily Overview by Branch"
+msgstr "Ikhtisar Harian Kehadiran per Cabang"
+
+msgid "On-time, late arrivals & early departures by branch"
+msgstr "Kehadiran tepat waktu, kedatangan terlambat & kepulangan awal per cabang"
+
+msgid "branches"
+msgstr "cabang"
+
+msgid "Present from"
+msgstr "Hadir Dari"
+
+msgid "Present to"
+msgstr "Hadir Sampai"
+
+msgid "Working today"
+msgstr "Bekerja Hari Ini"
+
+msgid "Table"
+msgstr "Tabel"
+
+msgid "Table Barchart"
+msgstr "Tabel Batang"
+
+msgid "Heatmap"
+msgstr "Peta Panas"
+
+msgid "Row Heatmap"
+msgstr "Peta Panas Baris"
+
+msgid "Col Heatmap"
+msgstr "Peta Panas Kolom"
+
+msgid "Line Chart"
+msgstr "Grafik Garis"
+
+msgid "Bar Chart"
+msgstr "Grafik Batang"
+
+msgid "Stacked Bar Chart"
+msgstr "Grafik Batang Bertumpuk"
+
+msgid "Area Chart"
+msgstr "Grafik Area"
+
+msgid "Scatter Chart"
+msgstr "Grafik Sebar"
+
+msgid "Sankey Diagram"
+msgstr "Diagram Sankey"
+
+msgid "Treemap"
+msgstr "Treemap"
+
+msgid "Sum"
+msgstr "Total"
+
+msgid "Median"
+msgstr "Median"
+
+msgid "Sample Variance"
+msgstr "Varians Sampel"
+
+msgid "Sample Standard Deviation"
+msgstr "Simpangan Baku Sampel"
+
+msgid "Minimum"
+msgstr "Minimum"
+
+msgid "Maximum"
+msgstr "Maksimum"
+
+msgid "Ascending"
+msgstr "Naik"
+
+msgid "Descending"
+msgstr "Turun"
+
+msgid "Ascending natural"
+msgstr "Naik (Alami)"
+
+msgid "Descending natural"
+msgstr "Turun (Alami)"
+
+msgid "Values"
+msgstr "Nilai"
+
+msgid "Renderers"
+msgstr "Tampilan"
+
+msgid "Aggregators"
+msgstr "Agregasi"
+
+msgid "Sorters"
+msgstr "Pengurutan"

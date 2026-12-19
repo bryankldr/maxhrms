@@ -18,6 +18,7 @@ from django_filters import CharFilter
 from accessibility.methods import check_is_accessible
 from base.methods import filtersubordinatesemployeemodel
 from base.models import (
+    Branch,
     Company,
     Department,
     EmployeeShift,
@@ -206,6 +207,11 @@ class EmployeeFilter(HorillaFilterSet):
         queryset=Department.objects.all(),
         label=_("Department"),
     )
+    employee_work_info__branch_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
     employee_work_info__job_position_id = django_filters.ModelMultipleChoiceFilter(
         field_name="employee_work_info__job_position_id",
         queryset=JobPosition.objects.all(),
@@ -306,6 +312,7 @@ class EmployeeFilter(HorillaFilterSet):
             "is_active",
             "employee_work_info__job_position_id",
             "employee_work_info__department_id",
+            "employee_work_info__branch_id",
             "department",
             "employee_work_info__work_type_id",
             "employee_work_info__employee_type_id",
@@ -441,6 +448,13 @@ class EmployeeFilter(HorillaFilterSet):
             "display_fn": lambda obj: obj.department,
             "search_fields": ["department"],
             "placeholder": _("Select department..."),
+        },
+        "employee_work_info__branch_id": {
+            "key": "employee-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
         },
         "employee_work_info__job_position_id": {
             "key": "employee-job-position",
@@ -724,6 +738,7 @@ class EmployeeReGroup:
         ("", "select"),
         ("employee_work_info__job_position_id", "Job Position"),
         ("employee_work_info__department_id", "Department"),
+        ("employee_work_info__branch_id", "Branch"),
         ("employee_work_info__shift_id", "Shift"),
         ("employee_work_info__work_type_id", "Work Type"),
         ("employee_work_info__job_role_id", "Job Role"),

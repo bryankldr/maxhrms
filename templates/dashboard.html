@@ -2084,6 +2084,28 @@
                             </div>
                         </div>
 
+                        <!-- Attendance Overview by Branch -->
+                        <div
+                            class="md-chart-card md-chart-card--wide"
+                            data-chart-id="attendance_overview_branch"
+                            data-chart-section="attendance"
+                            data-chart-label="{% trans 'Attendance Daily Overview by Branch' %}"
+                            data-chart-wide="1"
+                        >
+                            <div class="md-chart-card__header">
+                                <div>
+                                    <div class="md-chart-card__title">{% trans "Attendance Daily Overview by Branch" %}</div>
+                                    <div class="md-chart-card__subtitle">
+                                        {% trans "On-time, late arrivals & early departures by branch" %} — {% trans "Today" %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="md-chart-card__body">
+                                <div id="chart-attendance-overview-branch"></div>
+                                <div class="md-pie-legend" id="md-pie-legend-attendance-branch"></div>
+                            </div>
+                        </div>
+
 
                     {% endif %}
 
@@ -3471,6 +3493,77 @@
             }
             loadAttendanceOverview();
 
+            // ─── ATTENDANCE OVERVIEW BY BRANCH ───
+            // Same chart grouped by the employee's primary branch.
+            let attBranchData = null;
+            function drawAttendanceOverviewBranch() {
+                const names = new Set(attBranchLegend.selectedNames());
+                const data = { labels: attBranchData.labels, dataSet: attBranchData.dataSet.filter(d => names.has(d.label)) };
+                renderChart('attendance-overview-branch', document.querySelector("#chart-attendance-overview-branch"), {
+                    series: data.labels.map((statusLabel, k) => ({ name: statusLabel, data: data.dataSet.map(d => d.data[k]) })),
+                    chart: { type: 'bar', stacked: true, stackType: '100%', height: 320, toolbar: { show: false }, background: 'transparent', fontFamily: 'inherit', animations: ANIM,
+                        events: { dataPointSelection: (e, ctx, config) => {
+                            if (!PERM.employee) return;
+                            const ATT_STATUS = ['on_time', 'late_come', 'early_out'];
+                            const branchId = data.dataSet[config.dataPointIndex]?.id;
+                            const status = ATT_STATUS[config.seriesIndex];
+                            if (!branchId || !status) return;
+                            const params = new URLSearchParams({
+                                present_from: '{% now "Y-m-d" %}',
+                                present_to: '{% now "Y-m-d" %}',
+                                attendance_status: status,
+                                employee_work_info__branch_id: branchId,
+                                is_active: 'True',
+                                filter_applied: 'on',
+                            });
+                            window.location.href = "{% url 'employee-view' %}?" + params.toString();
+                        }}
+                    },
+                    colors: ['#22c55e', '#f59e0b', '#ef4444'],
+                    fill: { type: 'gradient', gradient: { type: 'vertical', shadeIntensity: 0.25, opacityFrom: 1, opacityTo: 0.85 } },
+                    plotOptions: { bar: { borderRadius: 6, borderRadiusApplication: 'end', columnWidth: '58%' } },
+                    xaxis: categoryAxis(data.dataSet.map(d => d.label), '11px', document.querySelector("#chart-attendance-overview-branch")),
+                    yaxis: { min: 0, max: 100, tickAmount: 4, labels: { style: { colors: textColor, fontSize: '11px' }, formatter: v => Math.round(v) + '%' } },
+                    grid: GRID,
+                    dataLabels: { enabled: false },
+                    legend: { ...LEGEND_STYLE, position: 'top', horizontalAlign: 'right' },
+                    tooltip: { ...TOOLTIP_STYLE, shared: true, intersect: false, custom: ({ dataPointIndex }) => {
+                        const d = data.dataSet[dataPointIndex];
+                        if (!d) return '';
+                        const total = d.data.reduce((a, b) => a + b, 0);
+                        const colors = ['#22c55e', '#f59e0b', '#ef4444'];
+                        return tipCard(d.label, [
+                            { total: true, label: '{% trans "Total"|escapejs %}', value: total },
+                            ...data.labels.map((lbl, k) => ({ color: colors[k], label: lbl, value: d.data[k], sub: total ? '(' + Math.round(d.data[k] / total * 100) + '%)' : '(0%)' })),
+                        ]);
+                    } },
+                    states: { hover: { filter: { type: 'darken', value: 0.85 } } },
+                });
+            }
+            const attBranchLegend = createPieLegend({
+                el: document.getElementById('md-pie-legend-attendance-branch'),
+                chartKey: 'attendance-overview-branch',
+                noun: '{% trans "branches"|escapejs %}',
+                maxChips: 50,
+                onChange: drawAttendanceOverviewBranch,
+            });
+            function loadAttendanceOverviewBranch() {
+                fetch("{% url 'dashboard-attendance-overview-branch' %}")
+                .then(r => r.json())
+                .then(data => {
+                    if (data.no_permission) { hideCard('attendance_overview_branch'); return; }
+                    if (!data.dataSet || !data.dataSet.length) { document.querySelector("#chart-attendance-overview-branch").innerHTML = emptyHtml('{% trans "No attendance records available"|escapejs %}'); return; }
+                    attBranchData = data;
+                    attBranchLegend.set(data.dataSet.map((d, i) => {
+                        const total = d.data.reduce((a, b) => a + b, 0);
+                        return { name: d.label, value: total, color: deptColor(i),
+                            detail: total + ' {% trans "total"|escapejs %} · ' + data.labels.map((l, k) => d.data[k] + ' ' + l).join(' · ') };
+                    }));
+                    drawAttendanceOverviewBranch();
+                }).catch(() => { document.querySelector("#chart-attendance-overview-branch").innerHTML = emptyHtml('{% trans "Unable to load attendance data"|escapejs %}'); });
+            }
+            loadAttendanceOverviewBranch();
+
             {% endif %}
 
             {% if perms.leave.view_leaverequest or request.user.is_superuser %}
@@ -4045,6 +4138,7 @@
                 loadGenderSplit();
                 if (typeof loadLeaveBreakdown === 'function') loadLeaveBreakdown();
                 if (typeof loadAttendanceOverview === 'function') loadAttendanceOverview();
+                if (typeof loadAttendanceOverviewBranch === 'function') loadAttendanceOverviewBranch();
                 if (typeof loadLeaveOverPeriod === 'function') loadLeaveOverPeriod();
                 if (typeof loadRecruitmentPipeline === 'function') loadRecruitmentPipeline();
                 if (typeof loadHiringTimeline === 'function') loadHiringTimeline();
