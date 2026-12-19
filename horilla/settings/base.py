@@ -245,17 +245,21 @@ ROOT_URLCONF = "horilla.urls"
 if env("DATABASE_URL", default=None):
     DATABASES = {"default": env.db()}
 else:
+    _db_engine = env("DB_ENGINE", default="django.db.backends.sqlite3")
     DATABASES = {
         "default": {
-            "ENGINE": env("DB_ENGINE", default="django.db.backends.sqlite3"),
+            "ENGINE": _db_engine,
             "NAME": env("DB_NAME", default=os.path.join(BASE_DIR, "TestDB.sqlite3")),
             "USER": env("DB_USER", default=""),
             "PASSWORD": env("DB_PASSWORD", default=""),
             "HOST": env("DB_HOST", default=""),
             "PORT": env("DB_PORT", default=""),
-            "OPTIONS": {
-                "timeout": 30,  # seconds to wait on a locked DB before raising OperationalError
-            },
+            # sqlite uses "timeout" (busy wait); psycopg2 wants "connect_timeout"
+            "OPTIONS": (
+                {"timeout": 30}
+                if "sqlite" in _db_engine
+                else {"connect_timeout": 30}
+            ),
         }
     }
 
