@@ -1510,6 +1510,22 @@ def dashboard_attendance_overview(request):
 
 
 @login_required
+def dashboard_attendance_overview_branch(request):
+    from attendance.views.dashboard import dashboard_attendance_branch
+
+    # Daily overview: always today, never the dashboard's date filter.
+    today = date.today().isoformat()
+    scoped_request = _force_get_params(
+        request,
+        type="date_range",
+        date=today,
+        end_date=today,
+        unit="employees",
+    )
+    return _call_module_json(dashboard_attendance_branch, scoped_request)
+
+
+@login_required
 def dashboard_leave_trends(request):
     from leave.views import leave_over_period
 

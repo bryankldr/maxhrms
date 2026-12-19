@@ -125,6 +125,11 @@ urlpatterns = [
         name="dashboard-attendance-overview",
     ),
     path(
+        "dashboard/api/attendance-overview-branch/",
+        dashboard_module.dashboard_attendance_overview_branch,
+        name="dashboard-attendance-overview-branch",
+    ),
+    path(
         "dashboard/api/leave-trends/",
         dashboard_module.dashboard_leave_trends,
         name="dashboard-leave-trends",

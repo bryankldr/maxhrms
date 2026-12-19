@@ -30,7 +30,7 @@ from attendance.models import (
 )
 from attendance.views.views import strtime_seconds
 from base.methods import filtersubordinates, paginator_qry
-from base.models import Department
+from base.models import Branch, Department
 from base.templatetags.basefilters import is_reportingmanager
 from employee.models import Employee
 from horilla import settings
@@ -397,6 +397,148 @@ def dashboard_attendance(request):
     departments = Department.objects.all()
     for dept in departments:
         data_set.append(generate_data_set(request, start_date, type, end_date, dept))
+    message = _("No records available at the moment.")
+    data_set = list(filter(None, data_set))
+    return JsonResponse({"dataSet": data_set, "labels": labels, "message": message})
+
+
+def total_attendance_branch(start_date, branch, end_date=None):
+    """
+    Total attendance records for employees whose primary branch is ``branch``.
+    """
+    return Attendance.objects.filter(
+        attendance_date__gte=start_date,
+        attendance_date__lte=end_date,
+        employee_id__employee_work_info__branch_id=branch,
+    )
+
+
+def find_late_come_branch(start_date, branch, end_date=None):
+    """
+    Late-comers whose primary branch is ``branch``.
+    """
+    return AttendanceLateComeEarlyOut.objects.filter(
+        type="late_come",
+        attendance_id__attendance_date__gte=start_date,
+        attendance_id__attendance_date__lte=end_date,
+        employee_id__employee_work_info__branch_id=branch,
+    )
+
+
+def find_early_out_branch(start_date, end_date=None, branch=None):
+    """
+    Early-outs whose primary branch is ``branch``.
+    """
+    return AttendanceLateComeEarlyOut.objects.filter(
+        type="early_out",
+        attendance_id__attendance_date__gte=start_date,
+        attendance_id__attendance_date__lte=end_date,
+        employee_id__employee_work_info__branch_id=branch,
+    )
+
+
+def generate_branch_data_set(request, start_date, type, end_date, branch):
+    """
+    Branch-wise counterpart of generate_data_set — same counting rules,
+    grouped by the employee's primary branch instead of department.
+    """
+    attendance = []
+    late_come_obj = []
+    early_out_obj = []
+    on_time = 0
+    if type == "day":
+        start_date = start_date
+        end_date = start_date
+    if type == "weekly":
+        start_date, end_date = get_week_start_end_dates(start_date)
+    if type == "monthly":
+        start_date, end_date = get_month_start_end_dates(start_date)
+    if type == "date_range":
+        start_date = start_date
+        end_date = end_date
+
+    attendance = total_attendance_branch(
+        start_date=start_date, branch=branch, end_date=end_date
+    )
+    late_come_obj = find_late_come_branch(
+        start_date=start_date, branch=branch, end_date=end_date
+    )
+    early_out_obj = find_early_out_branch(
+        branch=branch, start_date=start_date, end_date=end_date
+    )
+
+    attendance = filtersubordinates(request, attendance, "attendance.view_attendance")
+    late_come_obj = filtersubordinates(
+        request, late_come_obj, "attendance.view_attendance"
+    )
+    early_out_obj = filtersubordinates(
+        request, early_out_obj, "attendance.view_attendance"
+    )
+
+    if request.GET.get("unit") == "employees":
+        attendance = attendance.filter(employee_id__is_active=True)
+        late_come_obj = late_come_obj.filter(employee_id__is_active=True)
+        early_out_obj = early_out_obj.filter(employee_id__is_active=True)
+        late_attendance_ids = late_come_obj.values_list("attendance_id", flat=True)
+        on_time = (
+            attendance.exclude(id__in=late_attendance_ids)
+            .values("employee_id")
+            .distinct()
+            .count()
+        )
+        late_count = late_come_obj.values("employee_id").distinct().count()
+        early_count = early_out_obj.values("employee_id").distinct().count()
+    else:
+        on_time = len(attendance) - len(late_come_obj)
+        late_count = len(late_come_obj)
+        early_count = len(early_out_obj)
+
+    data = {}
+    if on_time or late_count or early_count:
+        data = {
+            "id": branch.pk,
+            "label": branch.name,
+            "data": [on_time, late_count, early_count],
+        }
+
+    return data if data else None
+
+
+@login_required
+def dashboard_attendance_branch(request):
+    """
+    Branch-wise variant of dashboard_attendance — identical JSON contract
+    ({dataSet, labels, message}) grouped by the employee's primary branch.
+    """
+    if not (
+        request.user.is_superuser
+        or request.user.has_perm("attendance.view_attendance")
+        or is_reportingmanager(request.user)
+    ):
+        return JsonResponse({"no_permission": True})
+
+    labels = [
+        _("On Time"),
+        _("Late Arrival"),
+        _("Early Departure"),
+    ]
+    data_set = []
+    start_date = date.today()
+    end_date = start_date
+    type = "date"
+
+    if request.GET.get("date"):
+        start_date = request.GET.get("date")
+    if request.GET.get("type"):
+        type = request.GET.get("type")
+    if request.GET.get("end_date"):
+        end_date = request.GET.get("end_date")
+
+    branches = Branch.objects.all()
+    for branch in branches:
+        data_set.append(
+            generate_branch_data_set(request, start_date, type, end_date, branch)
+        )
     message = _("No records available at the moment.")
     data_set = list(filter(None, data_set))
     return JsonResponse({"dataSet": data_set, "labels": labels, "message": message})
