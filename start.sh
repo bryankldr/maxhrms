@@ -22,6 +22,11 @@ case "${1:-}" in
   python|python3|python*) shift ;;
 esac
 
+# no args -> langsung jalankan dev server di 0.0.0.0:8000
+if [ $# -eq 0 ]; then
+  set -- manage.py runserver 0.0.0.0:8000
+fi
+
 if [ "${HORILLA_SKIP_RELEASE_TASKS:-0}" = "1" ]; then
   echo "HORILLA_SKIP_RELEASE_TASKS=1 -- skipping migrate/compilemessages/collectstatic."
   exec "$PYTHON" "$@"
