@@ -86,6 +86,84 @@ def permission_based_queryset(user, perm, queryset, user_obj=None):
     return queryset.filter(employee_id=employee)
 
 
+def pending_overtime_queryset(user):
+    """
+    Attendance rows whose overtime still awaits the user's approval.
+
+    One definition shared by the pending-OT list endpoint and the mobile
+    approvals badge so the two can never disagree: at/above the configured
+    minimum overtime, unapproved, inside the company's default expiry
+    window (Settings > System Preferences > Default Umum), on the user's
+    reporting line, and visible under ``attendance.view_attendance``.
+    """
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from attendance.methods.utils import strtime_seconds
+    from attendance.models import (
+        Attendance,
+        AttendanceValidationCondition,
+    )
+    from base.models import AnnouncementExpire
+
+    condition = AttendanceValidationCondition.objects.first()
+    min_ot = (
+        strtime_seconds(condition.minimum_overtime_to_approve)
+        if condition is not None
+        else strtime_seconds("00:30")
+    )
+
+    expire_days = 30
+    company = None
+    try:
+        company = user.employee_get.get_company()
+        row = (
+            AnnouncementExpire.objects.filter(company_id=company).first()
+            or AnnouncementExpire.objects.filter(company_id__isnull=True).first()
+        )
+        if row is not None and row.days:
+            expire_days = row.days
+    except Exception:
+        pass
+
+    cutoff = timezone.now().date() - timedelta(days=expire_days)
+    common_filters = dict(
+        overtime_second__gte=min_ot,
+        attendance_overtime_approve=False,
+        attendance_overtime_rejected=False,
+        attendance_date__gte=cutoff,
+    )
+    queryset = Attendance.objects.filter(
+        **common_filters,
+        employee_id__employee_work_info__reporting_manager_id__employee_user_id=user,
+    )
+    # Overtime whose owner has no reachable manager still needs an approver:
+    # surface it to superusers so it never sits invisible (mirrors the
+    # notification fallback in Attendance.save()). Superusers with a
+    # resolved company are scoped to it; those without one see all orphans.
+    if getattr(user, "is_superuser", False):
+        no_reachable_manager = (
+            Q(
+                employee_id__employee_work_info__reporting_manager_id__isnull=True
+            )
+            | Q(
+                employee_id__employee_work_info__reporting_manager_id__employee_user_id__isnull=True
+            )
+        )
+        orphan_filters = dict(common_filters)
+        if company is not None:
+            orphan_filters[
+                "employee_id__employee_work_info__company_id"
+            ] = company
+        queryset = queryset | Attendance.objects.filter(
+            no_reachable_manager, **orphan_filters
+        )
+    return permission_based_queryset(
+        user, "attendance.view_attendance", queryset, user_obj=True
+    )
+
+
 def reject_reason_from(request):
     """
     The optional ``reason`` a reject call carries, trimmed, or None.

@@ -39,6 +39,8 @@ urlpatterns = [
         name="api-",
     ),
     path("overtime-approve/<int:pk>", OvertimeApproveView.as_view(), name="api-"),
+    path("overtime-reject/<int:pk>", OvertimeRejectView.as_view(), name="api-"),
+    path("overtime-pending/", OvertimePendingView.as_view(), name="api-"),
     path(
         "attendance-hour-account/<int:pk>/",
         AttendanceOverTimeView.as_view(),

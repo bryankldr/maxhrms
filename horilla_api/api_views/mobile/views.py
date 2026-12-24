@@ -193,7 +193,10 @@ def _pending_approvals(request):
     """
     from base.methods import filtersubordinates
     from base.models import ShiftRequest, WorkTypeRequest
-    from horilla_api.api_methods.base.methods import permission_based_queryset
+    from horilla_api.api_methods.base.methods import (
+        pending_overtime_queryset,
+        permission_based_queryset,
+    )
 
     employee = request.user.employee_get
     by_kind = {}
@@ -229,6 +232,13 @@ def _pending_approvals(request):
             perm="attendance.view_attendance",
             queryset=Attendance.objects.filter(is_validate_request=True),
         )
+        .exclude(employee_id=employee)
+        .count()
+    )
+
+    # Same scoping as OvertimePendingView so the badge matches the list.
+    by_kind["overtime"] = (
+        pending_overtime_queryset(request.user)
         .exclude(employee_id=employee)
         .count()
     )

@@ -16,3 +16,8 @@ class Config(AppConfig):
         import notifications.signals
 
         notifications.notify = notifications.signals.notify
+
+        # FCM push fan-out for every notify.send(). Imported here (not at
+        # module level) so the receiver registers after the app registry is
+        # ready and models are importable.
+        import notifications.receivers  # noqa: F401

@@ -21,6 +21,7 @@ from attendance.models import (
     AttendanceActivity,
     AttendanceOverTime,
     EmployeeShiftDay,
+    GraceTime,
 )
 from attendance.views.clock_in_out import *
 from attendance.views.clock_in_out import clock_out
@@ -43,7 +44,11 @@ from ...api_decorators.base.decorators import (
     manager_permission_required,
     permission_required,
 )
-from ...api_methods.base.methods import groupby_queryset, permission_based_queryset
+from ...api_methods.base.methods import (
+    groupby_queryset,
+    pending_overtime_queryset,
+    permission_based_queryset,
+)
 from ...api_serializers.attendance.serializers import (
     AttendanceActivitySerializer,
     AttendanceLateComeEarlyOutSerializer,
@@ -466,7 +471,8 @@ class OvertimeApproveView(APIView):
     def put(self, request, pk):
         try:
             attendance = Attendance.objects.filter(id=pk).update(
-                attendance_overtime_approve=True
+                attendance_overtime_approve=True,
+                attendance_overtime_rejected=False,
             )
         except Exception as E:
             return Response({"error": str(E)}, status=400)
@@ -485,6 +491,45 @@ class OvertimeApproveView(APIView):
                 api_redirect="/api/attendance/attendance-hour-account/",
             )
         except:
+            pass
+        return Response(status=200)
+
+
+class OvertimeRejectView(APIView):
+    """
+    Rejects overtime for an attendance record and notifies the employee.
+
+    Method:
+        put(request, pk): Marks the overtime as rejected and notifies the
+            employee. Rejected rows leave the pending queue for good.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    @approver_permission_required(Attendance, "attendance.change_attendance")
+    def put(self, request, pk):
+        attendance = Attendance.objects.filter(id=pk).first()
+        if attendance is None:
+            return Response({"error": _("Attendance not found")}, status=404)
+        if attendance.attendance_overtime_approve:
+            return Response(
+                {"error": _("Overtime already approved")}, status=400
+            )
+        attendance.attendance_overtime_rejected = True
+        attendance.save(update_fields=["attendance_overtime_rejected"])
+        try:
+            notify.send(
+                request.user.employee_get,
+                recipient=attendance.employee_id.employee_user_id,
+                verb=gettext_noop(
+                    "Your %(attendance_date)s's attendance overtime was rejected."
+                ),
+                verb_params={"attendance_date": str(attendance.attendance_date)},
+                redirect="/attendance/attendance-overtime-view",
+                icon="close-circle",
+                api_redirect="/api/attendance/attendance-hour-account/",
+            )
+        except Exception:
             pass
         return Response(status=200)
 
@@ -1243,3 +1288,89 @@ class UserAttendanceDetailedView(APIView):
         return Response(
             {"error": _("Permission denied")}, status=status.HTTP_403_FORBIDDEN
         )
+
+
+def _late_minutes(attendance, schedule_cache):
+    """
+    Minutes past (shift start + clock-in grace) for rows the system flagged
+    as late_come -- the same arithmetic clock_in_out uses, so the number an
+    approver sees matches the late-come list. 0 when not flagged late.
+    """
+    if not any(
+        flag.type == "late_come"
+        for flag in attendance.late_come_early_out.all()
+    ):
+        return 0
+    key = (attendance.shift_id_id, attendance.attendance_date.strftime("%A").lower())
+    if key not in schedule_cache:
+        start_sec = None
+        try:
+            day = EmployeeShiftDay.objects.get(day=key[1])
+            schedule = day.day_schedule.filter(shift_id=attendance.shift_id).first()
+            if schedule is not None and schedule.start_time is not None:
+                start_sec = strtime_seconds(schedule.start_time.strftime("%H:%M"))
+        except EmployeeShiftDay.DoesNotExist:
+            pass
+        grace_in = 0
+        shift_grace = getattr(attendance.shift_id, "grace_time_id", None)
+        if (
+            shift_grace is not None
+            and shift_grace.is_active
+            and shift_grace.allowed_clock_in
+        ):
+            grace_in = shift_grace.allowed_time_in_secs or 0
+        else:
+            default_grace = GraceTime.objects.filter(
+                is_default=True, is_active=True
+            ).first()
+            if default_grace is not None and default_grace.allowed_clock_in:
+                grace_in = default_grace.allowed_time_in_secs or 0
+        schedule_cache[key] = (start_sec, grace_in)
+    start_sec, grace_in = schedule_cache[key]
+    if start_sec is None or attendance.attendance_clock_in is None:
+        return 0
+    clock_in_sec = strtime_seconds(
+        attendance.attendance_clock_in.strftime("%H:%M")
+    )
+    return max(0, clock_in_sec - start_sec - grace_in) // 60
+
+
+class OvertimePendingView(APIView):
+    """
+    Lists attendance records whose overtime still awaits approval.
+
+    Method:
+        get(request): Pending overtime for the caller's reporting line.
+            The caller's own rows are included on purpose (the server's
+            subordinate filters add "self" everywhere); clients drop self.
+            Each row carries ``late_minutes`` so an approver sees a late
+            arrival next to the overtime it produced.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        # Shared definition with the mobile approvals badge: threshold,
+        # unapproved, not rejected, inside the company's expiry window,
+        # reporting line.
+        queryset = (
+            pending_overtime_queryset(request.user)
+            .select_related("employee_id", "shift_id", "shift_id__grace_time_id")
+            .prefetch_related("late_come_early_out")
+            .order_by("-attendance_date")[:300]
+        )
+        schedule_cache = {}
+        data = [
+            {
+                "id": a.id,
+                "employee_id": a.employee_id_id,
+                "employee_first_name": a.employee_id.employee_first_name,
+                "employee_last_name": a.employee_id.employee_last_name,
+                "attendance_date": a.attendance_date.isoformat(),
+                "attendance_overtime": a.attendance_overtime,
+                "attendance_worked_hour": a.attendance_worked_hour,
+                "late_minutes": _late_minutes(a, schedule_cache),
+            }
+            for a in queryset
+        ]
+        return Response(data)

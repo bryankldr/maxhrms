@@ -2,7 +2,7 @@ import contextlib
 
 from django.contrib.auth.decorators import permission_required
 from django.contrib.auth.models import AnonymousUser
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.http import Http404, QueryDict
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
@@ -655,11 +655,16 @@ class CompanyLeaveGetUpdateDeleteAPIView(APIView):
 class HolidayGetCreateAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
-    @method_decorator(
-        permission_required("base.view_holidays", raise_exception=True), name="dispatch"
-    )
     def get(self, request):
         holiday = Holidays.objects.all().order_by("-id")
+        if not request.user.has_perm("base.view_holidays"):
+            # Regular employees only see holidays that apply to them:
+            # company-wide ones plus those assigned to their employee record.
+            employee = getattr(request.user, "employee_get", None)
+            scope = Q(is_specific=False)
+            if employee is not None:
+                scope |= Q(employees=employee)
+            holiday = holiday.filter(scope)
         paginator = HorillaPageNumberPagination()
         page = paginator.paginate_queryset(holiday, request)
         serializer = HoildaySerializer(page, many=True)
@@ -684,11 +689,16 @@ class HolidayGetUpdateDeleteAPIView(APIView):
         except Holidays.DoesNotExist as e:
             raise serializers.ValidationError(e)
 
-    @method_decorator(
-        permission_required("base.view_holidays", raise_exception=True), name="dispatch"
-    )
     def get(self, request, pk):
         holiday = self.get_holiday(pk)
+        if not request.user.has_perm("base.view_holidays"):
+            employee = getattr(request.user, "employee_get", None)
+            applies = not holiday.is_specific or (
+                employee is not None
+                and holiday.employees.filter(pk=employee.pk).exists()
+            )
+            if not applies:
+                raise Http404
         serializer = HoildaySerializer(holiday)
         return Response(serializer.data, status=200)
 
