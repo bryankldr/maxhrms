@@ -1607,7 +1607,7 @@ msgid "Available Days"
 msgstr "Hari Tersedia"
 
 msgid "Carry Forward Days"
-msgstr "Hari Dibawa ke Depan"
+msgstr "Hari Carry Forward"
 
 msgid "Leave type is optional when 'minus leave' is 0"
 msgstr "Jenis cuti bersifat opsional ketika 'minus cuti' adalah 0"

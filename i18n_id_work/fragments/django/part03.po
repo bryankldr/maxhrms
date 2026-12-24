@@ -1670,7 +1670,7 @@ msgid "Deduct Leaves"
 msgstr "Potong Cuti"
 
 msgid "Deduct from Carry Forward"
-msgstr "Potong dari Saldo Dibawa"
+msgstr "Potong dari Carry Forward"
 
 #| msgid "view-allowance"
 msgid "Penalty Amount"

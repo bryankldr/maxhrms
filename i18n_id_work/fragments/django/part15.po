@@ -701,7 +701,7 @@ msgid "Open leave balance"
 msgstr "Saldo cuti tersedia"
 
 msgid "Carried forward"
-msgstr "Dibawa ke depan"
+msgstr "Carry forward"
 
 msgid "Open days"
 msgstr "Hari tersedia"

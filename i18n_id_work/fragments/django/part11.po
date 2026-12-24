@@ -1721,7 +1721,7 @@ msgid "Available days"
 msgstr "Hari tersedia"
 
 msgid "Carry Forward Days to encash"
-msgstr "Hari Dibawa ke Depan untuk Ditukar"
+msgstr "Hari Carry Forward untuk Ditukar"
 
 msgid "Carry forward days"
 msgstr "Hari dibawa ke depan"

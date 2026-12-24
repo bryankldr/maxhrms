@@ -3653,7 +3653,7 @@ msgid "Available Days"
 msgstr "Hari Tersedia"
 
 msgid "Carry Forward Days"
-msgstr "Hari Dibawa ke Depan"
+msgstr "Hari Carry Forward"
 
 msgid "Leave type is optional when 'minus leave' is 0"
 msgstr "Jenis cuti bersifat opsional ketika 'minus cuti' adalah 0"
@@ -5783,7 +5783,7 @@ msgid "Deduct Leaves"
 msgstr "Potong Cuti"
 
 msgid "Deduct from Carry Forward"
-msgstr "Potong dari Saldo Dibawa"
+msgstr "Potong dari Carry Forward"
 
 #| msgid "view-allowance"
 msgid "Penalty Amount"
@@ -11209,7 +11209,7 @@ msgid "Available Leave Days"
 msgstr "Hari Cuti Tersedia"
 
 msgid "Carryforward Leave Days"
-msgstr "Hari Cuti yang Dibawa ke Depan"
+msgstr "Hari Cuti Carry Forward"
 
 msgid "Total Leave Days"
 msgstr "Total Hari Cuti"
@@ -18112,7 +18112,7 @@ msgid "Approval"
 msgstr "Persetujuan"
 
 msgid "Carry Forward"
-msgstr "Dibawa Ke Depan"
+msgstr "Carry Forward"
 
 #| msgid "configuration"
 msgid "Conditions"
@@ -18292,10 +18292,10 @@ msgid "Service Duration"
 msgstr "Masa Layanan"
 
 msgid "No Carry Forward"
-msgstr "Tanpa Dibawa Ke Depan"
+msgstr "Tanpa Carry Forward"
 
 msgid "Carry Forward with Expire"
-msgstr "Dibawa Ke Depan dengan Kedaluwarsa"
+msgstr "Carry Forward dengan Kedaluwarsa"
 
 #| msgid "type-view"
 msgid "First Expiry Date"
@@ -22279,7 +22279,7 @@ msgid "Available days"
 msgstr "Hari tersedia"
 
 msgid "Carry Forward Days to encash"
-msgstr "Hari Dibawa ke Depan untuk Ditukar"
+msgstr "Hari Carry Forward untuk Ditukar"
 
 msgid "Carry forward days"
 msgstr "Hari dibawa ke depan"
@@ -29645,7 +29645,7 @@ msgid "Open leave balance"
 msgstr "Saldo cuti tersedia"
 
 msgid "Carried forward"
-msgstr "Dibawa ke depan"
+msgstr "Carry forward"
 
 msgid "Open days"
 msgstr "Hari tersedia"
@@ -34896,3 +34896,44 @@ msgstr "Agregasi"
 
 msgid "Sorters"
 msgstr "Pengurutan"
+
+msgid "Overtime of %(hours)s on %(date)s is pending your approval."
+msgstr "Lembur %(hours)s pada %(date)s menunggu persetujuan Anda."
+
+msgid "Your %(attendance_date)s's attendance overtime was rejected."
+msgstr "Lembur %(attendance_date)s Anda telah ditolak."
+
+msgid "Reject Overtime"
+msgstr "Tolak Lembur"
+
+msgid "Do you want to reject this overtime?"
+msgstr "Apakah Anda ingin menolak lembur ini?"
+
+msgid "You cannot reject your own overtime."
+msgstr "Anda tidak dapat menolak lembur Anda sendiri."
+
+msgid "You don't have permission to reject this overtime."
+msgstr "Anda tidak memiliki izin untuk menolak lembur ini."
+
+#, python-format
+msgid "%(employee)s's %(date)s overtime rejected"
+msgstr "Lembur %(employee)s pada %(date)s ditolak"
+
+msgid "Overtime Rejected"
+msgstr "Lembur Ditolak"
+
+msgid "Overtime already approved"
+msgstr "Lembur sudah disetujui"
+
+msgid "The daily overtime cap cannot be lower than the minimum overtime that requires approval."
+msgstr "Batas lembur harian tidak boleh lebih rendah dari lembur minimum yang memerlukan persetujuan."
+
+#, python-format
+msgid "Your roster from %(range)s has been published."
+msgstr "Roster Anda dari %(range)s telah dipublikasikan."
+
+msgid "Your roster has been published."
+msgstr "Roster Anda telah dipublikasikan."
+
+msgid "For more details,"
+msgstr "Untuk informasi lebih lanjut,"

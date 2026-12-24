@@ -1126,7 +1126,7 @@ msgid "Available Leave Days"
 msgstr "Hari Cuti Tersedia"
 
 msgid "Carryforward Leave Days"
-msgstr "Hari Cuti yang Dibawa ke Depan"
+msgstr "Hari Cuti Carry Forward"
 
 msgid "Total Leave Days"
 msgstr "Total Hari Cuti"

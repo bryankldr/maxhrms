@@ -1775,7 +1775,7 @@ msgid "Approval"
 msgstr "Persetujuan"
 
 msgid "Carry Forward"
-msgstr "Dibawa Ke Depan"
+msgstr "Carry Forward"
 
 #| msgid "configuration"
 msgid "Conditions"
@@ -1955,10 +1955,10 @@ msgid "Service Duration"
 msgstr "Masa Layanan"
 
 msgid "No Carry Forward"
-msgstr "Tanpa Dibawa Ke Depan"
+msgstr "Tanpa Carry Forward"
 
 msgid "Carry Forward with Expire"
-msgstr "Dibawa Ke Depan dengan Kedaluwarsa"
+msgstr "Carry Forward dengan Kedaluwarsa"
 
 #| msgid "type-view"
 msgid "First Expiry Date"
