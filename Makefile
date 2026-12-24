@@ -24,6 +24,9 @@ prod: ## Start production overlay (no source bind-mount; requires .env)
 build: ## Build images
 	$(COMPOSE) build
 
+build-license-native: ## Build native-compiled license/ for THIS platform — run on each target OS (needs nuitka + C compiler)
+	./venv/bin/python tools/build_license_native.py dist/license_native
+
 stop: ## Stop services (includes prod overlay / nginx)
 	$(COMPOSE_PROD) down
 
