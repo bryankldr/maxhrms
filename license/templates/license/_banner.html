@@ -1,22 +1,64 @@
 {% load i18n %}
-{# License status banner — shown on trial/expiring/grace states. #}
+{% comment %}License status banner — persistent bar shown on trial/expiring/grace states.
+   Rendered as the first child of #ohMainContent on every page. Uses its own
+   .license-banner class (NOT .oh-alert, which is opacity:0 for toasts) and
+   position:sticky + z-index so it stays below the fixed header while scrolling
+   and page content with negative margins cannot overlap and clip it.{% endcomment %}
+<style>
+    .license-banner {
+        position: sticky;
+        top: 75px; /* pinned just below the fixed .oh-main-header (75px tall) */
+        /* Below navbar (z-40), sidebar (~10060) and dropdown menus (z-15) so
+           those overlays always paint above the banner; still above static
+           page content so it stays visible and cannot be clipped. */
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin: 0 0 16px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 1.4;
+        border: 1px solid transparent;
+    }
+    .license-banner a {
+        font-weight: 600;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+    .license-banner--warning {
+        background: #fef3c7;
+        border-color: #fde68a;
+        color: #92400e;
+    }
+    .license-banner--warning a { color: #92400e; }
+    .license-banner--danger {
+        background: #fee2e2;
+        border-color: #fecaca;
+        color: #991b1b;
+    }
+    .license-banner--danger a { color: #991b1b; }
+</style>
 {% if license_status == 'trial' or license_status == 'trial_expiring' %}
-<div class="oh-alert oh-alert--warning" style="margin:8px auto;max-width:1200px;padding:10px 16px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+<div class="license-banner license-banner--warning">
   <span>⚠ {% trans "Mode Trial" %} — {% blocktrans with days=license_days_left|floatformat:0 %}sisa {{ days }} hari{% endblocktrans %}. {% trans "Aktifkan license untuk penggunaan penuh." %}</span>
-  <a href="{% url 'license:activate' %}" style="color:#92400e;font-weight:600;white-space:nowrap;margin-left:12px;">{% trans "Aktivasi" %} →</a>
+  <a href="{% url 'license:activate' %}">{% trans "Aktivasi" %} →</a>
 </div>
 {% elif license_status == 'trial_grace' or license_status == 'expired_grace' %}
-<div class="oh-alert oh-alert--danger" style="margin:8px auto;max-width:1200px;padding:10px 16px;border-radius:8px;background:#fee2e2;color:#991b1b;font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+<div class="license-banner license-banner--danger">
   <span>⛔ {% trans "Masa tenggang berakhir segera" %} — {% trans "aktivasi license diperlukan untuk melanjutkan." %}</span>
-  <a href="{% url 'license:activate' %}" style="color:#991b1b;font-weight:600;white-space:nowrap;margin-left:12px;">{% trans "Aktivasi sekarang" %} →</a>
+  <a href="{% url 'license:activate' %}">{% trans "Aktivasi sekarang" %} →</a>
 </div>
 {% elif license_status == 'expiring' %}
-<div class="oh-alert oh-alert--warning" style="margin:8px auto;max-width:1200px;padding:10px 16px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+<div class="license-banner license-banner--warning">
   <span>⚠ {% blocktrans with days=license_days_left|floatformat:0 %}License berakhir dalam {{ days }} hari{% endblocktrans %} — {% trans "hubungi vendor untuk renewal." %}</span>
-  <a href="{% url 'license:activate' %}" style="color:#92400e;font-weight:600;white-space:nowrap;margin-left:12px;">{% trans "Perbarui" %} →</a>
+  <a href="{% url 'license:activate' %}">{% trans "Perbarui" %} →</a>
 </div>
 {% elif 'hardware_changed' in license_warnings %}
-<div class="oh-alert oh-alert--warning" style="margin:8px auto;max-width:1200px;padding:10px 16px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:13px;">
+<div class="license-banner license-banner--warning">
   ⚠ {% trans "Hardware server berubah sejak aktivasi license — hubungi vendor untuk re-issue key." %}
 </div>
 {% endif %}
