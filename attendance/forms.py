@@ -529,6 +529,7 @@ class AttendanceValidationConditionForm(forms.ModelForm):
     validation_at_work = forms.CharField(
         required=True,
         initial="00:00",
+        validators=[validate_time_format],
         widget=forms.TextInput(
             attrs={"class": "oh-input w-100", "placeholder": "09:00"}
         ),
@@ -540,6 +541,7 @@ class AttendanceValidationConditionForm(forms.ModelForm):
     minimum_overtime_to_approve = forms.CharField(
         required=True,
         initial="00:00",
+        validators=[validate_time_format],
         widget=forms.TextInput(
             attrs={"class": "oh-input w-100", "placeholder": "00:30"}
         ),
@@ -548,6 +550,7 @@ class AttendanceValidationConditionForm(forms.ModelForm):
     overtime_cutoff = forms.CharField(
         required=True,
         initial="00:00",
+        validators=[validate_time_format],
         widget=forms.TextInput(
             attrs={"class": "oh-input w-100", "placeholder": "02:00"}
         ),
@@ -598,6 +601,20 @@ class AttendanceValidationConditionForm(forms.ModelForm):
                 self.add_error(
                     "minimum_at_work_to_validate",
                     _("Minimum hours cannot be greater than the maximum hours."),
+                )
+            min_ot = cleaned_data.get("minimum_overtime_to_approve")
+            cutoff = cleaned_data.get("overtime_cutoff")
+            if (
+                min_ot
+                and cutoff
+                and strtime_seconds(cutoff) < strtime_seconds(min_ot)
+            ):
+                self.add_error(
+                    "overtime_cutoff",
+                    _(
+                        "The daily overtime cap cannot be lower than the "
+                        "minimum overtime that requires approval."
+                    ),
                 )
         except ValueError:
             pass

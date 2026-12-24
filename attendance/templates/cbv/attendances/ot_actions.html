@@ -44,6 +44,15 @@
                     >
                         <ion-icon name="checkmark-done-outline"></ion-icon>
                     </button>
+                {% elif instance.attendance_overtime_rejected %}
+                    <button
+                        type="button"
+                        class="oh-btn oh-btn--danger oh-btn--sq-sm oh-btn--disabled"
+                        title="{% trans 'Rejected' %}"
+                        onclick="event.stopPropagation()"
+                    >
+                        <ion-icon name="close-circle-outline"></ion-icon>
+                    </button>
                 {% elif minot <= instance.overtime_second %}
                     <button
                         type="button"
@@ -77,6 +86,21 @@
                     >
                         {% csrf_token %}
                     </form>
+                    <form
+                        hx-post="{% url 'reject-overtime' instance.id %}"
+                        hx-swap="none"
+                        hx-confirm="{% trans 'Do you want to reject this overtime?' %}"
+                        onclick="event.stopPropagation()"
+                    >
+                        {% csrf_token %}
+                        <button
+                            type="submit"
+                            class="oh-btn oh-btn--danger oh-btn--sq-sm"
+                            title="{% trans 'Reject Overtime' %}"
+                        >
+                            <ion-icon name="close-circle-outline"></ion-icon>
+                        </button>
+                    </form>
                 {% elif instance.overtime_second >= 60 %}
                     <button
                         type="button"
@@ -109,6 +133,21 @@
                         hidden
                     >
                         {% csrf_token %}
+                    </form>
+                    <form
+                        hx-post="{% url 'reject-overtime' instance.id %}"
+                        hx-swap="none"
+                        hx-confirm="{% trans 'Do you want to reject this overtime?' %}"
+                        onclick="event.stopPropagation()"
+                    >
+                        {% csrf_token %}
+                        <button
+                            type="submit"
+                            class="oh-btn oh-btn--danger oh-btn--sq-sm"
+                            title="{% trans 'Reject Overtime' %}"
+                        >
+                            <ion-icon name="close-circle-outline"></ion-icon>
+                        </button>
                     </form>
                 {% endif %}
             {% endif %}

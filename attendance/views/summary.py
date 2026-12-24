@@ -10,6 +10,7 @@ import calendar
 import datetime
 import io
 import json
+import re
 from collections import defaultdict
 from itertools import chain
 
@@ -2009,63 +2010,30 @@ def attendance_monthly_summary_table(request):
     return render(request, "attendance/monthly_summary/table_partial.html", context)
 
 
-@login_required
-@manager_can_enter("attendance.view_attendance")
-def attendance_monthly_summary_export(request):
-    """
-    HR-190 — Download the current summary as an XLSX file.
-    Accepts the same GET params as the table view (no pagination).
-    """
-    default_from, default_to = default_range(request)
-    from_date = _parse_date(request.GET.get("from_date"), default_from)
-    to_date = _parse_date(request.GET.get("to_date"), default_to)
-
-    if from_date > to_date:
-        from_date, to_date = to_date, from_date
-
-    # Rows checked via the table's own selection checkboxes take priority
-    # over the filter bar entirely — picking specific rows is a more
-    # deliberate, specific choice than whatever broader filters happen to
-    # be set, matching "export only what I selected" rather than "export
-    # what I selected, further narrowed by filters I may have forgotten
-    # were still applied". filtersubordinatesemployeemodel() still applies
-    # so a manager can't export a subordinate outside their scope by
-    # crafting the request manually.
-    selected_ids = request.GET.getlist("employee_ids")
-    if selected_ids:
-        employee_qs = filtersubordinatesemployeemodel(
-            request,
-            Employee.objects.filter(pk__in=selected_ids),
-            "attendance.view_attendance",
+def _employee_export_fields(emp):
+    """The identity columns every monthly-summary export sheet shares."""
+    work_info = getattr(emp, "employee_work_info", None)
+    return {
+        str(_("Employee")): emp.get_full_name(),
+        str(_("Badge ID")): emp.badge_id or "",
+        str(_("Department")): getattr(
+            getattr(work_info, "department_id", None), "department", ""
         )
-    else:
-        employee_filter = EmployeeFilter(request.GET)
-        employee_qs = filtersubordinatesemployeemodel(
-            request, employee_filter.qs, "attendance.view_attendance"
+        or "",
+        str(_("Designation")): getattr(
+            getattr(work_info, "job_position_id", None), "job_position", ""
         )
-        emp_id = request.GET.get("employee_id")
-        if emp_id:
-            employee_qs = employee_qs.filter(pk=emp_id)
+        or "",
+    }
 
-    rows, total_working, _extra = build_monthly_summary(from_date, to_date, employee_qs)
 
-    # Build DataFrame
+def _list_export_df(rows, total_working):
+    """Per-employee day-count table — the Daftar (list) export."""
     data = []
     for row in rows:
-        emp = row["employee"]
-        work_info = getattr(emp, "employee_work_info", None)
         data.append(
             {
-                str(_("Employee")): emp.get_full_name(),
-                str(_("Badge ID")): emp.badge_id or "",
-                str(_("Department")): getattr(
-                    getattr(work_info, "department_id", None), "department", ""
-                )
-                or "",
-                str(_("Designation")): getattr(
-                    getattr(work_info, "job_position_id", None), "job_position", ""
-                )
-                or "",
+                **_employee_export_fields(row["employee"]),
                 str(_("Present Days")): row["present"],
                 str(_("Absent Days")): row["absent"],
                 str(_("Paid Leave Days")): row["paid_leave"],
@@ -2076,7 +2044,6 @@ def attendance_monthly_summary_export(request):
                 str(_("Hours")): row.get("hours_label", "0h 00m"),
             }
         )
-
     columns = [
         str(_("Employee")),
         str(_("Badge ID")),
@@ -2092,20 +2059,345 @@ def attendance_monthly_summary_export(request):
         str(_("Hours")),
     ]
     df = pd.DataFrame(data, columns=columns) if data else pd.DataFrame(columns=columns)
+    fmt_specs = {
+        str(_("Present Days")): {"bg_color": "#d4edda", "font_color": "#155724"},
+        str(_("Absent Days")): {"bg_color": "#f8d7da", "font_color": "#721c24"},
+        str(_("Paid Leave Days")): {"bg_color": "#cce5ff", "font_color": "#004085"},
+        str(_("Unpaid Leave Days")): {
+            "bg_color": "#fff3cd",
+            "font_color": "#856404",
+        },
+    }
+    return df, fmt_specs
 
+
+def _blend_hex(c1, c2):
+    """Average two #rrggbb colours — the single-fill stand-in for the UI's
+    diagonal two-tone chips (half days, split days)."""
+    h1, h2 = c1.lstrip("#"), c2.lstrip("#")
+    r = (int(h1[0:2], 16) + int(h2[0:2], 16)) // 2
+    g = (int(h1[2:4], 16) + int(h2[2:4], 16)) // 2
+    b = (int(h1[4:6], 16) + int(h2[4:6], 16)) // 2
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
+# Per-status chip colours lifted from table_daily.html's .dv-* rules so the
+# XLSX day-wise export paints the same squares the web grid does.
+_DAILY_CELL_COLORS = {
+    "present": ("#86efac", "#14532d"),
+    "half_present": (_blend_hex("#86efac", "#93c5fd"), "#1f2937"),
+    "half_absent": (_blend_hex("#fca5a5", "#86efac"), "#1f2937"),
+    "partial_hours": ("#67e8f9", "#155e75"),
+    "short": ("#fca5a5", "#7f1d1d"),
+    "absent": ("#fca5a5", "#7f1d1d"),
+    "paid_leave": ("#93c5fd", "#1e3a8a"),
+    "unpaid_leave": ("#fdba74", "#7c2d12"),
+    "week_off": ("#c4b5fd", "#4c1d95"),
+    "weekend": ("#c4b5fd", "#4c1d95"),
+    "holiday": ("#5eead4", "#134e4a"),
+    "future": ("#eef1f5", "#94a3b8"),
+}
+
+
+def _daily_export_tables(employee_qs, from_date, to_date):
+    """Per-Hari export: mirrors the web day-wise grid — one column per date,
+    the day's status code in each cell painted with the same chip colours,
+    plus a Legend sheet decoding the codes."""
+    dates = [
+        from_date + datetime.timedelta(days=i)
+        for i in range((to_date - from_date).days + 1)
+    ]
+    ordered = employee_qs.order_by("employee_first_name", "employee_last_name")
+    daily_rows = build_daily_rows(list(ordered), from_date, to_date)
+
+    labels = _daily_status_labels()
+    legend_rows = []
+    legend_fills = {}
+    for status, code in _DAILY_CODES.items():
+        if not code:
+            continue
+        legend_fills[len(legend_rows)] = _DAILY_CELL_COLORS.get(
+            status, ("#FFFFFF", "")
+        )[0]
+        legend_rows.append(
+            {"Code": code, "Status": labels.get(status, status), "Color": ""}
+        )
+    legend_fills[len(legend_rows)] = _blend_hex("#86efac", "#93c5fd")
+    legend_rows.append(
+        {
+            "Code": "P/UL",
+            "Status": _("Split day — two codes joined by /"),
+            "Color": "",
+        }
+    )
+    legend_df = pd.DataFrame(
+        legend_rows, columns=["Code", "Status", "Color"]
+    )
+
+    info = {
+        "dates": dates,
+        "rows": daily_rows,
+    }
+    legend_info = {"fills": {(r, 2): c for r, c in legend_fills.items()}}
+    return [
+        ("Day Wise", None, None, info),
+        ("Legend", legend_df, None, legend_info),
+    ]
+
+
+def _write_daily_sheet(worksheet, info, workbook, startrow):
+    """Paint the day-wise sheet exactly like table_daily.html: sticky-style
+    header (day number over weekday abbrev, weekend columns shaded), one
+    Employee column carrying name + badge, and every day cell filled with its
+    status chip colour and code."""
+    from django.utils import formats as dj_formats
+
+    dates = info["dates"]
+    daily_rows = info["rows"]
+    border = {"border": 1, "border_color": "#E5E7EB"}
+
+    hdr_fmt = workbook.add_format(
+        {
+            "bold": True,
+            "font_size": 10,
+            "align": "center",
+            "valign": "vcenter",
+            "bg_color": "#F9FAFB",
+            "font_color": "#374151",
+            "text_wrap": True,
+            **border,
+        }
+    )
+    weekend_hdr_fmt = workbook.add_format(
+        {
+            "bold": True,
+            "font_size": 10,
+            "align": "center",
+            "valign": "vcenter",
+            "bg_color": "#F3F4F6",
+            "font_color": "#374151",
+            "text_wrap": True,
+            **border,
+        }
+    )
+    emp_fmt = workbook.add_format(
+        {
+            "bold": True,
+            "font_size": 11,
+            "valign": "top",
+            "text_wrap": True,
+            **border,
+        }
+    )
+    badge_fmt = workbook.add_format(
+        {"font_size": 8, "font_color": "#9CA3AF", "text_wrap": True}
+    )
+    plain_fmt = workbook.add_format(
+        {
+            "align": "center",
+            "valign": "vcenter",
+            "bg_color": "#FFFFFF",
+            **border,
+        }
+    )
+
+    status_formats = {}
+    for status, (bg, fg) in _DAILY_CELL_COLORS.items():
+        status_formats[status] = workbook.add_format(
+            {
+                "bold": True,
+                "font_size": 10,
+                "align": "center",
+                "valign": "vcenter",
+                "bg_color": bg,
+                "font_color": fg,
+                **border,
+            }
+        )
+    split_fmt = workbook.add_format(
+        {
+            "bold": True,
+            "font_size": 10,
+            "align": "center",
+            "valign": "vcenter",
+            "bg_color": "#D1D5DB",
+            "font_color": "#1F2937",
+            **border,
+        }
+    )
+
+    # Header: Employee | day-number over weekday-abbrev per date.
+    worksheet.write(startrow, 0, str(_("Employee")), hdr_fmt)
+    for i, day in enumerate(dates):
+        col = i + 1
+        label = f"{dj_formats.date_format(day, 'j')}\n{dj_formats.date_format(day, 'D')}"
+        fmt = weekend_hdr_fmt if day.weekday() >= 5 else hdr_fmt
+        worksheet.write(startrow, col, label, fmt)
+    worksheet.set_row(startrow, 30)
+
+    # Data rows.
+    for r_idx, entry in enumerate(daily_rows):
+        excel_row = startrow + 1 + r_idx
+        emp = entry["employee"]
+        name = emp.get_full_name()
+        badge = emp.badge_id or ""
+        if badge:
+            # write_rich_string takes format-then-string pairs — the reverse
+            # order silently shifts every format onto the next run.
+            worksheet.write_rich_string(
+                excel_row,
+                0,
+                emp_fmt,
+                name,
+                badge_fmt,
+                "\n" + badge,
+            )
+        else:
+            worksheet.write(excel_row, 0, name, emp_fmt)
+        worksheet.set_row(excel_row, 26)
+
+        for c_idx, cell in enumerate(entry["cells"]):
+            col = c_idx + 1
+            status = cell.get("status") or "none"
+            if status == "none":
+                worksheet.write(excel_row, col, "", plain_fmt)
+                continue
+            if status == "split":
+                # The UI's diagonal two-tone chip becomes the blend of its
+                # --h1/--h2 colours parsed out of the cell's inline style.
+                style = cell.get("style") or ""
+                m1 = re.search(r"--h1:(#[0-9a-fA-F]{6})", style)
+                m2 = re.search(r"--h2:(#[0-9a-fA-F]{6})", style)
+                if m1 and m2:
+                    bg = _blend_hex(m1.group(1), m2.group(1))
+                    fmt = workbook.add_format(
+                        {
+                            "bold": True,
+                            "font_size": 10,
+                            "align": "center",
+                            "valign": "vcenter",
+                            "bg_color": bg,
+                            "font_color": "#1F2937",
+                            **border,
+                        }
+                    )
+                else:
+                    fmt = split_fmt
+            else:
+                fmt = status_formats.get(status, plain_fmt)
+            worksheet.write(excel_row, col, cell.get("code") or "", fmt)
+            if cell.get("conflict") or cell.get("resolved"):
+                worksheet.write_comment(
+                    excel_row, col, cell.get("title") or "", {"width": 280}
+                )
+
+    if not daily_rows:
+        worksheet.merge_range(
+            startrow + 1,
+            0,
+            startrow + 1,
+            len(dates),
+            str(_("No Employees Match The Filters.")),
+            workbook.add_format({"align": "center", "font_color": "#9CA3AF"}),
+        )
+
+    worksheet.set_column(0, 0, 30)
+    for i in range(len(dates)):
+        worksheet.set_column(i + 1, i + 1, 7)
+    worksheet.freeze_panes(startrow + 1, 1)
+
+
+def _summary_export_tables(employee_qs, from_date, to_date):
+    """Ringkasan export: the dashboard's aggregate figures as a Metric/Value
+    sheet, followed by the same per-employee detail the Daftar export gives."""
+    rows, total_working, totals = build_monthly_summary(
+        from_date, to_date, employee_qs
+    )
+    present = totals["total_present"]
+    absent = totals["total_absent"]
+    paid = totals["total_paid_leave"]
+    unpaid = totals["total_unpaid_leave"]
+    scheduled = present + absent + paid + unpaid
+    short_hours = sum(row["short_hours"] for row in rows)
+    missing = sum(row["missing_punches"] for row in rows)
+    upcoming = sum(row["upcoming_days"] for row in rows)
+    plain_absent = max(0, absent - short_hours - missing - upcoming)
+
+    # Same department rollup the dashboard computes for its "worst" finding.
+    by_dept = {}
+    below = 0
+    for row in rows:
+        name = (
+            str(
+                _work_info_value(row["employee"], "department_id", "department")
+                or ""
+            )
+            or str(_("No Department"))
+        )
+        bucket = by_dept.setdefault(name, {"absent": 0.0, "scheduled": 0.0})
+        row_scheduled = (
+            row["present"] + row["absent"] + row["paid_leave"] + row["unpaid_leave"]
+        )
+        bucket["absent"] += row["absent"]
+        bucket["scheduled"] += row_scheduled
+        if row_scheduled and row["present"] / row_scheduled < LOW_ATTENDANCE_SHARE:
+            below += 1
+    worst = None
+    for name, bucket in by_dept.items():
+        ratio = _share(bucket["absent"], bucket["scheduled"])
+        if bucket["scheduled"] and (worst is None or ratio > worst[1]):
+            worst = (name, ratio)
+
+    kpi_rows = [
+        (str(_("Period")), f"{from_date} – {to_date}"),
+        (str(_("Employees")), len(rows)),
+        (str(_("Working Days")), total_working),
+        (str(_("Departments")), len(by_dept)),
+        (str(_("Scheduled Days")), scheduled),
+        (
+            str(_("Present")),
+            f"{present} ({round(_share(present, scheduled) * 100)}%)",
+        ),
+        (
+            str(_("Absent")),
+            f"{absent} ({round(_share(absent, scheduled) * 100)}%)",
+        ),
+        (str(_("Paid Leave")), paid),
+        (str(_("Unpaid Leave")), unpaid),
+        (str(_("Plain Absent")), plain_absent),
+        (str(_("Short Hours")), short_hours),
+        (str(_("Missing Punches")), missing),
+        (str(_("Upcoming Days")), upcoming),
+        (
+            str(_("Worst Department")),
+            f"{worst[0]} ({round(worst[1] * 100)}%)" if worst else "",
+        ),
+        (
+            str(_("Below Attendance Threshold")),
+            f"{below} ({round(LOW_ATTENDANCE_SHARE * 100)}%)",
+        ),
+    ]
+    kpi_df = pd.DataFrame(kpi_rows, columns=[str(_("Metric")), str(_("Value"))])
+    detail_df, detail_specs = _list_export_df(rows, total_working)
+    return [
+        ("Summary", kpi_df, None, None),
+        ("Details", detail_df, detail_specs, None),
+    ]
+
+
+def _summary_xlsx_response(
+    request, tables, report_title, from_date, to_date, filename
+):
+    """Shared XLSX writer for the monthly summary export: company header block
+    on the first sheet, optional per-column colour specs, auto widths."""
     company = getattr(request, "selected_company_instance", None)
     company_title = getattr(company, "company", "") if company else ""
     company_logo = getattr(company, "icon", "") if company else ""
     date_range_str = f"{from_date}  TO  {to_date}"
-    report_title = str(_("Monthly Attendance Summary"))
 
     output = io.BytesIO()
     with pd.ExcelWriter(output, engine="xlsxwriter") as writer:
-        df.to_excel(writer, index=False, sheet_name="Summary", startrow=6)
         workbook = writer.book
-        worksheet = writer.sheets["Summary"]
-
-        # Header formats
         company_fmt = workbook.add_format(
             {"bold": True, "font_size": 16, "align": "center", "valign": "vcenter"}
         )
@@ -2122,71 +2414,179 @@ def attendance_monthly_summary_export(request):
             {"italic": True, "font_size": 11, "align": "center", "valign": "vcenter"}
         )
 
-        total_cols = len(df.columns)
-        worksheet.merge_range(
-            xl_range(0, 0, 0, total_cols - 1), company_title, company_fmt
-        )
-        worksheet.merge_range(
-            xl_range(1, 0, 2, total_cols - 1), report_title, title_fmt
-        )
-        worksheet.merge_range(
-            xl_range(3, 0, 3, total_cols - 1), date_range_str, date_fmt
-        )
-
-        if company_logo:
-            try:
-                import os
-
-                worksheet.insert_image(
-                    "A1",
-                    str(os.path.join(settings.MEDIA_ROOT, str(company_logo))),
-                    {"x_scale": 0.25, "y_scale": 0.25},
+        for si, (sheet_name, df, fmt_specs, style_info) in enumerate(tables):
+            startrow = 6 if si == 0 else 0
+            if df is not None:
+                df.to_excel(
+                    writer, index=False, sheet_name=sheet_name, startrow=startrow
                 )
-            except Exception:
-                pass
+                worksheet = writer.sheets[sheet_name]
+                total_cols = len(df.columns)
+            else:
+                worksheet = workbook.add_worksheet(sheet_name)
+                total_cols = 1 + len(style_info["dates"])
 
-        # Column-level colour formats (applied to Present/Absent/Leave columns)
-        present_fmt = workbook.add_format(
-            {"bg_color": "#d4edda", "font_color": "#155724"}
-        )
-        absent_fmt = workbook.add_format(
-            {"bg_color": "#f8d7da", "font_color": "#721c24"}
-        )
-        paid_fmt = workbook.add_format({"bg_color": "#cce5ff", "font_color": "#004085"})
-        unpaid_fmt = workbook.add_format(
-            {"bg_color": "#fff3cd", "font_color": "#856404"}
-        )
+            if si == 0:
+                worksheet.merge_range(
+                    xl_range(0, 0, 0, total_cols - 1), company_title, company_fmt
+                )
+                worksheet.merge_range(
+                    xl_range(1, 0, 2, total_cols - 1), report_title, title_fmt
+                )
+                worksheet.merge_range(
+                    xl_range(3, 0, 3, total_cols - 1), date_range_str, date_fmt
+                )
+                if company_logo:
+                    try:
+                        import os
 
-        col_fmt_map = {
-            str(_("Present Days")): present_fmt,
-            str(_("Absent Days")): absent_fmt,
-            str(_("Paid Leave Days")): paid_fmt,
-            str(_("Unpaid Leave Days")): unpaid_fmt,
-        }
-        for col_idx, col_name in enumerate(df.columns):
-            fmt = col_fmt_map.get(col_name)
-            if fmt:
-                for row_idx in range(len(df)):
+                        worksheet.insert_image(
+                            "A1",
+                            str(
+                                os.path.join(
+                                    settings.MEDIA_ROOT, str(company_logo)
+                                )
+                            ),
+                            {"x_scale": 0.25, "y_scale": 0.25},
+                        )
+                    except Exception:
+                        pass
+
+            if style_info is not None and "dates" in style_info:
+                _write_daily_sheet(worksheet, style_info, workbook, startrow)
+                continue
+
+            if fmt_specs and len(df):
+                formats = {
+                    name: workbook.add_format(spec)
+                    for name, spec in fmt_specs.items()
+                }
+                data_start = startrow + 1
+                for col_idx, col_name in enumerate(df.columns):
+                    fmt = formats.get(col_name)
+                    if fmt:
+                        for row_idx in range(len(df)):
+                            worksheet.write(
+                                row_idx + data_start,
+                                col_idx,
+                                df.iloc[row_idx][col_name],
+                                fmt,
+                            )
+
+            if style_info is not None and style_info.get("fills"):
+                fill_formats = {}
+                for (r, c), hex_color in style_info["fills"].items():
+                    if hex_color not in fill_formats:
+                        fill_formats[hex_color] = workbook.add_format(
+                            {
+                                "bg_color": hex_color,
+                                "border": 1,
+                                "border_color": "#E5E7EB",
+                            }
+                        )
                     worksheet.write(
-                        row_idx + 7, col_idx, df.iloc[row_idx][col_name], fmt
+                        startrow + 1 + r,
+                        c,
+                        "",
+                        fill_formats[hex_color],
                     )
 
-        # Auto column width
-        for col_idx, col in enumerate(df.columns):
-            if len(df):
-                max_len = max(df[col].astype(str).map(len).max(), len(col))
-            else:
-                max_len = len(col)
-            worksheet.set_column(col_idx, col_idx, min(max_len + 2, 40))
+            for col_idx, col in enumerate(df.columns):
+                max_len = (
+                    max(df[col].astype(str).map(len).max(), len(col))
+                    if len(df)
+                    else len(col)
+                )
+                worksheet.set_column(col_idx, col_idx, min(max_len + 2, 40))
 
     output.seek(0)
-    filename = f"Attendance_Summary_{from_date}_{to_date}.xlsx"
     response = HttpResponse(
         output.read(),
         content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
     return response
+
+
+@login_required
+@manager_can_enter("attendance.view_attendance")
+def attendance_monthly_summary_export(request):
+    """
+    HR-190 — Download the current summary as an XLSX file.
+    Accepts the same GET params as the table view (no pagination).
+    """
+    default_from, default_to = default_range(request)
+    from_date = _parse_date(request.GET.get("from_date"), default_from)
+    to_date = _parse_date(request.GET.get("to_date"), default_to)
+
+    if from_date > to_date:
+        from_date, to_date = to_date, from_date
+
+    selected_ids = request.GET.getlist("employee_ids")
+    if selected_ids:
+        employee_qs = filtersubordinatesemployeemodel(
+            request,
+            Employee.objects.filter(pk__in=selected_ids),
+            "attendance.view_attendance",
+        )
+    else:
+        employee_filter = EmployeeFilter(request.GET)
+        employee_qs = filtersubordinatesemployeemodel(
+            request, employee_filter.qs, "attendance.view_attendance"
+        )
+
+    # The same multi-select filters the table view applies — the export must
+    # honour whatever the user filtered, not just the employee picker. The
+    # employee_id[] multi-select supersedes the old single employee_id param.
+    emp_ids = request.GET.getlist("employee_id")
+    if emp_ids:
+        employee_qs = employee_qs.filter(pk__in=emp_ids)
+
+    dept_ids = request.GET.getlist("department_id")
+    if dept_ids:
+        employee_qs = employee_qs.filter(
+            employee_work_info__department_id__in=dept_ids
+        )
+
+    job_position_ids = request.GET.getlist("job_position_id")
+    if job_position_ids:
+        employee_qs = employee_qs.filter(
+            employee_work_info__job_position_id__in=job_position_ids
+        )
+
+    shift_ids = request.GET.getlist("shift_id")
+    if shift_ids:
+        employee_qs = employee_qs.filter(employee_work_info__shift_id__in=shift_ids)
+
+    work_type_ids = request.GET.getlist("work_type_id")
+    if work_type_ids:
+        employee_qs = employee_qs.filter(
+            employee_work_info__work_type_id__in=work_type_ids
+        )
+
+    employee_qs = employee_qs.distinct()
+
+    # Export whichever view the user is looking at: ?view= in the address
+    # wins, else the last view they used (the ms_view cookie page_view reads).
+    view = page_view(request)
+    report_title = str(_("Monthly Attendance Summary"))
+    if view == "daily":
+        tables = _daily_export_tables(employee_qs, from_date, to_date)
+        filename = f"Attendance_Day_Wise_{from_date}_{to_date}.xlsx"
+    elif view == "summary":
+        tables = _summary_export_tables(employee_qs, from_date, to_date)
+        filename = f"Attendance_Dashboard_{from_date}_{to_date}.xlsx"
+    else:
+        rows, total_working, _extra = build_monthly_summary(
+            from_date, to_date, employee_qs
+        )
+        detail_df, detail_specs = _list_export_df(rows, total_working)
+        tables = [("Summary", detail_df, detail_specs, None)]
+        filename = f"Attendance_Summary_{from_date}_{to_date}.xlsx"
+
+    return _summary_xlsx_response(
+        request, tables, report_title, from_date, to_date, filename
+    )
 
 
 @login_required

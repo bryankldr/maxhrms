@@ -17,6 +17,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_noop
 from django.views import View
 from django.views.generic import TemplateView
 from openpyxl.comments import Comment
@@ -430,7 +431,10 @@ class RosterPublishView(View):
                 notify.send(
                     publisher,
                     recipient=entry.employee.employee_user_id,
-                    verb=f"Your roster from {date_label} has been published.",
+                    verb=gettext_noop(
+                        "Your roster from %(range)s has been published."
+                    ),
+                    verb_params={"range": date_label},
                     redirect=my_roster_url,
                     icon="calendar-outline",
                 )
@@ -514,7 +518,7 @@ class RosterEmployeeBulkPublishView(View):
                 notify.send(
                     publisher,
                     recipient=entry.employee.employee_user_id,
-                    verb="Your roster has been published.",
+                    verb=gettext_noop("Your roster has been published."),
                     redirect=my_roster_url,
                     icon="calendar-outline",
                 )

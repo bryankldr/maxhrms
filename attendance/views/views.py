@@ -1639,6 +1639,55 @@ def approve_overtime(request, obj_id):
 
 @login_required
 @manager_can_enter("attendance.change_attendance")
+@require_http_methods(["GET", "POST"])
+def reject_overtime(request, obj_id):
+    """
+    This method is used to reject attendance overtime
+    args:
+        obj_id  : attendance id
+    """
+    try:
+        attendance = Attendance.objects.get(id=obj_id)
+        if not request.user.is_superuser:
+            if attendance.employee_id.id == request.user.employee_get.id:
+                messages.error(request, _("You cannot reject your own overtime."))
+                return attendance_view_redirect(request)
+            if not _may_act_on_attendance(request, attendance):
+                messages.error(
+                    request,
+                    _("You don't have permission to reject this overtime."),
+                )
+                return attendance_view_redirect(request)
+        Attendance.objects.filter(id=obj_id).update(
+            attendance_overtime_rejected=True,
+            attendance_overtime_approve=False,
+        )
+        messages.success(
+            request,
+            _("%(employee)s's %(date)s overtime rejected")
+            % {
+                "employee": attendance.employee_id,
+                "date": attendance.attendance_date.strftime("%d %b %Y"),
+            },
+        )
+        with contextlib.suppress(Exception):
+            notify.send(
+                request.user.employee_get,
+                recipient=attendance.employee_id.employee_user_id,
+                verb=gettext_noop(
+                    "Your %(attendance_date)s's attendance overtime was rejected."
+                ),
+                verb_params={"attendance_date": str(attendance.attendance_date)},
+                redirect=reverse("attendance-overtime-view") + f"?id={attendance.id}",
+                icon="close-circle",
+            )
+    except (Attendance.DoesNotExist, OverflowError):
+        messages.error(request, _("Attendance not found"))
+    return attendance_view_redirect(request)
+
+
+@login_required
+@manager_can_enter("attendance.change_attendance")
 def approve_bulk_overtime(request):
     """
     This method is used to approve bulk of attendance

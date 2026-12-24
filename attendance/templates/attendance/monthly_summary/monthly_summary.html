@@ -151,6 +151,8 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, .12) !important;
     z-index: 50 !important;
   }
+  /* Click-toggle (same pattern as late-come-early-out's Actions menu):
+     the menu only needs to clear the button, no hover bridge required. */
   body.dark .ms-toolbar-row .oh-dropdown__menu {
     background: #242424 !important; border-color: #3a3a3a !important;
   }
@@ -541,17 +543,18 @@
         wrong figures need touching.
         {% endcomment %}
         {% comment %}
-        x-data lives on .oh-dropdown (the hover target), not the button:
-        @mouseenter/@mouseleave open and close it on hover rather than
-        click, and .oh-btn--dropdown is dropped entirely rather than kept
-        and hidden -- it draws its caret through a CSS content: url(...)
-        on ::after, which cannot be turned off with a color or display
-        override the way an real icon element could.
+        Click-toggle, same pattern as late-come-early-out's Actions menu:
+        @click on the button flips open, @click.outside closes it. The earlier
+        @mouseenter/@mouseleave hover version kept closing mid-travel -- the
+        menu is wider than the button and any pointer path clipping the
+        .oh-dropdown edge fired mouseleave before the click could land.
         {% endcomment %}
         <div class="oh-btn-group">
-          <div class="oh-dropdown" x-data="{open: false}"
-               @mouseenter="open = true" @mouseleave="open = false">
-            <button type="button" class="oh-btn">
+          <div class="oh-dropdown" x-data="{open: false}">
+            <button type="button" class="oh-btn oh-btn--dropdown"
+                    @click="open = !open"
+                    @click.outside="open = false"
+                    onclick="event.preventDefault()">
               <ion-icon name="settings-outline" class="me-1"></ion-icon>
               {% trans "Actions" %}
             </button>

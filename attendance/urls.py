@@ -402,6 +402,11 @@ urlpatterns = [
         name="approve-overtime",
     ),
     path(
+        "reject-overtime/<int:obj_id>/",
+        views.reject_overtime,
+        name="reject-overtime",
+    ),
+    path(
         "approve-bulk-overtime/",
         views.approve_bulk_overtime,
         name="approve-bulk-overtime",

@@ -8,6 +8,7 @@ This module is used to register models for recruitment app
 import contextlib
 import datetime as dt
 import json
+import logging
 from datetime import date, datetime, timedelta
 
 import pandas as pd
@@ -18,6 +19,7 @@ from django.db.models import F, Q, Sum
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_noop
 
 from attendance.methods.utils import (
     MONTH_MAPPING,
@@ -40,6 +42,9 @@ from horilla.methods import get_horilla_model_class
 from horilla.models import HorillaModel, upload_path
 from horilla_audit.models import HorillaAuditInfo, HorillaAuditLog
 from horilla_views.cbv_methods import render_template
+from notifications.signals import notify
+
+logger = logging.getLogger(__name__)
 
 # to skip the migration issue with the old migrations
 _validate_time_in_minutes = validate_time_in_minutes
@@ -295,6 +300,9 @@ class Attendance(HorillaModel):
     )
     attendance_overtime_approve = models.BooleanField(
         default=False, verbose_name=_("Overtime Approve")
+    )
+    attendance_overtime_rejected = models.BooleanField(
+        default=False, verbose_name=_("Overtime Rejected")
     )
     attendance_validated = models.BooleanField(
         default=False, verbose_name=_("Attendance Validate")
@@ -913,11 +921,13 @@ class Attendance(HorillaModel):
                 "approved_overtime_second",
                 "minimum_hour",
                 "attendance_overtime_approve",
+                "overtime_second",
             ).get(pk=self.pk)
 
             old_work = old.at_work_second or 0
             old_approved_ot = old.approved_overtime_second or 0
             old_approved_flag = old.attendance_overtime_approve or False
+            old_overtime_second = old.overtime_second or 0
 
             old_min = strtime_seconds(old.minimum_hour)
             old_pending_today = max(0, old_min - old_work)
@@ -926,6 +936,7 @@ class Attendance(HorillaModel):
             old_approved_ot = 0
             old_pending_today = 0
             old_approved_flag = False
+            old_overtime_second = 0
 
         self.update_attendance_overtime()
         self.adjust_minimum_hour()
@@ -949,6 +960,8 @@ class Attendance(HorillaModel):
         diff_pending = new_pending_today - old_pending_today
 
         super().save(*args, **kwargs)
+
+        self._notify_overtime_pending(old_overtime_second)
 
         if diff_work == diff_approved_ot == diff_pending == 0:
             return
@@ -978,6 +991,91 @@ class Attendance(HorillaModel):
                 )
                 ot.refresh_from_db(fields=["overtime_second"])
             self.update_ot(ot)
+
+    def _notify_overtime_pending(self, old_overtime_second):
+        """
+        Tell the reporting manager once when unpaid overtime first appears
+        on this attendance. Fires only on the 0 -> positive transition and
+        only while the overtime is still unapproved, so re-saves and
+        auto-approved rows stay silent.
+        """
+        try:
+            if self.attendance_overtime_approve or self.attendance_overtime_rejected:
+                return
+            new_ot = self.overtime_second or 0
+            if new_ot <= 0 or (old_overtime_second or 0) > 0:
+                return
+            # Only overtime that actually needs sign-off is worth a ping:
+            # below the configured minimum the web queues never list it.
+            condition = AttendanceValidationCondition.for_shift(self.shift_id)
+            min_ot = (
+                strtime_seconds(condition.minimum_overtime_to_approve)
+                if condition is not None
+                else strtime_seconds("00:30")
+            )
+            if new_ot < min_ot:
+                return
+            employee = self.employee_id
+            if employee is None:
+                return
+            work_info = getattr(employee, "employee_work_info", None)
+            manager = (
+                getattr(work_info, "reporting_manager_id", None)
+                if work_info
+                else None
+            )
+            manager_user = (
+                getattr(manager, "employee_user_id", None) if manager else None
+            )
+            employee_user = getattr(employee, "employee_user_id", None)
+            if manager_user is not None:
+                recipients = [manager_user]
+            else:
+                # No reachable manager: fall back to active superusers so
+                # orphan overtime is never silent (installer/admin pool).
+                from django.contrib.auth import get_user_model
+
+                recipients = list(
+                    get_user_model()
+                    .objects.filter(is_superuser=True, is_active=True)
+                    .order_by("id")[:20]
+                )
+            if not recipients:
+                return
+            verb_text = (
+                "Overtime of %(hours)s on %(date)s is pending your approval."
+            )
+            Notification = get_horilla_model_class(
+                app_label="notifications", model="notification"
+            )
+            params = {
+                "hours": self.attendance_overtime or "00:00",
+                "date": self.attendance_date.strftime("%d %b %Y"),
+            }
+            for recipient in recipients:
+                if recipient is None or recipient == employee_user:
+                    continue
+                # One ping per attendance record per recipient: a
+                # re-transition of the same overtime (0 -> positive -> 0 ->
+                # positive after edits) must not notify twice.
+                already = Notification.objects.filter(
+                    recipient=recipient,
+                    verb=verb_text,
+                    data__attendance_id=self.id,
+                ).exists()
+                if already:
+                    continue
+                notify.send(
+                    employee,
+                    recipient=recipient,
+                    verb=gettext_noop(verb_text),
+                    verb_params=params,
+                    redirect=reverse("attendance-view"),
+                    icon="time",
+                    attendance_id=self.id,
+                )
+        except Exception:
+            logger.exception("overtime pending notification failed")
 
     @classmethod
     def approve_overtime_bulk(cls, attendances, user=None):

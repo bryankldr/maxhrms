@@ -16,6 +16,19 @@
                     class="filter brightness-0 invert"
                 >
             </button>
+        {% elif instance.attendance_overtime_rejected %}
+            <button
+                type="submit"
+                title="{% trans 'Rejected' %}"
+                class="h-8 w-24 px-4 py-2 bg-danger text-white rounded-md text-xs flex items-center justify-center gap-2 oh-btn--disabled"
+            >
+                <img
+                    src="{% static 'horilla_theme/assets/img/icons/close.svg' %}"
+                    alt="{% trans 'Reject' %}"
+                    width="13"
+                    class="filter brightness-0 invert"
+                >
+            </button>
         {% elif minot <= instance.overtime_second %}
             <button
                 href="#"
@@ -54,6 +67,26 @@
             >
                 {% csrf_token %}
             </form>
+            <form
+                hx-post="{% url 'reject-overtime' instance.id %}"
+                hx-swap="none"
+                hx-confirm="{% trans 'Do you want to reject this overtime?' %}"
+                onclick="event.stopPropagation()"
+            >
+                {% csrf_token %}
+                <button
+                    type="submit"
+                    title="{% trans 'Reject Overtime' %}"
+                    class="h-8 w-24 px-4 py-2 bg-danger text-white rounded-md text-xs flex items-center justify-center gap-2 hover:bg-danger-dark transition duration-300"
+                >
+                    <img
+                        src="{% static 'horilla_theme/assets/img/icons/close.svg' %}"
+                        alt="{% trans 'Reject' %}"
+                        width="13"
+                        class="filter brightness-0 invert"
+                    >
+                </button>
+            </form>
         {% elif instance.overtime_second >= 60 %}
             <button
                 href="#"
@@ -91,6 +124,26 @@
                 hidden
             >
                 {% csrf_token %}
+            </form>
+            <form
+                hx-post="{% url 'reject-overtime' instance.id %}"
+                hx-swap="none"
+                hx-confirm="{% trans 'Do you want to reject this overtime?' %}"
+                onclick="event.stopPropagation()"
+            >
+                {% csrf_token %}
+                <button
+                    type="submit"
+                    title="{% trans 'Reject Overtime' %}"
+                    class="h-8 w-24 px-4 py-2 bg-danger text-white rounded-md text-xs flex items-center justify-center gap-2 hover:bg-danger-dark transition duration-300"
+                >
+                    <img
+                        src="{% static 'horilla_theme/assets/img/icons/close.svg' %}"
+                        alt="{% trans 'Reject' %}"
+                        width="13"
+                        class="filter brightness-0 invert"
+                    >
+                </button>
             </form>
         {% endif %}
     </div>
