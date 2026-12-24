@@ -1320,6 +1320,50 @@ def export_pdf(
     # "Attendance rate: 93.4%", not the raw "0.934" stored in the payload.
     narrative = build_narrative({**payload, "kpis": formatted_kpis})
 
+    # The KPI table bypasses pisa's HTML table engine via the <kpitbl> tag
+    # (report/pdf_tags.py) so its columns get real proportional widths.
+    kpi_token = None
+    if formatted_kpis:
+        from report.pdf_tags import register_kpi_table
+
+        # Same column order as the XLSX export: # | Metric | Value |
+        # (Prior | Change) | Notes.
+        kpi_headers = ["#", _("Metric"), _("Value")]
+        kpi_aligns = ["right", "left", "right"]
+        if has_compare:
+            kpi_headers += [_("Prior"), _("Change")]
+            kpi_aligns += ["right", "right"]
+        kpi_headers.append(_("Notes"))
+        kpi_aligns.append("left")
+        kpi_rows = []
+        for idx, kpi in enumerate(formatted_kpis, start=1):
+            row = [
+                str(idx),
+                kpi.get("label") or "",
+                kpi.get("value") or "",
+            ]
+            if has_compare:
+                prior = kpi.get("prior_value")
+                row += [
+                    prior if prior is not None else "—",
+                    kpi.get("delta_label") or "—",
+                ]
+            row.append(kpi.get("hint") or "")
+            kpi_rows.append(row)
+        kpi_token = register_kpi_table(
+            {
+                "headers": kpi_headers,
+                "rows": kpi_rows,
+                "aligns": kpi_aligns,
+                "value_col": 2,
+                "hint_col": len(kpi_headers) - 1,
+                "delta_col": 4 if has_compare else None,
+                "deltas": [
+                    kpi.get("delta_direction") or "flat" for kpi in formatted_kpis
+                ],
+            }
+        )
+
     generated_str = _local_stamp(meta.get("generated_at"))
 
     # Structured (label, value) filter rows preferred; chip list is the
@@ -1337,6 +1381,33 @@ def export_pdf(
     chart_images = []
     tmp_paths = []
     for chart in payload.get("charts") or []:
+        # The XLSX "Charts" tab shows the source data table beside the chart
+        # object; carry the same Category | series columns into the PDF so
+        # both exports expose identical numbers. Rendered via <rtbl> so its
+        # columns get real proportional widths like every other report table.
+        cats = chart.get("categories") or []
+        chart_series = chart.get("series") or []
+        series_data = [s.get("data") or [] for s in chart_series]
+        chart_table_token = None
+        if cats and series_data:
+            from report.pdf_tags import register_kpi_table
+
+            chart_table_token = register_kpi_table(
+                {
+                    "style": "plain",
+                    "headers": [_("Category")]
+                    + [
+                        s.get("name") or f"Series {i + 1}"
+                        for i, s in enumerate(chart_series)
+                    ],
+                    "rows": [
+                        [str(cat)]
+                        + [sd[i] if i < len(sd) else "" for sd in series_data]
+                        for i, cat in enumerate(cats)
+                    ],
+                    "aligns": ["left"] + ["right"] * len(chart_series),
+                }
+            )
         png_bytes = render_chart_png(chart)
         if not png_bytes:
             # A chart with no data renders nothing. Silently dropping it left
@@ -1347,6 +1418,7 @@ def export_pdf(
                     "title": chart.get("title") or chart.get("id") or _("Chart"),
                     "path": None,
                     "empty": True,
+                    "table_token": chart_table_token,
                 }
             )
             continue
@@ -1361,11 +1433,13 @@ def export_pdf(
                 "title": chart.get("title") or chart.get("id") or _("Chart"),
                 "path": tmp.name,
                 "empty": False,
+                "table_token": chart_table_token,
             }
         )
 
-    # Pair charts up so the template can lay them out two per row.
-    chart_rows = [chart_images[i : i + 2] for i in range(0, len(chart_images), 2)]
+    # One chart per row at full content width — pairs of half-width charts
+    # rendered too small to read the axis labels and legend.
+    chart_rows = [[chart] for chart in chart_images]
 
     try:
         html = render_to_string(
@@ -1387,6 +1461,7 @@ def export_pdf(
                 "filter_chips": filter_chips,
                 "kpis": formatted_kpis,
                 "has_compare": has_compare,
+                "kpi_token": kpi_token,
                 "chart_images": chart_images,
                 "headers": classed_headers,
                 "rows": classed_rows,
@@ -1409,6 +1484,9 @@ def export_pdf(
         # URI in the template and silently falls back to Helvetica -- a
         # base-14 face with no coverage outside Latin, so non-Latin employee
         # names render as black boxes.
+        from report.pdf_tags import ensure_kpi_tag_registered
+
+        ensure_kpi_tag_registered()
         result = pisa.CreatePDF(src=html, dest=buf, link_callback=_pdf_link_callback)
         if result.err:
             raise RuntimeError(f"PDF generation failed ({result.err})")

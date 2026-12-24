@@ -57,7 +57,7 @@
       font-size: 10px;
       font-weight: bold;
       color: #333333;
-      margin-bottom: 4px;
+      margin-bottom: 1px;
       text-align: left;
       page-break-after: avoid;
     }
@@ -67,17 +67,19 @@
        with its own title instead of stranding one behind. */
     .chart-grid tr { page-break-inside: avoid; }
     .chart-cell {
-      width: 50%;
+      width: 100%;
       vertical-align: top;
-      padding: 0 4mm 8mm 0;
+      padding: 0 0 4mm 0;
+      /* Centres the chart image; the title/empty states keep their own
+         explicit text-align:left. */
+      text-align: center;
     }
     .chart-img {
-      /* Source PNGs are ~1167x542px (560x260pt at dpi=150). Unconstrained
-         they filled the full content width and stood ~86mm tall -- a third
-         of the page each. At ~88mm (half the content width, less padding)
-         the 2.15 aspect ratio renders ~41mm tall, so two sit side by side
-         and several rows share a page, still well above print resolution. */
-      width: 84mm;
+      /* One chart per row at full content width. Portrait content is ~186mm,
+         landscape ~273mm -- the inline style in the template picks the right
+         one so the figure stays proportional to the page. Aspect 2.15 keeps
+         height ~84mm/~123mm respectively. */
+      width: 135mm;
     }
     .chart-empty {
       color: #888888;
@@ -235,6 +237,7 @@
     .delta-down { color: #B42318; font-weight: bold; }
     .delta-flat { color: #666666; }
     .muted { color: #777777; }
+    .kpi-hint { color: #777777; font-size: 7.5px; }
   </style>
 </head>
 <body>
@@ -328,39 +331,16 @@
   <!-- ==================== KPIs ==================== -->
   {% if kpis %}
   <h2>{% trans "Key metrics" %}</h2>
-  <table class="kpi-table">
-    <thead>
-      <tr>
-        <th>{% trans "Metric" %}</th>
-        <th class="num">{% trans "Value" %}</th>
-        {% if has_compare %}
-        <th class="num">{% trans "Prior" %}</th>
-        <th class="num">{% trans "Change" %}</th>
-        {% endif %}
-        <th>{% trans "Notes" %}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for kpi in kpis %}
-      <tr class="{% cycle 'row-odd' 'row-even' %}">
-        <td>{{ kpi.label }}</td>
-        <td class="kpi-value num">{{ kpi.value }}</td>
-        {% if has_compare %}
-        <td class="num">{% if kpi.prior_value != None %}{{ kpi.prior_value }}{% else %}—{% endif %}</td>
-        <td class="num delta-{{ kpi.delta_direction|default:'flat' }}">
-          {% if kpi.delta_label %}{{ kpi.delta_label }}{% else %}—{% endif %}
-        </td>
-        {% endif %}
-        <td class="muted">{{ kpi.hint }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <!-- KPI table rendered by the custom <kpitbl> pisa tag (report/pdf_tags.py):
+       pisa's HTML table engine sizes columns from content only and ignores
+       every width hint, while the tag builds a ReportLab table whose
+       percentage colWidths distribute proportionally across the frame. -->
+  <kpitbl id="{{ kpi_token }}"></kpitbl>
   {% endif %}
 
   <!-- ==================== Charts ==================== -->
   {% if chart_images %}
-  <h2>{% trans "Charts" %}</h2>
+  <h2 style="margin:10px 0 3px">{% trans "Charts" %}</h2>
   <table class="chart-grid">
     {% for row in chart_rows %}
     <tr>
@@ -370,11 +350,13 @@
         {% if chart.empty %}
         <div class="chart-empty">{% trans "No data for the selected period." %}</div>
         {% else %}
-        <img class="chart-img" src="{{ chart.path }}" />
+        <img class="chart-img" src="{{ chart.path }}" {% if landscape %}style="width:199mm"{% endif %} />
+        {% endif %}
+        {% if chart.table_token %}
+        <rtbl id="{{ chart.table_token }}"></rtbl>
         {% endif %}
       </td>
       {% endfor %}
-      {% if row|length == 1 %}<td class="chart-cell"></td>{% endif %}
     </tr>
     {% endfor %}
   </table>

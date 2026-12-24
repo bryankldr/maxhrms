@@ -91,33 +91,61 @@ def render_chart_png(
         return None
 
 
-def _legend(pairs: list[tuple], x: float, y: float) -> Legend:
+def _legend(
+    pairs: list[tuple],
+    x: float,
+    y: float,
+    *,
+    bottom: bool = False,
+    col_max: int = 5,
+) -> Legend:
     legend = Legend()
     legend.x = x
     legend.y = y
     legend.alignment = "left"
     legend.fontName = FONT
-    legend.fontSize = 8
+    legend.fontSize = 8 if not bottom else 7
     legend.boxAnchor = "nw"
     legend.dx = 8
-    legend.dy = 8
+    legend.dy = 6 if bottom else 8
     legend.dxTextSpace = 6
-    legend.deltay = 14
-    legend.columnMaximum = 12
+    if bottom:
+        # Bottom legends read better as a compact multi-column strip, like
+        # the XLSX charts' legendPos="b".
+        legend.deltay = 10
+        legend.columnMaximum = col_max
+    else:
+        legend.deltay = 14
+        legend.columnMaximum = 12
     legend.colorNamePairs = pairs
     return legend
 
 
+def _bottom_legend(pairs: list[tuple], x: float, col_max: int = 4) -> Legend:
+    """Legend anchored to the bottom edge: ``y`` is the legend's TOP edge and
+    it grows downward, so the caller must place it one legend-height above
+    the canvas floor or the bottom rows clip off the image."""
+    rows = min(len(pairs), col_max)
+    height = rows * 10 + 18
+    return _legend(pairs, x, height + 5, bottom=True, col_max=col_max)
+
+
 def _bar_drawing(categories, series, width, height) -> Drawing:
     drawing = Drawing(width, height)
-    has_legend = len(series) > 1
-    plot_width = width - LEGEND_COL - 70 if has_legend else width - 90
+    # The XLSX export always draws a legend (openpyxl legend.position="b"),
+    # even for a single series -- match that here so both exports tell the
+    # same story. The legend sits at the bottom like the Excel charts, so the
+    # plot can use the full width.
+    has_legend = bool(series)
+    plot_width = width - 90
 
     chart = VerticalBarChart()
     chart.x = 55
-    chart.y = 55
+    # Lift the plot a few points so the bottom legend does not collide with
+    # rotated category labels.
+    chart.y = 62
     chart.width = plot_width
-    chart.height = height - 80
+    chart.height = height - 87
     chart.data = [[v or 0 for v in (s.get("data") or [])] for s in series]
     chart.categoryAxis.categoryNames = [str(c) for c in categories]
     chart.categoryAxis.labels.fontName = FONT
@@ -141,11 +169,12 @@ def _bar_drawing(categories, series, width, height) -> Drawing:
         chart.valueAxis.valueMax = max(max(flat) + span * 0.1, 0)
         chart.categoryAxis.labels.dy = -10
         chart.categoryAxis.labelAxisMode = "low"
-        chart.valueAxis.gridStrokeColor = colors.HexColor("#E5E7EB")
-        chart.valueAxis.gridStrokeWidth = 0.5
-        chart.valueAxis.visibleGrid = 1
     else:
         chart.valueAxis.valueMin = 0
+    # The XLSX charts always carry majorGridlines on the value axis.
+    chart.valueAxis.gridStrokeColor = colors.HexColor("#E5E7EB")
+    chart.valueAxis.gridStrokeWidth = 0.5
+    chart.valueAxis.visibleGrid = 1
 
     chart.barSpacing = 3
     chart.groupSpacing = 12
@@ -165,7 +194,8 @@ def _bar_drawing(categories, series, width, height) -> Drawing:
             (PALETTE[i % len(PALETTE)], s.get("name") or f"Series {i + 1}")
             for i, s in enumerate(series)
         ]
-        drawing.add(_legend(pairs, chart.x + plot_width + 20, height - 30))
+        legend_x = chart.x + max(plot_width / 2 - 60, 0)
+        drawing.add(_bottom_legend(pairs, legend_x, 4))
     return drawing
 
 
@@ -214,24 +244,25 @@ def _pie_drawing(categories, series, width, height) -> Drawing:
         (PALETTE[i % len(PALETTE)], str(categories[i]))
         for i in range(min(len(categories), len(values)))
     ]
-    # Anchor the legend to the ring's own vertical centre rather than the top
-    # of the canvas, so it reads as part of the figure instead of floating.
-    legend_rows = len(pairs)
-    legend_top = pie.y + diameter / 2.0 + min(legend_rows, 12) * 7
-    drawing.add(_legend(pairs, pie.x + diameter + 26, legend_top))
+    # Bottom legend like the XLSX charts. A pie has no axis labels, but its
+    # categories can be many -- park the legend on the empty strip right of
+    # the ring so tall legends never collide with the donut.
+    drawing.add(_bottom_legend(pairs, pie.x + diameter + 30, 3))
     return drawing
 
 
 def _line_drawing(categories, series, width, height) -> Drawing:
     drawing = Drawing(width, height)
-    has_legend = len(series) > 1
-    plot_width = width - LEGEND_COL - 70 if has_legend else width - 90
+    # Match the XLSX export: legend always drawn at the bottom, value-axis
+    # gridlines on, and the plot uses the full width.
+    has_legend = bool(series)
+    plot_width = width - 90
 
     chart = LinePlot()
     chart.x = 55
-    chart.y = 45
+    chart.y = 55
     chart.width = plot_width
-    chart.height = height - 75
+    chart.height = height - 82
     chart.data = [
         [(i, v or 0) for i, v in enumerate(s.get("data") or [])] for s in series
     ]
@@ -246,6 +277,9 @@ def _line_drawing(categories, series, width, height) -> Drawing:
     chart.xValueAxis.labels.fontSize = 7
     chart.yValueAxis.labels.fontName = FONT
     chart.yValueAxis.labels.fontSize = 7
+    chart.yValueAxis.gridStrokeColor = colors.HexColor("#E5E7EB")
+    chart.yValueAxis.gridStrokeWidth = 0.5
+    chart.yValueAxis.visibleGrid = 1
     for i in range(len(series)):
         chart.lines[i].strokeColor = PALETTE[i % len(PALETTE)]
         chart.lines[i].strokeWidth = 2.2
@@ -256,5 +290,6 @@ def _line_drawing(categories, series, width, height) -> Drawing:
             (PALETTE[i % len(PALETTE)], s.get("name") or f"Series {i + 1}")
             for i, s in enumerate(series)
         ]
-        drawing.add(_legend(pairs, chart.x + plot_width + 20, height - 30))
+        legend_x = chart.x + max(plot_width / 2 - 60, 0)
+        drawing.add(_bottom_legend(pairs, legend_x, 4))
     return drawing
