@@ -8,11 +8,13 @@ from typing import Iterable
 
 from bs4 import BeautifulSoup
 from django.apps import apps
+from django.conf import settings
 from django.contrib import messages
 from django.db.models.signals import m2m_changed, post_save
 from django.dispatch import receiver
 from django.http.response import HttpResponse
 from django.shortcuts import render
+from django.utils import translation
 from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 
@@ -20,6 +22,7 @@ from base.models import Announcement, IntegrationApps
 from employee.models import Employee
 from horilla.decorators import check_integration_enabled, login_required
 from horilla.horilla_middlewares import _thread_locals
+from notifications.models import translate_notification_params
 from notifications.signals import notify
 from whatsapp.flows import (
     get_asset_category_flow_json,
@@ -373,13 +376,25 @@ def create_flows(cred_id):
     return {"message": "Flows created, updated, and published successfully."}
 
 
-def send_notification_task(request, recipient, verb, redirect, icon):
+def send_notification_task(request, recipient, verb, verb_params, redirect, icon):
     """
     Background task to send a notification message via WhatsApp.
     """
     try:
-        link = request.build_absolute_uri(redirect) if redirect else None
-        message = f"{verb}\nFor more details, \n{link}." if link else verb
+        link = request.build_absolute_uri(redirect) if redirect and request else None
+        # Same rule as the FCM receiver: verb is the stored English msgid,
+        # so it has to go through gettext under the deployment default
+        # language, then interpolate verb_params.
+        with translation.override(settings.LANGUAGE_CODE):
+            text = _(str(verb))
+            params = translate_notification_params(verb_params)
+            if params:
+                try:
+                    text = text % params
+                except (TypeError, ValueError):
+                    pass
+            details = _("For more details,")
+        message = f"{text}\n{details} \n{link}." if link else text
 
         recipients = (
             recipient
@@ -400,7 +415,7 @@ def send_notification_task(request, recipient, verb, redirect, icon):
 
 @receiver(notify)
 def send_notification_on_whatsapp(
-    sender, recipient, verb, redirect, icon=None, **kwargs
+    sender, recipient, verb, redirect, icon=None, verb_params=None, **kwargs
 ):
     """
     Send notification on whatspp
@@ -412,7 +427,8 @@ def send_notification_on_whatsapp(
         return
     request = getattr(_thread_locals, "request", None)
     thread = threading.Thread(
-        target=send_notification_task, args=(request, recipient, verb, redirect, icon)
+        target=send_notification_task,
+        args=(request, recipient, verb, verb_params, redirect, icon),
     )
     thread.start()
 
