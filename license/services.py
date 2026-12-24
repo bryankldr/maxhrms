@@ -58,6 +58,47 @@ def _days_until(ts) -> float | None:
     return (ts - djtz.now()).total_seconds() / 86400
 
 
+def _db_trial_started_at():
+    """trial_started_at anchored in the DB (survives state.json deletion)."""
+    try:
+        from .models import LicenseTrialAnchor
+
+        return LicenseTrialAnchor.anchor().trial_started_at
+    except Exception:
+        return None
+
+
+def _set_db_trial_started_at(ts) -> None:
+    try:
+        from .models import LicenseTrialAnchor
+
+        obj = LicenseTrialAnchor.anchor()
+        if obj.trial_started_at != ts:
+            obj.trial_started_at = ts
+            obj.save(update_fields=["trial_started_at", "updated_at"])
+    except Exception:
+        pass
+
+
+def _effective_trial_start(state: dict):
+    """Earliest known trial start across state.json and the DB anchor.
+
+    Anchoring in the DB means deleting ``media/license/state.json`` cannot
+    reset the trial — the earliest timestamp wins and is written back to both
+    stores. Wiping the DB to reset also destroys all business data.
+    """
+    db_ts = _db_trial_started_at()
+    candidates = [t for t in (state.get("trial_started_at"), db_ts) if t]
+    if not candidates:
+        return None
+    earliest = min(candidates)
+    if state.get("trial_started_at") != earliest:
+        state["trial_started_at"] = earliest
+    if db_ts != earliest:
+        _set_db_trial_started_at(earliest)
+    return earliest
+
+
 def compute_status(state: dict) -> dict:
     """Return {state, days_left, payload, warnings[]} for current state."""
     warnings = []
@@ -73,6 +114,13 @@ def compute_status(state: dict) -> dict:
         }
 
     license_payload = state.get("license")
+    # Re-verify the Ed25519 signature on every evaluation. A forged state.json
+    # (valid HMAC but bad/missing signature) must never grant "active" — the
+    # payload is only trusted when it still verifies against the vendor key.
+    if license_payload and not verify_signature(
+        license_payload, state.get("signature") or ""
+    ):
+        license_payload = None
 
     if license_payload:
         # --- Licensed path ---
@@ -97,7 +145,7 @@ def compute_status(state: dict) -> dict:
                 "warnings": warnings}
 
     # --- Trial path (no license key) ---
-    started = state.get("trial_started_at")
+    started = _effective_trial_start(state)
     elapsed_days = (time.time() - started) / 86400 if started else 0
     remaining = _trial_days() - elapsed_days
     if remaining > 7:

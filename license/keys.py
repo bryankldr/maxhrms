@@ -39,13 +39,24 @@ def canonical_json(payload: dict) -> bytes:
     return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
 
 
+_PUBLIC_KEY = None
+
+
+def _vendor_public_key():
+    """Load (and cache) the vendor Ed25519 public key — parsed once."""
+    global _PUBLIC_KEY
+    if _PUBLIC_KEY is None:
+        _PUBLIC_KEY = serialization.load_pem_public_key(
+            VENDOR_PUBLIC_KEY_PEM.encode()
+        )
+    return _PUBLIC_KEY
+
+
 def verify_signature(payload: dict, signature_b64: str) -> bool:
     """Return True when `signature_b64` is a valid Ed25519 signature over
     the canonical JSON of `payload` made by the vendor private key."""
     try:
-        public_key = serialization.load_pem_public_key(
-            VENDOR_PUBLIC_KEY_PEM.encode()
-        )
+        public_key = _vendor_public_key()
         if not isinstance(public_key, Ed25519PublicKey):
             return False
         public_key.verify(_b64d(signature_b64), canonical_json(payload))
