@@ -14,7 +14,7 @@ doing nothing will see it start applying.
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.component_engine import component_applies_to, condition_holds
 from payroll.models.models import Allowance, MultipleCondition
 
@@ -22,7 +22,7 @@ from payroll.models.models import Allowance, MultipleCondition
 class ConditionEvaluatorTests(TestCase):
     def setUp(self):
         company = make_company("Cond Co")
-        self.employee = make_employee(company=company, email="cond@test.horilla")
+        self.employee = make_employee(company=company, email="cond@test.maxhrms")
         self.employee.gender = "male"
         self.employee.country = "United States"
         self.employee.marital_status = "single"

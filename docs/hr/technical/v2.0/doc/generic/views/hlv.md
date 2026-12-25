@@ -1,6 +1,6 @@
 # MAX HRMS List View (HLV)
 
-`HorillaListView` is a class-based view that extends Django's `ListView`. It provides advanced functionalities for managing lists in the MAX HRMS application. This includes filtering, bulk actions, export features, and more.
+`MaxhrmsListView` is a class-based view that extends Django's `ListView`. It provides advanced functionalities for managing lists in the MAX HRMS application. This includes filtering, bulk actions, export features, and more.
 
 ## Key Attributes
 
@@ -9,7 +9,7 @@
 | **filter_class**              | `FilterSet` | The filter class to be used for filtering queryset.                                                                                             |
 | **view_id**                   | `str`       | A unique ID for the view, automatically generated if not provided.                                                                              |
 | **export_file_name**          | `str`       | Name of the file to be used for exporting data.                                                                                                 |
-| **template_name**             | `str`       | Template used for rendering the view. Default is `"generic/horilla_list.html"`.                                                                 |
+| **template_name**             | `str`       | Template used for rendering the view. Default is `"generic/maxhrms_list.html"`.                                                                 |
 | **columns**                   | `list`      | List of columns to display. Each column is a tuple with `("Verbose Name", "model_attribute/field_name", "avatar_mapping")`.                     |
 | **search_url**                | `str`       | URL to be used for search/filter functionality.                                                                                                 |
 | **header_attrs**              | `dict`      | Additional html attributes to the header columns.                                                                                               |
@@ -59,7 +59,7 @@ Here is an example of how to define a `HLV` with custom columns and actions:
 
 ```python
 
-class EmployeeList(HorillaListView):
+class EmployeeList(MaxhrmsListView):
     """
     EmployeeList HLV
     """
@@ -123,7 +123,7 @@ def employee_edit_accessibility(
 Bulk update functionality is provided through `bulk_update_fields`. Users can select multiple records and update them in bulk. Permissions for bulk updates are controlled through the `bulk_update_accessibility` method.
 ```python
 
-class EmployeesList(HorillaListView):
+class EmployeesList(MaxhrmsListView):
 
   ...
 
@@ -179,7 +179,7 @@ List actions are the sticky right column that are used to perform certain CRUD l
 You can assign any method in the model inside `attrs` value by adding the method name within braces `{}`
 
 ## Action Method
-Action method in the HLV is used to render custom html part at the list view action column for each record. To do that You need to add a method in model that return the template using `render_template` method from `horilla_views.cbv_methods`
+Action method in the HLV is used to render custom html part at the list view action column for each record. To do that You need to add a method in model that return the template using `render_template` method from `maxhrms_views.cbv_methods`
 
 ```python
     # in hlv or child view
@@ -191,7 +191,7 @@ Action method in the HLV is used to render custom html part at the list view act
 Inside `employee/models.py`
 
 ```python
-from horilla_views.cbv_methods import render_template
+from maxhrms_views.cbv_methods import render_template
 
 class Employee(models.Model):
     ...

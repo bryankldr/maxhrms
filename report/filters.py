@@ -1,6 +1,6 @@
 import django_filters
 
-from horilla.filters import FilterSet
+from maxhrms.filters import FilterSet
 from report.models import ReportRunLog
 
 

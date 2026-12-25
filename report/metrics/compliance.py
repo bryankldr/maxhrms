@@ -33,7 +33,7 @@ def _viewer_is_superuser(filters: ReportFilters) -> bool:
 
 
 def audit_activity(filters: ReportFilters) -> dict:
-    """Recent audit log activity summary when horilla_audit / auditlog is available."""
+    """Recent audit log activity summary when maxhrms_audit / auditlog is available."""
     try:
         from auditlog.models import LogEntry
     except Exception:
@@ -49,7 +49,7 @@ def audit_activity(filters: ReportFilters) -> dict:
     )
 
     # auditlog.LogEntry is third-party: it has no company column and no
-    # HorillaCompanyManager, so unlike every other model this metrics layer
+    # MaxhrmsCompanyManager, so unlike every other model this metrics layer
     # touches it was returning every tenant's activity to anyone who could
     # view the report. Scope through the acting user's employee record.
     #
@@ -212,9 +212,9 @@ def visa_contract_expiry(filters: ReportFilters) -> dict:
         "i-9",
         "immigration",
     )
-    if apps.is_installed("horilla_documents"):
+    if apps.is_installed("maxhrms_documents"):
         try:
-            Document = apps.get_model("horilla_documents", "Document")
+            Document = apps.get_model("maxhrms_documents", "Document")
             docs = Document.objects.filter(
                 expiry_date__gte=filters.from_date,
                 expiry_date__lte=horizon_end,

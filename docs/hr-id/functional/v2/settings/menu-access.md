@@ -6,7 +6,7 @@
 
 **Siapa:** Entri menu tampil bagi orang dengan izin *view permission*. Mengubah aturan memerlukan *change permission* (dibaca dari kode produk). Administrator dapat membukanya; Ravi, Sofia, dan Tom diarahkan kembali ke dashboard mereka.
 
-Menu menyebut halaman ini **Menu Access Restrictions**, tetapi judul pada halaman adalah **Default Accessibility** (arahkan mouse ke ⓘ kecil untuk "Limit default view access to horilla feature"). Ia tidak menyembunyikan item menu biasa. Ia menentukan karyawan biasa mana yang boleh menggunakan daftar singkat fitur terkait karyawan.
+Menu menyebut halaman ini **Menu Access Restrictions**, tetapi judul pada halaman adalah **Default Accessibility** (arahkan mouse ke ⓘ kecil untuk "Limit default view access to maxhrms feature"). Ia tidak menyembunyikan item menu biasa. Ia menentukan karyawan biasa mana yang boleh menggunakan daftar singkat fitur terkait karyawan.
 
 ![Daftar Default Accessibility dengan tujuh fitur](media/settings-menu-access-restrictions.png)
 

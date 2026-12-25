@@ -15,7 +15,7 @@ from django.db.models import QuerySet
 from django.test import TestCase
 
 from base.models import Department, JobPosition, JobRole
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.batch_run import use_contract
 from payroll.methods.component_catalog import use_catalog
 from payroll.methods.component_engine import eligible_allowances
@@ -62,7 +62,7 @@ class CatalogMatchesQueriesTests(TestCase):
 
         def person(name, **work):
             employee = make_employee(
-                company=self.company, email=f"{name}@cat.horilla", first_name=name
+                company=self.company, email=f"{name}@cat.maxhrms", first_name=name
             )
             if work:
                 from employee.models import EmployeeWorkInformation

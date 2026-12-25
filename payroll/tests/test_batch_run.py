@@ -16,7 +16,7 @@ from unittest.mock import patch
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods import batch_run
 from payroll.models.models import (
     Allowance,
@@ -64,7 +64,7 @@ class Fixture(TestCase):
         for name in ("Ann", "Ben", "Cara"):
             employee = make_employee(
                 company=self.company,
-                email=f"{name.lower()}@test.horilla",
+                email=f"{name.lower()}@test.maxhrms",
                 first_name=name,
             )
             Contract.objects.filter(employee_id=employee).delete()

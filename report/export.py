@@ -1,7 +1,7 @@
 """
 Server-side Excel / CSV export for standard report payloads.
 
-Workbook layout (aligned with Horilla explorer exports):
+Workbook layout (aligned with Maxhrms explorer exports):
   1. Cover   — company letterhead, report title, metadata, filters, KPIs
   2. Data    — letterhead + primary tabular result set, print-ready
   3. Charts  — native openpyxl chart objects + their source data (when present)
@@ -20,12 +20,12 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.utils import timezone
 
-from horilla.export_safety import FORMULA_TRIGGERS, neutralize_formula
+from maxhrms.export_safety import FORMULA_TRIGGERS, neutralize_formula
 
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Style tokens — Horilla primary (coral / #E54F38)
+# Style tokens — Maxhrms primary (coral / #E54F38)
 # ---------------------------------------------------------------------------
 COLOR_PRIMARY = "E54F38"
 COLOR_PRIMARY_DARK = "CE4732"
@@ -118,7 +118,7 @@ def _company_from_meta(meta: Optional[dict]) -> dict[str, Any]:
     }
 
 
-# The guard lives in horilla.export_safety so the repo's other spreadsheet
+# The guard lives in maxhrms.export_safety so the repo's other spreadsheet
 # writers share one definition instead of each growing its own copy (or, as
 # was the case, going without). Re-exported under the old private names so
 # existing call sites in this module keep reading naturally.
@@ -197,7 +197,7 @@ def _looks_money_header(header: str) -> bool:
 
 def _currency_format() -> tuple[str, str]:
     """(symbol, position) from PayrollSettings — same convention as
-    base/templatetags/horillafilters.py::currency_symbol_position, with the
+    base/templatetags/maxhrmsfilters.py::currency_symbol_position, with the
     same "$"/prefix fallback used app-wide when payroll isn't installed or
     no settings row exists yet."""
     try:

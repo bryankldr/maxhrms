@@ -6,7 +6,7 @@ Work Schedules landing page with tabbed rotating shift, work type, and roster se
 
 from django.shortcuts import render
 
-from horilla.decorators import hx_request_required, login_required
+from maxhrms.decorators import hx_request_required, login_required
 
 
 @login_required

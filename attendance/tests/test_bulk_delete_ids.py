@@ -12,9 +12,9 @@ from django.urls import reverse
 from django.http import QueryDict
 
 from attendance.models import Attendance
-from horilla.posted_ids import parse_posted_id_list, posted_ids
-from horilla.testkit import make_company, make_employee, make_user
-from horilla.testkit.factories import make_attendance
+from maxhrms.posted_ids import parse_posted_id_list, posted_ids
+from maxhrms.testkit import make_company, make_employee, make_user
+from maxhrms.testkit.factories import make_attendance
 
 
 class PostedIdsTests(SimpleTestCase):
@@ -41,8 +41,8 @@ class AttendanceBulkDeleteTests(TestCase):
     def setUpTestData(cls):
         company = make_company("Acme")
         cls.admin_user = make_user("root", password="pw-not-real", is_superuser=True)
-        make_employee(company=company, email="root@test.horilla", user=cls.admin_user)
-        cls.employee = make_employee(company=company, email="emp@test.horilla")
+        make_employee(company=company, email="root@test.maxhrms", user=cls.admin_user)
+        cls.employee = make_employee(company=company, email="emp@test.maxhrms")
 
     def setUp(self):
         self.client.force_login(self.admin_user)

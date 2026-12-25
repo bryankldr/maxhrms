@@ -28,7 +28,7 @@ from django import forms
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.forms.component_forms import AllowanceForm, DeductionForm
 from payroll.forms.component_layout import (
     HIDDEN_FIELDS,
@@ -208,7 +208,7 @@ class EngineSourceTests(TestCase):
         one click on "Add condition" then appends a row per time the modal had
         been opened.
         """
-        self.assertIn("window.horillaComponentForm", read(ENGINE))
+        self.assertIn("window.maxhrmsComponentForm", read(ENGINE))
 
     def test_the_engine_also_listens_through_jquery(self):
         """
@@ -222,7 +222,7 @@ class ComponentFormRenderTests(TestCase):
     def setUp(self):
         user = make_user("componentadmin", is_superuser=True)
         company = make_company("Component Co")
-        make_employee(company=company, email="componentadmin@test.horilla", user=user)
+        make_employee(company=company, email="componentadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
 
@@ -326,7 +326,7 @@ class ComponentFormSaveTests(TestCase):
     def setUp(self):
         user = make_user("saveadmin", is_superuser=True)
         company = make_company("Save Co")
-        make_employee(company=company, email="saveadmin@test.horilla", user=user)
+        make_employee(company=company, email="saveadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
 
@@ -502,7 +502,7 @@ class UpdateCompensationHiddenTests(TestCase):
     def setUp(self):
         user = make_user("compadmin", is_superuser=True)
         company = make_company("Comp Co")
-        make_employee(company=company, email="compadmin@test.horilla", user=user)
+        make_employee(company=company, email="compadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
 

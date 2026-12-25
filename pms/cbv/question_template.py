@@ -13,12 +13,12 @@ from django.utils.translation import gettext_lazy as _
 
 from base.decorators import manager_can_enter
 from base.methods import is_reportingmanager
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.views import (
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from pms.filters import QuestionFilter, QuestionTemplateFilter
@@ -43,7 +43,7 @@ class QuestionTemplateView(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("pms.view_questiontemplate"), name="dispatch")
-class QuestionTemplateList(HorillaListView):
+class QuestionTemplateList(MaxhrmsListView):
     """
     List view of the question template page
     """
@@ -80,7 +80,7 @@ class QuestionTemplateList(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("pms.view_questiontemplate"), name="dispatch")
-class QuestionTemplateNav(HorillaNavView):
+class QuestionTemplateNav(MaxhrmsNavView):
     """
     Nav bar
     """
@@ -106,7 +106,7 @@ class QuestionTemplateNav(HorillaNavView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("pms.add_questiontemplate"), name="dispatch")
-class QuestionTemplateFormView(HorillaFormView):
+class QuestionTemplateFormView(MaxhrmsFormView):
     """
     Form view
     """
@@ -142,7 +142,7 @@ class QuestionTemplateFormView(HorillaFormView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("pms.view_questiontemplate"), name="dispatch")
-class QuestionListView(HorillaListView):
+class QuestionListView(MaxhrmsListView):
     """
     List view of the questions of a question template
     """
@@ -190,7 +190,7 @@ class QuestionListView(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("pms.view_questiontemplate"), name="dispatch")
-class QuestionListNav(HorillaNavView):
+class QuestionListNav(MaxhrmsNavView):
     """
     Nav bar of the questions list
     """
@@ -222,7 +222,7 @@ class QuestionListNav(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class QuestionFormView(HorillaFormView):
+class QuestionFormView(MaxhrmsFormView):
     """
     Create and edit form of a question
     """
@@ -237,7 +237,7 @@ class QuestionFormView(HorillaFormView):
         perm = "pms.change_question" if pk else "pms.add_question"
         if not (request.user.has_perm(perm) or is_reportingmanager(request)):
             messages.info(request, _("You don't have permission."))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
         if pk:
             question = (
@@ -250,7 +250,7 @@ class QuestionFormView(HorillaFormView):
             ).first()
         if not self.question_template:
             messages.error(request, _("Question template does not exist"))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
         if (
             not pk
@@ -259,7 +259,7 @@ class QuestionFormView(HorillaFormView):
             ).exists()
         ):
             messages.info(request, _("Question template is used in feedback."))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):

@@ -9,16 +9,16 @@ from django.urls import reverse
 
 class ManualResetTestBase(TestCase):
     def setUp(self):
-        from horilla.testkit import make_company, make_employee, make_user
+        from maxhrms.testkit import make_company, make_employee, make_user
         from leave.models import AvailableLeave, LeaveType
 
         company = make_company("Manual Reset Co")
         self.user = make_user("manual_reset_user", is_superuser=True)
         self.employee = make_employee(
-            company=company, email="manual-reset@test.horilla", user=self.user
+            company=company, email="manual-reset@test.maxhrms", user=self.user
         )
         self.other_employee = make_employee(
-            company=company, email="manual-reset-2@test.horilla"
+            company=company, email="manual-reset-2@test.maxhrms"
         )
         self.AvailableLeave = AvailableLeave
         self.leave_type = LeaveType.objects.create(
@@ -292,13 +292,13 @@ class ManualResetViewTests(ManualResetTestBase):
 class CompanyScopeTests(ManualResetTestBase):
     def setUp(self):
         super().setUp()
-        from horilla.horilla_middlewares import current_company_id
-        from horilla.testkit import make_company, make_employee
+        from maxhrms.maxhrms_middlewares import current_company_id
+        from maxhrms.testkit import make_company, make_employee
 
         self.current_company_id = current_company_id
         other_company = make_company("Scope Other Co", hq=False)
         self.outsider = make_employee(
-            company=other_company, email="scope-outsider@test.horilla"
+            company=other_company, email="scope-outsider@test.maxhrms"
         )
         self.inside = self.make_balance()
         self.outside = self.make_balance(employee=self.outsider)
@@ -342,7 +342,7 @@ class CompanyScopeTests(ManualResetTestBase):
 
 class ManualResetUserAndNameTests(ManualResetTestBase):
     def test_user_without_an_employee_is_shown_by_username(self):
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
         from leave.methods import reset_available_leave
 
         bare_user = make_user("no_employee_user")

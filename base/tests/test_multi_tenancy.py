@@ -1,11 +1,11 @@
-"""Company isolation via HorillaCompanyManager + selected-company context."""
+"""Company isolation via MaxhrmsCompanyManager + selected-company context."""
 
 from datetime import date, timedelta
 
 from django.test import TestCase
 
 from base.models import Holidays
-from horilla.testkit import CompanyFilterTestMixin, make_company
+from maxhrms.testkit import CompanyFilterTestMixin, make_company
 
 
 class HolidayCompanyIsolationTests(CompanyFilterTestMixin, TestCase):

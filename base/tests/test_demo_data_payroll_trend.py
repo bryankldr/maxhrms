@@ -8,7 +8,7 @@ from base.demo_data.modules.payroll_trend import (
     _target_periods,
     backfill_payroll_coverage,
 )
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.models.models import Contract, Payslip
 from payroll.tests.factories_payroll import make_active_contract
 
@@ -61,7 +61,7 @@ class BackfillPayrollCoverageTests(TestCase):
 
     def setUp(self):
         self.company = make_company("Trend Co")
-        self.employee = make_employee(company=self.company, email="trend@test.horilla")
+        self.employee = make_employee(company=self.company, email="trend@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         make_active_contract(self.employee, wage=30000.0)
 

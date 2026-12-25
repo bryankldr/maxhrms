@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.safe_tax_code import TaxCodeValidationError, validate_tax_code
 from payroll.models.models import Payslip
 
@@ -44,7 +44,7 @@ class SafeTaxCodeTests(TestCase):
 class PayslipValidationTests(TestCase):
     def setUp(self):
         company = make_company("Payroll Co")
-        self.employee = make_employee(company=company, email="pay@test.horilla")
+        self.employee = make_employee(company=company, email="pay@test.maxhrms")
 
     def test_end_before_start_raises(self):
         today = date.today()

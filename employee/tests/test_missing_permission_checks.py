@@ -7,7 +7,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from employee.models import Employee, EmployeeWorkInformation
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 HX = {"HTTP_HX_REQUEST": "true"}
 DENIED_TEMPLATE = "decorator_404.html"
@@ -17,7 +17,7 @@ def _actor(codenames, username="actor"):
     company = make_company(f"{username} Co")
     user = make_user(username)
     employee = make_employee(
-        company=company, email=f"{username}@test.horilla", user=user
+        company=company, email=f"{username}@test.maxhrms", user=user
     )
     for codename in codenames:
         user.user_permissions.add(Permission.objects.get(codename=codename))
@@ -33,7 +33,7 @@ class ArchiveRoutePermissionTests(TestCase):
 
     def setUp(self):
         self.user, _employee, self.company = _actor(["view_employee"])
-        self.target = make_employee(company=self.company, email="target@test.horilla")
+        self.target = make_employee(company=self.company, email="target@test.maxhrms")
         self.client.force_login(self.user)
         self.url = reverse("get-manager-in")
 
@@ -59,7 +59,7 @@ class ArchiveRoutePermissionTests(TestCase):
 
     def test_view_only_access_still_shows_the_blocking_records(self):
         """The offboarding 'Show managing records' button keeps working."""
-        report = make_employee(company=self.company, email="report@test.horilla")
+        report = make_employee(company=self.company, email="report@test.maxhrms")
         EmployeeWorkInformation.objects.filter(employee_id=report).update(
             reporting_manager_id=self.target
         )
@@ -83,7 +83,7 @@ class AllocationAllowanceListGateTests(TestCase):
 
     def test_a_signed_in_user_with_no_relationship_is_refused(self):
         user, _employee, company = _actor([])
-        target = make_employee(company=company, email="target@test.horilla")
+        target = make_employee(company=company, email="target@test.maxhrms")
         self.client.force_login(user)
         response = self.client.get(self._url(target), **HX)
         self.assertTemplateUsed(response, DENIED_TEMPLATE)
@@ -91,7 +91,7 @@ class AllocationAllowanceListGateTests(TestCase):
     def test_a_recruitment_manager_is_still_admitted(self):
         """Recruitment and onboarding managers keep using this screen."""
         user, _employee, company = _actor(["view_recruitment"])
-        target = make_employee(company=company, email="target@test.horilla")
+        target = make_employee(company=company, email="target@test.maxhrms")
         self.client.force_login(user)
         response = self.client.get(self._url(target), **HX)
         self.assertTemplateNotUsed(response, DENIED_TEMPLATE)

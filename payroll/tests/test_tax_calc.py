@@ -11,7 +11,7 @@ from datetime import date
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.tax_calc import TaxComputationError, calculate_taxable_amount
 from payroll.models.models import Contract
 from payroll.tests.factories_payroll import make_active_contract, make_filing_status
@@ -30,7 +30,7 @@ class TaxComputationErrorTests(TestCase):
 
     def setUp(self):
         company = make_company("Tax Co")
-        self.employee = make_employee(company=company, email="tax@test.horilla")
+        self.employee = make_employee(company=company, email="tax@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def _calculate(self, filing_status):
@@ -114,7 +114,7 @@ class DeclarativeAdjustmentTests(TestCase):
 
     def setUp(self):
         company = make_company("Adjust Co")
-        self.employee = make_employee(company=company, email="adjust@test.horilla")
+        self.employee = make_employee(company=company, email="adjust@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def _tax(self, filing_status, yearly):

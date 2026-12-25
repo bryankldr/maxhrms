@@ -26,16 +26,16 @@ from base.methods import (
 )
 from base.models import RotatingShiftAssign
 from employee.models import Employee
-from horilla_views.cbv_methods import (
+from maxhrms_views.cbv_methods import (
     EmployeeScopeMixin,
     hx_request_required,
     login_required,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from notifications.signals import notify
@@ -52,7 +52,7 @@ class RotatingShiftAssignView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class RotatingShiftListParent(HorillaListView):
+class RotatingShiftListParent(MaxhrmsListView):
     """
     Parent class
     """
@@ -140,7 +140,7 @@ class RotatingShiftList(RotatingShiftListParent):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("base.view_rotatingshiftassign"), name="dispatch")
-class RotatingShiftAssignNav(HorillaNavView):
+class RotatingShiftAssignNav(MaxhrmsNavView):
     """
     Nav bar
     """
@@ -231,7 +231,7 @@ class RotatingShiftAssignNav(HorillaNavView):
     filter_form_context_name = "form"
     search_swap_target = "#listContainer"
     # Modern slide-over filter panel (generic/inline_nav.html's own
-    # {% if modern_filter %} branch, mirroring horilla_nav.html's
+    # {% if modern_filter %} branch, mirroring maxhrms_nav.html's
     # .oh-filter-modern styles) -- same treatment as every other panel
     # this session. RotatingShiftAssignFilters.ajax_fields carries the
     # AJAX-loaded comboboxes this needs.
@@ -252,7 +252,7 @@ class RotatingShiftAssignNav(HorillaNavView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("base.view_rotatingshiftassign"), name="dispatch")
-class RotatingShiftDetailview(HorillaDetailedView):
+class RotatingShiftDetailview(MaxhrmsDetailedView):
     """
     Detail View
     """
@@ -316,7 +316,7 @@ class RotatingExportView(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("base.add_rotatingshiftassign"), name="dispatch")
-class RotatingShiftFormView(EmployeeScopeMixin, HorillaFormView):
+class RotatingShiftFormView(EmployeeScopeMixin, MaxhrmsFormView):
     """
     Create and edit form
     """
@@ -395,7 +395,7 @@ class RotatingShiftFormView(EmployeeScopeMixin, HorillaFormView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("base.view_rotatingshiftassign"), name="dispatch")
-class RotatingShiftAssignDuplicate(HorillaFormView):
+class RotatingShiftAssignDuplicate(MaxhrmsFormView):
     """
     Duplicate form view
     """

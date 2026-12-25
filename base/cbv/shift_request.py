@@ -31,19 +31,19 @@ from base.methods import (
 from base.models import EmployeeShift, ShiftRequest
 from base.views import include_employee_instance, shift_requests_url
 from employee.models import Employee
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import (
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import (
     EmployeeScopeMixin,
     hx_request_required,
     login_required,
     permission_required,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
-    HorillaTabView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
+    MaxhrmsTabView,
     TemplateView,
 )
 from notifications.signals import notify
@@ -59,7 +59,7 @@ class ShiftRequestView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class ShiftList(HorillaListView):
+class ShiftList(MaxhrmsListView):
     """
     List view
     """
@@ -251,7 +251,7 @@ class AllocatedShift(ShiftList):
 
 
 @method_decorator(login_required, name="dispatch")
-class ShitRequestNav(HorillaNavView):
+class ShitRequestNav(MaxhrmsNavView):
     """
     Nav bar
     """
@@ -339,7 +339,7 @@ class ShitRequestNav(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class ShiftRequestTab(HorillaTabView):
+class ShiftRequestTab(MaxhrmsTabView):
     """
     Tab View
     """
@@ -379,7 +379,7 @@ class ExportView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class ShiftRequestDetailview(HorillaDetailedView):
+class ShiftRequestDetailview(MaxhrmsDetailedView):
     """
     Detail View
     """
@@ -439,7 +439,7 @@ class AllocatedShiftDetailView(ShiftRequestDetailview):
         self.action_method = "allocated_detail_confirm_action"
 
 
-class ShiftTypeFormView(HorillaFormView):
+class ShiftTypeFormView(MaxhrmsFormView):
     """
     form view
     """
@@ -454,7 +454,7 @@ class ShiftTypeFormView(HorillaFormView):
             form.save()
             message = _("Shift Created")
             messages.success(self.request, message)
-            return HorillaRedirect(self.request)
+            return MaxhrmsRedirect(self.request)
 
         return super().form_valid(form)
 
@@ -486,7 +486,7 @@ class ShiftTypeCreateFormView(ShiftTypeFormView):
 
 
 @method_decorator(login_required, name="dispatch")
-class ShiftRequestFormView(EmployeeScopeMixin, HorillaFormView):
+class ShiftRequestFormView(EmployeeScopeMixin, MaxhrmsFormView):
     """
     Form View
     """
@@ -557,7 +557,7 @@ class ShiftRequestFormView(EmployeeScopeMixin, HorillaFormView):
 
 
 @method_decorator(login_required, name="dispatch")
-class ShiftRequestFormDuplicate(EmployeeScopeMixin, HorillaFormView):
+class ShiftRequestFormDuplicate(EmployeeScopeMixin, MaxhrmsFormView):
     """
     Duplicate form view
     """
@@ -616,13 +616,13 @@ class ShiftRequestFormDuplicate(EmployeeScopeMixin, HorillaFormView):
             form.save()
             message = _("Shift request added Successfully")
             messages.success(self.request, message)
-            return HorillaRedirect(self.request)
+            return MaxhrmsRedirect(self.request)
 
         return super().form_valid(form)
 
 
 @method_decorator(login_required, name="dispatch")
-class ShiftAllocationFormView(EmployeeScopeMixin, HorillaFormView):
+class ShiftAllocationFormView(EmployeeScopeMixin, MaxhrmsFormView):
     """
     Form View
     """
@@ -699,6 +699,6 @@ class ShiftAllocationFormView(EmployeeScopeMixin, HorillaFormView):
                         redirect=shift_requests_url(instance),
                     )
             messages.success(self.request, message)
-            return HorillaRedirect(self.request)
+            return MaxhrmsRedirect(self.request)
 
         return super().form_valid(form)

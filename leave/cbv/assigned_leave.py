@@ -14,17 +14,17 @@ from django.utils.translation import gettext_lazy as _
 
 from base.decorators import manager_can_enter
 from base.methods import eval_validate, filtersubordinates, has_export_access
-from horilla_views.cbv_methods import (
+from maxhrms_views.cbv_methods import (
     get_short_uuid,
     hx_request_required,
     login_required,
 )
-from horilla_views.forms import DynamicBulkUpdateForm
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.forms import DynamicBulkUpdateForm
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from leave.filters import AssignedLeaveFilter
@@ -44,7 +44,7 @@ class AssignedLeaveViewPage(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("leave.view_availableleave"), name="dispatch")
-class AssignedleaveList(HorillaListView):
+class AssignedleaveList(MaxhrmsListView):
     """
     list view of the page
     """
@@ -185,7 +185,7 @@ class AssignedleaveList(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("leave.view_availableleave"), name="dispatch")
-class AssignedLeaveNavView(HorillaNavView):
+class AssignedLeaveNavView(MaxhrmsNavView):
     """
     navbar of the page
     """
@@ -248,7 +248,7 @@ class AssignedLeaveNavView(HorillaNavView):
     filter_body_template = "cbv/assigned_leave/assigned_filter.html"
     search_swap_target = "#listContainer"
     # Modern slide-over filter panel -- nav_fixed_filter.html just
-    # includes generic/horilla_nav.html, which already has the
+    # includes generic/maxhrms_nav.html, which already has the
     # {% if modern_filter %} branch, so no template change is needed
     # here. AssignedLeaveFilter.ajax_fields carries the AJAX-loaded
     # comboboxes this needs.
@@ -320,7 +320,7 @@ class AssignedLeaveExport(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("leave.view_availableleave"), name="dispatch")
-class AssignedLeaveDetailView(HorillaDetailedView):
+class AssignedLeaveDetailView(MaxhrmsDetailedView):
     """
     detail view
     """
@@ -345,7 +345,7 @@ class AssignedLeaveDetailView(HorillaDetailedView):
 
 
 # not done
-class AssignedLeaveFormView(HorillaFormView):
+class AssignedLeaveFormView(MaxhrmsFormView):
     """
     form view
     """

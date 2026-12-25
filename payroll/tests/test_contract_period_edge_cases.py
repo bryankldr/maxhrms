@@ -14,7 +14,7 @@ from unittest.mock import patch
 from django.test import TestCase
 
 from employee.models import Employee
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from offboarding.models import OffboardingEmployee
 from payroll.methods import batch_run
 from payroll.methods.contract_periods import contracts_in_period
@@ -33,7 +33,7 @@ def day(n, month=3):
 class ContractFixture(TestCase):
     def setUp(self):
         self.employee = make_employee(
-            company=make_company("Edge Co"), email="edge@test.horilla"
+            company=make_company("Edge Co"), email="edge@test.maxhrms"
         )
         Contract.objects.filter(employee_id=self.employee).delete()
 

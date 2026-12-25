@@ -23,7 +23,7 @@ from attendance.views.regularisation_import import XLSX, _scope
 from attendance.views.summary import DAILY_VIEW_MAX_DAYS, build_daily_rows
 from base.methods import filtersubordinatesemployeemodel
 from employee.models import Employee
-from horilla.decorators import login_required, manager_can_enter
+from maxhrms.decorators import login_required, manager_can_enter
 
 SHEET = "Day-Wise"
 GUIDE = "How To Fill This In"
@@ -137,7 +137,7 @@ def daywise_template(request):
     def fmt(**kw):
         return book.add_format({**base, **kw})
 
-    # Horilla's warning yellow (hsl(40, 91%, 60%)) for the headers; weekends a shade deeper.
+    # Maxhrms's warning yellow (hsl(40, 91%, 60%)) for the headers; weekends a shade deeper.
     yellow, deep = "#f6b83c", "#e8a21f"
     edge = "#c98a1a"
     head = fmt(

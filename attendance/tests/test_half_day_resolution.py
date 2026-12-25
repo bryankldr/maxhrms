@@ -14,7 +14,7 @@ from django.test import TestCase
 from attendance.models import AttendanceConflictResolution
 from attendance.views.summary import build_monthly_summary
 from employee.models import Employee
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 
 WEDNESDAY = datetime.date(2026, 9, 2)
 
@@ -24,7 +24,7 @@ class HalfDayResolutionMixin:
 
     def setUp(self):
         company = make_company("Half Day Co")
-        self.employee = make_employee(company=company, email="half@test.horilla")
+        self.employee = make_employee(company=company, email="half@test.maxhrms")
 
     def _row(self, resolution):
         AttendanceConflictResolution.objects.filter(employee_id=self.employee).delete()
@@ -42,7 +42,7 @@ class HalfDayLeaveNaturalMixin:
 
     def setUp(self):
         company = make_company("Natural Half Co")
-        self.employee = make_employee(company=company, email="natural@test.horilla")
+        self.employee = make_employee(company=company, email="natural@test.maxhrms")
 
     def _leave(self, payment="paid", breakdown="second_half", name="Half Leave"):
         from leave.models import LeaveRequest, LeaveType
@@ -113,7 +113,7 @@ class PopoverPanelMixin(HalfDayLeaveNaturalMixin):
     def _panel(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         if not getattr(self, "_hr_logged_in", False):
             user = make_user("hr-status", is_superuser=True)
@@ -178,7 +178,7 @@ class HalfAbsentResolutionTests(HalfDayResolutionMixin, TestCase):
     def test_it_is_a_choice_on_the_resolution_and_is_accepted_by_the_resolve_view(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("hr-half", is_superuser=True)
         make_employee(
@@ -253,7 +253,7 @@ class SplitDayTests(HalfDayResolutionMixin, TestCase):
     def test_the_resolve_view_saves_a_valid_split_and_refuses_a_bad_one(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("hr-split", is_superuser=True)
         make_employee(
@@ -426,7 +426,7 @@ class HalfDayLeaveNaturalTests(HalfDayLeaveNaturalMixin, TestCase):
     def test_absent_popover_lists_the_half_absent_day(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         self._leave()
         user = make_user("hr-natural", is_superuser=True)
@@ -631,7 +631,7 @@ class DayHistoryTests(PopoverPanelMixin, TestCase):
         )
 
     def test_the_audit_trail_covers_the_two_models(self):
-        from horilla_audit.registry import DEFAULT_TRACKED_MODELS
+        from maxhrms_audit.registry import DEFAULT_TRACKED_MODELS
 
         self.assertIn(
             ("attendance", "AttendanceConflictResolution"), DEFAULT_TRACKED_MODELS

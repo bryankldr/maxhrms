@@ -3,7 +3,7 @@ Employee dashboard views — KPI summary + ApexCharts.
 
 Request KPIs mirror the querysets of the Requests page tabs (shift, shift
 allocation, work type and document) so each count equals what its click-through
-list shows. Company scoping comes from the models' HorillaCompanyManager, which
+list shows. Company scoping comes from the models' MaxhrmsCompanyManager, which
 already resolves the session's selected company (including "All Company").
 """
 
@@ -20,8 +20,8 @@ from django.utils.translation import gettext as _
 from base.methods import filtersubordinates
 from base.models import ShiftRequest, WorkTypeRequest
 from employee.models import Employee
-from horilla.decorators import login_required, manager_can_enter
-from horilla_documents.models import Document
+from maxhrms.decorators import login_required, manager_can_enter
+from maxhrms_documents.models import Document
 
 EMPLOYEE_PERM = "employee.view_employee"
 NEW_EMPLOYEES_LIMIT = 10
@@ -63,7 +63,7 @@ def _can_view_documents(request):
     from base.templatetags.basefilters import is_reportingmanager
 
     return request.user.has_perm(
-        "horilla_documents.view_documentrequest"
+        "maxhrms_documents.view_documentrequest"
     ) or is_reportingmanager(request.user)
 
 

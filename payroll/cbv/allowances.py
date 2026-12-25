@@ -11,13 +11,13 @@ from django.utils.decorators import method_decorator
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import (
-    HorillaCardView,
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsCardView,
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from payroll.filters import AllowanceFilter
@@ -27,7 +27,7 @@ from payroll.models.models import Allowance
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required("payroll.add_allowance"), name="dispatch")
-class AllowanceFormView(HorillaFormView):
+class AllowanceFormView(MaxhrmsFormView):
     """
     Form view for Allowance creation and update.
     """
@@ -71,7 +71,7 @@ class AllowanceViewPage(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="payroll.view_allowance"), name="dispatch")
-class AllowanceListView(HorillaListView):
+class AllowanceListView(MaxhrmsListView):
     """
     list view of the page
     """
@@ -207,7 +207,7 @@ class AllowanceListView(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="payroll.view_allowance"), name="dispatch")
-class AllowanceNavView(HorillaNavView):
+class AllowanceNavView(MaxhrmsNavView):
     """
     nav bar of the page
     """
@@ -274,7 +274,7 @@ class AllowanceNavView(HorillaNavView):
     # embedded me already fetched the content", so nothing did -- the list
     # stayed blank until a save or a filter happened to trigger a reload.
     apply_first_filter = False
-    # Modern slide-over filter panel (generic/horilla_nav.html's own
+    # Modern slide-over filter panel (generic/maxhrms_nav.html's own
     # {% if modern_filter %} branch) -- same treatment as every other
     # panel this session. AllowanceFilter has no FK/M2M fields, so no
     # ajax_fields are needed here.
@@ -284,7 +284,7 @@ class AllowanceNavView(HorillaNavView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="payroll.view_allowance"), name="dispatch")
-class AllowancesCardView(HorillaCardView):
+class AllowancesCardView(MaxhrmsCardView):
     """
     card view for the page
     """
@@ -409,7 +409,7 @@ class AllowancesCardView(HorillaCardView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="payroll.view_allowance"), name="dispatch")
-class AllowanceDetailView(HorillaDetailedView):
+class AllowanceDetailView(MaxhrmsDetailedView):
     """
     detail view for allowances
     """

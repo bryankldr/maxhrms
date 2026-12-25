@@ -197,13 +197,13 @@ def _ensure_employees(company, shift, gross_up, ctc_down, name_offset):
     employees again instead of piling up duplicates each time.
     """
     from employee.models import Employee, EmployeeWorkInformation
-    from horilla.testkit import make_employee
+    from maxhrms.testkit import make_employee
     from payroll.models.models import Contract
 
     employees = []
     for i in range(EMPLOYEES_PER_COMPANY):
         first, last = PRECISE_NAMES[(name_offset + i) % len(PRECISE_NAMES)]
-        email = f"{first.lower()}.{last.lower()}@precise-payroll-demo.horilla"
+        email = f"{first.lower()}.{last.lower()}@precise-payroll-demo.maxhrms"
         employee = Employee._base_manager.filter(email=email).first()
         if employee is None:
             employee = make_employee(

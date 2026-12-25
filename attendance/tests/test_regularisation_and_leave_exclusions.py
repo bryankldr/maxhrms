@@ -14,7 +14,7 @@ from attendance.methods.work_record_sync import record_spec
 from attendance.models import Attendance, AttendanceConflictResolution, WorkRecords
 from attendance.views.summary import _build_calendar_context, build_monthly_summary
 from employee.models import Employee
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 
 D = datetime.date
 SEP_START, SEP_END = D(2026, 9, 1), D(2026, 9, 30)
@@ -25,7 +25,7 @@ SUNDAYS = [D(2026, 9, 6), D(2026, 9, 13), D(2026, 9, 20), D(2026, 9, 27)]
 class Base(TestCase):
     def setUp(self):
         company = make_company("Regularise Co")
-        self.employee = make_employee(company=company, email="regularise@test.horilla")
+        self.employee = make_employee(company=company, email="regularise@test.maxhrms")
 
     def punch(self, day, clock_in=time(9, 0), clock_out=time(18, 0), worked="09:00"):
         return Attendance.objects.create(

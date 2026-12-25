@@ -1,7 +1,7 @@
 # MAX HRMS MCP Server
 
 MCP (Model Context Protocol) server yang mengekspos seluruh REST API MAX HRMS
-(Horilla) sebagai MCP tools — untuk dihubungkan ke Hermes Agent atau MCP client
+(Maxhrms) sebagai MCP tools — untuk dihubungkan ke Hermes Agent atau MCP client
 lainnya.
 
 ## Arsitektur
@@ -11,7 +11,7 @@ Hermes Agent ──MCP (Streamable HTTP)──> mcp_server (FastMCP, port 8765)
                                               │
                                               │ HTTPS + JWT
                                               ▼
-                                    Horilla backend /api/v1/*
+                                    Maxhrms backend /api/v1/*
                                     (335+ endpoint, JWT auth)
 ```
 
@@ -130,7 +130,7 @@ client):
 
 ## Regenerasi catalog
 
-`hrm_mcp/catalog.py` digenerate dari `horilla_api/api_urls/*/urls.py`
+`hrm_mcp/catalog.py` digenerate dari `maxhrms_api/api_urls/*/urls.py`
 (348 URL shapes — 343 resolver entries + 5 asset collection/detail split).
 Trailing-slash tiap path mengikuti pattern Django asli (52 path tanpa
 trailing slash). Jika API backend berubah, regenerate dengan enumerate ulang

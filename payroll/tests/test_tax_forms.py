@@ -8,7 +8,7 @@ Python mode enabled with no code — was accepted at save time.
 
 from django.test import TestCase, override_settings
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.forms.tax_forms import FilingStatusForm
 from payroll.methods import federal_tax
 
@@ -23,7 +23,7 @@ def _data(**overrides):
     return data
 
 
-@override_settings(HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True)
+@override_settings(MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True)
 class FilingStatusModeSwitchTests(TestCase):
     def _create_in_bracket_mode(self):
         form = FilingStatusForm(data=_data())
@@ -82,7 +82,7 @@ class FilingStatusModeSwitchTests(TestCase):
         self.assertFalse((form.save().python_code or "").strip())
 
 
-@override_settings(HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True)
+@override_settings(MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True)
 class TestPyCodeEndpointTests(TestCase):
     """
     The built-in formula preview that replaces the onecompiler.com iframe.
@@ -94,12 +94,12 @@ class TestPyCodeEndpointTests(TestCase):
     """
 
     def setUp(self):
-        # Horilla's view decorators resolve the acting employee off the user,
+        # Maxhrms's view decorators resolve the acting employee off the user,
         # so a bare create_superuser is not enough to get past them (it answers
         # 204, not 200).
         user = make_user("taxadmin", is_superuser=True)
         company = make_company("Tax Editor Co")
-        make_employee(company=company, email="taxadmin@test.horilla", user=user)
+        make_employee(company=company, email="taxadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.url = "/payroll/test-py-code/"
         self.hx = {"HTTP_HX_REQUEST": "true"}
@@ -313,7 +313,7 @@ class SavingAnUnchangedSlabTableTests(TestCase):
         self.assertIsNone(top.max_income)
 
 
-@override_settings(HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True)
+@override_settings(MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True)
 class FilingStatusTaxRulesFormTests(TestCase):
     def setUp(self):
         from payroll.models.models import FilingStatus
@@ -378,7 +378,7 @@ class FilingStatusTaxRulesFormTests(TestCase):
 
 class PythonCodeXssExemptionTests(TestCase):
     """
-    python_code holds Python source, and HorillaModel's XSS regex is built for
+    python_code holds Python source, and MaxhrmsModel's XSS regex is built for
     HTML. Its inline-event-handler pattern (on\w+\s*=) matches any assignment
     to a variable containing "on", so ordinary formulas were rejected as
     "Potential XSS content detected."

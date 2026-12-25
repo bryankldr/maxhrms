@@ -17,9 +17,9 @@ from django.utils.translation import gettext_lazy as _
 from base.forms import ModelForm
 from employee.filters import EmployeeFilter
 from employee.models import Employee
-from horilla_widgets.forms import HorillaForm
-from horilla_widgets.widgets.horilla_multi_select_field import HorillaMultiSelectField
-from horilla_widgets.widgets.select_widgets import HorillaMultiSelectWidget
+from maxhrms_widgets.forms import MaxhrmsForm
+from maxhrms_widgets.widgets.maxhrms_multi_select_field import MaxhrmsMultiSelectField
+from maxhrms_widgets.widgets.select_widgets import MaxhrmsMultiSelectWidget
 from payroll.models.models import PayPeriodSettings
 from payroll.models.payroll_batch import _ordinal
 
@@ -130,14 +130,14 @@ class PayPeriodSettingsForm(ModelForm):
         pay period stays in the list but cannot be picked (one setting per company).
         """
         from base.models import Company
-        from horilla import horilla_middlewares
+        from maxhrms import maxhrms_middlewares
 
         taken = PayPeriodSettings.objects.entire().filter(company_id__isnull=False)
         if self.instance.pk:
             taken = taken.exclude(pk=self.instance.pk)
         self.taken_company_ids = set(taken.values_list("company_id", flat=True))
         try:
-            active = horilla_middlewares.get_selected_company()
+            active = maxhrms_middlewares.get_selected_company()
         except Exception:
             active = None
         companies = Company.objects.all()
@@ -190,7 +190,7 @@ def suggest_batch_name(start, end):
     return f"{start.strftime('%d %b %Y').lstrip('0')} – {end.strftime('%d %b %Y').lstrip('0')}"
 
 
-class PayrollBatchScopeForm(HorillaForm):
+class PayrollBatchScopeForm(MaxhrmsForm):
     """
     Step one: which period, and who is in it.
 
@@ -231,9 +231,9 @@ class PayrollBatchScopeForm(HorillaForm):
         initial=SCOPE_ALL,
         widget=forms.RadioSelect,
     )
-    employee_id = HorillaMultiSelectField(
+    employee_id = MaxhrmsMultiSelectField(
         queryset=Employee.objects.none(),
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -268,7 +268,7 @@ class PayrollBatchScopeForm(HorillaForm):
 
     def clean(self):
         """
-        Not ``HorillaForm.clean``: it requires every HorillaMultiSelectField
+        Not ``MaxhrmsForm.clean``: it requires every MaxhrmsMultiSelectField
         on the form whatever the field's own ``required`` says, so the
         "everyone with an active contract" path -- which leaves the picker
         empty on purpose -- could never validate. The employee list is

@@ -11,17 +11,17 @@ from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
-from horilla.methods import handle_no_permission
-from horilla_views.cbv_methods import (
+from maxhrms.methods import handle_no_permission
+from maxhrms_views.cbv_methods import (
     check_feature_enabled,
     login_required,
     permission_required,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from offboarding.filters import LetterFilter
@@ -59,7 +59,7 @@ class ResignationLettersView(TemplateView):
     check_feature_enabled("resignation_request", OffboardingGeneralSetting),
     name="dispatch",
 )
-class ResignationListView(HorillaListView):
+class ResignationListView(MaxhrmsListView):
     """
     list view
     """
@@ -186,7 +186,7 @@ class ResignationListView(HorillaListView):
     check_feature_enabled("resignation_request", OffboardingGeneralSetting),
     name="dispatch",
 )
-class ResinationLettersNav(HorillaNavView):
+class ResinationLettersNav(MaxhrmsNavView):
     """
     Nav bar
     """
@@ -228,7 +228,7 @@ class ResinationLettersNav(HorillaNavView):
     filter_body_template = "cbv/resignation/filter.html"
     search_swap_target = "#listContainer"
     apply_first_filter = False
-    # Modern slide-over filter panel (generic/horilla_nav.html's own
+    # Modern slide-over filter panel (generic/maxhrms_nav.html's own
     # {% if modern_filter %} branch) -- same treatment as every other
     # panel this session. LetterFilter.ajax_fields carries the
     # AJAX-loaded comboboxes this needs.
@@ -251,7 +251,7 @@ class ResinationLettersNav(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class ResignationLettersFormView(HorillaFormView):
+class ResignationLettersFormView(MaxhrmsFormView):
     """
     Create and edit form for resignations
     """
@@ -317,7 +317,7 @@ class ResignationLettersFormView(HorillaFormView):
     check_feature_enabled("resignation_request", OffboardingGeneralSetting),
     name="dispatch",
 )
-class ResignationLetterDetailView(HorillaDetailedView):
+class ResignationLetterDetailView(MaxhrmsDetailedView):
     """
     detail view of resignations
     """

@@ -5,9 +5,9 @@ from django import forms
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
-from horilla.filters import (
+from maxhrms.filters import (
     FilterSet,
-    HorillaFilterSet,
+    MaxhrmsFilterSet,
     filter_by_name,
     filter_name_or_badge_terms,
 )
@@ -15,14 +15,14 @@ from horilla.filters import (
 from .models import Employee, Project, ProjectStage, Task, TimeSheet
 
 
-class ProjectFilter(HorillaFilterSet):
+class ProjectFilter(MaxhrmsFilterSet):
     search = django_filters.CharFilter(method="filter_by_project")
     search_field = django_filters.CharFilter(method="search_in")
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     ajax_fields = {
         "managers": {
             "key": "project-managers",
@@ -121,7 +121,7 @@ class TaskFilter(FilterSet):
         return queryset
 
 
-class TaskAllFilter(HorillaFilterSet):
+class TaskAllFilter(MaxhrmsFilterSet):
     search = django_filters.CharFilter(method="filter_by_task")
     end_date = django_filters.DateFilter(
         field_name="end_date",
@@ -155,7 +155,7 @@ class TaskAllFilter(HorillaFilterSet):
         label=_("Active Till"),
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     ajax_fields = {
         "project": {
             "key": "task-project",
@@ -220,7 +220,7 @@ class TaskAllFilter(HorillaFilterSet):
         return queryset
 
 
-class TimeSheetFilter(HorillaFilterSet):
+class TimeSheetFilter(MaxhrmsFilterSet):
     """
     Filter set class for Timesheet model
     """
@@ -246,7 +246,7 @@ class TimeSheetFilter(HorillaFilterSet):
     )
     search = django_filters.CharFilter(method="filter_by_employee")
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     ajax_fields = {
         "project_id": {
             "key": "timesheet-project",

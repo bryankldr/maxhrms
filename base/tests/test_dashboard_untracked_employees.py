@@ -12,7 +12,7 @@ from attendance.filters import get_expected_to_check_in
 from attendance.models import Attendance
 from base.models import EmployeeShift, EmployeeShiftDay, EmployeeShiftSchedule
 from employee.models import Employee
-from horilla.testkit.factories import make_company, make_employee, make_user
+from maxhrms.testkit.factories import make_company, make_employee, make_user
 
 
 def clock_in(employee):

@@ -77,12 +77,12 @@ set "NEED_ENV="
 if not exist .env set "NEED_ENV=1"
 findstr /C:"DB_HOST=db" .env >nul 2>&1 && set "NEED_ENV=1"
 findstr /C:"DB_ENGINE=django.db.backends.postgresql" .env >nul 2>&1 && set "NEED_ENV=1"
-findstr /C:"HORILLA_ENV=production" .env >nul 2>&1 && set "NEED_ENV=1"
+findstr /C:"MAXHRMS_ENV=production" .env >nul 2>&1 && set "NEED_ENV=1"
 if defined NEED_ENV (
     if exist .env copy .env .env.backup >nul
     echo [*] Creating .env ^(dev mode: SQLite, no Redis^)...
     > .env (
-        echo DJANGO_SETTINGS_MODULE=horilla.settings
+        echo DJANGO_SETTINGS_MODULE=maxhrms.settings
         echo SECRET_KEY=dev-secret-key-change-in-production
         echo DEBUG=True
         echo ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0,10.0.2.2
@@ -90,7 +90,7 @@ if defined NEED_ENV (
         echo TIME_ZONE=Asia/Jakarta
         echo DB_INIT_PASSWORD=dev-init-password-change-in-production
         echo DB_ENGINE=django.db.backends.sqlite3
-        echo DB_NAME=horilla_dev.sqlite3
+        echo DB_NAME=maxhrms_dev.sqlite3
     )
 ) else (
     echo [!] .env already exists - not overwritten. Make sure dev mode is active.

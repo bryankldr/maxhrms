@@ -12,12 +12,12 @@ from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import gettext_noop
 
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from notifications.signals import notify
@@ -43,7 +43,7 @@ class InterviewViewPage(TemplateView):
 @method_decorator(
     recruitment_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class InterviewNavView(HorillaNavView):
+class InterviewNavView(MaxhrmsNavView):
     """
     nav bar of the page
     """
@@ -86,7 +86,7 @@ class InterviewNavView(HorillaNavView):
 @method_decorator(
     recruitment_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class InterviewLIstView(HorillaListView):
+class InterviewLIstView(MaxhrmsListView):
     """
     list view of the page
     """
@@ -156,7 +156,7 @@ class InterviewLIstView(HorillaListView):
 @method_decorator(
     recruitment_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class InterviewDetailView(HorillaDetailedView):
+class InterviewDetailView(MaxhrmsDetailedView):
     """
     detailed view
     """
@@ -183,7 +183,7 @@ class InterviewDetailView(HorillaDetailedView):
 @method_decorator(
     manager_can_enter(perm="recruitment.add_interviewschedule"), name="dispatch"
 )
-class InterviewForm(HorillaFormView):
+class InterviewForm(MaxhrmsFormView):
     """
     form view
     """

@@ -23,24 +23,24 @@ from django.views.generic import View
 
 from base.forms import AddToUserGroupForm, ModelForm, forms
 from base.methods import paginator_qry
-from base.templatetags.horillafilters import app_installed
+from base.templatetags.maxhrmsfilters import app_installed
 from base.views import get_models_in_app
 from employee.cbv.accessibility import allocation_accessibility
 from employee.models import Employee, EmployeeBankDetails, EmployeeWorkInformation
 from employee.models import models as django_models
-from horilla.horilla_middlewares import _thread_locals
-from horilla.http import HorillaRedirect
-from horilla.methods import handle_no_permission
-from horilla_views.cbv_methods import (
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.http import MaxhrmsRedirect
+from maxhrms.methods import handle_no_permission
+from maxhrms_views.cbv_methods import (
     allocation_manager_can_enter,
     hx_request_required,
     login_required,
     render_template,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
     TemplateView,
 )
 
@@ -93,7 +93,7 @@ class _KeepInstanceIdMixin:
 
 
 @method_decorator(login_required, name="dispatch")
-class AllocationView(HorillaDetailedView):
+class AllocationView(MaxhrmsDetailedView):
     """
     AllocationView
     """
@@ -115,7 +115,7 @@ class AllocationView(HorillaDetailedView):
             candidate = Candidate.objects.filter(pk=pk).first()
             if not candidate:
                 messages.error(request, _("Record not found."))
-                return HorillaFormView.HttpResponse()
+                return MaxhrmsFormView.HttpResponse()
             if not allocation_accessibility(request, candidate):
                 return handle_no_permission(request)
             # set candidate to request for accessing inside work info signal
@@ -146,12 +146,12 @@ class AllocationView(HorillaDetailedView):
                 messages.info(
                     request, _("Allocation feature not possible to this candidate")
                 )
-                return HorillaFormView.HttpResponse()
+                return MaxhrmsFormView.HttpResponse()
         else:
             instance = Employee.objects.filter(pk=pk).first()
             if not instance:
                 messages.error(request, _("Employee not found."))
-                return HorillaFormView.HttpResponse()
+                return MaxhrmsFormView.HttpResponse()
             if not allocation_accessibility(request, instance):
                 return handle_no_permission(request)
 
@@ -306,7 +306,7 @@ class BankInfo(ModelForm):
 
 
 @method_decorator(login_required, name="dispatch")
-class PersonalFormView(HorillaFormView):
+class PersonalFormView(MaxhrmsFormView):
     """
     PersonalFormView
     """
@@ -359,7 +359,7 @@ class PersonalFormView(HorillaFormView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(allocation_manager_can_enter(), name="dispatch")
-class WorkFormView(HorillaFormView):
+class WorkFormView(MaxhrmsFormView):
     """
     WorkFormView
     """
@@ -425,7 +425,7 @@ def work_info_post_save(sender, instance, created, **kwargs):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(allocation_manager_can_enter(), name="dispatch")
-class BankFormView(HorillaFormView):
+class BankFormView(MaxhrmsFormView):
     """
     WorkFormView
     """
@@ -678,7 +678,7 @@ if app_installed("asset"):
 
     @method_decorator(login_required, name="dispatch")
     @method_decorator(allocation_manager_can_enter(), name="dispatch")
-    class AssetAllocationList(_KeepInstanceIdMixin, HorillaListView):
+    class AssetAllocationList(_KeepInstanceIdMixin, MaxhrmsListView):
         """
         AssetAllocationLists
         """
@@ -843,7 +843,7 @@ if app_installed("asset"):
 
     @method_decorator(login_required, name="dispatch")
     @method_decorator(allocation_manager_can_enter(), name="dispatch")
-    class AssetCategoryAllocationList(_KeepInstanceIdMixin, HorillaListView):
+    class AssetCategoryAllocationList(_KeepInstanceIdMixin, MaxhrmsListView):
         """
         Lists asset categories for the employee and lets managers raise an
         AssetRequest for the selected categories instead of allocating an
@@ -1049,7 +1049,7 @@ class GroupAssignView(TemplateView):
         employee_id = request.GET.get("employee")
         employee = Employee.objects.filter(id=employee_id).first()
         if not employee:
-            return HorillaRedirect(request, message=_("Employee not found"))
+            return MaxhrmsRedirect(request, message=_("Employee not found"))
         groups = employee.employee_user_id.groups.all()
         form = AddToUserGroupForm(
             initial={
@@ -1374,12 +1374,12 @@ class Summary(TemplateView):
         instance_id = request.GET.get("instance_id")
 
         if not instance_id:
-            return HorillaRedirect(request, message=_("Employee ID missing."))
+            return MaxhrmsRedirect(request, message=_("Employee ID missing."))
 
         try:
             Employee.objects.get(pk=instance_id)
         except Employee.DoesNotExist:
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("No Employee found matching the query.")
             )
 

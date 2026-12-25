@@ -320,7 +320,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Time at which the horilla will automatically check out the employee "
+"Time at which the maxhrms will automatically check out the employee "
 "attendance if they forget."
 msgstr ""
 
@@ -905,7 +905,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Authenticate with your password to initialize the Horilla HRMS database."
+"Authenticate with your password to initialize the Maxhrms HRMS database."
 msgstr ""
 
 msgid ""
@@ -1086,7 +1086,7 @@ msgstr ""
 "                        "
 
 msgid ""
-"Post job openings directly to LinkedIn and manage applicants from Horilla."
+"Post job openings directly to LinkedIn and manage applicants from Maxhrms."
 msgstr ""
 
 #, python-format
@@ -1290,7 +1290,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Bring your data into Horilla. Every file is matched and checked before "
+"Bring your data into Maxhrms. Every file is matched and checked before "
 "anything is saved."
 msgstr ""
 
@@ -1643,7 +1643,7 @@ msgstr ""
 
 msgid ""
 "Python formulas are turned off on this server. Use tax slabs, or ask whoever "
-"runs Horilla to set HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True."
+"runs Maxhrms to set MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True."
 msgstr ""
 
 #, python-format
@@ -2835,7 +2835,7 @@ msgstr ""
 
 msgid ""
 "Meta app secret, used to verify the X-Hub-Signature-256 header on incoming "
-"webhook calls. Without it Horilla cannot tell a real delivery from a forged "
+"webhook calls. Without it Maxhrms cannot tell a real delivery from a forged "
 "one, so unsigned payloads are rejected. Find it under App Settings > Basic "
 "in the Meta developer console."
 msgstr ""

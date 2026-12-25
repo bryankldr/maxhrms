@@ -10,7 +10,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.filters import PayAdjustmentFilter
 from payroll.forms.component_forms import PayAdjustmentBulkForm, PayAdjustmentForm
 from payroll.models.models import (
@@ -29,10 +29,10 @@ class Fixture(TestCase):
         self.company = make_company("Adjust Co")
         # Named and badged, so a name or badge ID search can tell them apart.
         self.adam = make_employee(
-            company=self.company, email="adam-adj@test.horilla", first_name="Adam"
+            company=self.company, email="adam-adj@test.maxhrms", first_name="Adam"
         )
         self.bea = make_employee(
-            company=self.company, email="bea-adj@test.horilla", first_name="Bea"
+            company=self.company, email="bea-adj@test.maxhrms", first_name="Bea"
         )
         for employee, badge in ((self.adam, "ADJ001"), (self.bea, "ADJ002")):
             employee.badge_id = badge
@@ -767,7 +767,7 @@ class ViewTests(Fixture):
     def setUp(self):
         super().setUp()
         user = make_user("adjadmin", is_superuser=True)
-        make_employee(company=self.company, email="adjadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="adjadmin@test.maxhrms", user=user)
         self.client.force_login(user)
 
     def get(self, name, *args, **params):

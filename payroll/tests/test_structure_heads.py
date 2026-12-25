@@ -15,7 +15,7 @@ worse than one that explains nothing: it would be believed.
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.models.models import Allowance, Deduction, FilingStatus, SalaryStructure
 
 
@@ -23,7 +23,7 @@ class ExampleHeadTests(TestCase):
     def setUp(self):
         user = make_user("headadmin", is_superuser=True)
         company = make_company("Head Co")
-        make_employee(company=company, email="headadmin@test.horilla", user=user)
+        make_employee(company=company, email="headadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
         self.structure = SalaryStructure.objects.create(title="Heads")
@@ -157,7 +157,7 @@ class TaxBaseTests(TestCase):
     def setUp(self):
         user = make_user("baseadmin", is_superuser=True)
         company = make_company("Base Co")
-        make_employee(company=company, email="baseadmin@test.horilla", user=user)
+        make_employee(company=company, email="baseadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
         self.structure = SalaryStructure.objects.create(title="Base")
@@ -255,7 +255,7 @@ class LossOfPayLineTests(TestCase):
     def setUp(self):
         user = make_user("lopadmin", is_superuser=True)
         company = make_company("LOP Co")
-        make_employee(company=company, email="lopadmin@test.horilla", user=user)
+        make_employee(company=company, email="lopadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
         self.structure = SalaryStructure.objects.create(title="LOP")

@@ -1725,8 +1725,8 @@ msgstr "App Secret"
 msgid "WhatsApp Integration"
 msgstr "Integrasi WhatsApp"
 
-msgid "Enable this to integrate WhatsApp to Horilla."
-msgstr "Aktifkan ini untuk mengintegrasikan WhatsApp ke Horilla."
+msgid "Enable this to integrate WhatsApp to Maxhrms."
+msgstr "Aktifkan ini untuk mengintegrasikan WhatsApp ke Maxhrms."
 
 msgid "Create Message Template and Flows"
 msgstr "Buat Template Pesan dan Alur"

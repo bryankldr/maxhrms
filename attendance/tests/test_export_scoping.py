@@ -14,8 +14,8 @@ from django.test import Client, TestCase
 from django.urls import reverse
 
 from attendance.models import Attendance
-from horilla.testkit import make_company, make_employee, make_user
-from horilla.testkit.factories import make_attendance
+from maxhrms.testkit import make_company, make_employee, make_user
+from maxhrms.testkit.factories import make_attendance
 
 
 class ExportScopingTests(TestCase):

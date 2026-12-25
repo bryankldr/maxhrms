@@ -49,11 +49,11 @@ from employee.models import (
     Policy,
     PolicyMultipleFile,
 )
-from horilla import horilla_middlewares
-from horilla_audit.models import AccountBlockUnblock
-from horilla_auth.models import HorillaUser
-from horilla_widgets.widgets.horilla_multi_select_field import HorillaMultiSelectField
-from horilla_widgets.widgets.select_widgets import HorillaMultiSelectWidget
+from maxhrms import maxhrms_middlewares
+from maxhrms_audit.models import AccountBlockUnblock
+from maxhrms_auth.models import MaxhrmsUser
+from maxhrms_widgets.widgets.maxhrms_multi_select_field import MaxhrmsMultiSelectField
+from maxhrms_widgets.widgets.select_widgets import MaxhrmsMultiSelectWidget
 
 logger = logging.getLogger(__name__)
 
@@ -68,7 +68,7 @@ class ModelForm(forms.ModelForm):
 
         reload_queryset(self.fields)
 
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
 
         today = date.today()
         now = datetime.now()
@@ -177,7 +177,7 @@ class ModelForm(forms.ModelForm):
 
 class UserForm(ModelForm):
     """
-    Form for HorillaUser model
+    Form for MaxhrmsUser model
     """
 
     class Meta:
@@ -186,12 +186,12 @@ class UserForm(ModelForm):
         """
 
         fields = ("groups",)
-        model = HorillaUser
+        model = MaxhrmsUser
 
 
 class UserPermissionForm(ModelForm):
     """
-    Form for HorillaUser model
+    Form for MaxhrmsUser model
     """
 
     class Meta:
@@ -200,7 +200,7 @@ class UserPermissionForm(ModelForm):
         """
 
         fields = ("groups", "user_permissions")
-        model = HorillaUser
+        model = MaxhrmsUser
 
 
 class EmployeeForm(ModelForm):
@@ -755,10 +755,10 @@ class PolicyForm(ModelForm):
     PolicyForm
     """
 
-    employees = HorillaMultiSelectField(
+    employees = MaxhrmsMultiSelectField(
         queryset=Employee.objects.all(),
         required=False,
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -881,9 +881,9 @@ class DisciplinaryActionForm(ModelForm):
             "start_date": forms.DateInput(attrs={"type": "date"}),
         }
 
-    employee_id = HorillaMultiSelectField(
+    employee_id = MaxhrmsMultiSelectField(
         queryset=Employee.objects.filter(employee_work_info__isnull=False),
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -915,7 +915,7 @@ class DisciplinaryActionForm(ModelForm):
         cleaned_data = super().clean()
 
         # Remove 'employee_id' field error if it's handled manually
-        if isinstance(self.fields["employee_id"], HorillaMultiSelectField):
+        if isinstance(self.fields["employee_id"], MaxhrmsMultiSelectField):
             self.errors.pop("employee_id", None)
             employee_data = self.fields["employee_id"].queryset.filter(
                 id__in=self.data.getlist("employee_id")

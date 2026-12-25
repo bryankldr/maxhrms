@@ -11,9 +11,9 @@ from django.template.loader import render_to_string
 from django.utils.translation import gettext as _
 
 from employee.models import Employee
-from horilla.filters import HorillaFilterSet
-from horilla.horilla_middlewares import _thread_locals
-from horilla_auth.models import HorillaUser
+from maxhrms.filters import MaxhrmsFilterSet
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms_auth.models import MaxhrmsUser
 
 PERMISSION_FIELD = "employee_user_id__user_permissions"
 PERMISSION_BACKEND = "base.auth_backends.CompanyScopedBackend"
@@ -32,7 +32,7 @@ def _filter_form_structured(self):
     return table_html
 
 
-class AccessibilityFilter(HorillaFilterSet):
+class AccessibilityFilter(MaxhrmsFilterSet):
     """
     Accessibility Filter with dynamic OR logic between fields
     """
@@ -131,7 +131,7 @@ class AccessibilityFilter(HorillaFilterSet):
                 permission_q = Q(pk__in=queryset.values("pk")) if or_conditions else Q()
                 for permission in permissions:
                     permission_q |= Q(
-                        employee_user_id__in=HorillaUser.objects.with_perm(
+                        employee_user_id__in=MaxhrmsUser.objects.with_perm(
                             permission, backend=PERMISSION_BACKEND
                         )
                     )

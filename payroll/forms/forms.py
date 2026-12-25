@@ -13,8 +13,8 @@ from base.forms import Form, ModelForm
 from employee.filters import EmployeeFilter
 from employee.forms import MultipleFileField
 from employee.models import Employee
-from horilla_widgets.widgets.horilla_multi_select_field import HorillaMultiSelectField
-from horilla_widgets.widgets.select_widgets import HorillaMultiSelectWidget
+from maxhrms_widgets.widgets.maxhrms_multi_select_field import MaxhrmsMultiSelectField
+from maxhrms_widgets.widgets.select_widgets import MaxhrmsMultiSelectWidget
 from payroll.context_processors import get_active_employees
 from payroll.models.models import (
     Contract,
@@ -370,10 +370,10 @@ class EncashmentEligibilityForm(ModelForm):
     redeem-unit amounts and the enable/disable toggle.
     """
 
-    employees = HorillaMultiSelectField(
+    employees = MaxhrmsMultiSelectField(
         queryset=Employee.objects.all(),
         required=False,
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",

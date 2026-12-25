@@ -1,4 +1,4 @@
-# **HORILLA GDRIVE  BACKUP AUTOMATION  DOCUMENTATION**
+# **MAXHRMS GDRIVE  BACKUP AUTOMATION  DOCUMENTATION**
 
 MAX HRMS GDrive Backup is a feature designed to automate the backup of important files, 	including media and databases, using a Google service account and a Google Drive shared folder ID. This functionality ensures that critical data is securely and consistently backed up to Google Drive, leveraging the reliability and accessibility of Google's cloud storage. MAX HRMS GDrive Backup can perform backups without direct user intervention by utilizing a service account, providing a seamless and efficient data protection and recovery solution. This feature is handy for maintaining up-to-date backups, safeguarding against data loss, and facilitating easy access to important files.
 

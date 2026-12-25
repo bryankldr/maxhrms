@@ -23,8 +23,8 @@ from base.models import (
     PenaltyAccounts,
 )
 from employee.models import Employee, Policy
-from horilla.client_ip import client_ip
-from horilla.methods import get_horilla_model_class
+from maxhrms.client_ip import client_ip
+from maxhrms.methods import get_maxhrms_model_class
 
 
 @receiver(post_save, sender=Company)
@@ -68,7 +68,7 @@ def create_deduction_cutleave_from_penalty(sender, instance, created, **kwargs):
     if created:
         penalty_amount = instance.penalty_amount
         if apps.is_installed("payroll") and penalty_amount:
-            Deduction = get_horilla_model_class(app_label="payroll", model="deduction")
+            Deduction = get_maxhrms_model_class(app_label="payroll", model="deduction")
             penalty = Deduction()
             if instance.late_early_id:
                 penalty.title = f"{instance.late_early_id.get_type_display()} penalty"
@@ -135,7 +135,7 @@ def delete_deduction_cutleave_from_penalty(sender, instance, **kwargs):
     """
     # Check if the deduction model is installed
     if apps.is_installed("payroll"):
-        Deduction = get_horilla_model_class(app_label="payroll", model="deduction")
+        Deduction = get_maxhrms_model_class(app_label="payroll", model="deduction")
 
         deduction_ids = (instance.additional_info or {}).get("deduction_ids")
         if deduction_ids:
@@ -256,7 +256,7 @@ _HRMS_GROUP_MIGRATE_APPS = {
     "project",
     "pms",
     "biometric",
-    "horilla_documents",
+    "maxhrms_documents",
 }
 
 # name -> permission rules
@@ -278,7 +278,7 @@ _DEFAULT_HRMS_GROUPS = {
             "onboarding",
             "offboarding",
             "asset",
-            "horilla_documents",
+            "maxhrms_documents",
             "helpdesk",
             "pms",
         ),
@@ -371,9 +371,9 @@ _ALL_HRMS_APP_LABELS = (
     "project",
     "pms",
     "biometric",
-    "horilla_documents",
-    "horilla_automations",
-    "horilla_audit",
+    "maxhrms_documents",
+    "maxhrms_automations",
+    "maxhrms_audit",
     "accessibility",
 )
 

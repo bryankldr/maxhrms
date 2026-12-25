@@ -4,8 +4,8 @@ from datetime import date
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
-from horilla.testkit.factories import make_payslip
+from maxhrms.testkit import make_company, make_employee
+from maxhrms.testkit.factories import make_payslip
 from payroll.methods import batch_run
 from payroll.methods.methods import compute_salary_on_period, months_between_range
 from payroll.models.models import Contract
@@ -18,7 +18,7 @@ END = date(2026, 10, 14)
 class CrossMonthTests(TestCase):
     def setUp(self):
         company = make_company("Cross Co")
-        self.employee = make_employee(company=company, email="cross@test.horilla")
+        self.employee = make_employee(company=company, email="cross@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         make_active_contract(self.employee, wage=30000.0)
 

@@ -13,7 +13,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from django_apscheduler.models import DjangoJob, DjangoJobExecution
 
-from horilla.scheduling import get_registered_jobs
+from maxhrms.scheduling import get_registered_jobs
 
 
 class TrimSchedulerHistoryTests(TestCase):
@@ -25,7 +25,7 @@ class TrimSchedulerHistoryTests(TestCase):
             job=self.job, status=status, run_time=timezone.now() - age
         )
 
-    @override_settings(HORILLA_SCHEDULER_HISTORY_DAYS=7)
+    @override_settings(MAXHRMS_SCHEDULER_HISTORY_DAYS=7)
     def test_runs_older_than_the_retention_go(self):
         from base.scheduler import trim_scheduler_history
 
@@ -44,7 +44,7 @@ class TrimSchedulerHistoryTests(TestCase):
         )
         self.assertIn("Deleted 2 scheduler job runs older than 7 days", logs.output[0])
 
-    @override_settings(HORILLA_SCHEDULER_HISTORY_DAYS=30)
+    @override_settings(MAXHRMS_SCHEDULER_HISTORY_DAYS=30)
     def test_the_retention_is_a_setting(self):
         from base.scheduler import trim_scheduler_history
 
@@ -52,7 +52,7 @@ class TrimSchedulerHistoryTests(TestCase):
         trim_scheduler_history()
         self.assertEqual(DjangoJobExecution.objects.count(), 1)
 
-    @override_settings(HORILLA_SCHEDULER_HISTORY_DAYS=0)
+    @override_settings(MAXHRMS_SCHEDULER_HISTORY_DAYS=0)
     def test_at_least_a_day_is_kept(self):
         from base.scheduler import trim_scheduler_history
 
@@ -65,7 +65,7 @@ class TrimSchedulerHistoryTests(TestCase):
 
     def test_metrics_report_the_retained_runs(self):
         from base.scheduler import trim_scheduler_history
-        from horilla.observability import scheduler_metrics
+        from maxhrms.observability import scheduler_metrics
 
         self.run_at(timedelta(days=30), status=DjangoJobExecution.ERROR)
         self.run_at(timedelta(hours=1))
@@ -73,10 +73,10 @@ class TrimSchedulerHistoryTests(TestCase):
 
         metrics = scheduler_metrics()
         self.assertIn(
-            'horilla_scheduler_executions_total{status="Executed"} 1', metrics
+            'maxhrms_scheduler_executions_total{status="Executed"} 1', metrics
         )
         self.assertNotIn('status="Error!"', metrics)
-        self.assertIn("# TYPE horilla_scheduler_executions_total gauge", metrics)
+        self.assertIn("# TYPE maxhrms_scheduler_executions_total gauge", metrics)
 
     def test_it_runs_daily(self):
         importlib.import_module("base.scheduler")
@@ -88,8 +88,8 @@ class TrimSchedulerHistoryTests(TestCase):
 
     def test_metrics_report_overdue_jobs(self):
         """next_run_time is a DateTimeField; comparing it with time.time() raised."""
-        from horilla.observability import scheduler_metrics
+        from maxhrms.observability import scheduler_metrics
 
         self.job.next_run_time = timezone.now() - timedelta(minutes=5)
         self.job.save()
-        self.assertIn("horilla_scheduler_jobs_overdue 1", scheduler_metrics())
+        self.assertIn("maxhrms_scheduler_jobs_overdue 1", scheduler_metrics())

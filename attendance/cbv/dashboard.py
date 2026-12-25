@@ -13,8 +13,8 @@ from attendance.cbv.attendances import OTAttendancesList, ValidateAttendancesLis
 from attendance.filters import LateComeEarlyOutFilter
 from attendance.models import AttendanceLateComeEarlyOut, AttendanceValidationCondition
 from base.methods import filtersubordinates
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.views import HorillaListView
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.views import MaxhrmsListView
 
 
 @method_decorator(login_required, name="dispatch")
@@ -86,7 +86,7 @@ class DashboardaAttendanceOT(OTAttendancesList):
 
 
 @method_decorator(login_required, name="dispatch")
-class DashboardOnBreak(HorillaListView):
+class DashboardOnBreak(MaxhrmsListView):
     """
     view for on break employee list
     """

@@ -15,8 +15,8 @@ from django.test import TestCase
 from django.urls import reverse
 
 from base.models import CompanyLeaves, Holidays
-from horilla.testkit import make_company, make_employee, make_user
-from horilla_ldap.models import LDAPSettings
+from maxhrms.testkit import make_company, make_employee, make_user
+from maxhrms_ldap.models import LDAPSettings
 
 HX = {"HTTP_HX_REQUEST": "true"}
 DENIED_TEMPLATE = "decorator_404.html"
@@ -25,7 +25,7 @@ DENIED_TEMPLATE = "decorator_404.html"
 def _user_with(codenames=(), username="actor", superuser=False):
     company = make_company(f"{username} Co")
     user = make_user(username, is_superuser=superuser)
-    make_employee(company=company, email=f"{username}@test.horilla", user=user)
+    make_employee(company=company, email=f"{username}@test.maxhrms", user=user)
     for codename in codenames:
         user.user_permissions.add(Permission.objects.get(codename=codename))
     return user
@@ -170,7 +170,7 @@ class LdapSettingsPermissionTests(TestCase):
     DATA = {}
 
     def _post(self):
-        from horilla_ldap.forms import LDAPSettingsForm
+        from maxhrms_ldap.forms import LDAPSettingsForm
 
         data = {
             name: "on" if f.__class__.__name__ == "BooleanField" else "ldap.example.com"

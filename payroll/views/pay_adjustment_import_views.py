@@ -12,7 +12,7 @@ from django.utils.translation import ngettext
 from django.views.decorators.http import require_http_methods
 
 from base.import_template_data import import_template_frame, write_import_xlsx
-from horilla.decorators import login_required, permission_required
+from maxhrms.decorators import login_required, permission_required
 from payroll.methods.pay_adjustment_import import (
     HEADERS,
     SheetProblem,

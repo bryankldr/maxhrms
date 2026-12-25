@@ -41,7 +41,7 @@ pip install boto3 botocore django-storages
 In MAX HRMS's `settings.py`, remove any existing media root configuration, and replace it with the following AWS-specific settings:
 
 ```python
-# horilla/settings.py
+# maxhrms/settings.py
 
 INSTALLED_APPS = [  
     ...  
@@ -56,7 +56,7 @@ AWS_ACCESS_KEY_ID = "<your-access-key>"
 AWS_SECRET_ACCESS_KEY = "<your-access-key-secret>"  
 AWS_STORAGE_BUCKET_NAME = "<your-s3-bucket-name>"  
 AWS_S3_REGION_NAME = "<aws-region>"  
-DEFAULT_FILE_STORAGE = 'horilla.storage_backends.PrivateMediaStorage'  
+DEFAULT_FILE_STORAGE = 'maxhrms.storage_backends.PrivateMediaStorage'  
 AWS_S3_ADDRESSING_STYLE = "virtual"
 
 MEDIA_URL = (  
@@ -69,11 +69,11 @@ MEDIA_ROOT = (
 
 #### **2.3 Create Custom Storage Backend**
 
-Next, create a new file called `storage_backends.py` in the `horilla` directory. This file will define a custom storage backend that ensures files are stored privately in your S3 bucket.
+Next, create a new file called `storage_backends.py` in the `maxhrms` directory. This file will define a custom storage backend that ensures files are stored privately in your S3 bucket.
 ```python
 
 """  
-horilla/horilla_backends.py  
+maxhrms/maxhrms_backends.py  
 """
 
 from django.db import models  

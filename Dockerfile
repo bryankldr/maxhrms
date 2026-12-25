@@ -56,7 +56,7 @@ RUN pip show en_core_web_sm | grep -qx "Version: ${SPACY_MODEL_VERSION}" \
          pip show en_core_web_sm | grep -i version; exit 1; }
 
 # Docs stage - builds the VitePress site served by Django at /docs/
-# (horilla.urls.docs_view). Skipped content is cheap: npm ci is cached
+# (maxhrms.urls.docs_view). Skipped content is cheap: npm ci is cached
 # unless package*.json or docs/ change.
 FROM node:20-alpine AS docs
 WORKDIR /app
@@ -140,20 +140,20 @@ RUN mkdir -p staticfiles media \
 
 USER appuser
 
-# Build metadata. VERSION should match horilla/__version__.py and the release
+# Build metadata. VERSION should match maxhrms/__version__.py and the release
 # tag; the publish workflow passes all three and fails if they disagree.
 ARG VERSION=dev
 ARG VCS_REF=unknown
 ARG BUILD_DATE=unknown
-LABEL org.opencontainers.image.title="Horilla HR" \
+LABEL org.opencontainers.image.title="Maxhrms HR" \
       org.opencontainers.image.description="Free and open source HR software" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.source="https://github.com/horilla/horilla-hr" \
-      org.opencontainers.image.url="https://www.horilla.com" \
-      org.opencontainers.image.documentation="https://docs.horilla.com" \
-      org.opencontainers.image.vendor="Horilla" \
+      org.opencontainers.image.source="https://github.com/maxhrms/maxhrms-hr" \
+      org.opencontainers.image.url="https://www.maxhrms.com" \
+      org.opencontainers.image.documentation="https://docs.maxhrms.com" \
+      org.opencontainers.image.vendor="Maxhrms" \
       org.opencontainers.image.licenses="LGPL-2.1"
 
 EXPOSE 8000
@@ -166,4 +166,4 @@ HEALTHCHECK --interval=30s --timeout=30s --start-period=10m --retries=3 \
     CMD curl -f http://localhost:8000/health/ || exit 1
 
 ENTRYPOINT ["/entrypoint.sh"]
-CMD ["gunicorn", "horilla.wsgi:application", "--config", "docker/gunicorn.conf.py"]
+CMD ["gunicorn", "maxhrms.wsgi:application", "--config", "docker/gunicorn.conf.py"]

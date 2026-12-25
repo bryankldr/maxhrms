@@ -34,15 +34,15 @@ EXIT_COUNT = 7
 # employees are load-bearing for the Roles & Permissions demo and must stay
 # untouched (still active, still with their original join date).
 _PROTECTED_EMAILS = {
-    "alexander.smith@horilla.com",
-    "michael.brown@horilla.com",
-    "sarah.anderson@horilla.com",
-    "emily.clark@horilla.com",
-    "jessica.evans@horilla.com",
-    "benjamin.parker@horilla.com",
-    "lily.campbell@horilla.com",
-    "matthew.harris@horilla.com",
-    "david.king@horilla.com",
+    "alexander.smith@maxhrms.com",
+    "michael.brown@maxhrms.com",
+    "sarah.anderson@maxhrms.com",
+    "emily.clark@maxhrms.com",
+    "jessica.evans@maxhrms.com",
+    "benjamin.parker@maxhrms.com",
+    "lily.campbell@maxhrms.com",
+    "matthew.harris@maxhrms.com",
+    "david.king@maxhrms.com",
 }
 
 

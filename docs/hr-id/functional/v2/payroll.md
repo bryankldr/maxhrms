@@ -19,7 +19,7 @@ Jika Anda menggunakan versi lama, berikut perubahan yang akan Anda perhatikan le
 - **Slip gaji menunjukkan perhitungannya.** Panel Tax Working menjelaskan cara pajak penghasilan dihitung, baris per baris.
 - **Periode gaji diatur per perusahaan**, dengan opsi pembuatan slip gaji otomatis.
 - **Generasi lebih cepat.** Slip gaji dibangun dalam irisan paralel dengan dialog kemajuan.
-- **Rumus pajak Python mati secara default.** Membuat atau mengeditnya memerlukan `HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True` di berkas `.env`.
+- **Rumus pajak Python mati secara default.** Membuat atau mengeditnya memerlukan `MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True` di berkas `.env`.
 
 ## **Bagaimana modul ini tersusun**
 

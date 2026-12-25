@@ -19,7 +19,7 @@ from django.test import RequestFactory, TestCase
 from django.urls import reverse
 
 from geofencing.models import GeoFencing
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 FENCE = {
     "latitude": "12.97",
@@ -91,7 +91,7 @@ class WhereTheFenceIsReadTests(TestCase):
         self.acme = make_company("Acme")
         self.user = make_user("fence-employee")
         self.employee = make_employee(
-            company=self.acme, email="fence-employee@test.horilla", user=self.user
+            company=self.acme, email="fence-employee@test.maxhrms", user=self.user
         )
 
     def request_for(self, company):
@@ -107,7 +107,7 @@ class WhereTheFenceIsReadTests(TestCase):
     def test_the_api_punch_check_enforces_the_global_fence(self, nominatim):
         from types import SimpleNamespace
 
-        from horilla_api.api_views.attendance.views import geofence_denial
+        from maxhrms_api.api_views.attendance.views import geofence_denial
 
         nominatim.return_value.reverse.return_value = MagicMock()
         make_fence(None, start=True)
@@ -117,14 +117,14 @@ class WhereTheFenceIsReadTests(TestCase):
         location_check.assert_called_once()
 
     def test_no_fence_at_all_lets_the_punch_through(self, nominatim):
-        from horilla_api.api_views.attendance.views import geofence_denial
+        from maxhrms_api.api_views.attendance.views import geofence_denial
 
         with patch(self.LOCATION_CHECK) as location_check:
             self.assertIsNone(geofence_denial(self.request_for(self.acme)))
         location_check.assert_not_called()
 
     def test_the_mobile_config_reports_the_global_fence(self, nominatim):
-        from horilla_api.api_views.mobile.views import _geofence_block
+        from maxhrms_api.api_views.mobile.views import _geofence_block
 
         nominatim.return_value.reverse.return_value = MagicMock()
         make_fence(None, radius_in_meters=500)
@@ -133,7 +133,7 @@ class WhereTheFenceIsReadTests(TestCase):
         self.assertEqual(block["radius_in_meters"], 500)
 
     def test_the_mobile_config_is_off_without_any_fence(self, nominatim):
-        from horilla_api.api_views.mobile.views import _geofence_block
+        from maxhrms_api.api_views.mobile.views import _geofence_block
 
         self.assertEqual(_geofence_block(self.employee), {"enabled": False})
 
@@ -169,7 +169,7 @@ class WhereTheFenceIsReadTests(TestCase):
         self, nominatim
     ):
         from attendance.methods.utils import geofence_denial_web
-        from horilla_api.api_views.mobile.views import _geofence_block
+        from maxhrms_api.api_views.mobile.views import _geofence_block
 
         nominatim.return_value.reverse.return_value = MagicMock()
         make_fence(None, start=True)
@@ -188,7 +188,7 @@ class FenceButtonWithAllCompaniesTests(TestCase):
         self.acme = make_company("Acme")
         self.user = make_user("fence-button-user")
         make_employee(
-            company=self.acme, email="fence-button@test.horilla", user=self.user
+            company=self.acme, email="fence-button@test.maxhrms", user=self.user
         )
         # reload: the user still holds the employee object created above, whose work information
         # was cached before the company was set
@@ -201,14 +201,14 @@ class FenceButtonWithAllCompaniesTests(TestCase):
         return request
 
     def test_all_companies_uses_the_employees_own_company(self, nominatim):
-        from base.templatetags.horillafilters import is_geofencing_enabled
+        from base.templatetags.maxhrmsfilters import is_geofencing_enabled
 
         nominatim.return_value.reverse.return_value = MagicMock()
         make_fence(None, start=True)
         self.assertTrue(is_geofencing_enabled(self.request("all")))
 
     def test_all_companies_follows_a_switched_off_company_fence(self, nominatim):
-        from base.templatetags.horillafilters import is_geofencing_enabled
+        from base.templatetags.maxhrmsfilters import is_geofencing_enabled
 
         nominatim.return_value.reverse.return_value = MagicMock()
         make_fence(None, start=True)
@@ -216,14 +216,14 @@ class FenceButtonWithAllCompaniesTests(TestCase):
         self.assertFalse(is_geofencing_enabled(self.request("all")))
 
     def test_a_selected_company_still_uses_that_company(self, nominatim):
-        from base.templatetags.horillafilters import is_geofencing_enabled
+        from base.templatetags.maxhrmsfilters import is_geofencing_enabled
 
         nominatim.return_value.reverse.return_value = MagicMock()
         make_fence(None, start=True)
         self.assertTrue(is_geofencing_enabled(self.request(str(self.acme.pk))))
 
     def test_no_fence_means_no_location_is_requested(self, nominatim):
-        from base.templatetags.horillafilters import is_geofencing_enabled
+        from base.templatetags.maxhrmsfilters import is_geofencing_enabled
 
         self.assertFalse(is_geofencing_enabled(self.request("all")))
 
@@ -234,7 +234,7 @@ class SetupPageTests(TestCase):
         self.acme = make_company("Acme")
         self.admin = make_user("fence-admin", is_superuser=True)
         make_employee(
-            company=self.acme, email="fence-admin@test.horilla", user=self.admin
+            company=self.acme, email="fence-admin@test.maxhrms", user=self.admin
         )
         self.client.force_login(self.admin)
         self.url = reverse("geo-config")
@@ -310,7 +310,7 @@ class WebPunchWithAllCompaniesTests(TestCase):
         # middleware puts their own company back in the session
         self.user = make_user("fence-punch-user", is_superuser=True)
         make_employee(
-            company=self.acme, email="fence-punch@test.horilla", user=self.user
+            company=self.acme, email="fence-punch@test.maxhrms", user=self.user
         )
         self.user = type(self.user).objects.get(pk=self.user.pk)
         # the setting the view reads when "all companies" is selected
@@ -436,12 +436,12 @@ class MultiFenceTests(TestCase):
         self.assertIsNotNone(self.denial_web(near_global, self.acme))
 
     def test_mobile_block_lists_all_sites(self, nominatim):
-        from horilla_api.api_views.mobile.views import _geofence_block
+        from maxhrms_api.api_views.mobile.views import _geofence_block
 
         nominatim.return_value.reverse.return_value = MagicMock()
         self.user = make_user("multi-fence-employee")
         employee = make_employee(
-            company=self.acme, email="multi-fence@test.horilla", user=self.user
+            company=self.acme, email="multi-fence@test.maxhrms", user=self.user
         )
         make_fence(self.acme, name="Jakarta", latitude=-6.2, longitude=106.8)
         make_fence(self.acme, name="Bandung", latitude=-6.9, longitude=107.6)

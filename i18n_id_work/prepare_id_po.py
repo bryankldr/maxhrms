@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Prepare Indonesian .po files for Horilla backend.
+"""Prepare Indonesian .po files for Maxhrms backend.
 
-Reads horilla/locale/en/LC_MESSAGES/{django,djangojs}.po, strips fuzzy flags
+Reads maxhrms/locale/en/LC_MESSAGES/{django,djangojs}.po, strips fuzzy flags
 and empties every msgstr, then writes per-app fragment files for translators.
 A manifest JSON records which source entry each fragment entry belongs to.
 """
@@ -10,15 +10,15 @@ import re
 import sys
 from pathlib import Path
 
-BE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/horilla-hr-2.4.0")
-LOCALE = BE / "horilla" / "locale"
+BE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/maxhrms-hr-2.4.0")
+LOCALE = BE / "maxhrms" / "locale"
 WORK = BE / "i18n_id_work"
 FRAG_DIR = WORK / "fragments"
 
 ID_HEADER = '''#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Horilla HR 2.4.0\\n"
+"Project-Id-Version: Maxhrms HR 2.4.0\\n"
 "Report-Msgid-Bugs-To: \\n"
 "POT-Creation-Date: 2026-11-05 12:04+0530\\n"
 "PO-Revision-Date: 2026-12-06 00:00+0000\\n"

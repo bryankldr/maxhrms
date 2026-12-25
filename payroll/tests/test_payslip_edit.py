@@ -19,7 +19,7 @@ from unittest.mock import patch
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.methods import payslip_edit
 from payroll.methods.methods import payslip_fields, save_payslip
 from payroll.methods.payroll_run import payroll_calculation
@@ -47,12 +47,12 @@ class Fixture(TestCase):
         self.user = make_user("payslipeditor", is_superuser=True)
         self.company = make_company("Edit Co")
         make_employee(
-            company=self.company, email="payslipeditor@test.horilla", user=self.user
+            company=self.company, email="payslipeditor@test.maxhrms", user=self.user
         )
         self.client.force_login(self.user)
 
         self.employee = make_employee(
-            company=self.company, email="worker@edit.horilla", first_name="Worker"
+            company=self.company, email="worker@edit.maxhrms", first_name="Worker"
         )
         Contract.objects.filter(employee_id=self.employee).delete()
         make_active_contract(self.employee, wage=30000.0)
@@ -308,7 +308,7 @@ class ViewTests(Fixture):
 
     def test_it_needs_permission(self):
         stranger = make_user("nosy")
-        make_employee(company=self.company, email="nosy@test.horilla", user=stranger)
+        make_employee(company=self.company, email="nosy@test.maxhrms", user=stranger)
         self.client.force_login(stranger)
 
         response = self.client.get(self.url())
@@ -591,7 +591,7 @@ class NewLineViewTests(Fixture):
         back -- not the status code.
         """
         stranger = make_user("nosy2")
-        make_employee(company=self.company, email="nosy2@test.horilla", user=stranger)
+        make_employee(company=self.company, email="nosy2@test.maxhrms", user=stranger)
         self.client.force_login(stranger)
 
         response = self.client.post(
@@ -999,7 +999,7 @@ class RecalculateEndpointTests(DerivedLinesFixture):
 
     def test_it_needs_permission(self):
         stranger = make_user("nosy3")
-        make_employee(company=self.company, email="nosy3@test.horilla", user=stranger)
+        make_employee(company=self.company, email="nosy3@test.maxhrms", user=stranger)
         self.client.force_login(stranger)
 
         response = self.client.post(self.url(), {}, HTTP_HX_REQUEST="true")

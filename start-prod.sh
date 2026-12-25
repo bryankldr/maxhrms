@@ -49,7 +49,7 @@ export REDIS_URL="${REDIS_URL:-}"
 export ALLOWED_HOSTS="${ALLOWED_HOSTS:-localhost,127.0.0.1,192.168.1.5}"
 export CSRF_TRUSTED_ORIGINS="${CSRF_TRUSTED_ORIGINS:-http://localhost:${PORT},http://192.168.1.5:${PORT}}"
 export DEBUG="${DEBUG:-False}"
-export HORILLA_ENV="${HORILLA_ENV:-production}"
+export MAXHRMS_ENV="${MAXHRMS_ENV:-production}"
 
 # --- 4. Release tasks -------------------------------------------------------
 echo "Running database migrations..."
@@ -63,7 +63,7 @@ echo "Collecting static files..."
 
 # --- 5. Launch web + scheduler ----------------------------------------------
 echo "Starting MAX HRMS production on port $PORT ($WEB_WORKERS workers)..."
-"$PYTHON" -m gunicorn horilla.wsgi:application \
+"$PYTHON" -m gunicorn maxhrms.wsgi:application \
     --bind "0.0.0.0:${PORT}" \
     --workers "$WEB_WORKERS" \
     --timeout 120 \

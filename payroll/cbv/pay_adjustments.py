@@ -16,13 +16,13 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_http_methods
 
 from base.methods import eval_validate
-from horilla.decorators import login_required as login_required_fn
-from horilla.decorators import permission_required as permission_required_fn
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import (
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms.decorators import login_required as login_required_fn
+from maxhrms.decorators import permission_required as permission_required_fn
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
 )
 from payroll.filters import PayAdjustmentFilter
 from payroll.forms.component_forms import PayAdjustmentBulkForm, PayAdjustmentForm
@@ -45,7 +45,7 @@ GROUP_BY_FIELDS = [
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required("payroll.view_payadjustment"), name="dispatch")
-class PayAdjustmentNav(HorillaNavView):
+class PayAdjustmentNav(MaxhrmsNavView):
     """Title, search and Create for the Arrears & Recovery tab."""
 
     nav_title = _("Arrears & Recovery")
@@ -100,7 +100,7 @@ class PayAdjustmentNav(HorillaNavView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required("payroll.view_payadjustment"), name="dispatch")
-class PayAdjustmentListView(HorillaListView):
+class PayAdjustmentListView(MaxhrmsListView):
     """The arrears and recovery entries; a row opens its form."""
 
     model = PayAdjustment
@@ -194,7 +194,7 @@ class PayAdjustmentListView(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required("payroll.add_payadjustment"), name="dispatch")
-class PayAdjustmentFormView(HorillaFormView):
+class PayAdjustmentFormView(MaxhrmsFormView):
     """Create an entry, or open one: only a draft can be changed."""
 
     model = PayAdjustment

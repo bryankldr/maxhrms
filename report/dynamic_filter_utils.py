@@ -11,7 +11,7 @@ import json
 
 from dateutil.relativedelta import relativedelta
 
-from horilla.week import week_start
+from maxhrms.week import week_start
 
 # Operators that resolve to a self-contained date range computed from
 # "today" -- unlike "between"/"equals"/etc., these take no user-supplied

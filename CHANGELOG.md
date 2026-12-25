@@ -1,18 +1,18 @@
 # Changelog
 
-All notable changes to Horilla HR are recorded here.
+All notable changes to Maxhrms HR are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 This file starts at **2.1.1**, the first release maintained in this format. Releases
 before it are documented on the
-[releases page](https://github.com/horilla/horilla-hr/releases) and are not reproduced
+[releases page](https://github.com/maxhrms/maxhrms-hr/releases) and are not reproduced
 here — they predate this convention and back-filling them would misrepresent how they
 were recorded at the time.
 
 Each released version corresponds to a git tag of the same name (bare semver, no `v`
-prefix) and to the Docker tag `horilla/horilla-hr:<version>`. `horilla/__version__.py`
+prefix) and to the Docker tag `maxhrms/maxhrms-hr:<version>`. `maxhrms/__version__.py`
 is the single source of truth; the release workflow refuses to publish an image whose
 tag disagrees with it.
 
@@ -87,7 +87,7 @@ interface work merged since 2.3.1.
 - Docker: in production the web container's port 8000 is published on `127.0.0.1` only,
   so the only way in from another machine is through nginx and its login rate limit and
   security headers
-  ([#1354](https://github.com/horilla/horilla-hr/pull/1354), by **@adamsthws**).
+  ([#1354](https://github.com/maxhrms/maxhrms-hr/pull/1354), by **@adamsthws**).
   Anything that scraped or monitored port 8000 from another machine should go through
   nginx, or publish the port again in a compose override file.
 
@@ -107,16 +107,16 @@ interface work merged since 2.3.1.
 - Dark mode: the Monthly Attendance Summary calendar modal and its panels, the dashboard
   and the attendance, payroll, performance and theme pages that still showed light
   backgrounds, borders or text now follow the theme
-  ([#1368](https://github.com/horilla/horilla-hr/issues/1368), reported by **@ft-mammoo**,
-  who also sent [#1370](https://github.com/horilla/horilla-hr/pull/1370)).
+  ([#1368](https://github.com/maxhrms/maxhrms-hr/issues/1368), reported by **@ft-mammoo**,
+  who also sent [#1370](https://github.com/maxhrms/maxhrms-hr/pull/1370)).
 - Base: an invalid time format is rejected when saving the time format setting.
-- Dashboards: the first day of the week setting (`HORILLA_FIRST_DAY_OF_WEEK`) is now used
+- Dashboards: the first day of the week setting (`MAXHRMS_FIRST_DAY_OF_WEEK`) is now used
   by the dashboards, reports, filters and the roster
-  ([#1362](https://github.com/horilla/horilla-hr/issues/1362), reported by **@egwan**).
+  ([#1362](https://github.com/maxhrms/maxhrms-hr/issues/1362), reported by **@egwan**).
 - Attendance: the department rows on the attendance dashboard link to the right
   department, and a bulk delete, the allowed IP edit and similar requests with a missing
   or invalid id report the problem instead of failing with a server error. Reported in
-  [#1369](https://github.com/horilla/horilla-hr/issues/1369).
+  [#1369](https://github.com/maxhrms/maxhrms-hr/issues/1369).
 - Interface: select boxes have a clear button and work with required fields, mail
   automation conditions keep their Boolean values when saved, and tooltips no longer
   stay behind when their element is redrawn.
@@ -126,7 +126,7 @@ interface work merged since 2.3.1.
   without an employee record, for example a signed-out visitor.
 - Tests: `python manage.py test` with no labels runs through, also with `--parallel`
   (`tblib` is added for the parallel run, test tooling only)
-  ([#1355](https://github.com/horilla/horilla-hr/pull/1355), by **@adamsthws**).
+  ([#1355](https://github.com/maxhrms/maxhrms-hr/pull/1355), by **@adamsthws**).
 
 ### Security
 
@@ -134,19 +134,19 @@ Four reports from outside the team, all made privately, are fixed in this releas
 With thanks to **@wict0rious**, **@bryteh** and **@Vikram-Singh-Gill** for reporting
 them responsibly.
 
-- **Bank and payroll data readable through the generic export** — [GHSA-m5xf-rwqv-5q3x](https://github.com/horilla/horilla-hr/security/advisories/GHSA-m5xf-rwqv-5q3x)
+- **Bank and payroll data readable through the generic export** — [GHSA-m5xf-rwqv-5q3x](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-m5xf-rwqv-5q3x)
   (High). An employee could export bank account and salary details of colleagues through
   the shared export endpoint. The endpoint now refuses these fields. Reported by
   **@wict0rious**.
-- **Attendance validation outside a manager's own reports** — [GHSA-g3xq-vrg4-4mv7](https://github.com/horilla/horilla-hr/security/advisories/GHSA-g3xq-vrg4-4mv7).
+- **Attendance validation outside a manager's own reports** — [GHSA-g3xq-vrg4-4mv7](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-g3xq-vrg4-4mv7).
   A reporting manager could validate the attendance of employees who do not report to
   them. Validation is now limited to the manager's own reports, and so are the bulk
   validate and the overtime approval routes. Reported by **@bryteh**.
-- **Unsafe search field in the shared filter** — [GHSA-x2mh-79q8-pqh6](https://github.com/horilla/horilla-hr/security/advisories/GHSA-x2mh-79q8-pqh6)
+- **Unsafe search field in the shared filter** — [GHSA-x2mh-79q8-pqh6](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-x2mh-79q8-pqh6)
   (High). The search field sent by the browser was not checked, so an authenticated user
   could search fields they should not be able to read. The field is now validated.
   Reported by **@Vikram-Singh-Gill**.
-- **Uploaded files readable by any signed-in user** — [GHSA-hhhg-2wq9-r83g](https://github.com/horilla/horilla-hr/security/advisories/GHSA-hhhg-2wq9-r83g).
+- **Uploaded files readable by any signed-in user** — [GHSA-hhhg-2wq9-r83g](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-hhhg-2wq9-r83g).
   Any signed-in user could fetch any uploaded file by its path. Each file is now checked
   against the record that owns it. Reported by **@bryteh**.
 
@@ -156,7 +156,7 @@ them responsibly.
 - The only dependency change is `tblib`, which test runs use. Source installs do not need
   to `pip install -r requirements.txt` again.
 
-`docker pull horilla/horilla-hr:2.4.0`
+`docker pull maxhrms/maxhrms-hr:2.4.0`
 
 ## [2.3.1] — 2026-11-08
 
@@ -184,9 +184,9 @@ offboarding, asset and payroll work and the interface polish merged since 2.3.0.
 - Base: an interviews panel and an API for pending interviews.
 - Dashboards: the same period presets (Today, This Week, Last Week, This Month, Last
   Month, This Year) on every dashboard that has a period picker
-  ([#1353](https://github.com/horilla/horilla-hr/pull/1353), by **@adamsthws**).
+  ([#1353](https://github.com/maxhrms/maxhrms-hr/pull/1353), by **@adamsthws**).
 - Russian (`ru`) translation
-  ([#1183](https://github.com/horilla/horilla-hr/pull/1183), by **@Its-My-Work**).
+  ([#1183](https://github.com/maxhrms/maxhrms-hr/pull/1183), by **@Its-My-Work**).
 
 ### Changed
 
@@ -215,7 +215,7 @@ offboarding, asset and payroll work and the interface polish merged since 2.3.0.
   cause of any gap.
 - Dark mode: text areas keep the same background as the inputs beside them, and date and
   time inputs show a light picker icon
-  ([#1359](https://github.com/horilla/horilla-hr/pull/1359), by **@adamsthws**).
+  ([#1359](https://github.com/maxhrms/maxhrms-hr/pull/1359), by **@adamsthws**).
 - Activity history: rich-text values are shown as plain text and long values wrap.
 - Interface: the delete confirmation dialog is fixed and loads much faster, the sidebar
   no longer closes on synthetic clicks, stuck tooltips are cleared, collapsed columns
@@ -230,7 +230,7 @@ offboarding, asset and payroll work and the interface polish merged since 2.3.0.
 One report from outside the team, reported privately, is fixed in this release. With
 thanks to **@Cbdlll** for reporting it responsibly.
 
-- **Stored cross-site scripting in the send-mail dialogs** — [GHSA-fp49-5rww-88pv](https://github.com/horilla/horilla-hr/security/advisories/GHSA-fp49-5rww-88pv)
+- **Stored cross-site scripting in the send-mail dialogs** — [GHSA-fp49-5rww-88pv](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-fp49-5rww-88pv)
   (High). A candidate name entered on a public application form could run script in the
   browser of a recruiter who opened the send-mail dialog for that candidate. The dialog
   no longer prints the name into a script. The employee send-mail dialog used the same
@@ -249,7 +249,7 @@ thanks to **@Cbdlll** for reporting it responsibly.
 - API clients: no API version change (`API_VERSION` unchanged).
 
 ```bash
-docker pull horilla/horilla-hr:2.3.1
+docker pull maxhrms/maxhrms-hr:2.3.1
 ```
 
 ## [2.3.0] — 2026-11-03
@@ -267,14 +267,14 @@ released a bad version, and carries the features and fixes merged since 2.2.0.
 
 - Payroll: new Python tax formulas are off by default. Creating a Python-mode filing
   status, saving or editing a formula, and test-running one now need
-  `HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True` in `.env`. Formulas that are already stored
+  `MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True` in `.env`. Formulas that are already stored
   keep running, so payslips are not affected, and slab-based filing statuses need
   nothing.
 - Reverse proxies: the client address used for login lockouts and the attendance
   office-IP restriction now comes from `X-Forwarded-For` only on a connection from a
-  proxy listed in `HORILLA_TRUSTED_PROXIES` (IP addresses, CIDR ranges or host names).
+  proxy listed in `MAXHRMS_TRUSTED_PROXIES` (IP addresses, CIDR ranges or host names).
   The bundled Docker setup trusts its `nginx` service, so it needs nothing. If you run
-  Horilla behind your own proxy or load balancer, set `HORILLA_TRUSTED_PROXIES` to its
+  Maxhrms behind your own proxy or load balancer, set `MAXHRMS_TRUSTED_PROXIES` to its
   address, or every login will be counted against the proxy's address. This replaces
   `AXES_PROXY_COUNT`, which is no longer read.
 
@@ -293,13 +293,13 @@ released a bad version, and carries the features and fixes merged since 2.2.0.
   rejected candidates ("Rejected").
 - Base: expired sessions are now cleared daily at 03:00 in the configured time zone
   (database-backed sessions; needs the scheduler process, as other background jobs do).
-- Settings: `HORILLA_FIRST_DAY_OF_WEEK` sets the first day of the week for the "This
+- Settings: `MAXHRMS_FIRST_DAY_OF_WEEK` sets the first day of the week for the "This
   Week" and "Last Week" quick dates (0 = Sunday, 1 = Monday ... 6 = Saturday). Monday by
   default, and for an empty or invalid value.
 - Recruitment: dragging a candidate into a Hired stage that fills the vacancy shows a
   "Vacancy is filled" popup.
 - Base: the scheduler's job history is trimmed daily at 03:15 in the configured time
-  zone, keeping `HORILLA_SCHEDULER_HISTORY_DAYS` days (7 by default). Nothing removed the
+  zone, keeping `MAXHRMS_SCHEDULER_HISTORY_DAYS` days (7 by default). Nothing removed the
   run history before, so the table grew without limit. Restart the scheduler to register
   the job.
 - Payroll: pay periods are set per company in the Payslip Auto Generation tab. A period
@@ -399,7 +399,7 @@ released a bad version, and carries the features and fixes merged since 2.2.0.
 
 ### Removed
 
-- Twelve dashboard endpoints that nothing in Horilla called, left over from the dashboard
+- Twelve dashboard endpoints that nothing in Maxhrms called, left over from the dashboard
   redesign: attendance trend, leave coverage, payroll summary, department overtime,
   leave by department, department leave days, employee status, today's leave, upcoming
   holidays, recruitment pipeline, announcement detail, and the read side of saved
@@ -446,17 +446,17 @@ released a bad version, and carries the features and fixes merged since 2.2.0.
   fence now applies to every company that has no fence of its own. The web punch, the
   API punch and the dashboard use the same rule, and the web punch is checked against
   the employee's own company when "all companies" is selected
-  ([#1286](https://github.com/horilla/horilla-hr/issues/1286), reported by
+  ([#1286](https://github.com/maxhrms/maxhrms-hr/issues/1286), reported by
   **@sanjaybora04**).
 - Leave: a request that runs from December into January no longer charges the January
   company week-offs as leave
-  ([#1315](https://github.com/horilla/horilla-hr/issues/1315), reported by **@Iweisc**).
+  ([#1315](https://github.com/maxhrms/maxhrms-hr/issues/1315), reported by **@Iweisc**).
 - Leave: a half-day request next to a weekend counts as a half day when both exclusions
   (company leaves and holidays) are on, rather than a full day
-  ([#1316](https://github.com/horilla/horilla-hr/issues/1316), reported by **@Iweisc**).
+  ([#1316](https://github.com/maxhrms/maxhrms-hr/issues/1316), reported by **@Iweisc**).
 - Payroll: loan instalments that start on the 31st stay on the last day of each month
   and return to the 31st when the month has it, instead of settling on the 28th after
-  February ([#1317](https://github.com/horilla/horilla-hr/issues/1317), reported by
+  February ([#1317](https://github.com/maxhrms/maxhrms-hr/issues/1317), reported by
   **@Iweisc**).
 - Leave: the leave restriction keeps its department when it moves to several
   departments. Restrictions saved by a build that ran the first version of the
@@ -468,19 +468,19 @@ released a bad version, and carries the features and fixes merged since 2.2.0.
   in Sequence order. For example a 10% deduction at sequence 20 and a fixed 500 at
   sequence 10 on a gross of 27,000 now give 23,850 rather than 23,800. Payslips that are
   already generated do not change.
-- Observability: `/metrics/` now reports `horilla_scheduler_jobs_overdue` and
-  `horilla_scheduler_executions_total` (a gauge over the retained history), and no longer
-  prints `horilla_scheduler_jobs_registered` twice.
+- Observability: `/metrics/` now reports `maxhrms_scheduler_jobs_overdue` and
+  `maxhrms_scheduler_executions_total` (a gauge over the retained history), and no longer
+  prints `maxhrms_scheduler_jobs_registered` twice.
 - Docker: a first `make prod` on an empty database no longer stops with "web is unhealthy"
   before nginx starts. The first boot takes about five minutes, and the health check now
   waits ten minutes before it counts failures
-  ([#1326](https://github.com/horilla/horilla-hr/issues/1326)). An existing installation
+  ([#1326](https://github.com/maxhrms/maxhrms-hr/issues/1326)). An existing installation
   that only ever saw the error can run `make prod` again.
 - Helpdesk: the ticket detail page is readable in dark mode again: the description,
   comment bubbles, chat box and avatars use the theme colours, and the action buttons
   follow the primary colour
-  ([#1337](https://github.com/horilla/horilla-hr/issues/1337), reported and fixed by
-  **@ft-mammoo** in [#1346](https://github.com/horilla/horilla-hr/pull/1346)).
+  ([#1337](https://github.com/maxhrms/maxhrms-hr/issues/1337), reported and fixed by
+  **@ft-mammoo** in [#1346](https://github.com/maxhrms/maxhrms-hr/pull/1346)).
 
 ### Security
 
@@ -488,21 +488,21 @@ Four reports from outside the team, reported privately, are fixed in this releas
 thanks to **@anjanamanojbhadra**, **@brynnclaw** and **@adamsthws** for reporting them
 responsibly.
 
-- **Tax formula sandbox** — [GHSA-j58f-hghh-3mxj](https://github.com/horilla/horilla-hr/security/advisories/GHSA-j58f-hghh-3mxj)
+- **Tax formula sandbox** — [GHSA-j58f-hghh-3mxj](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-j58f-hghh-3mxj)
   (High). A user who could edit a filing status could run code on the server through a
   custom Python tax formula. Formulas are now checked against an allow-list of syntax and
   attribute names instead of a list of forbidden ones, and new Python formulas are opt-in
-  with `HORILLA_ALLOW_PYTHON_TAX_FORMULAS`. Reported by **@anjanamanojbhadra**.
-- **Missing authorization checks in 36 views** — [GHSA-wqfh-3g4v-r9x5](https://github.com/horilla/horilla-hr/security/advisories/GHSA-wqfh-3g4v-r9x5)
+  with `MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS`. Reported by **@anjanamanojbhadra**.
+- **Missing authorization checks in 36 views** — [GHSA-wqfh-3g4v-r9x5](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-wqfh-3g4v-r9x5)
   (High). Views and routes across leave, shifts, attendance, documents, employee records,
   the allocation screen, the roster planner, biometric devices, LDAP settings and the
   leave API lacked a permission or ownership check. See "Changed" for the new rules.
   Reported by **@brynnclaw**.
-- **Client address behind nginx** — [GHSA-655c-hrrv-xq2h](https://github.com/horilla/horilla-hr/security/advisories/GHSA-655c-hrrv-xq2h)
+- **Client address behind nginx** — [GHSA-655c-hrrv-xq2h](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-655c-hrrv-xq2h)
   (Medium). Behind the bundled nginx every login came from the proxy's address, so the
   lockout counted one user across all clients, and a forged `X-Forwarded-For` could be
   used to avoid it or to pass the office-IP restriction. Reported by **@adamsthws**.
-- **Unbounded session rows** — [GHSA-6mg2-mfpm-5mhv](https://github.com/horilla/horilla-hr/security/advisories/GHSA-6mg2-mfpm-5mhv)
+- **Unbounded session rows** — [GHSA-6mg2-mfpm-5mhv](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-6mg2-mfpm-5mhv)
   (Low). Every request without a session cookie created a database session row. Reported
   by **@adamsthws**.
 
@@ -524,10 +524,10 @@ Dependency updates:
   trim jobs are registered.
 - Docker with the bundled nginx: `docker/nginx.conf` is mounted from your checkout, so
   update it (git pull) and restart nginx to get the login rate-limit fix.
-- Behind your own reverse proxy or load balancer: set `HORILLA_TRUSTED_PROXIES` (see
+- Behind your own reverse proxy or load balancer: set `MAXHRMS_TRUSTED_PROXIES` (see
   *Breaking*).
 - Python tax formulas: if you edit or add Python formulas, set
-  `HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True`, and only if everyone who can edit filing
+  `MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True`, and only if everyone who can edit filing
   statuses is fully trusted. Stored formulas keep running either way, but a stored formula
   that uses string methods, `yield`, classes or decorators is now refused when a payslip
   is generated and needs rewriting. Tax slabs are not affected.
@@ -536,12 +536,12 @@ Dependency updates:
 - Managers who act for people outside their own team (for example a shared HR assistant
   who is a manager) now need the matching permission for that work.
 - Installations whose own settings replace `MIDDLEWARE` should add
-  `horilla.horilla_middlewares.ExportDownloadCookieMiddleware` and
-  `horilla.horilla_middlewares.ExportOptionsMiddleware`, which the export dialogs use.
+  `maxhrms.maxhrms_middlewares.ExportDownloadCookieMiddleware` and
+  `maxhrms.maxhrms_middlewares.ExportOptionsMiddleware`, which the export dialogs use.
 - API clients: no API version change (`API_VERSION` unchanged).
 
 ```bash
-docker pull horilla/horilla-hr:2.3.0
+docker pull maxhrms/maxhrms-hr:2.3.0
 ```
 
 ## [2.2.0] — 2026-10-21
@@ -632,18 +632,18 @@ Five access-control issues, all requiring a signed-in account, reported privatel
 one affects 2.0.0 through 2.1.8. With thanks to **@NotAFlightRisk**, **@deadpoor1**,
 **@m0ssser** and **@wict0rious** for reporting them responsibly.
 
-- **Employee leave tab** — [GHSA-mr87-qrw6-rf3g](https://github.com/horilla/horilla-hr/security/advisories/GHSA-mr87-qrw6-rf3g)
+- **Employee leave tab** — [GHSA-mr87-qrw6-rf3g](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-mr87-qrw6-rf3g)
   (Medium). Any employee could open another employee's leave tab. It now requires the
   employee themselves, their manager, or the leave permission. Reported by **@NotAFlightRisk**.
-- **Helpdesk ticket view** — [GHSA-7jjm-mcgq-9jj5](https://github.com/horilla/horilla-hr/security/advisories/GHSA-7jjm-mcgq-9jj5)
+- **Helpdesk ticket view** — [GHSA-7jjm-mcgq-9jj5](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-7jjm-mcgq-9jj5)
   (Medium). Any employee could read any ticket by id. Ticket access is now checked in
   one place for every ticket view. Reported by **@deadpoor1**.
-- **Project and task detail API** — [GHSA-7jwm-2q24-6mv3](https://github.com/horilla/horilla-hr/security/advisories/GHSA-7jwm-2q24-6mv3)
+- **Project and task detail API** — [GHSA-7jwm-2q24-6mv3](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-7jwm-2q24-6mv3)
   (Medium). Detail requests now apply the same scope as the list. Reported by **@m0ssser**.
-- **Exports** — [GHSA-2847-55wj-6r5m](https://github.com/horilla/horilla-hr/security/advisories/GHSA-2847-55wj-6r5m)
+- **Exports** — [GHSA-2847-55wj-6r5m](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-2847-55wj-6r5m)
   (Medium). Exports selected by id now apply the requester's scope, and the candidate
   export requires the candidate view permission. Reported by **@wict0rious**.
-- **Survey attachment file names** — [GHSA-925v-gjrp-mwcp](https://github.com/horilla/horilla-hr/security/advisories/GHSA-925v-gjrp-mwcp)
+- **Survey attachment file names** — [GHSA-925v-gjrp-mwcp](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-925v-gjrp-mwcp)
   (Medium). Attachments are no longer saved under a client-controlled name. Reported by **@m0ssser**.
 
 Pillow 13 and urllib3 2.8.0 also close the image-decoder and HTTP advisories in those
@@ -656,7 +656,7 @@ libraries.
 - Saved dashboard layouts are reset once so the new chart defaults apply.
 
 ```bash
-docker pull horilla/horilla-hr:2.2.0
+docker pull maxhrms/maxhrms-hr:2.2.0
 ```
 
 ## [2.1.8] — 2026-09-26
@@ -669,10 +669,10 @@ administrative privileges; the RCE needs no account at all.
 
 | Advisory | Severity | Issue |
 |---|---|---|
-| [GHSA-x567-v324-7mr2](https://github.com/horilla/horilla-hr/security/advisories/GHSA-x567-v324-7mr2) | High | Unauthenticated remote code execution: the public recruitment application/survey flow let an anonymous visitor upload a `.py` file into an importable path, and the automation `get-to-mail-field` endpoint `__import__()`-ed a request-supplied module path, so a stored `<img>` auto-fetched by any recruiter's browser executed it as the server process |
-| [GHSA-23vp-5g5x-mh2x](https://github.com/horilla/horilla-hr/security/advisories/GHSA-23vp-5g5x-mh2x) | High | Three `/api/attendance/` mail endpoints took the target `employee_id` from the request body under an unscoped "manages anyone" check, letting any reporting manager read any employee's PII, list every mail template, and send attacker-controlled HTML from the company SMTP identity to any employee |
-| [GHSA-j3hc-6v4r-j658](https://github.com/horilla/horilla-hr/security/advisories/GHSA-j3hc-6v4r-j658) | Medium | The web check-in/out views did not enforce the configured geofence that the mobile/API flow already applied, so an employee outside the permitted area could punch in from a browser |
-| [GHSA-r59f-4xh4-58cf](https://github.com/horilla/horilla-hr/security/advisories/GHSA-r59f-4xh4-58cf) | Medium | The web attendance office-IP restriction trusted the first `X-Forwarded-For` value, which the client controls, so an employee off the office network could spoof an allowed address |
+| [GHSA-x567-v324-7mr2](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-x567-v324-7mr2) | High | Unauthenticated remote code execution: the public recruitment application/survey flow let an anonymous visitor upload a `.py` file into an importable path, and the automation `get-to-mail-field` endpoint `__import__()`-ed a request-supplied module path, so a stored `<img>` auto-fetched by any recruiter's browser executed it as the server process |
+| [GHSA-23vp-5g5x-mh2x](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-23vp-5g5x-mh2x) | High | Three `/api/attendance/` mail endpoints took the target `employee_id` from the request body under an unscoped "manages anyone" check, letting any reporting manager read any employee's PII, list every mail template, and send attacker-controlled HTML from the company SMTP identity to any employee |
+| [GHSA-j3hc-6v4r-j658](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-j3hc-6v4r-j658) | Medium | The web check-in/out views did not enforce the configured geofence that the mobile/API flow already applied, so an employee outside the permitted area could punch in from a browser |
+| [GHSA-r59f-4xh4-58cf](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-r59f-4xh4-58cf) | Medium | The web attendance office-IP restriction trusted the first `X-Forwarded-For` value, which the client controls, so an employee off the office network could spoof an allowed address |
 
 With thanks to **@AlbertoFDR**, **@Ntn10** (with **@CARLOS1994ROMERO**), and
 **@nanuzn** for reporting these responsibly.
@@ -687,7 +687,7 @@ be imported or executed through it.
 `converted-mail-template` and `offline-employee-mail-send` use the
 instance-scoped `manager_or_owner_permission_required` (the decorator the
 pk-routed attendance endpoints already use), and `mail-templates` requires
-`base.view_horillamailtemplate` — the same permission its web list view uses —
+`base.view_maxhrmsmailtemplate` — the same permission its web list view uses —
 instead of "manages anyone".
 
 **Web attendance enforces the same controls as the API.** Check-in/out now
@@ -738,13 +738,13 @@ section before upgrading.
 ### Security
 
 - **Archiving an employee did not revoke their login.**
-  ([#1239](https://github.com/horilla/horilla-hr/issues/1239), reported by
+  ([#1239](https://github.com/maxhrms/maxhrms-hr/issues/1239), reported by
   **@Safeer1877**) Archiving removed the employee from every list and left the
   linked user account active, so an offboarded person could still sign in with
   every permission they held. Two faults masked each other: the user's flag was
   assigned the employee's *previous* value, and the user object was never saved
   — so nothing was written either way. The login gate is
-  `HorillaUser.is_active`, which `CompanyScopedBackend` inherits from
+  `MaxhrmsUser.is_active`, which `CompanyScopedBackend` inherits from
   `ModelBackend` and which knows nothing about `Employee.is_active`.
 
   Affected the three archive views **and both REST API archive endpoints**
@@ -766,9 +766,9 @@ section before upgrading.
 ### Fixed
 
 - **Password reset emails linked to `example.com`.**
-  ([#1241](https://github.com/horilla/horilla-hr/issues/1241), reported by
+  ([#1241](https://github.com/maxhrms/maxhrms-hr/issues/1241), reported by
   **@KerelOlivier**) The link was built from `django.contrib.sites`, whose only
-  row on a normal install is the framework's own default — and which Horilla
+  row on a normal install is the framework's own default — and which Maxhrms
   never updates. Reset links now use the request host, matching what
   leave-request mail already did. The host is taken from `request.get_host()`,
   which is validated against `ALLOWED_HOSTS`; deployments behind a proxy should
@@ -776,7 +776,7 @@ section before upgrading.
   steer a link that grants account access.
 
 - **Creating a payslip returned a 500 after the payslip had been saved.**
-  ([#1238](https://github.com/horilla/horilla-hr/issues/1238), reported by
+  ([#1238](https://github.com/maxhrms/maxhrms-hr/issues/1238), reported by
   **@Safeer1877**) The redirect used a URL name belonging to an argument-less
   list view, so it raised `NoReverseMatch` *after* the payslip was committed.
   The obvious response — clicking Create again — produced a duplicate for the
@@ -784,7 +784,7 @@ section before upgrading.
 
 - **Unpaid leave was deducted twice** when `deduct_leave_from_basic_pay` is
   enabled, which is the model default.
-  ([#1225](https://github.com/horilla/horilla-hr/issues/1225), reported by
+  ([#1225](https://github.com/maxhrms/maxhrms-hr/issues/1225), reported by
   **@Safeer1877**) The loss of pay came out of basic pay and again out of net
   pay, so the employee was underpaid by exactly the LOP amount.
 
@@ -890,18 +890,18 @@ until now.
 
 ### Fixed
 
-- **Dashboard panels stuck on "Loading…" forever.** `HorillaFilterSet` called
+- **Dashboard panels stuck on "Loading…" forever.** `MaxhrmsFilterSet` called
   `self.data.getlist(...)`, which assumes a `QueryDict`. django-filter accepts
   any mapping, and eight call sites pass a plain dict — the offline/online and
   not-checked-in cards, their API equivalents, asset history and
   reimbursements. Every one raised `AttributeError`, returned a 500, and left
   the card it feeds spinning. Reported independently by **@owino600** in
-  [#1216](https://github.com/horilla/horilla-hr/issues/1216) and by a customer
+  [#1216](https://github.com/maxhrms/maxhrms-hr/issues/1216) and by a customer
   after a v1→v2 migration; it affects every 2.1.x install, migrated or not.
 
-- **Horilla would not start on a Windows console.** A warning in
-  `horilla/config.py` contained an emoji, printed during `django.setup()` from
-  `horilla_ldap`'s `AppConfig.ready()`. On a cp1252 console — the Windows
+- **Maxhrms would not start on a Windows console.** A warning in
+  `maxhrms/config.py` contained an emoji, printed during `django.setup()` from
+  `maxhrms_ldap`'s `AppConfig.ready()`. On a cp1252 console — the Windows
   default — encoding it raised `UnicodeEncodeError`, which propagated out of
   startup and killed the process. Any database predating the LDAP app triggers
   the warning path, so a v1→v2 migration hit it every time. Startup
@@ -912,22 +912,22 @@ until now.
   context processor read every employee and every active candidate on every
   request and rewrote their ids into the session each time. It is now scoped,
   lazy, and writes only when the ids change. Reported and fixed by
-  **@Roshan931** ([#1180](https://github.com/horilla/horilla-hr/pull/1180)).
+  **@Roshan931** ([#1180](https://github.com/maxhrms/maxhrms-hr/pull/1180)).
 
 - **The organisation chart showed a single node** for anyone with no direct
   reports, which read as a page that had failed to load. It now roots at the
   top of the viewer's reporting chain, stopping at a company boundary so a
   cross-company reporting line cannot expose another company's tree. By
-  **@yuri-val** ([#1168](https://github.com/horilla/horilla-hr/pull/1168)).
+  **@yuri-val** ([#1168](https://github.com/maxhrms/maxhrms-hr/pull/1168)).
 
 - **Every employee showed as "Offline", permanently,** when check-in/check-out
   was disabled for the company. The indicator is now hidden rather than
   asserting something false. By **@yuri-val**
-  ([#1169](https://github.com/horilla/horilla-hr/pull/1169)).
+  ([#1169](https://github.com/maxhrms/maxhrms-hr/pull/1169)).
 
 - **Survey template descriptions were saved but never displayed** anywhere a
   user could see them. By **@yuri-val**
-  ([#1171](https://github.com/horilla/horilla-hr/pull/1171)).
+  ([#1171](https://github.com/maxhrms/maxhrms-hr/pull/1171)).
 
 - Candidate cards fall back to initials when a profile image is missing,
   instead of showing a broken image.
@@ -946,7 +946,7 @@ until now.
 
 - Policy documents with an uploaded file now preview inline rather than
   offering a download. By **@yuri-val**
-  ([#1175](https://github.com/horilla/horilla-hr/pull/1175)).
+  ([#1175](https://github.com/maxhrms/maxhrms-hr/pull/1175)).
 
 ### Changed
 
@@ -959,7 +959,7 @@ until now.
 No migration or configuration change is required.
 
 ```bash
-docker pull horilla/horilla-hr:2.1.5
+docker pull maxhrms/maxhrms-hr:2.1.5
 ```
 
 ## [2.1.4] — 2026-09-08
@@ -971,8 +971,8 @@ ordinary employee holding no permission over the data they reach.
 
 | Advisory | Severity | Issue |
 |---|---|---|
-| [GHSA-6fxh-v24c-4cmx](https://github.com/horilla/horilla-hr/security/advisories/GHSA-6fxh-v24c-4cmx) | Medium | The mail-template sanitizer's denylist was bypassable, leaving the server-side template injection that CVE-2026-63432 was meant to close reachable — any account in the stock `HR Manager` role could read any user's password hash, the superuser's included |
-| [GHSA-97wm-28fj-g4pj](https://github.com/horilla/horilla-hr/security/advisories/GHSA-97wm-28fj-g4pj) | Critical | The API's manager check asked whether anybody at all reported to the caller, never which employee the record belonged to, so any employee who managed one person could approve, edit and delete other employees' leave, attendance, overtime, rotating assignments and documents |
+| [GHSA-6fxh-v24c-4cmx](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-6fxh-v24c-4cmx) | Medium | The mail-template sanitizer's denylist was bypassable, leaving the server-side template injection that CVE-2026-63432 was meant to close reachable — any account in the stock `HR Manager` role could read any user's password hash, the superuser's included |
+| [GHSA-97wm-28fj-g4pj](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-97wm-28fj-g4pj) | Critical | The API's manager check asked whether anybody at all reported to the caller, never which employee the record belonged to, so any employee who managed one person could approve, edit and delete other employees' leave, attendance, overtime, rotating assignments and documents |
 
 With thanks to **@Ntn10** and **@lighthousekeeper1212** for reporting these
 responsibly.
@@ -993,8 +993,8 @@ so the fix is at the function, not at the endpoints that were reported.
 established only that the caller managed *somebody*; the record was then loaded
 straight from the URL. Seventeen record-specific handlers were on it. They now
 use the target-scoped decorators introduced for
-[GHSA-39gq-9wwx-p8hx](https://github.com/horilla/horilla-hr/security/advisories/GHSA-39gq-9wwx-p8hx)
-and [GHSA-gc35-jfv9-r3cm](https://github.com/horilla/horilla-hr/security/advisories/GHSA-gc35-jfv9-r3cm),
+[GHSA-39gq-9wwx-p8hx](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-39gq-9wwx-p8hx)
+and [GHSA-gc35-jfv9-r3cm](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-gc35-jfv9-r3cm),
 with approve and reject endpoints refusing self-approval independently of the
 manager test. The two bulk endpoints take their ids from the request body rather
 than the URL and were not in the report; they apply the same rule per record,
@@ -1030,7 +1030,7 @@ authorization flaw below affects every 2.x release.
 
 | Advisory | Severity | Issue |
 |---|---|---|
-| [GHSA-gc35-jfv9-r3cm](https://github.com/horilla/horilla-hr/security/advisories/GHSA-gc35-jfv9-r3cm) | Medium | Any employee who was the reporting manager of one person could approve their own leave allocation and credit an arbitrary number of days to their own balance |
+| [GHSA-gc35-jfv9-r3cm](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-gc35-jfv9-r3cm) | Medium | Any employee who was the reporting manager of one person could approve their own leave allocation and credit an arbitrary number of days to their own balance |
 
 With thanks to **@je-lv** for reporting it responsibly.
 
@@ -1053,7 +1053,7 @@ again, and the edit endpoint accepts `requested_days`. Neither was in the report
   the include raised `TemplateDoesNotExist: No template names provided`.
 
   Reported by **@owino600** in
-  [#1216](https://github.com/horilla/horilla-hr/issues/1216), with an accurate
+  [#1216](https://github.com/maxhrms/maxhrms-hr/issues/1216), with an accurate
   diagnosis of the cause.
 
 - Two `{% url %}` tags in a disabled block of jQuery in the grace-time template
@@ -1074,7 +1074,7 @@ again, and the edit endpoint accepts `requested_days`. Neither was in the report
 No migration or configuration change is required.
 
 ```bash
-docker pull horilla/horilla-hr:2.1.3
+docker pull maxhrms/maxhrms-hr:2.1.3
 ```
 
 ## [2.1.2] — 2026-09-07
@@ -1088,9 +1088,9 @@ account and none dependent on `DEBUG` or any operator setting.
 
 | Advisory | Severity | Issue |
 |---|---|---|
-| [GHSA-39gq-9wwx-p8hx](https://github.com/horilla/horilla-hr/security/advisories/GHSA-39gq-9wwx-p8hx) | High | Any employee who managed one person could overwrite — or delete — any other employee's bank account details, redirecting salary payments |
-| [GHSA-x72c-5gf7-97g3](https://github.com/horilla/horilla-hr/security/advisories/GHSA-x72c-5gf7-97g3) | Medium | Any authenticated employee could delete any other employee's documents, including contracts and identity documents |
-| [GHSA-v963-hrfx-34mw](https://github.com/horilla/horilla-hr/security/advisories/GHSA-v963-hrfx-34mw) | Medium | Any candidate could write notes onto any other candidate's hiring record, across companies, and read that candidate's tracking page |
+| [GHSA-39gq-9wwx-p8hx](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-39gq-9wwx-p8hx) | High | Any employee who managed one person could overwrite — or delete — any other employee's bank account details, redirecting salary payments |
+| [GHSA-x72c-5gf7-97g3](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-x72c-5gf7-97g3) | Medium | Any authenticated employee could delete any other employee's documents, including contracts and identity documents |
+| [GHSA-v963-hrfx-34mw](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-v963-hrfx-34mw) | Medium | Any candidate could write notes onto any other candidate's hiring record, across companies, and read that candidate's tracking page |
 
 With thanks to **@je-lv** for reporting all three responsibly.
 
@@ -1102,8 +1102,8 @@ the same way.
 ### Changed
 
 - Editing a document through `PUT /api/employee/documents/<pk>/` now authorizes
-  against `horilla_documents.change_document` rather than
-  `horilla_documents.view_document`. Owners and reporting managers are
+  against `maxhrms_documents.change_document` rather than
+  `maxhrms_documents.view_document`. Owners and reporting managers are
   unaffected; an integration that held only the view permission and relied on it
   to write will now be refused.
 - `DELETE /api/employee/employee-bank-details/<pk>/` now also admits the record's
@@ -1114,12 +1114,12 @@ the same way.
 
 No migration or configuration change is required.
 
-If you drive Horilla through the REST API, check the two permission changes
+If you drive Maxhrms through the REST API, check the two permission changes
 above before upgrading — an integration that wrote documents using only
-`horilla_documents.view_document` will start receiving 403.
+`maxhrms_documents.view_document` will start receiving 403.
 
 ```bash
-docker pull horilla/horilla-hr:2.1.2
+docker pull maxhrms/maxhrms-hr:2.1.2
 ```
 
 ## [2.1.1] — 2026-09-06
@@ -1130,11 +1130,11 @@ Security patch release. **Upgrading is recommended for all installations.**
 
 | Advisory | Severity | Issue |
 |---|---|---|
-| [GHSA-rf47-2qgf-qq4j](https://github.com/horilla/horilla-hr/security/advisories/GHSA-rf47-2qgf-qq4j) | High | Stored XSS leading to credential theft — XSS validation was bypassed on every REST and direct write |
-| [GHSA-cjr4-rrp6-g72j](https://github.com/horilla/horilla-hr/security/advisories/GHSA-cjr4-rrp6-g72j) | High | Local file read through PDF generation, via an XSS-filter bypass |
-| [GHSA-56x4-6268-vg4f](https://github.com/horilla/horilla-hr/security/advisories/GHSA-56x4-6268-vg4f) | High | Reimbursement approval could rewrite the claimed payout amount |
-| [GHSA-p745-9729-g8jw](https://github.com/horilla/horilla-hr/security/advisories/GHSA-p745-9729-g8jw) | Medium | A candidate could read any other candidate's uploaded documents |
-| [GHSA-mpw3-7c6v-vfjp](https://github.com/horilla/horilla-hr/security/advisories/GHSA-mpw3-7c6v-vfjp) | Medium | An employee could read any other employee's leave requests |
+| [GHSA-rf47-2qgf-qq4j](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-rf47-2qgf-qq4j) | High | Stored XSS leading to credential theft — XSS validation was bypassed on every REST and direct write |
+| [GHSA-cjr4-rrp6-g72j](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-cjr4-rrp6-g72j) | High | Local file read through PDF generation, via an XSS-filter bypass |
+| [GHSA-56x4-6268-vg4f](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-56x4-6268-vg4f) | High | Reimbursement approval could rewrite the claimed payout amount |
+| [GHSA-p745-9729-g8jw](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-p745-9729-g8jw) | Medium | A candidate could read any other candidate's uploaded documents |
+| [GHSA-mpw3-7c6v-vfjp](https://github.com/maxhrms/maxhrms-hr/security/advisories/GHSA-mpw3-7c6v-vfjp) | Medium | An employee could read any other employee's leave requests |
 
 With thanks to **@je-lv** and **@Pig-Tail** for reporting these responsibly.
 
@@ -1153,23 +1153,23 @@ With thanks to **@je-lv** and **@Pig-Tail** for reporting these responsibly.
 No migration or configuration change is required by this release.
 
 If you are upgrading from **2.0.x** and use the WhatsApp integration, note that
-[2.1.0](https://github.com/horilla/horilla-hr/releases/tag/2.1.0) requires a Meta App
+[2.1.0](https://github.com/maxhrms/maxhrms-hr/releases/tag/2.1.0) requires a Meta App
 Secret — message delivery stops until it is set.
 
 ```bash
-docker pull horilla/horilla-hr:2.1.1
+docker pull maxhrms/maxhrms-hr:2.1.1
 ```
 
-[Unreleased]: https://github.com/horilla/horilla-hr/compare/2.4.0...HEAD
-[2.4.0]: https://github.com/horilla/horilla-hr/compare/2.3.1...2.4.0
-[2.3.1]: https://github.com/horilla/horilla-hr/compare/2.3.0...2.3.1
-[2.3.0]: https://github.com/horilla/horilla-hr/compare/2.2.0...2.3.0
-[2.2.0]: https://github.com/horilla/horilla-hr/compare/2.1.8...2.2.0
-[2.1.8]: https://github.com/horilla/horilla-hr/compare/2.1.7...2.1.8
-[2.1.7]: https://github.com/horilla/horilla-hr/compare/2.1.6...2.1.7
-[2.1.6]: https://github.com/horilla/horilla-hr/compare/2.1.5...2.1.6
-[2.1.5]: https://github.com/horilla/horilla-hr/compare/2.1.4...2.1.5
-[2.1.4]: https://github.com/horilla/horilla-hr/compare/2.1.3...2.1.4
-[2.1.3]: https://github.com/horilla/horilla-hr/compare/2.1.2...2.1.3
-[2.1.2]: https://github.com/horilla/horilla-hr/compare/2.1.1...2.1.2
-[2.1.1]: https://github.com/horilla/horilla-hr/releases/tag/2.1.1
+[Unreleased]: https://github.com/maxhrms/maxhrms-hr/compare/2.4.0...HEAD
+[2.4.0]: https://github.com/maxhrms/maxhrms-hr/compare/2.3.1...2.4.0
+[2.3.1]: https://github.com/maxhrms/maxhrms-hr/compare/2.3.0...2.3.1
+[2.3.0]: https://github.com/maxhrms/maxhrms-hr/compare/2.2.0...2.3.0
+[2.2.0]: https://github.com/maxhrms/maxhrms-hr/compare/2.1.8...2.2.0
+[2.1.8]: https://github.com/maxhrms/maxhrms-hr/compare/2.1.7...2.1.8
+[2.1.7]: https://github.com/maxhrms/maxhrms-hr/compare/2.1.6...2.1.7
+[2.1.6]: https://github.com/maxhrms/maxhrms-hr/compare/2.1.5...2.1.6
+[2.1.5]: https://github.com/maxhrms/maxhrms-hr/compare/2.1.4...2.1.5
+[2.1.4]: https://github.com/maxhrms/maxhrms-hr/compare/2.1.3...2.1.4
+[2.1.3]: https://github.com/maxhrms/maxhrms-hr/compare/2.1.2...2.1.3
+[2.1.2]: https://github.com/maxhrms/maxhrms-hr/compare/2.1.1...2.1.2
+[2.1.1]: https://github.com/maxhrms/maxhrms-hr/releases/tag/2.1.1

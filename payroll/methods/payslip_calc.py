@@ -12,7 +12,7 @@ from django.apps import apps
 from django.db.models import Q
 
 # from attendance.models import Attendance
-from horilla.methods import get_horilla_model_class
+from maxhrms.methods import get_maxhrms_model_class
 from payroll.methods.component_engine import (
     EARNED,
     GROSS_IS_FIXED,
@@ -388,7 +388,7 @@ def calculate_allowance(**kwargs):
                     employee, allowance, start_date, end_date
                 )
                 if apps.is_installed("attendance"):
-                    Attendance = get_horilla_model_class(
+                    Attendance = get_maxhrms_model_class(
                         app_label="attendance", model="attendance"
                     )
                     if Attendance.objects.filter(**filter_params):
@@ -1150,7 +1150,7 @@ def _attendance_units(employee, start_date, end_date, component, **filters):
     Attendances paid for: one each, or a half for a half day when the component
     prorates. Half days are the ones HR resolved as half present or a split day.
     """
-    Attendance = get_horilla_model_class(app_label="attendance", model="attendance")
+    Attendance = get_maxhrms_model_class(app_label="attendance", model="attendance")
     rows = list(
         Attendance.objects.filter(
             employee_id=employee,
@@ -1192,7 +1192,7 @@ def calculate_based_on_attendance(*_args, **kwargs):
     if not apps.is_installed("attendance"):
         return 0
 
-    Attendance = get_horilla_model_class(app_label="attendance", model="attendance")
+    Attendance = get_maxhrms_model_class(app_label="attendance", model="attendance")
     employee = kwargs["employee"]
     start_date = kwargs["start_date"]
     end_date = kwargs["end_date"]
@@ -1222,7 +1222,7 @@ def calculate_based_on_shift(*_args, **kwargs):
     if not apps.is_installed("attendance"):
         return 0
 
-    Attendance = get_horilla_model_class(app_label="attendance", model="attendance")
+    Attendance = get_maxhrms_model_class(app_label="attendance", model="attendance")
     employee = kwargs["employee"]
     start_date = kwargs["start_date"]
     end_date = kwargs["end_date"]
@@ -1261,7 +1261,7 @@ def _approved_overtime_by_day(employee, start_date, end_date):
     from attendance.models import AttendanceConflictResolution
     from base.methods import get_holiday_dates, get_working_days
 
-    Attendance = get_horilla_model_class(app_label="attendance", model="attendance")
+    Attendance = get_maxhrms_model_class(app_label="attendance", model="attendance")
     working_day_dates = set(
         get_working_days(start_date, end_date, employee)["working_days_on"]
     )
@@ -1511,7 +1511,7 @@ def calculate_based_on_work_type(*_args, **kwargs):
     if not apps.is_installed("attendance"):
         return 0
 
-    Attendance = get_horilla_model_class(app_label="attendance", model="attendance")
+    Attendance = get_maxhrms_model_class(app_label="attendance", model="attendance")
     employee = kwargs["employee"]
     start_date = kwargs["start_date"]
     end_date = kwargs["end_date"]

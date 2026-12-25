@@ -32,16 +32,16 @@ from attendance.methods.utils import (
     validate_time_format,
     validate_time_in_minutes,
 )
-from base.horilla_company_manager import HorillaCompanyManager
+from base.maxhrms_company_manager import MaxhrmsCompanyManager
 from base.methods import is_company_leave, is_holiday
 from base.models import Company, EmployeeShift, EmployeeShiftDay, WorkType
 from employee.models import Employee
 
 # Create your models here.
-from horilla.methods import get_horilla_model_class
-from horilla.models import HorillaModel, upload_path
-from horilla_audit.models import HorillaAuditInfo, HorillaAuditLog
-from horilla_views.cbv_methods import render_template
+from maxhrms.methods import get_maxhrms_model_class
+from maxhrms.models import MaxhrmsModel, upload_path
+from maxhrms_audit.models import MaxhrmsAuditInfo, MaxhrmsAuditLog
+from maxhrms_views.cbv_methods import render_template
 from notifications.signals import notify
 
 logger = logging.getLogger(__name__)
@@ -53,7 +53,7 @@ _validate_time_in_minutes = validate_time_in_minutes
 # Create your models here.
 
 
-class AttendanceActivity(HorillaModel):
+class AttendanceActivity(MaxhrmsModel):
     """
     AttendanceActivity model
     """
@@ -81,13 +81,13 @@ class AttendanceActivity(HorillaModel):
     clock_out_date = models.DateField(null=True, verbose_name=_("Out Date"))
     out_datetime = models.DateTimeField(null=True)
     clock_out = models.TimeField(null=True, verbose_name=_("Check Out"))
-    objects = HorillaCompanyManager(
+    objects = MaxhrmsCompanyManager(
         related_company_field="employee_id__employee_work_info__company_id"
     )
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
 
@@ -191,7 +191,7 @@ class AttendanceActivity(HorillaModel):
         return f"{self.employee_id} - {self.attendance_date} - {self.clock_in} - {self.clock_out}"
 
 
-class BatchAttendance(HorillaModel):
+class BatchAttendance(MaxhrmsModel):
     """
     Batch attendance model
     """
@@ -202,7 +202,7 @@ class BatchAttendance(HorillaModel):
         return f"{self.title}-{self.id}"
 
 
-class Attendance(HorillaModel):
+class Attendance(MaxhrmsModel):
     """
     Attendance model
     """
@@ -335,13 +335,13 @@ class Attendance(HorillaModel):
         verbose_name=_("Approved By"),
         editable=False,
     )
-    objects = HorillaCompanyManager(
+    objects = MaxhrmsCompanyManager(
         related_company_field="employee_id__employee_work_info__company_id"
     )
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
 
@@ -353,7 +353,7 @@ class Attendance(HorillaModel):
             return 'style="background-color: rgba(255, 166, 0, 0.158);"'
 
     # Per-column CSS classes for the "Requested Attendances" list. Consumed by
-    # HorillaListView.cell_class_method, which looks the rendered column's
+    # MaxhrmsListView.cell_class_method, which looks the rendered column's
     # attribute name up in this dict. Kept here (rather than as per-column
     # {% if %} branches in a forked list template) so the tab renders through
     # the shared generic table and cannot drift from it again.
@@ -1045,7 +1045,7 @@ class Attendance(HorillaModel):
             verb_text = (
                 "Overtime of %(hours)s on %(date)s is pending your approval."
             )
-            Notification = get_horilla_model_class(
+            Notification = get_maxhrms_model_class(
                 app_label="notifications", model="notification"
             )
             params = {
@@ -1369,11 +1369,11 @@ class Attendance(HorillaModel):
                 )
 
 
-class AttendanceRequestFile(HorillaModel):
+class AttendanceRequestFile(MaxhrmsModel):
     file = models.FileField(upload_to=upload_path)
 
 
-class AttendanceRequestComment(HorillaModel):
+class AttendanceRequestComment(MaxhrmsModel):
     """
     AttendanceRequestComment Model
     """
@@ -1387,7 +1387,7 @@ class AttendanceRequestComment(HorillaModel):
         return f"{self.comment}"
 
 
-class AttendanceOverTime(HorillaModel):
+class AttendanceOverTime(MaxhrmsModel):
     """
     AttendanceOverTime model
     """
@@ -1444,7 +1444,7 @@ class AttendanceOverTime(HorillaModel):
         null=True,
         verbose_name=_("Overtime Seconds"),
     )
-    objects = HorillaCompanyManager(
+    objects = MaxhrmsCompanyManager(
         related_company_field="employee_id__employee_work_info__company_id"
     )
 
@@ -1650,7 +1650,7 @@ class AttendanceOverTime(HorillaModel):
         super().save(*args, **kwargs)
 
 
-class AttendanceLateComeEarlyOut(HorillaModel):
+class AttendanceLateComeEarlyOut(MaxhrmsModel):
     """
     AttendanceLateComeEarlyOut model
     """
@@ -1675,7 +1675,7 @@ class AttendanceLateComeEarlyOut(HorillaModel):
         editable=False,
     )
     type = models.CharField(max_length=20, choices=choices, verbose_name=_("Type"))
-    objects = HorillaCompanyManager(
+    objects = MaxhrmsCompanyManager(
         related_company_field="employee_id__employee_work_info__company_id"
     )
     created_at = models.DateTimeField(auto_now_add=True, null=True)
@@ -1773,7 +1773,7 @@ class AttendanceLateComeEarlyOut(HorillaModel):
             {self.attendance_id.employee_id.employee_last_name} - {self.type}"
 
 
-class AttendanceValidationCondition(HorillaModel):
+class AttendanceValidationCondition(MaxhrmsModel):
     """
     AttendanceValidationCondition model
     """
@@ -1807,7 +1807,7 @@ class AttendanceValidationCondition(HorillaModel):
         ),
     )
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     @classmethod
     def for_shift(cls, shift=None):
@@ -1872,7 +1872,7 @@ class AttendanceValidationCondition(HorillaModel):
         )
 
 
-class GraceTime(HorillaModel):
+class GraceTime(MaxhrmsModel):
     """
     Model for saving Grace time
     """
@@ -1897,7 +1897,7 @@ class GraceTime(HorillaModel):
     is_default = models.BooleanField(default=False)
 
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def __str__(self) -> str:
         return str(f"{self.allowed_time} - Hours")
@@ -2013,7 +2013,7 @@ class GraceTime(HorillaModel):
         super().save(*args, **kwargs)
 
 
-class AttendanceGeneralSetting(HorillaModel):
+class AttendanceGeneralSetting(MaxhrmsModel):
     """
     AttendanceGeneralSettings
     """
@@ -2027,7 +2027,7 @@ class AttendanceGeneralSetting(HorillaModel):
         ),
     )
     company_id = models.ForeignKey(Company, on_delete=models.CASCADE, null=True)
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def company_col(self):
         if self.company_id:
@@ -2105,7 +2105,7 @@ class WorkRecords(models.Model):
     )
     day_percentage = models.FloatField(default=0)
     last_update = models.DateTimeField(null=True, blank=True)
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     def title_message(self):
         title_message = self.message
@@ -2142,7 +2142,7 @@ class WorkRecords(models.Model):
         ]
 
 
-class AttendanceConflictResolution(HorillaModel):
+class AttendanceConflictResolution(MaxhrmsModel):
     """
     HR decision for days where an attendance record overlaps a leave/holiday/week-off.
     resolution="attendance" → the day counts as attendance (leave/holiday ignored in summary).
@@ -2180,7 +2180,7 @@ class AttendanceConflictResolution(HorillaModel):
         default="",
         verbose_name=_("Conflict Type"),
     )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         unique_together = [["employee_id", "date"]]
@@ -2191,7 +2191,7 @@ class AttendanceConflictResolution(HorillaModel):
         return f"{self.employee_id} — {self.date} → {self.resolution}"
 
 
-class AttendanceSummaryHours(HorillaModel):
+class AttendanceSummaryHours(MaxhrmsModel):
     """
     Stores computed (or HR-overridden) total worked seconds for an employee
     over a specific date range.  Created/updated on every summary load;
@@ -2215,7 +2215,7 @@ class AttendanceSummaryHours(HorillaModel):
         verbose_name=_("Manually Edited"),
     )
 
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         unique_together = [["employee_id", "from_date", "to_date"]]
@@ -2227,7 +2227,7 @@ class AttendanceSummaryHours(HorillaModel):
         return f"{self.employee_id} {self.from_date}–{self.to_date}: {h}h{m:02d}m"
 
 
-class AttendanceSummaryOverride(HorillaModel):
+class AttendanceSummaryOverride(MaxhrmsModel):
     """
     A month's attendance totals, stated by HR instead of counted.
 
@@ -2291,7 +2291,7 @@ class AttendanceSummaryOverride(HorillaModel):
         help_text=_("Why the counted figures were replaced."),
     )
 
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         unique_together = [["employee_id", "from_date", "to_date"]]
@@ -2336,7 +2336,7 @@ class AttendanceSummaryOverride(HorillaModel):
         return row
 
 
-class AttendanceDailyHours(HorillaModel):
+class AttendanceDailyHours(MaxhrmsModel):
     """
     Per-employee per-date worked hours, editable inside the calendar modal.
     Created when a manager manually edits a single day's hours.
@@ -2358,7 +2358,7 @@ class AttendanceDailyHours(HorillaModel):
     )
     modified_at = models.DateTimeField(auto_now=True, verbose_name=_("Modified At"))
 
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         unique_together = [["employee_id", "date"]]

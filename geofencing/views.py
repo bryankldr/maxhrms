@@ -12,7 +12,7 @@ from rest_framework.views import APIView
 
 from base.models import Company
 from geofencing.forms import GeoFencingSetupForm
-from horilla.decorators import login_required
+from maxhrms.decorators import login_required
 
 from .models import GeoFencing
 from .serializers import EmployeeLocationSerializer, GeoFencingSetupSerializer

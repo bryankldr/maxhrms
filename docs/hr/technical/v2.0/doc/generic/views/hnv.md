@@ -1,14 +1,14 @@
 
 # MAX HRMS Navigation View (HNV)
 
-`HorillaNavView` is a Django `TemplateView` class that enables the creation of a navigation-based interface with search, filtering, grouping, and actions, all with caching support.
+`MaxhrmsNavView` is a Django `TemplateView` class that enables the creation of a navigation-based interface with search, filtering, grouping, and actions, all with caching support.
 
 ## Class Attributes
 
 | Attribute                        | Type        | Description                                                                                                               |
 | -------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **nav_title**                    | `str`       | Title displayed in the navigation bar.                                                                                    |
-| **template_name**                | `str`       | Template used for rendering the view. Default is `"generic/horilla_nav.html"`.                                            |
+| **template_name**                | `str`       | Template used for rendering the view. Default is `"generic/maxhrms_nav.html"`.                                            |
 | **search_url**                   | `str`       | URL to which search requests are sent.                                                                                    |
 | **search_swap_target**           | `str`       | Target element ID for displaying search results.                                                                          |
 | **search_input_attrs**           | `str`       | HTML attributes for the search input field, allowing customization such as placeholders or classes.                       |
@@ -27,10 +27,10 @@
 Here’s how to use `HNV` in MAX HRMS:
 
 ```python
-from horilla_views.generic.cbv.views import HorillaNavView
+from maxhrms_views.generic.cbv.views import MaxhrmsNavView
 from django.urls import reverse_lazy
 
-class EmployeeNavView(HorillaNavView):
+class EmployeeNavView(MaxhrmsNavView):
     """
     EmployeeNavView
     """

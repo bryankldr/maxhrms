@@ -6,7 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from attendance.views.summary import build_group_items, parse_group_fields
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 
 class FakeDept:
@@ -118,7 +118,7 @@ class GroupedPageTests(TestCase):
     def setUp(self):
         self.company = make_company("Group Co")
         self.employees = [
-            make_employee(company=self.company, email=f"g{i}@test.horilla")
+            make_employee(company=self.company, email=f"g{i}@test.maxhrms")
             for i in range(3)
         ]
         user = make_user("hr-group", is_superuser=True)

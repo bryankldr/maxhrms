@@ -12,14 +12,14 @@ from django.urls import reverse
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 
-from base.horilla_company_manager import HorillaCompanyManager
+from base.maxhrms_company_manager import MaxhrmsCompanyManager
 from base.models import Company
-from horilla.horilla_middlewares import _thread_locals, get_selected_company
-from horilla.models import HorillaModel
+from maxhrms.maxhrms_middlewares import _thread_locals, get_selected_company
+from maxhrms.models import MaxhrmsModel
 from payroll.models.models import FilingStatus
 
 
-class PayrollSettings(HorillaModel):
+class PayrollSettings(MaxhrmsModel):
     """
     Payroll settings model
     """
@@ -35,7 +35,7 @@ class PayrollSettings(HorillaModel):
     )
 
     company_id = models.ForeignKey(Company, null=True, on_delete=models.PROTECT)
-    objects = HorillaCompanyManager("company_id")
+    objects = MaxhrmsCompanyManager("company_id")
 
     class Meta:
         verbose_name = _("Payroll Settings")
@@ -50,7 +50,7 @@ class PayrollSettings(HorillaModel):
         Return the selected company's settings, else the settings without a
         company, else any settings (None if there are none).
 
-        HorillaCompanyManager also lets the row without a company through, so
+        MaxhrmsCompanyManager also lets the row without a company through, so
         a bare .objects.first() returns whichever row has the lower id. That
         is usually the "$" row default_currency() creates on the very first
         page load, not the company's own row saved from the settings page.
@@ -89,7 +89,7 @@ class PayrollSettings(HorillaModel):
             del request._payroll_settings
 
 
-class TaxBracket(HorillaModel):
+class TaxBracket(MaxhrmsModel):
     """
     TaxBracket model
     """

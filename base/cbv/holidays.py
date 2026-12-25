@@ -15,17 +15,17 @@ from base.filters import HolidayFilter
 from base.forms import HolidayForm, HolidaysColumnExportForm
 from base.methods import has_export_access
 from base.models import Holidays
-from horilla_views.cbv_methods import (
+from maxhrms_views.cbv_methods import (
     AddOrChangePermissionMixin,
     hx_request_required,
     login_required,
     permission_required,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 
@@ -40,7 +40,7 @@ class HolidaysView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class HolidayListView(HorillaListView):
+class HolidayListView(MaxhrmsListView):
     """
     list view
     """
@@ -89,7 +89,7 @@ class HolidayListView(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class HolidayNavView(HorillaNavView):
+class HolidayNavView(MaxhrmsNavView):
     """
     nav bar
     """
@@ -155,7 +155,7 @@ class HolidayNavView(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class HolidayDetailView(HorillaDetailedView):
+class HolidayDetailView(MaxhrmsDetailedView):
     """
     detail view of the page
     """
@@ -203,7 +203,7 @@ class HolidayExport(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class HolidayFormView(AddOrChangePermissionMixin, HorillaFormView):
+class HolidayFormView(AddOrChangePermissionMixin, MaxhrmsFormView):
     """
     form view for create button
     """

@@ -18,22 +18,22 @@ from django.views import View
 from django.views.generic import TemplateView
 
 from base.methods import eval_validate
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import (
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import (
     hx_request_required,
     login_required,
     render_template,
 )
-from horilla_views.generic.cbv.kanban import HorillaKanbanView
-from horilla_views.generic.cbv.pipeline import Pipeline
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
-    HorillaTabView,
+from maxhrms_views.generic.cbv.kanban import MaxhrmsKanbanView
+from maxhrms_views.generic.cbv.pipeline import Pipeline
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
+    MaxhrmsTabView,
 )
-from horilla_views.models import ActiveView
+from maxhrms_views.models import ActiveView
 from onboarding import filters as onboarding_filters
 from onboarding import forms
 from onboarding import models as onboarding_models
@@ -87,7 +87,7 @@ class PipelineView(TemplateView):
 @method_decorator(
     all_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class PipelineNav(HorillaNavView):
+class PipelineNav(MaxhrmsNavView):
     """
     Search, view type and filter for the onboarding pipeline page.
     """
@@ -186,7 +186,7 @@ def recruitment_pipeline_actions_onboarding(request, rec):
 @method_decorator(
     all_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class RecruitmentTabView(HorillaTabView):
+class RecruitmentTabView(MaxhrmsTabView):
     """
     RecruitmentTabView
     """
@@ -234,7 +234,7 @@ class RecruitmentTabView(HorillaTabView):
 @method_decorator(
     all_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class RecruitmentCandidateNav(HorillaNavView):
+class RecruitmentCandidateNav(MaxhrmsNavView):
     """
     Bar of a recruitment's onboarding tab with the recruitment actions.
     """
@@ -268,7 +268,7 @@ class RecruitmentPipelineContentShell(TemplateView):
         try:
             return super().dispatch(request, *args, **kwargs)
         except Http404:
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("Requested object does not exist")
             )
 
@@ -375,7 +375,7 @@ class CandidatePipeline(Pipeline):
 @method_decorator(
     all_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class CandidateOnboardingDetail(HorillaDetailedView):
+class CandidateOnboardingDetail(MaxhrmsDetailedView):
     """
     Candidate detail view of the onboarding pipeline
     """
@@ -454,7 +454,7 @@ class CandidateOnboardingDetail(HorillaDetailedView):
 @method_decorator(
     all_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class CandidateList(HorillaListView):
+class CandidateList(MaxhrmsListView):
     """
     CandidateList
     """
@@ -630,7 +630,7 @@ class CandidateList(HorillaListView):
 
         if not request.user.is_authenticated:
             messages.error(request, _("You are not logged in."))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
         self.ordered_ids_key = (
             f"ordered_ids_{recruitment_models.Candidate.__name__.lower()}"
@@ -660,7 +660,7 @@ class CandidateList(HorillaListView):
         stage_id = request.GET.get("onboarding_stage_id")
 
         if not stage_id:
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("No stage found matching the query.")
             )
         return super().dispatch(request, *args, **kwargs)
@@ -677,7 +677,7 @@ class CandidateList(HorillaListView):
         # added after self.visible_column's hidden-column filtering too)
         # couldn't be hidden even if they had one. Building these tuples
         # and folding them into self.columns/self.default_columns BEFORE
-        # calling super() makes the base HorillaListView machinery treat
+        # calling super() makes the base MaxhrmsListView machinery treat
         # them exactly like any other column, `columns` is a plain class
         # attribute (not a queryset), and ListView.as_view() gives each
         # request its own view instance, so this reassignment is
@@ -769,7 +769,7 @@ class CandidateList(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class CandidateKanbanView(HorillaKanbanView):
+class CandidateKanbanView(MaxhrmsKanbanView):
     """
     CandidateKanbanView
     """
@@ -886,7 +886,7 @@ class CandidateKanbanView(HorillaKanbanView):
 @method_decorator(
     stage_manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class ChangeStage(HorillaFormView):
+class ChangeStage(MaxhrmsFormView):
     """
     Change Candidate stage
     """
@@ -971,7 +971,7 @@ class AssignTask(View):
             return super().dispatch(request, *args, **kwargs)
         except ObjectDoesNotExist:
             messages.error(request, _("Requested object does not exist"))
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("Requested object does not exist")
             )
 

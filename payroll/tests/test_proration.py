@@ -15,7 +15,7 @@ Only partial and multi-month periods change, which is the point of the field.
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.methods.limits import compute_limit
 from payroll.methods.proration import (
     FULL_PERIOD,
@@ -218,7 +218,7 @@ class LimitNoteEndpointTests(TestCase):
     def setUp(self):
         user = make_user("noteadmin", is_superuser=True)
         company = make_company("Note Co")
-        make_employee(company=company, email="noteadmin@test.horilla", user=user)
+        make_employee(company=company, email="noteadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
 

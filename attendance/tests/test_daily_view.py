@@ -9,7 +9,7 @@ from django.urls import reverse
 
 from attendance.models import Attendance
 from attendance.views.summary import DAILY_VIEW_MAX_DAYS, daily_cell
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 DAY = datetime.date(2026, 9, 2)  # a Wednesday
 
@@ -25,9 +25,9 @@ class DailyViewMixin:
 
     def setUp(self):
         company = make_company("Daily View Co")
-        self.employee = make_employee(company=company, email="daily@test.horilla")
+        self.employee = make_employee(company=company, email="daily@test.maxhrms")
         user = make_user("daily-admin", is_superuser=True)
-        make_employee(company=company, email="daily-admin@test.horilla", user=user)
+        make_employee(company=company, email="daily-admin@test.maxhrms", user=user)
         self.client.force_login(user)
         session = self.client.session
         session["selected_company"] = "all"

@@ -7,7 +7,7 @@ from django.test import TestCase
 
 from base.forms import HolidayForm
 from base.models import Department, Holidays
-from horilla.testkit import make_company
+from maxhrms.testkit import make_company
 
 
 class HolidayFormTests(TestCase):
@@ -100,11 +100,11 @@ class HolidayFormTests(TestCase):
 class HolidayViewTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        from horilla.testkit import make_employee, make_user
+        from maxhrms.testkit import make_employee, make_user
 
         cls.company = make_company("View Corp")
         cls.user = make_user("holiday_admin", is_superuser=True)
-        make_employee(company=cls.company, email="ha@test.horilla", user=cls.user)
+        make_employee(company=cls.company, email="ha@test.maxhrms", user=cls.user)
         cls.holiday = Holidays.objects.create(
             name="Existing",
             start_date=date(2026, 11, 5),

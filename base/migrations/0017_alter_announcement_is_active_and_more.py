@@ -110,7 +110,7 @@ class Migration(migrations.Migration):
             field=models.BooleanField(default=True, verbose_name='Active'),
         ),
         migrations.AlterField(
-            model_name='horillamailtemplate',
+            model_name='maxhrmsmailtemplate',
             name='is_active',
             field=models.BooleanField(default=True, verbose_name='Active'),
         ),

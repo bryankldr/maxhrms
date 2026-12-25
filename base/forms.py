@@ -56,7 +56,7 @@ from base.models import (
     EmployeeShiftSchedule,
     EmployeeType,
     Holidays,
-    HorillaMailTemplate,
+    MaxhrmsMailTemplate,
     JobPosition,
     JobRole,
     MobileAppConfig,
@@ -79,13 +79,13 @@ from base.models import (
 from base.widgets import CustomModelChoiceWidget
 from employee.filters import EmployeeFilter
 from employee.models import Employee, EmployeeTag
-from horilla import horilla_middlewares
-from horilla.horilla_middlewares import _thread_locals
-from horilla.methods import get_horilla_model_class
-from horilla_audit.models import AuditTag
-from horilla_auth.models import HorillaUser
-from horilla_widgets.widgets.horilla_multi_select_field import HorillaMultiSelectField
-from horilla_widgets.widgets.select_widgets import HorillaMultiSelectWidget
+from maxhrms import maxhrms_middlewares
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.methods import get_maxhrms_model_class
+from maxhrms_audit.models import AuditTag
+from maxhrms_auth.models import MaxhrmsUser
+from maxhrms_widgets.widgets.maxhrms_multi_select_field import MaxhrmsMultiSelectField
+from maxhrms_widgets.widgets.select_widgets import MaxhrmsMultiSelectWidget
 
 # your form here
 
@@ -198,7 +198,7 @@ class ModelForm(forms.ModelForm):
 
         reload_queryset(self.fields)
 
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
 
         today = date.today()
         now = datetime.now()
@@ -441,11 +441,11 @@ class AssignUserGroup(Form):
     Form to assign employees to a group (searchable multi-select).
     """
 
-    employee = HorillaMultiSelectField(
+    employee = MaxhrmsMultiSelectField(
         queryset=Employee.objects.filter(
             is_active=True, employee_user_id__isnull=False
         ),
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -482,7 +482,7 @@ class AssignUserGroup(Form):
             {"data-placeholder": _("Search employees...")}
         )
         from base.auth_backends import company_scoped_active, get_assigned_company_ids
-        from horilla.horilla_middlewares import _thread_locals
+        from maxhrms.maxhrms_middlewares import _thread_locals
 
         self._grantable_company_ids = None
         if not company_scoped_active():
@@ -662,9 +662,9 @@ class AssignPermission(Form):
     Forms to assign user permision
     """
 
-    employee = HorillaMultiSelectField(
+    employee = MaxhrmsMultiSelectField(
         queryset=Employee.objects.all(),
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -711,7 +711,7 @@ class AssignPermission(Form):
         ).values_list("employee_user_id", flat=True)
         permissions = self.cleaned_data["permissions"]
         permissions = Permission.objects.filter(codename__in=permissions)
-        users = HorillaUser.objects.filter(id__in=user_ids)
+        users = MaxhrmsUser.objects.filter(id__in=user_ids)
         for user in users:
             user.user_permissions.add(*permissions)
 
@@ -1285,9 +1285,9 @@ class RotatingWorkTypeAssignForm(ModelForm):
         "rotate_every": 12,
     }
 
-    # employee_id = HorillaMultiSelectField(
+    # employee_id = MaxhrmsMultiSelectField(
     #     queryset=Employee.objects.filter(employee_work_info__isnull=False),
-    #     widget=HorillaMultiSelectWidget(
+    #     widget=MaxhrmsMultiSelectWidget(
     #         filter_route_name="employee-widget-filter",
     #         filter_class=EmployeeFilter,
     #         filter_instance_context_name="f",
@@ -1331,11 +1331,11 @@ class RotatingWorkTypeAssignForm(ModelForm):
         request = getattr(_thread_locals, "request", None)
         self.fields["employee_id"].initial = request.GET.get("emp_id")
         if not self.instance.pk and not request.GET.get("emp_id"):
-            self.fields["employee_id"] = HorillaMultiSelectField(
+            self.fields["employee_id"] = MaxhrmsMultiSelectField(
                 queryset=Employee.objects.filter(
                     employee_work_info__isnull=False, is_active=True
                 ),
-                widget=HorillaMultiSelectWidget(
+                widget=MaxhrmsMultiSelectWidget(
                     filter_route_name="employee-widget-filter",
                     filter_class=EmployeeFilter,
                     filter_instance_context_name="f",
@@ -1671,7 +1671,7 @@ class EmployeeShiftScheduleUpdateForm(ModelForm):
         """
 
         context = {"form": self}
-        table_html = render_to_string("horilla_form.html", context)
+        table_html = render_to_string("maxhrms_form.html", context)
         return table_html
 
     def clean(self):
@@ -1759,7 +1759,7 @@ class EmployeeShiftScheduleForm(ModelForm):
         """
 
         context = {"form": self}
-        table_html = render_to_string("horilla_form.html", context)
+        table_html = render_to_string("maxhrms_form.html", context)
         return table_html
 
     def clean(self):
@@ -1982,9 +1982,9 @@ class RotatingShiftAssignForm(ModelForm):
         "rotate_every": 12,
     }
 
-    # employee_id = HorillaMultiSelectField(
+    # employee_id = MaxhrmsMultiSelectField(
     #     queryset=Employee.objects.filter(employee_work_info__isnull=False),
-    #     widget=HorillaMultiSelectWidget(
+    #     widget=MaxhrmsMultiSelectWidget(
     #         filter_route_name="employee-widget-filter",
     #         filter_class=EmployeeFilter,
     #         filter_instance_context_name="f",
@@ -2029,11 +2029,11 @@ class RotatingShiftAssignForm(ModelForm):
         request = getattr(_thread_locals, "request", None)
         self.fields["employee_id"].initial = request.GET.get("emp_id")
         if not self.instance.pk and not request.GET.get("emp_id"):
-            self.fields["employee_id"] = HorillaMultiSelectField(
+            self.fields["employee_id"] = MaxhrmsMultiSelectField(
                 queryset=Employee.objects.filter(
                     employee_work_info__isnull=False, is_active=True
                 ),
-                widget=HorillaMultiSelectWidget(
+                widget=MaxhrmsMultiSelectWidget(
                     filter_route_name="employee-widget-filter",
                     filter_class=EmployeeFilter,
                     filter_instance_context_name="f",
@@ -2306,7 +2306,7 @@ class ShiftRequestForm(ModelForm):
         Render the form fields as HTML table rows with Bootstrap styling.
         """
         context = {"form": self}
-        table_html = render_to_string("horilla_form.html", context)
+        table_html = render_to_string("maxhrms_form.html", context)
         return table_html
 
     def clean(self):
@@ -2403,7 +2403,7 @@ class ShiftAllocationForm(ModelForm):
         Render the form fields as HTML table rows with Bootstrap styling.
         """
         context = {"form": self}
-        table_html = render_to_string("horilla_form.html", context)
+        table_html = render_to_string("maxhrms_form.html", context)
         return table_html
 
     def save(self, commit: bool = ...):
@@ -2455,7 +2455,7 @@ class WorkTypeRequestForm(ModelForm):
         Render the form fields as HTML table rows with Bootstrap styling.
         """
         context = {"form": self}
-        table_html = render_to_string("horilla_form.html", context)
+        table_html = render_to_string("maxhrms_form.html", context)
         return table_html
 
     def save(self, commit: bool = ...):
@@ -2579,7 +2579,7 @@ class ChangeUsernameForm(forms.Form):
 
     def clean_password(self):
         username = self.cleaned_data.get("username")
-        if HorillaUser.objects.filter(username=username).exists():
+        if MaxhrmsUser.objects.filter(username=username).exists():
             raise forms.ValidationError(_("Username already exists."))
         password = self.cleaned_data.get("password")
         if not self.user.check_password(password):
@@ -2665,7 +2665,7 @@ excluded_fields = [
     "created_by",
     "modified_by",
     "additional_data",
-    "horilla_history",
+    "maxhrms_history",
     "additional_data",
 ]
 
@@ -2776,7 +2776,7 @@ class TagsForm(ModelForm):
         Render the form fields as HTML table rows with Bootstrap styling.
         """
         context = {"form": self}
-        table_html = render_to_string("horilla_form.html", context)
+        table_html = render_to_string("maxhrms_form.html", context)
         return table_html
 
 
@@ -2878,7 +2878,7 @@ class DynamicMailConfForm(ModelForm):
         Render the form fields as HTML table rows with Bootstrap styling.
         """
         context = {"form": self}
-        table_html = render_to_string("horilla_form.html", context)
+        table_html = render_to_string("maxhrms_form.html", context)
         return table_html
 
 
@@ -2898,7 +2898,7 @@ class MailTemplateForm(ModelForm):
     cols = {"title": 12, "body": 12, "company_id": 12}
 
     class Meta:
-        model = HorillaMailTemplate
+        model = MaxhrmsMailTemplate
         fields = "__all__"
         widgets = {
             "body": forms.Textarea(
@@ -3073,9 +3073,9 @@ class AnnouncementForm(ModelForm):
     Announcement Form
     """
 
-    employees = HorillaMultiSelectField(
+    employees = MaxhrmsMultiSelectField(
         queryset=Employee.objects.all(),
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -3191,7 +3191,7 @@ class AnnouncementForm(ModelForm):
         cleaned_data = super().clean()
 
         # Remove 'employees' field error if it's handled manually
-        if isinstance(self.fields["employees"], HorillaMultiSelectField):
+        if isinstance(self.fields["employees"], MaxhrmsMultiSelectField):
             self.errors.pop("employees", None)
             employee_data = self.fields["employees"].queryset.filter(
                 id__in=self.data.getlist("employees")
@@ -3254,10 +3254,10 @@ def find_reset_user(identifier):
     identifier = (identifier or "").strip()
     if not identifier:
         return None
-    user = HorillaUser.objects.filter(username=identifier).first()
+    user = MaxhrmsUser.objects.filter(username=identifier).first()
     if user:
         return user
-    by_name = HorillaUser.objects.filter(username__iexact=identifier)
+    by_name = MaxhrmsUser.objects.filter(username__iexact=identifier)
     if by_name.count() == 1:
         return by_name.first()
     if "@" not in identifier:
@@ -3273,12 +3273,12 @@ def find_reset_user(identifier):
         ).values_list("employee_user_id", flat=True)
     )
     user_ids |= set(
-        HorillaUser.objects.filter(email__iexact=identifier).values_list(
+        MaxhrmsUser.objects.filter(email__iexact=identifier).values_list(
             "id", flat=True
         )
     )
     user_ids.discard(None)
-    users = HorillaUser.objects.filter(id__in=user_ids, is_active=True)
+    users = MaxhrmsUser.objects.filter(id__in=user_ids, is_active=True)
     return users.first() if users.count() == 1 else None
 
 
@@ -3330,7 +3330,7 @@ class PassWordResetForm(forms.Form):
     def get_branding(employee):
         """
         The name and logo the mail is sent under: the headquarters company
-        when WHITE_LABELLING is on, Horilla when it is off or there is no HQ
+        when WHITE_LABELLING is on, Maxhrms when it is off or there is no HQ
         company.
 
         Always the HQ company -- never the employee's own company or
@@ -3339,7 +3339,7 @@ class PassWordResetForm(forms.Form):
         own organisation regardless of who triggers it.
         """
         name = settings.APP_NAME
-        logo_path = finders.find("images/ui/horilla-sticker-round.png")
+        logo_path = finders.find("images/ui/maxhrms-sticker-round.png")
         if getattr(settings, "WHITE_LABELLING", False):
             company = Company.objects.filter(hq=True).last()
             if company:
@@ -3389,7 +3389,7 @@ class PassWordResetForm(forms.Form):
         """
         user = find_reset_user(self.cleaned_data["email"])
         if user is None:
-            raise HorillaUser.DoesNotExist
+            raise MaxhrmsUser.DoesNotExist
         employee = user.employee_get
         email = employee.email
         work_mail = None
@@ -3405,14 +3405,14 @@ class PassWordResetForm(forms.Form):
         elif request is not None:
             # get_current_site() resolves through django.contrib.sites, whose
             # only row on a normal install is the one its own migration
-            # creates -- domain "example.com". Nothing in Horilla ever updates
+            # creates -- domain "example.com". Nothing in Maxhrms ever updates
             # it, so every reset link pointed at example.com while the rest of
             # the product was reachable on the real host. Leave-request mail
             # never had the problem because it takes the host straight off the
             # request (leave/threading.py), which is what this now does too.
             #
             # request.get_host() and not the X-Forwarded-Host reader in
-            # horilla_dbtemplate.utils.site: get_host() is validated against
+            # maxhrms_dbtemplate.utils.site: get_host() is validated against
             # ALLOWED_HOSTS, and a reset link is exactly the wrong place to
             # trust an unvalidated header -- that is how reset-link poisoning
             # works. Deployments behind a proxy should set USE_X_FORWARDED_HOST,
@@ -3755,7 +3755,7 @@ class CompanyLeaveForm(ModelForm):
         choices = [("", "All")] + list(self.fields["based_on_week"].choices[1:])
         self.fields["based_on_week"].choices = choices
         self.fields["based_on_week"].widget.option_template_name = (
-            "horilla_widgets/select_option.html"
+            "maxhrms_widgets/select_option.html"
         )
 
 
@@ -3774,7 +3774,7 @@ class PenaltyAccountForm(ModelForm):
         super().__init__(*args, **kwargs)
         self.employee = employee
         if apps.is_installed("leave") and employee:
-            LeaveType = get_horilla_model_class(app_label="leave", model="leavetype")
+            LeaveType = get_maxhrms_model_class(app_label="leave", model="leavetype")
             available_leaves = employee.available_leave.all()
             assigned_leave_types = LeaveType.objects.filter(
                 id__in=available_leaves.values_list("leave_type_id", flat=True)

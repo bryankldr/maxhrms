@@ -6,7 +6,7 @@ Srono, Kalibaru, Glenmore), departments/job positions/job roles, one work
 type, one employee type, a 07:30-16:00 shift (Mon-Sat), and ~5 employees per
 branch (Supervisor, 2 Kasir, Driver, Helper) = 30 employees.
 
-Every employee gets a HorillaUser login whose username is their work email
+Every employee gets a MaxhrmsUser login whose username is their work email
 and whose password is ``12345678``.
 
 Idempotent: safe to re-run; existing rows are matched by natural keys.
@@ -33,7 +33,7 @@ from base.models import (
     WorkType,
 )
 from employee.models import Employee, EmployeeWorkInformation
-from horilla_auth.models import HorillaUser
+from maxhrms_auth.models import MaxhrmsUser
 
 DEFAULT_PASSWORD = "12345678"
 COMPANY_NAME = "MAJU JAYA"
@@ -290,7 +290,7 @@ class Command(BaseCommand):
                 else:
                     skipped += 1
 
-                # Employee.save() auto-creates HorillaUser (random password)
+                # Employee.save() auto-creates MaxhrmsUser (random password)
                 # and EmployeeWorkInformation; enforce the shared password.
                 user = emp.employee_user_id
                 if user is not None:

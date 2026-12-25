@@ -16,14 +16,14 @@ from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
-from base.horilla_company_manager import HorillaCompanyManager
-from horilla import horilla_middlewares
-from horilla.horilla_middlewares import _thread_locals
-from horilla.methods import get_horilla_model_class
-from horilla.models import HorillaModel, NoPermissionModel, upload_path
-from horilla_audit.models import HorillaAuditInfo, HorillaAuditLog
-from horilla_auth.models import HorillaUser
-from horilla_views.cbv_methods import render_template
+from base.maxhrms_company_manager import MaxhrmsCompanyManager
+from maxhrms import maxhrms_middlewares
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.methods import get_maxhrms_model_class
+from maxhrms.models import MaxhrmsModel, NoPermissionModel, upload_path
+from maxhrms_audit.models import MaxhrmsAuditInfo, MaxhrmsAuditLog
+from maxhrms_auth.models import MaxhrmsUser
+from maxhrms_views.cbv_methods import render_template
 
 # Create your models here.
 WEEKS = [
@@ -89,7 +89,7 @@ def clear_messages(request):
         pass
 
 
-class Company(HorillaModel):
+class Company(MaxhrmsModel):
     """
     Company model
     """
@@ -155,7 +155,7 @@ class Company(HorillaModel):
         return self.pk
 
 
-class CompanyGroupAssignment(HorillaModel):
+class CompanyGroupAssignment(MaxhrmsModel):
     """
     Company-scoped membership of a user in an auth Group.
 
@@ -167,7 +167,7 @@ class CompanyGroupAssignment(HorillaModel):
     """
 
     user = models.ForeignKey(
-        HorillaUser,
+        MaxhrmsUser,
         on_delete=models.CASCADE,
         related_name="company_group_assignments",
         verbose_name=_("User"),
@@ -210,7 +210,7 @@ class CompanyGroupAssignment(HorillaModel):
             user.groups.remove(group)
 
 
-class Department(HorillaModel):
+class Department(MaxhrmsModel):
     """
     Department model
     """
@@ -220,7 +220,7 @@ class Department(HorillaModel):
     )
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
 
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         """
@@ -301,7 +301,7 @@ class Department(HorillaModel):
         return str(self.department)
 
 
-class Branch(HorillaModel):
+class Branch(MaxhrmsModel):
     """
     Branch model - a physical office location of a company. Branches are
     master data; a geofence may optionally point at one (geofencing.GeoFencing.branch).
@@ -318,7 +318,7 @@ class Branch(HorillaModel):
     city = models.CharField(max_length=50, blank=True, null=True)
     phone = models.CharField(max_length=30, blank=True, null=True)
 
-    objects = HorillaCompanyManager(related_company_field="company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="company_id")
 
     class Meta:
         """
@@ -355,7 +355,7 @@ class Branch(HorillaModel):
         return self.pk
 
 
-class JobPosition(HorillaModel):
+class JobPosition(MaxhrmsModel):
     """
     JobPosition model
     """
@@ -380,7 +380,7 @@ class JobPosition(HorillaModel):
         ),
     )
 
-    objects = HorillaCompanyManager("department_id__company_id")
+    objects = MaxhrmsCompanyManager("department_id__company_id")
 
     class Meta:
         """
@@ -460,7 +460,7 @@ class JobPosition(HorillaModel):
         )
 
 
-class JobRole(HorillaModel):
+class JobRole(MaxhrmsModel):
     """JobRole model"""
 
     job_position_id = models.ForeignKey(
@@ -471,7 +471,7 @@ class JobRole(HorillaModel):
     )
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
 
-    objects = HorillaCompanyManager("job_position_id__department_id__company_id")
+    objects = MaxhrmsCompanyManager("job_position_id__department_id__company_id")
 
     class Meta:
         """
@@ -486,7 +486,7 @@ class JobRole(HorillaModel):
         return f"{self.job_role} - {self.job_position_id.job_position}"
 
 
-class WorkType(HorillaModel):
+class WorkType(MaxhrmsModel):
     """
     WorkType model
     """
@@ -494,7 +494,7 @@ class WorkType(HorillaModel):
     work_type = models.CharField(max_length=50, verbose_name=_("Work Type"))
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
 
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         """
@@ -560,7 +560,7 @@ class WorkType(HorillaModel):
         return self
 
 
-class RotatingWorkType(HorillaModel):
+class RotatingWorkType(MaxhrmsModel):
     """
     RotatingWorkType model
     """
@@ -588,7 +588,7 @@ class RotatingWorkType(HorillaModel):
         blank=True,
         null=True,
     )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         """
@@ -682,7 +682,7 @@ class RotatingWorkType(HorillaModel):
         return additional_work_types
 
 
-class RotatingWorkTypeAssign(HorillaModel):
+class RotatingWorkTypeAssign(MaxhrmsModel):
     """
     RotatingWorkTypeAssign model
     """
@@ -741,13 +741,13 @@ class RotatingWorkTypeAssign(HorillaModel):
         blank=True,
         null=True,
     )
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         """
@@ -838,7 +838,7 @@ class RotatingWorkTypeAssign(HorillaModel):
         )
 
 
-class EmployeeType(HorillaModel):
+class EmployeeType(MaxhrmsModel):
     """
     EmployeeType model
     """
@@ -846,7 +846,7 @@ class EmployeeType(HorillaModel):
     employee_type = models.CharField(max_length=50, verbose_name=_("Employee Type"))
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
 
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         """
@@ -908,7 +908,7 @@ class EmployeeShiftDay(models.Model):
     day = models.CharField(max_length=20, choices=DAY)
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
 
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         """
@@ -922,7 +922,7 @@ class EmployeeShiftDay(models.Model):
         return str(_(self.day).capitalize())
 
 
-class EmployeeShift(HorillaModel):
+class EmployeeShift(MaxhrmsModel):
     """
     EmployeeShift model
     """
@@ -955,7 +955,7 @@ class EmployeeShift(HorillaModel):
             verbose_name=_("Grace Time"),
         )
 
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         """
@@ -1015,7 +1015,7 @@ class EmployeeShift(HorillaModel):
         return self
 
 
-class EmployeeShiftSchedule(HorillaModel):
+class EmployeeShiftSchedule(MaxhrmsModel):
     """
     EmployeeShiftSchedule model
     """
@@ -1045,13 +1045,13 @@ class EmployeeShiftSchedule(HorillaModel):
         blank=True,
         verbose_name=_("Automatic Check Out Time"),
         help_text=_(
-            "Time at which the horilla will automatically check out the employee attendance if they forget."
+            "Time at which the maxhrms will automatically check out the employee attendance if they forget."
         ),
     )
 
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
 
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         """
@@ -1139,7 +1139,7 @@ class EmployeeShiftSchedule(HorillaModel):
         return dict(DAY).get(self.day.day)
 
 
-class RotatingShift(HorillaModel):
+class RotatingShift(MaxhrmsModel):
     """
     RotatingShift model
     """
@@ -1169,7 +1169,7 @@ class RotatingShift(HorillaModel):
         blank=True,
         null=True,
     )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         """
@@ -1264,7 +1264,7 @@ class RotatingShift(HorillaModel):
         return total_shifts
 
 
-class RotatingShiftAssign(HorillaModel):
+class RotatingShiftAssign(MaxhrmsModel):
     """
     RotatingShiftAssign model
     """
@@ -1322,13 +1322,13 @@ class RotatingShiftAssign(HorillaModel):
         blank=True,
         null=True,
     )
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     def rotating_column(self):
         """
@@ -1446,7 +1446,7 @@ class RotatingShiftAssign(HorillaModel):
 # ---------------------------------------------------------------------------
 
 
-class Roster(HorillaModel):
+class Roster(MaxhrmsModel):
     """
     Forward-planning shift roster entry: one employee, one date, one shift.
     Planners assign shifts in advance; employees see published entries via My Roster.
@@ -1497,7 +1497,7 @@ class Roster(HorillaModel):
         verbose_name=_("Created By"),
     )
 
-    objects = HorillaCompanyManager("employee__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee__employee_work_info__company_id")
 
     class Meta:
         verbose_name = _("Roster Entry")
@@ -1554,7 +1554,7 @@ class BaserequestFile(models.Model):
     objects = models.Manager()
 
 
-class WorkTypeRequest(HorillaModel):
+class WorkTypeRequest(MaxhrmsModel):
     """
     WorkTypeRequest model
     """
@@ -1593,13 +1593,13 @@ class WorkTypeRequest(HorillaModel):
     approved = models.BooleanField(default=False, verbose_name=_("Approved"))
     canceled = models.BooleanField(default=False, verbose_name=_("Canceled"))
     work_type_changed = models.BooleanField(default=False)
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         """
@@ -1735,7 +1735,7 @@ class WorkTypeRequest(HorillaModel):
         return False
 
     def clean(self):
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
         if not request.user.is_superuser:
             if self.requested_date < timezone.now().date():
                 raise ValidationError(_("Date must be greater than or equal to today"))
@@ -1763,7 +1763,7 @@ class WorkTypeRequest(HorillaModel):
             {self.employee_id.employee_last_name} - {self.requested_date}"
 
 
-class WorkTypeRequestComment(HorillaModel):
+class WorkTypeRequestComment(MaxhrmsModel):
     """
     WorkTypeRequestComment Model
     """
@@ -1780,7 +1780,7 @@ class WorkTypeRequestComment(HorillaModel):
         return f"{self.comment}"
 
 
-class ShiftRequest(HorillaModel):
+class ShiftRequest(MaxhrmsModel):
     """
     ShiftRequest model
     """
@@ -1829,13 +1829,13 @@ class ShiftRequest(HorillaModel):
     approved = models.BooleanField(default=False, verbose_name=_("Approved"))
     canceled = models.BooleanField(default=False, verbose_name=_("Canceled"))
     shift_changed = models.BooleanField(default=False)
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         """
@@ -1896,7 +1896,7 @@ class ShiftRequest(HorillaModel):
 
     def user_availability(self):
         """
-        This method for get custom column for HorillaUser availability.
+        This method for get custom column for MaxhrmsUser availability.
         """
 
         return render_template(
@@ -2003,7 +2003,7 @@ class ShiftRequest(HorillaModel):
 
     def clean(self):
 
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
         if not request.user.is_superuser:
             if not self.pk and self.requested_date < timezone.now().date():
                 raise ValidationError(_("Date must be greater than or equal to today"))
@@ -2075,7 +2075,7 @@ class ShiftRequest(HorillaModel):
             {self.employee_id.employee_last_name} - {self.requested_date}"
 
 
-class ShiftRequestComment(HorillaModel):
+class ShiftRequestComment(MaxhrmsModel):
     """
     ShiftRequestComment Model
     """
@@ -2092,13 +2092,13 @@ class ShiftRequestComment(HorillaModel):
         return f"{self.comment}"
 
 
-class Tags(HorillaModel):
+class Tags(MaxhrmsModel):
     title = models.CharField(max_length=30)
     color = models.CharField(max_length=30)
     company_id = models.ForeignKey(
         Company, null=True, editable=False, on_delete=models.PROTECT
     )
-    objects = HorillaCompanyManager(related_company_field="company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="company_id")
 
     class Meta:
         verbose_name = _("Tag")
@@ -2149,7 +2149,7 @@ class Tags(HorillaModel):
         return url
 
 
-class HorillaMailTemplate(HorillaModel):
+class MaxhrmsMailTemplate(MaxhrmsModel):
     title = models.CharField(max_length=100, unique=True)
     body = models.TextField()
     company_id = models.ForeignKey(
@@ -2159,13 +2159,13 @@ class HorillaMailTemplate(HorillaModel):
         on_delete=models.CASCADE,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager(related_company_field="company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="company_id")
 
     def __str__(self) -> str:
         return f"{self.title}"
 
 
-class DynamicEmailConfiguration(HorillaModel):
+class DynamicEmailConfiguration(MaxhrmsModel):
     """
     SingletonModel to keep the mail server configurations
     """
@@ -2288,7 +2288,7 @@ CONDITION_CHOICE = [
 ]
 
 
-class MultipleApprovalCondition(HorillaModel):
+class MultipleApprovalCondition(MaxhrmsModel):
     """
     Multiple approve conditions
     """
@@ -2331,7 +2331,7 @@ class MultipleApprovalCondition(HorillaModel):
         on_delete=models.CASCADE,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def __str__(self) -> str:
         return f"{self.condition_field} {self.condition_operator}"
@@ -2559,7 +2559,7 @@ class MultipleApprovalManagers(models.Model):
     sequence = models.IntegerField(null=False, blank=False)
     employee_id = models.IntegerField(null=True, blank=True)
     reporting_manager = models.CharField(max_length=100, null=True, blank=True)
-    objects = HorillaCompanyManager(related_company_field="condition_id__company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="condition_id__company_id")
 
     class Meta:
         verbose_name = _("Multiple Approval Managers")
@@ -2579,7 +2579,7 @@ class DynamicPagination(models.Model):
     """
 
     user_id = models.ForeignKey(
-        HorillaUser,
+        MaxhrmsUser,
         on_delete=models.CASCADE,
         blank=True,
         null=True,
@@ -2588,7 +2588,7 @@ class DynamicPagination(models.Model):
     )
     company_id = models.ForeignKey("base.Company", on_delete=models.CASCADE, null=True)
     pagination = models.IntegerField(default=50, validators=[MinValueValidator(1)])
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def save(self, *args, **kwargs):
         request = getattr(_thread_locals, "request", None)
@@ -2622,7 +2622,7 @@ class AnnouncementExpire(models.Model):
 
     days = models.IntegerField(null=True, blank=True, default=30)
     company_id = models.ForeignKey("base.Company", on_delete=models.CASCADE, null=True)
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def company_col(self):
         return self.company_id.company if self.company_id else "All Company"
@@ -2633,7 +2633,7 @@ class AnnouncementExpire(models.Model):
         )
 
 
-class Announcement(HorillaModel):
+class Announcement(MaxhrmsModel):
     """
     Announcement Model for storing all announcements.
     """
@@ -2684,7 +2684,7 @@ class Announcement(HorillaModel):
     filtered_employees = models.ManyToManyField(
         Employee, related_name="announcement_filtered_employees", editable=False
     )
-    objects = HorillaCompanyManager(related_company_field="company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="company_id")
 
     class Meta:
         verbose_name = _("Announcement")
@@ -2733,7 +2733,7 @@ class Announcement(HorillaModel):
         )
 
 
-class AnnouncementComment(HorillaModel):
+class AnnouncementComment(MaxhrmsModel):
     """
     AnnouncementComment Model
     """
@@ -2751,7 +2751,7 @@ class AnnouncementView(models.Model):
     Announcement View Model
     """
 
-    user = models.ForeignKey(HorillaUser, on_delete=models.CASCADE)
+    user = models.ForeignKey(MaxhrmsUser, on_delete=models.CASCADE)
     announcement = models.ForeignKey(Announcement, on_delete=models.CASCADE)
     viewed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True, null=True)
@@ -2790,7 +2790,7 @@ class EmailLog(models.Model):
     # the mail-log views -- which match only on recipient address -- could show
     # one tenant's mail to another. Bodies are redacted on write; see
     # base/email_redaction.py.
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def __str__(self) -> str:
         return f"{self.subject} {self.to}"
@@ -2834,7 +2834,7 @@ class DriverViewed(models.Model):
         ("pipeline", "pipeline"),
         ("settings", "settings"),
     ]
-    user = models.ForeignKey(HorillaUser, on_delete=models.CASCADE)
+    user = models.ForeignKey(MaxhrmsUser, on_delete=models.CASCADE)
     viewed = models.CharField(max_length=10, choices=choices)
 
     def user_viewed(self):
@@ -2844,7 +2844,7 @@ class DriverViewed(models.Model):
         return self.user.driverviewed_set.values_list("viewed", flat=True)
 
 
-class DashboardEmployeeCharts(HorillaModel):
+class DashboardEmployeeCharts(MaxhrmsModel):
     """
     dashboard employee chart
     """
@@ -2878,7 +2878,7 @@ class BiometricAttendance(models.Model):
         related_name="biometric_enabled_company",
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def __str__(self):
         return f"{self.is_installed}"
@@ -2916,7 +2916,7 @@ class AttendanceAllowedIP(models.Model):
     additional_data = models.JSONField(
         null=True, blank=True, default=default_additional_data
     )
-    objects = HorillaCompanyManager(related_company_field="company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="company_id")
 
     def clean(self):
         """
@@ -2934,7 +2934,7 @@ class AttendanceAllowedIP(models.Model):
         return f"AttendanceAllowedIP ({company}) - {'enabled' if self.is_enabled else 'disabled'}"
 
 
-class TrackLateComeEarlyOut(HorillaModel):
+class TrackLateComeEarlyOut(MaxhrmsModel):
     is_enable = models.BooleanField(
         default=True,
         verbose_name=_("Enable"),
@@ -2948,7 +2948,7 @@ class TrackLateComeEarlyOut(HorillaModel):
         on_delete=models.CASCADE,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         verbose_name = _("Track Late Arrival & Early Departure")
@@ -2971,7 +2971,7 @@ class TrackLateComeEarlyOut(HorillaModel):
         return super().save(*args, **kwargs)
 
 
-class Holidays(HorillaModel):
+class Holidays(MaxhrmsModel):
     ASSIGNING_TYPE = [
         ("department", _("Department")),
         ("job_position", _("Job Position")),
@@ -3009,7 +3009,7 @@ class Holidays(HorillaModel):
         on_delete=models.PROTECT,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager(related_company_field="company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="company_id")
 
     class Meta:
         verbose_name = _("Holiday")
@@ -3133,7 +3133,7 @@ class Holidays(HorillaModel):
         return qs
 
 
-class CompanyLeaves(HorillaModel):
+class CompanyLeaves(MaxhrmsModel):
     based_on_week = models.CharField(
         max_length=100,
         choices=WEEKS,
@@ -3145,7 +3145,7 @@ class CompanyLeaves(HorillaModel):
         max_length=100, choices=WEEK_DAYS, verbose_name=_("Based On Week Day")
     )
     company_id = models.ManyToManyField(Company, blank=True, verbose_name=_("Company"))
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         unique_together = ("based_on_week", "based_on_week_day")
@@ -3228,7 +3228,7 @@ class CompanyLeaves(HorillaModel):
         return url
 
 
-class PenaltyAccounts(HorillaModel):
+class PenaltyAccounts(MaxhrmsModel):
     """
     LateComeEarlyOutPenaltyAccount
     """
@@ -3372,7 +3372,7 @@ class NotificationSound(models.Model):
     sound_enabled = models.BooleanField(default=False)
 
 
-class IntegrationApps(HorillaModel, NoPermissionModel):
+class IntegrationApps(MaxhrmsModel, NoPermissionModel):
     app_label = models.CharField(max_length=255)
     company = models.ForeignKey(
         "base.Company",
@@ -3394,7 +3394,7 @@ class SetupChecklistDismissal(models.Model):
     """
 
     user = models.ForeignKey(
-        HorillaUser,
+        MaxhrmsUser,
         on_delete=models.CASCADE,
         related_name="setup_checklist_dismissals",
     )
@@ -3417,7 +3417,7 @@ class SetupChecklistDismissal(models.Model):
         return f"{self.user} — {self.company or 'global'}"
 
 
-class DefaultExportPermission(HorillaModel):
+class DefaultExportPermission(MaxhrmsModel):
     """
     Per-company toggle for the "Default Export Access" setting. When
     enabled for a company, every user of that company may export data
@@ -3468,7 +3468,7 @@ class DefaultExportPermission(HorillaModel):
         return f"Default Export Access for {self.company_id} is {'enabled' if self.is_enabled else 'disabled'}"
 
 
-class CompanyLanguageSetting(HorillaModel):
+class CompanyLanguageSetting(MaxhrmsModel):
     """
     Per-company list of enabled languages for the navbar language switcher.
     When a company has one or more languages configured here, only those
@@ -3487,7 +3487,7 @@ class CompanyLanguageSetting(HorillaModel):
     objects = models.Manager()
 
 
-class MobileAppConfig(HorillaModel):
+class MobileAppConfig(MaxhrmsModel):
     """
     Singleton settings for the Android APK offered to mobile browsers on the
     login page. At most one row is used; get_solo() creates it on demand.

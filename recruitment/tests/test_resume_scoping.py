@@ -13,7 +13,7 @@ from django.test import Client, TestCase
 from django.urls import reverse
 
 from base.models import Department, JobPosition
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from recruitment.models import Candidate, Recruitment, Resume
 
 PDF = b"%PDF-1.4 fake resume bytes"
@@ -55,10 +55,10 @@ class ResumeApplicationFormTests(TestCase):
         )
         cls.plain_user = make_user("rs_plain", password="secret123")
         make_employee(
-            company=company_a, email="rs_plain@test.horilla", user=cls.plain_user
+            company=company_a, email="rs_plain@test.maxhrms", user=cls.plain_user
         )
         cls.hr_user = make_user("rs_hr", password="secret123")
-        make_employee(company=company_a, email="rs_hr@test.horilla", user=cls.hr_user)
+        make_employee(company=company_a, email="rs_hr@test.maxhrms", user=cls.hr_user)
         cls.hr_user.user_permissions.add(
             Permission.objects.get(codename="add_candidate")
         )

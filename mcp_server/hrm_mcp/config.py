@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-# Base URL of the Horilla backend, e.g. http://localhost:8000/api/v1
+# Base URL of the Maxhrms backend, e.g. http://localhost:8000/api/v1
 API_BASE_URL = os.getenv("HRM_API_BASE_URL", "http://localhost:8000/api/v1").rstrip("/")
 
 # JWT refresh token for the dedicated agent account. The server exchanges it

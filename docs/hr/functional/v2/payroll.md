@@ -19,7 +19,7 @@ If you used an older version, these are the changes you will notice first.
 - **The payslip shows its working.** A Tax Working panel explains how the income tax was worked out, line by line.
 - **Pay periods are set per company**, with optional automatic payslip generation.
 - **Faster generation.** Payslips are built in parallel slices with a progress dialog.
-- **Python tax formulas are off by default.** Creating or editing one needs `HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True` in the `.env` file.
+- **Python tax formulas are off by default.** Creating or editing one needs `MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True` in the `.env` file.
 
 ## **How the module is laid out**
 

@@ -10,7 +10,7 @@ from django.test import TestCase
 
 from attendance.methods.utils import get_employee_attendance_summary
 from attendance.models import Attendance, AttendanceConflictResolution
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from leave.models import LeaveRequest, LeaveType
 from payroll.methods import batch_run
 from payroll.methods.methods import compute_salary_on_period
@@ -23,7 +23,7 @@ DAY_WAGE = 1000.0
 class HalfDayPayrollTests(TestCase):
     def setUp(self):
         company = make_company("Half Pay Co")
-        self.employee = make_employee(company=company, email="halfpay@test.horilla")
+        self.employee = make_employee(company=company, email="halfpay@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         Contract.objects.create(
             contract_name="Daily",

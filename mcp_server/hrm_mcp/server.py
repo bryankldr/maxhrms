@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 mcp = FastMCP(
     "MAX HRMS",
     instructions=(
-        "Tools for the MAX HRMS (Horilla) HR management system: employees, "
+        "Tools for the MAX HRMS (Maxhrms) HR management system: employees, "
         "companies, branches, departments, job positions, attendance, leave, "
         "payroll, recruitment, assets, helpdesk, projects, onboarding, "
         "offboarding and notifications. Use hr_ping to verify connectivity, "

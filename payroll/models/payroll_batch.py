@@ -31,9 +31,9 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from base.horilla_company_manager import HorillaCompanyManager
+from base.maxhrms_company_manager import MaxhrmsCompanyManager
 from base.models import Company
-from horilla.models import HorillaModel
+from maxhrms.models import MaxhrmsModel
 
 
 def _ordinal(day):
@@ -46,7 +46,7 @@ def _ordinal(day):
     return f"{day}{suffix}"
 
 
-class PayPeriodSettings(HorillaModel):
+class PayPeriodSettings(MaxhrmsModel):
     """
     When a pay month begins and ends, for one company.
 
@@ -151,7 +151,7 @@ class PayPeriodSettings(HorillaModel):
         on_delete=models.CASCADE,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager("company_id")
+    objects = MaxhrmsCompanyManager("company_id")
 
     class Meta:
         verbose_name = _("Pay Period Settings")
@@ -393,7 +393,7 @@ class PayPeriodSettings(HorillaModel):
         return found or cls()
 
 
-class PayrollBatch(HorillaModel):
+class PayrollBatch(MaxhrmsModel):
     """
     One payroll run: a period, the people in it, and what it came to.
 
@@ -486,7 +486,7 @@ class PayrollBatch(HorillaModel):
         on_delete=models.PROTECT,
         related_name="payroll_batches",
     )
-    objects = HorillaCompanyManager("company_id")
+    objects = MaxhrmsCompanyManager("company_id")
 
     class Meta:
         ordering = ["-period_end", "-created_at"]
@@ -563,7 +563,7 @@ class PayrollBatch(HorillaModel):
         return reverse("payroll-batch-detail", args=[self.pk])
 
     def run_actions(self):
-        from horilla_views.cbv_methods import render_template
+        from maxhrms_views.cbv_methods import render_template
 
         return render_template(
             path="payroll/batch/_run_actions.html", context={"instance": self}
@@ -576,7 +576,7 @@ class PayrollBatch(HorillaModel):
         return f"{self.pay_date:%d %b %Y}" if self.pay_date else "—"
 
     def _money(self, amount):
-        from horilla_views.cbv_methods import render_template
+        from maxhrms_views.cbv_methods import render_template
 
         return render_template(
             path="cbv/payslip/pay_display.html", context={"amount": amount}
@@ -653,7 +653,7 @@ class PayrollBatch(HorillaModel):
         type(self)._base_manager.filter(pk=self.pk).update(**values)
 
 
-class PayrollBatchLine(HorillaModel):
+class PayrollBatchLine(MaxhrmsModel):
     """
     One employee's place in a run: queued, done, failed, or skipped.
 
@@ -695,7 +695,7 @@ class PayrollBatchLine(HorillaModel):
         related_name="run_lines",
     )
 
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         ordering = ["employee_id__employee_first_name", "id"]

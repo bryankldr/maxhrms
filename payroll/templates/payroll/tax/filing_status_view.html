@@ -14,7 +14,7 @@ Each row expands into computation_steps() -- the engine's real order, from
 tax_calc.compute_yearly_tax -- beside the slabs themselves, so the working is
 on the same screen as the summary rather than two clicks away.
 
-There is no horilla_theme copy of this template. There were two, and the theme
+There is no maxhrms_theme copy of this template. There were two, and the theme
 one shadowed the other; the page now lives in one place.
 {% endcomment %}
 
@@ -234,7 +234,7 @@ one shadowed the other; the page now lives in one place.
         {% comment %}Secondary actions live in the Actions menu, as in every list's nav bar.{% endcomment %}
         <div class="relative dropdown-wrapper">
           <button type="button" class="px-5 py-2 h-full bg-[white] rounded-md text-xs flex items-center gap-2 border border-primary-500 hover:border-primary-600 transition duration-300">
-            <img src="{% static 'horilla_theme/assets/img/icons/setting-line.svg' %}"
+            <img src="{% static 'maxhrms_theme/assets/img/icons/setting-line.svg' %}"
                  alt="{% trans 'Actions' %}" width="15" class="mt-[-1px]">
             {% trans "Actions" %}
           </button>

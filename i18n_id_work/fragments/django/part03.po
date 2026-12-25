@@ -1015,8 +1015,8 @@ msgstr "Atur jenis keterlibatan — Penuh Waktu, Paruh Waktu, Kontrak."
 msgid "Mail Server"
 msgstr "Server Mail"
 
-msgid "Configure an outgoing mail server so Horilla can send emails."
-msgstr "Konfigurasikan server mail keluar agar Horilla dapat mengirim email."
+msgid "Configure an outgoing mail server so Maxhrms can send emails."
+msgstr "Konfigurasikan server mail keluar agar Maxhrms dapat mengirim email."
 
 #| msgid "company"
 msgid "All companies"

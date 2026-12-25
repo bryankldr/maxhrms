@@ -1,6 +1,6 @@
 # MAX HRMS Card View (HCV)
 
-The `HorillaCardView` class extends Django's `ListView` and is customized for rendering card-based UI elements with filtering, actions, and pagination support. It is a foundational tool for displaying model records as card within the HRMS application.
+The `MaxhrmsCardView` class extends Django's `ListView` and is customized for rendering card-based UI elements with filtering, actions, and pagination support. It is a foundational tool for displaying model records as card within the HRMS application.
 
 ## Key Attributes
 
@@ -28,9 +28,9 @@ Here’s how to use `HCV` in MAX HRMS:
 
 ```python
 
-from horilla_views.generic.cbv.views import HorillaCardView
+from maxhrms_views.generic.cbv.views import MaxhrmsCardView
 
-class Employee(HorillaCardView):
+class Employee(MaxhrmsCardView):
     """
     EmployeeList HCV
     """

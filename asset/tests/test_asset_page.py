@@ -14,7 +14,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from asset.models import Asset, AssetCategory
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 HX = {"HTTP_HX_REQUEST": "true"}
 
@@ -24,7 +24,7 @@ class AssetPageTests(TestCase):
         self.user = make_user("assets-admin", password="pw", is_superuser=True)
         make_employee(
             company=make_company("Asset Co"),
-            email="assets-admin@test.horilla",
+            email="assets-admin@test.maxhrms",
             first_name="Asset",
             last_name="Admin",
             user=self.user,
@@ -103,7 +103,7 @@ class DefaultGroupingTests(TestCase):
         user = make_user("assets-nav", password="pw", is_superuser=True)
         make_employee(
             company=make_company("Nav Co"),
-            email="assets-nav@test.horilla",
+            email="assets-nav@test.maxhrms",
             first_name="Nav",
             last_name="Admin",
             user=user,
@@ -144,7 +144,7 @@ class DashboardCountsMatchTheirListsTests(TestCase):
         user = make_user("assets-dash", password="pw", is_superuser=True)
         self.employee = make_employee(
             company=make_company("Dash Co"),
-            email="assets-dash@test.horilla",
+            email="assets-dash@test.maxhrms",
             first_name="Dash",
             last_name="Admin",
             user=user,

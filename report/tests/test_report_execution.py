@@ -18,8 +18,8 @@ from datetime import date, timedelta
 from django.apps import apps
 from django.test import TestCase
 
-from horilla.testkit.company import clear_selected_company
-from horilla.testkit.factories import (
+from maxhrms.testkit.company import clear_selected_company
+from maxhrms.testkit.factories import (
     get_hired_stage,
     make_attendance,
     make_available_leave,
@@ -60,26 +60,26 @@ class StandardReportExecutionTests(TestCase):
         # invisible to them.
         cls.emp_a = make_employee(
             company=cls.company,
-            email="a@test.horilla",
+            email="a@test.maxhrms",
             first_name="Ann",
             date_joining=cls.today - timedelta(days=400),
         )
         cls.emp_b = make_employee(
             company=cls.company,
-            email="b@test.horilla",
+            email="b@test.maxhrms",
             first_name="Bob",
             date_joining=cls.today - timedelta(days=20),
         )
         cls.emp_left = make_employee(
             company=cls.company,
-            email="c@test.horilla",
+            email="c@test.maxhrms",
             first_name="Cara",
             date_joining=cls.today - timedelta(days=40),
         )
         cls.emp_left.is_active = False
         cls.emp_left.save(update_fields=["is_active"])
         cls.emp_other = make_employee(
-            company=cls.other_company, email="d@test.horilla", first_name="Dan"
+            company=cls.other_company, email="d@test.maxhrms", first_name="Dan"
         )
 
         cls._seed_exits()
@@ -168,7 +168,7 @@ class StandardReportExecutionTests(TestCase):
         make_candidate(
             recruitment=cls.recruitment,
             stage=cls.stage,
-            email="cand1@test.horilla",
+            email="cand1@test.maxhrms",
         )
         # Candidate.save() derives `hired` from the stage's stage_type, so a
         # hired candidate has to sit on the real hired stage rather than
@@ -177,7 +177,7 @@ class StandardReportExecutionTests(TestCase):
         make_candidate(
             recruitment=cls.recruitment,
             stage=hired_stage,
-            email="cand2@test.horilla",
+            email="cand2@test.maxhrms",
             name="Hired Candidate",
             hired=True,
         )
@@ -400,7 +400,7 @@ class ReportQueryBudgetTests(TestCase):
         cls.employees = [
             make_employee(
                 company=cls.company,
-                email=f"budget{i}@test.horilla",
+                email=f"budget{i}@test.maxhrms",
                 first_name=f"Emp{i}",
             )
             for i in range(6)
@@ -449,7 +449,7 @@ class SubscriptionClaimTests(TestCase):
 
         cls.company = make_company("Claim Corp")
         cls.employee = make_employee(
-            company=cls.company, email="claim@test.horilla", first_name="Claim"
+            company=cls.company, email="claim@test.maxhrms", first_name="Claim"
         )
         # The owner has to clear both the view and export permission gates,
         # or delivery exits before ever reaching the claim.
@@ -465,7 +465,7 @@ class SubscriptionClaimTests(TestCase):
 
         return patch(
             "report.delivery.ConfiguredEmailBackend.dynamic_from_email_with_display_name",
-            new_callable=lambda: property(lambda self: "reports@test.horilla"),
+            new_callable=lambda: property(lambda self: "reports@test.maxhrms"),
             create=True,
         )
 
@@ -565,7 +565,7 @@ class AsyncExportScopingTests(TestCase):
             with self.assertRaises(async_export.ExportQueueFull):
                 async_export.queue_export_email(
                     user_id=1,
-                    to_email="x@test.horilla",
+                    to_email="x@test.maxhrms",
                     slug="workforce-composition",
                     fmt="xlsx",
                     filters_dict={},
@@ -582,7 +582,7 @@ class AsyncExportScopingTests(TestCase):
         from types import SimpleNamespace
         from unittest.mock import patch
 
-        from horilla.horilla_middlewares import get_selected_company
+        from maxhrms.maxhrms_middlewares import get_selected_company
         from report import async_export
 
         company = make_company("Async Scope Co")
@@ -616,7 +616,7 @@ class AsyncExportScopingTests(TestCase):
         ):
             async_export.queue_export_email(
                 user_id=1,
-                to_email="x@test.horilla",
+                to_email="x@test.maxhrms",
                 slug="workforce-composition",
                 fmt="xlsx",
                 filters_dict={},
@@ -637,7 +637,7 @@ class AsyncExportScopingTests(TestCase):
         company = make_company("Export Pass Co")
         user = make_user("export_pass_admin", is_superuser=True)
         make_employee(
-            company=company, email="export_pass_admin@test.horilla", user=user
+            company=company, email="export_pass_admin@test.maxhrms", user=user
         )
 
         def export_request(selected):
@@ -672,14 +672,14 @@ class PivotTruncationDisclosureTests(TestCase):
 
         rows = [{"n": i} for i in range(12)]
         response = pivot_json_with_meta(rows, limit=5)
-        self.assertEqual(response["X-Horilla-Pivot-Truncated"], "1")
-        self.assertEqual(response["X-Horilla-Pivot-Limit"], "5")
+        self.assertEqual(response["X-Maxhrms-Pivot-Truncated"], "1")
+        self.assertEqual(response["X-Maxhrms-Pivot-Limit"], "5")
 
     def test_untruncated_response_sets_no_flag(self):
         from report.pivot_limits import pivot_json_with_meta
 
         response = pivot_json_with_meta([{"n": 1}], limit=5)
-        self.assertIsNone(response.get("X-Horilla-Pivot-Truncated"))
+        self.assertIsNone(response.get("X-Maxhrms-Pivot-Truncated"))
 
 
 class SharedFormulaGuardTests(TestCase):
@@ -689,7 +689,7 @@ class SharedFormulaGuardTests(TestCase):
     """
 
     def test_triggers_are_neutralized(self):
-        from horilla.export_safety import neutralize_formula
+        from maxhrms.export_safety import neutralize_formula
 
         for payload in (
             '=HYPERLINK("http://evil.test","x")',
@@ -708,7 +708,7 @@ class SharedFormulaGuardTests(TestCase):
             self.assertTrue(guarded.startswith("'"), f"not neutralized: {payload!r}")
 
     def test_ordinary_text_and_numbers_pass_through(self):
-        from horilla.export_safety import neutralize_formula, safe_cell
+        from maxhrms.export_safety import neutralize_formula, safe_cell
 
         self.assertEqual(neutralize_formula("Ann Smith"), "Ann Smith")
         self.assertEqual(neutralize_formula(""), "")
@@ -730,7 +730,7 @@ class SharedFormulaGuardTests(TestCase):
         script = (
             base / "report" / "static" / "report" / "js" / "pivot_safety.js"
         ).read_text(encoding="utf-8")
-        self.assertIn("horillaSafeCell", script)
+        self.assertIn("maxhrmsSafeCell", script)
 
         for name in (
             "employee",
@@ -742,10 +742,10 @@ class SharedFormulaGuardTests(TestCase):
             "recruitment",
         ):
             markup = (
-                base / "horilla_theme" / "templates" / "report" / f"{name}_report.html"
+                base / "maxhrms_theme" / "templates" / "report" / f"{name}_report.html"
             ).read_text(encoding="utf-8")
             self.assertIn(
-                "horillaSafeCell",
+                "maxhrmsSafeCell",
                 markup,
                 f"{name} pivot export writes cells unguarded",
             )
@@ -766,11 +766,11 @@ class SpreadsheetWritersNeutralizeFormulasTests(TestCase):
         cls.company = make_company("Sink Co")
         cls.admin = make_user("sink_admin", password="secret123", is_superuser=True)
         make_employee(
-            company=cls.company, email="sink_admin@test.horilla", user=cls.admin
+            company=cls.company, email="sink_admin@test.maxhrms", user=cls.admin
         )
         cls.victim = make_employee(
             company=cls.company,
-            email="sink_victim@test.horilla",
+            email="sink_victim@test.maxhrms",
             first_name=cls.PAYLOAD,
             last_name="Victim",
         )
@@ -814,7 +814,7 @@ class SpreadsheetWritersNeutralizeFormulasTests(TestCase):
         return openpyxl.load_workbook(io.BytesIO(response.content))
 
     def test_quick_export_builder_guards_its_cells(self):
-        from horilla_views.cbv_methods import export_xlsx
+        from maxhrms_views.cbv_methods import export_xlsx
 
         response = export_xlsx(
             [{"name": self.PAYLOAD}], [("name", "Name")], file_name="sink"
@@ -823,7 +823,7 @@ class SpreadsheetWritersNeutralizeFormulasTests(TestCase):
 
     def test_import_template_builder_guards_its_cells(self):
         from employee.models import Employee
-        from horilla_views.cbv_methods import generate_import_excel
+        from maxhrms_views.cbv_methods import generate_import_excel
 
         workbook = generate_import_excel(
             Employee,
@@ -855,7 +855,7 @@ class SpreadsheetWritersNeutralizeFormulasTests(TestCase):
         from django.urls import reverse
 
         from attendance.models import Attendance
-        from horilla.testkit.factories import make_attendance
+        from maxhrms.testkit.factories import make_attendance
 
         make_attendance(employee=self.victim, attendance_date=date.today())
         client = self._client()
@@ -880,7 +880,7 @@ class PeriodNoteDisclosureTests(TestCase):
 
         cls.today = date.today()
         cls.company = make_company("Note Corp")
-        make_employee(company=cls.company, email="note@test.horilla", first_name="Note")
+        make_employee(company=cls.company, email="note@test.maxhrms", first_name="Note")
 
     def setUp(self):
         clear_selected_company()
@@ -907,7 +907,7 @@ class PeriodNoteDisclosureTests(TestCase):
 class AuditActivityScopingTests(TestCase):
     """
     auditlog.LogEntry is third-party: no company column, no
-    HorillaCompanyManager. Unlike every other model the metrics layer
+    MaxhrmsCompanyManager. Unlike every other model the metrics layer
     touches, it returned every tenant's activity to any viewer.
     """
 
@@ -922,13 +922,13 @@ class AuditActivityScopingTests(TestCase):
         cls.user_b = make_user("audit-b")
         cls.emp_a = make_employee(
             company=cls.company_a,
-            email="aa@test.horilla",
+            email="aa@test.maxhrms",
             first_name="AuditA",
             user=cls.user_a,
         )
         cls.emp_b = make_employee(
             company=cls.company_b,
-            email="bb@test.horilla",
+            email="bb@test.maxhrms",
             first_name="AuditB",
             user=cls.user_b,
         )
@@ -1012,13 +1012,13 @@ class MetricTruncationDisclosureTests(TestCase):
     def setUpTestData(cls):
         import report.metrics  # noqa: F401
 
-        if not apps.is_installed("horilla_documents"):
+        if not apps.is_installed("maxhrms_documents"):
             return
-        from horilla_documents.models import Document
+        from maxhrms_documents.models import Document
 
         cls.today = date.today()
         company = make_company("Truncation Co")
-        employee = make_employee(company=company, email="trunc@test.horilla")
+        employee = make_employee(company=company, email="trunc@test.maxhrms")
         Document.objects.bulk_create(
             [
                 Document(
@@ -1032,8 +1032,8 @@ class MetricTruncationDisclosureTests(TestCase):
         )
 
     def setUp(self):
-        if not apps.is_installed("horilla_documents"):
-            self.skipTest("horilla_documents is not installed")
+        if not apps.is_installed("maxhrms_documents"):
+            self.skipTest("maxhrms_documents is not installed")
         clear_selected_company()
 
     def _payload(self):
@@ -1106,7 +1106,7 @@ class MetricTruncationDisclosureTests(TestCase):
 
         markup = (
             Path(settings.BASE_DIR)
-            / "horilla_theme"
+            / "maxhrms_theme"
             / "templates"
             / "report"
             / "standard_report.html"
@@ -1159,13 +1159,13 @@ class CohortActiveFilterTests(TestCase):
         # inside the 90-day window.
         cls.early_leaver = make_employee(
             company=cls.company,
-            email="leaver@test.horilla",
+            email="leaver@test.maxhrms",
             first_name="Early",
             date_joining=cls.today - timedelta(days=40),
         )
         cls.stayer = make_employee(
             company=cls.company,
-            email="stayer@test.horilla",
+            email="stayer@test.maxhrms",
             first_name="Stayer",
             date_joining=cls.today - timedelta(days=40),
         )
@@ -1230,7 +1230,7 @@ class CohortActiveFilterTests(TestCase):
 
 class TemplateShadowingTests(TestCase):
     """
-    horilla/settings/base.py puts the theme filesystem loader ahead of
+    maxhrms/settings/base.py puts the theme filesystem loader ahead of
     app_directories, so report/templates/report/*.html could never render --
     4,165 lines of it were being maintained alongside the live theme copies
     that actually shadow them.
@@ -1254,7 +1254,7 @@ class TemplateShadowingTests(TestCase):
             with self.subTest(explorer=name):
                 origin = get_template(f"report/{name}_report.html").origin.name or ""
                 self.assertIn(
-                    "horilla_theme",
+                    "maxhrms_theme",
                     origin,
                     f"{name} no longer resolves to the theme copy: {origin}",
                 )

@@ -965,8 +965,8 @@ msgstr "Tidak ada pengaturan ditemukan"
 msgid "Enable Linkedin"
 msgstr "Aktifkan LinkedIn"
 
-msgid "Enable this to integrate linkedin to Horilla."
-msgstr "Aktifkan ini untuk mengintegrasikan LinkedIn ke Horilla."
+msgid "Enable this to integrate linkedin to Maxhrms."
+msgstr "Aktifkan ini untuk mengintegrasikan LinkedIn ke Maxhrms."
 
 msgid "Prefix added to every auto-generated employee badge ID (e.g. PEP0001)."
 msgstr "Awalan yang ditambahkan ke setiap ID lencana karyawan yang dibuat otomatis (mis. PEP0001)."

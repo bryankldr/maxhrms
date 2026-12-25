@@ -10,7 +10,7 @@ from django.contrib.auth.models import Permission
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from leave.models import LeaveRequest, LeaveType
 
 
@@ -20,15 +20,15 @@ class LeaveTabAuthorizationTests(TestCase):
         company = make_company("Leave Tab Co")
         cls.owner_user = make_user("tab_owner", password="secret123")
         cls.owner = make_employee(
-            company=company, email="tab_owner@test.horilla", user=cls.owner_user
+            company=company, email="tab_owner@test.maxhrms", user=cls.owner_user
         )
         cls.other_user = make_user("tab_other", password="secret123")
         cls.other = make_employee(
-            company=company, email="tab_other@test.horilla", user=cls.other_user
+            company=company, email="tab_other@test.maxhrms", user=cls.other_user
         )
         cls.manager_user = make_user("tab_manager", password="secret123")
         cls.manager = make_employee(
-            company=company, email="tab_manager@test.horilla", user=cls.manager_user
+            company=company, email="tab_manager@test.maxhrms", user=cls.manager_user
         )
         work_info = cls.owner.employee_work_info
         work_info.reporting_manager_id = cls.manager

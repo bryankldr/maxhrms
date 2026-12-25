@@ -31,7 +31,7 @@ Langkah:
    CSRF_TRUSTED_ORIGINS=https://hrma.example.com
    ```
 2. Set `SECURE_SSL_REDIRECT=True` dan `SECURE_HSTS_SECONDS=31536000` di `.env` (setelah HTTPS stabil).
-3. Set `HORILLA_TRUSTED_PROXIES` ke IP/CIDR proxy eksternal jika proxy menambahkan X-Forwarded-For — nginx container default-nya `nginx` (service internal).
+3. Set `MAXHRMS_TRUSTED_PROXIES` ke IP/CIDR proxy eksternal jika proxy menambahkan X-Forwarded-For — nginx container default-nya `nginx` (service internal).
 4. Contoh Caddy (paling simpel, auto-HTTPS):
    ```
    hrma.example.com {
@@ -45,7 +45,7 @@ Langkah:
 
 ## Rate limiting login
 
-`docker/nginx.conf` sudah punya rate limit `horilla_login` zone (5 req/menit + burst 10) untuk endpoint login — aktif otomatis di production.
+`docker/nginx.conf` sudah punya rate limit `maxhrms_login` zone (5 req/menit + burst 10) untuk endpoint login — aktif otomatis di production.
 
 ## Catatan
 

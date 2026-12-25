@@ -7,12 +7,12 @@ from django.test import TestCase
 
 class CarryforwardExpiryMethodTests(TestCase):
     def setUp(self):
-        from horilla.testkit import make_company, make_employee
+        from maxhrms.testkit import make_company, make_employee
         from leave.models import AvailableLeave, LeaveType
 
         company = make_company("Leave Expiry Co")
-        self.emp_a = make_employee(company=company, email="exp_a@test.horilla")
-        self.emp_b = make_employee(company=company, email="exp_b@test.horilla")
+        self.emp_a = make_employee(company=company, email="exp_a@test.maxhrms")
+        self.emp_b = make_employee(company=company, email="exp_b@test.maxhrms")
         self.LeaveType = LeaveType
         self.AvailableLeave = AvailableLeave
 

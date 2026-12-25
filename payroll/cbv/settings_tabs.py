@@ -9,8 +9,8 @@ from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
-from horilla_views.cbv_methods import hx_request_required, login_required
-from horilla_views.generic.cbv.views import HorillaTabView, TemplateView
+from maxhrms_views.cbv_methods import hx_request_required, login_required
+from maxhrms_views.generic.cbv.views import MaxhrmsTabView, TemplateView
 from payroll.cbv.allowances import AllowanceListView
 from payroll.cbv.deduction import DeductionListView
 from payroll.cbv.pay_adjustments import PayAdjustmentListView
@@ -65,7 +65,7 @@ def all_always_applied_rows():
 
 
 def _payroll_settings_tab_badge_count(request, view_cls):
-    """Same queryset rules as the tab's HorillaListView (filters, permissions)."""
+    """Same queryset rules as the tab's MaxhrmsListView (filters, permissions)."""
     view = view_cls()
     view.request = request
     view.args = ()
@@ -84,7 +84,7 @@ class PayrollSettingsView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class PayrollSettingsTabView(HorillaTabView):
+class PayrollSettingsTabView(MaxhrmsTabView):
     """
     tab view for payroll settings, shows payslip auto generation as a tab
     """

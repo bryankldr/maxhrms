@@ -9,10 +9,10 @@ from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.views import (
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from pms.filters import EmployeeKeyResultListFilter, EmployeeObjectiveFilter
@@ -42,7 +42,7 @@ class EmployeeObjectivesPage(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class EmployeeObjectivesNav(HorillaNavView):
+class EmployeeObjectivesNav(MaxhrmsNavView):
     """
     Search and status filter bar of the employee objective list
     """
@@ -60,7 +60,7 @@ class EmployeeObjectivesNav(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class EmployeeObjectivesList(HorillaListView):
+class EmployeeObjectivesList(MaxhrmsListView):
     """
     List of employee objectives
     """
@@ -110,7 +110,7 @@ class EmployeeKeyResultsPage(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class EmployeeKeyResultsNav(HorillaNavView):
+class EmployeeKeyResultsNav(MaxhrmsNavView):
     """
     Search and status filter bar of the employee key result list
     """
@@ -128,7 +128,7 @@ class EmployeeKeyResultsNav(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class EmployeeKeyResultsList(HorillaListView):
+class EmployeeKeyResultsList(MaxhrmsListView):
     """
     List of employee key results
     """

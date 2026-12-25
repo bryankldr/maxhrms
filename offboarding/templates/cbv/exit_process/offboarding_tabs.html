@@ -1,4 +1,4 @@
-{% load i18n generic_template_filters horillafilters %}
+{% load i18n generic_template_filters maxhrmsfilters %}
 {% get_company as theme_obj %}
 
 <style>
@@ -49,7 +49,7 @@
 
 {% if not tabs %}
     <div class="flex flex-col items-center justify-center py-10">
-        <img src="/static/horilla_theme/assets/img/no-records.svg" alt="" width="300" class="mb-4">
+        <img src="/static/maxhrms_theme/assets/img/no-records.svg" alt="" width="300" class="mb-4">
         <p class="text-[#666]">{% trans "No records available at the moment" %}</p>
     </div>
 {% else %}

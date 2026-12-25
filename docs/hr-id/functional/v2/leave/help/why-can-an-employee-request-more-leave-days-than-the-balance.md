@@ -28,7 +28,7 @@ Untuk mereproduksinya, masuk sebagai Ravi:
 ![Halaman Permohonan Cuti Saya untuk Ravi Menon dengan kartu Annual Leave pada 18.0 dan tiga baris Requested disorot](../media/my-leave-requests-three-pending-requests.png)
 *Tiga permohonan, total 19 hari, terhadap 18.0 yang tersedia. Data sampel.*
 
-Inilah situasi yang dijelaskan di [horilla-hr #751](https://github.com/horilla/horilla-hr/issues/751), di mana karyawan dengan sisa 2 hari dapat mengirim lebih dari satu permohonan untuk hari-hari tersebut. Thread tersebut menyatakan pemeriksaan telah ditambahkan; di instalasi 2.4.0 ini, permohonan tertunda tidak dijumlahkan.
+Inilah situasi yang dijelaskan di [maxhrms-hr #751](https://github.com/maxhrms/maxhrms-hr/issues/751), di mana karyawan dengan sisa 2 hari dapat mengirim lebih dari satu permohonan untuk hari-hari tersebut. Thread tersebut menyatakan pemeriksaan telah ditambahkan; di instalasi 2.4.0 ini, permohonan tertunda tidak dijumlahkan.
 
 ::: info Cakupan
 Diverifikasi untuk Ravi Menon (karyawan), Lena Fischer (karyawan), dan Daniel Okafor (HR Manager).

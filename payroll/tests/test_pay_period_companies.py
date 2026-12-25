@@ -5,7 +5,7 @@ from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.forms.batch_forms import PayPeriodSettingsForm
 from payroll.models.models import PayPeriodSettings
 
@@ -16,7 +16,7 @@ class Fixture(TestCase):
         self.company_b = make_company("Beta Co")
         self.user = make_user("pp-admin", is_superuser=True)
         make_employee(
-            company=self.company_a, email="pp-admin@test.horilla", user=self.user
+            company=self.company_a, email="pp-admin@test.maxhrms", user=self.user
         )
         self.client.force_login(self.user)
         session = self.client.session
@@ -232,7 +232,7 @@ class AutoGenerateTests(Fixture):
         from datetime import date
         from unittest.mock import patch
 
-        from horilla.scheduling import get_registered_jobs
+        from maxhrms.scheduling import get_registered_jobs
         from payroll import scheduler
 
         self.assertIn(

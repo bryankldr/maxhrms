@@ -7,7 +7,7 @@ from unittest.mock import patch
 from django.db import close_old_connections, connection
 from django.test import TransactionTestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods import batch_run
 from payroll.models.models import Contract, PayrollBatch, PayrollBatchLine, Payslip
 from payroll.tests.factories_payroll import make_active_contract
@@ -24,7 +24,7 @@ class ParallelSliceTests(TransactionTestCase):
         for number in range(9):
             employee = make_employee(
                 company=self.company,
-                email=f"p{number}@par.horilla",
+                email=f"p{number}@par.maxhrms",
                 first_name=f"P{number}",
             )
             Contract.objects.filter(employee_id=employee).delete()

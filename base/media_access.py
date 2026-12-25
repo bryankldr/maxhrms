@@ -35,7 +35,7 @@ OPEN_MEDIA_PREFIXES = (
 # Lookup tables that say nothing about who may see a file; reaching them
 # through a foreign key must not turn their view permission into access.
 _NON_OWNER_MODELS = {
-    "horilla_auth.HorillaUser",
+    "maxhrms_auth.MaxhrmsUser",
     "employee.Employee",
     "base.Company",
     "base.Department",
@@ -62,7 +62,7 @@ _registry_cache = None
 
 def _upload_prefix(model, field):
     """Directory a field's files are stored in, or None if it is not derivable."""
-    from horilla.models import upload_path
+    from maxhrms.models import upload_path
 
     if field.upload_to is upload_path:
         return f"{model._meta.app_label}/{model._meta.model_name}/{field.name}/"

@@ -35,13 +35,13 @@ Initialize a Git repository and pull your project code:
 
 ```bash
 sudo git init
-sudo git remote add horilla https://horilla-opensource@github.com/horilla-opensource/horilla.git
-sudo git pull horilla master
+sudo git remote add maxhrms https://maxhrms-opensource@github.com/maxhrms-opensource/maxhrms.git
+sudo git pull maxhrms master
 ```
 
 - `sudo git init`: Initializes an empty Git repository.
-- `sudo git remote add horilla ...`: Adds a remote repository.
-- `sudo git pull horilla master`: Pulls the code from the master branch of the remote repository.
+- `sudo git remote add maxhrms ...`: Adds a remote repository.
+- `sudo git pull maxhrms master`: Pulls the code from the master branch of the remote repository.
 
 ## Step 4: Set Up Python Virtual Environment
 Install `python3-venv` and create a virtual environment:
@@ -89,13 +89,13 @@ psql
 Create a new PostgreSQL role and database:
 
 ```sql
-CREATE ROLE horilla LOGIN PASSWORD 'horilla';
-CREATE DATABASE horilla_main OWNER horilla;
+CREATE ROLE maxhrms LOGIN PASSWORD 'maxhrms';
+CREATE DATABASE maxhrms_main OWNER maxhrms;
 \q
 ```
 
-- `CREATE ROLE horilla LOGIN PASSWORD 'horilla';`: Creates a new role with login privileges.
-- `CREATE DATABASE horilla_main OWNER horilla;`: Creates a new database owned by the `horilla` role.
+- `CREATE ROLE maxhrms LOGIN PASSWORD 'maxhrms';`: Creates a new role with login privileges.
+- `CREATE DATABASE maxhrms_main OWNER maxhrms;`: Creates a new database owned by the `maxhrms` role.
 - `\q`: Quits the PostgreSQL prompt.
 
 Exit the `postgres` user:
@@ -120,9 +120,9 @@ DEBUG=True
 SECRET_KEY=django-insecure-j8op9)1q8$1&0^s&p*_0%d#pr@w9qj@1o=3#@d=a(^@9@zd@%j
 ALLOWED_HOSTS=www.example.com,example.com,*
 DB_ENGINE=django.db.backends.postgresql
-DB_NAME=horilla_main
-DB_USER=horilla
-DB_PASSWORD=horilla
+DB_NAME=maxhrms_main
+DB_USER=maxhrms
+DB_PASSWORD=maxhrms
 DB_HOST=localhost
 DB_PORT=5432
 ```
@@ -133,12 +133,12 @@ Apply migrations and create a superuser:
 ```bash
 python3 manage.py makemigrations
 python3 manage.py migrate
-python3 manage.py createhorillauser
+python3 manage.py createmaxhrmsuser
 ```
 
 - `python manage.py makemigrations`: Creates new migration files based on changes in models.
 - `python manage.py migrate`: Applies the migrations to the database.
-- `python manage.py createhorillauser`: Creates a new admin user account.
+- `python manage.py createmaxhrmsuser`: Creates a new admin user account.
 
 ## Step 9: Configure Gunicorn
 
@@ -183,7 +183,7 @@ ExecStart=/opt/MAX_HRMS/maxhrmsvenv/bin/gunicorn \
 --access-logfile - \
 --workers 1 \
 --bind unix:/run/gunicorn.sock \
-horilla.wsgi:application
+maxhrms.wsgi:application
 
 [Install]
 WantedBy=multi-user.target
@@ -213,7 +213,7 @@ sudo apt-get install nginx
 Open your Django settings file and set the static files root:
 
 ```bash
-sudo nano horilla/settings.py
+sudo nano maxhrms/settings.py
 ```
 
 Update the `STATIC_ROOT` location to:
@@ -231,7 +231,7 @@ sudo chown -R ubuntu:ubuntu /var/www/
 Configure Nginx to serve your application:
 
 ```bash
-sudo nano /etc/nginx/sites-available/horilla
+sudo nano /etc/nginx/sites-available/maxhrms
 ```
 
 Add the following content:
@@ -261,7 +261,7 @@ server {
 Enable the Nginx configuration and test it:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/horilla /etc/nginx/sites-enabled
+sudo ln -s /etc/nginx/sites-available/maxhrms /etc/nginx/sites-enabled
 sudo nginx -t
 ```
 
@@ -302,7 +302,7 @@ ALLOWED_HOSTS=<your domain here>
 ```
 
 ### Note about SSL
-If you haven't configured an SSL certificate or pointed the IP to a domain, you will need to comment out `SECURE_SSL_REDIRECT` in `horilla/settings.py`:
+If you haven't configured an SSL certificate or pointed the IP to a domain, you will need to comment out `SECURE_SSL_REDIRECT` in `maxhrms/settings.py`:
 
 ```python
 # SECURE_SSL_REDIRECT = True

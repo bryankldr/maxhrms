@@ -50,4 +50,4 @@ Klik **Buat**, atau gunakan *Jadwalkan Wawancara* pada kartu atau dalam profil.
 
 Mengedit wawancara tidak mengulang pemeriksaan tanggal. Pewawancara dapat mengedit wawancara mereka sendiri. Pewawancara juga melihat wawancara tersebut pada tab **Wawancara Terjadwal** profil karyawan mereka, dan panel dasbor mencantumkan yang akan datang.
 
-Jika integrasi Google Meet (aplikasi *horilla_meet*) aktif, baris juga menampilkan **Gabung Rapat** dan **Kirim Tautan Rapat**. Tanpa itu, wawancara hanyalah catatan, dan MAX HRMS tidak mengirim undangan kalender.
+Jika integrasi Google Meet (aplikasi *maxhrms_meet*) aktif, baris juga menampilkan **Gabung Rapat** dan **Kirim Tautan Rapat**. Tanpa itu, wawancara hanyalah catatan, dan MAX HRMS tidak mengirim undangan kalender.

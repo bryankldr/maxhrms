@@ -5,7 +5,7 @@ from datetime import date
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.models.models import LoanAccount
 
 
@@ -13,9 +13,9 @@ class EditInstallmentAmountTests(TestCase):
     def setUp(self):
         user = make_user("loanadmin", is_superuser=True)
         company = make_company("Loan Co")
-        make_employee(company=company, email="loanadmin@test.horilla", user=user)
+        make_employee(company=company, email="loanadmin@test.maxhrms", user=user)
         self.client.force_login(user)
-        self.employee = make_employee(company=company, email="borrower@test.horilla")
+        self.employee = make_employee(company=company, email="borrower@test.maxhrms")
         self.loan = LoanAccount.objects.create(
             employee_id=self.employee,
             title="Loan",

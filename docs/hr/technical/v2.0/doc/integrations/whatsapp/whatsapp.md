@@ -1,6 +1,6 @@
 # **Whatsapp Documentation**
 
-This documentation describes how to integrate whatsapp to horilla. By integrating whatsapp into horilla employees can get notifications from horilla to their whatsapp number, and employees can create requests from whatsapp without leaving the app using whatsapp flows.
+This documentation describes how to integrate whatsapp to maxhrms. By integrating whatsapp into maxhrms employees can get notifications from maxhrms to their whatsapp number, and employees can create requests from whatsapp without leaving the app using whatsapp flows.
 
 ## **Before You Start** 
 
@@ -52,7 +52,7 @@ Note: Copy and save the permanent token somewhere safe. After closing this tab, 
 
 ## **Connecting to MAX HRMS**
 
-Now log on to horilla, and go to settings.  
+Now log on to maxhrms, and go to settings.  
 And add the credentials to the whatsapp credentials menu  
 ![alt text](media/image-8.png)
 
@@ -92,7 +92,7 @@ Then click on the verify and save button. If the connection is successful, the p
 From the webhook fields, make sure that “**Flows**” and “**Messages**” are subscribed.
 
 ![alt text](media/image-13.png)
-After connecting the webhook, return back to the horilla settings and click on the send test message button.  
+After connecting the webhook, return back to the maxhrms settings and click on the send test message button.  
 If all the details provided are correct when you click on the send test message and give a phone number with country code, then a message, “This is a test message”, will be sent to that number (only if you have added the company phone number in whatsapp and meta approved it and you have added your payment method to meta).
 
 ## **Creating Message Templates and Flows**
@@ -107,7 +107,7 @@ Integrating WhatsApp with MAX HRMS offers key advantages:
 
 * Notifications can be sent directly to whatsapp. It will ensure that you won't miss another important notification as whatsapp is more accessible to employees.  
 * All new announcements can be sent directly to the employees(This is optional).  
-* Request can be created easily. The following request can be created directly from whatsapp and it will be added to the horilla software  
+* Request can be created easily. The following request can be created directly from whatsapp and it will be added to the maxhrms software  
   * Leave request  
   * Attendance request  
   * Asset request  

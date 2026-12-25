@@ -1,6 +1,6 @@
 # MAX HRMS Documentation
 
-Dokumentasi MAX HRMS — panduan pengguna resmi (vendored dari [horilla/horilla-docs](https://github.com/horilla/horilla-docs), branch `2.0`) + panduan deployment khusus MAX HRMS.
+Dokumentasi MAX HRMS — panduan pengguna resmi (vendored dari [maxhrms/maxhrms-docs](https://github.com/maxhrms/maxhrms-docs), branch `2.0`) + panduan deployment khusus MAX HRMS.
 
 ## Panduan Pengguna (resmi, English)
 
@@ -25,7 +25,7 @@ Vendored dari upstream — mencakup semua modul HR v2.0:
 | Reports | [hr/functional/v2/report/](hr/functional/v2/report) |
 | Settings | [hr/functional/v2/settings/](hr/functional/v2/settings) |
 
-Versi online: https://docs.horilla.com/technical/v2.0/
+Versi online: https://docs.maxhrms.com/technical/v2.0/
 
 ### Versi Bahasa Indonesia
 
@@ -54,11 +54,11 @@ Panduan deploy & operasional khusus stack MAX HRMS (compose project `maxhrms`, `
 | [deployment/troubleshooting.md](deployment/troubleshooting.md) | Masalah umum & solusi |
 | [deployment/windows.md](deployment/windows.md) | Instalasi Windows 10 |
 
-## Lainnya (dari upstream horilla-hr)
+## Lainnya (dari upstream maxhrms-hr)
 
 - [installation-intelligence.md](installation-intelligence.md) — telemetry/privacy report
-- [terms/](https://github.com/horilla/horilla-hr/tree/2.0/docs/terms) — terms screen versions
-- [images/](https://github.com/horilla/horilla-hr/tree/2.0/docs/images) — screenshot README
+- [terms/](https://github.com/maxhrms/maxhrms-hr/tree/2.0/docs/terms) — terms screen versions
+- [images/](https://github.com/maxhrms/maxhrms-hr/tree/2.0/docs/images) — screenshot README
 
 ## Referensi cepat
 
@@ -68,4 +68,4 @@ Panduan deploy & operasional khusus stack MAX HRMS (compose project `maxhrms`, `
 - **Env template:** [.env.dist](https://github.com/bryankldr/maxhrms/blob/main/.env.dist)
 - **Compose dev:** [docker-compose.yml](https://github.com/bryankldr/maxhrms/blob/main/docker-compose.yml) · **prod:** [docker-compose.prod.yml](https://github.com/bryankldr/maxhrms/blob/main/docker-compose.prod.yml)
 - **Security policy:** [SECURITY.md](https://github.com/bryankldr/maxhrms/blob/main/SECURITY.md)
-- **Upstream docs source:** https://github.com/horilla/horilla-docs
+- **Upstream docs source:** https://github.com/maxhrms/maxhrms-docs

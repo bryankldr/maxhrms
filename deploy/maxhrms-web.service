@@ -21,7 +21,7 @@ Group=__RUN_USER__
 WorkingDirectory=__APP_DIR__
 EnvironmentFile=-__APP_DIR__/.env
 # start.sh runs migrate + compilemessages + collectstatic, then execs gunicorn.
-ExecStart=__APP_DIR__/start.sh gunicorn horilla.wsgi:application --bind 0.0.0.0:8000 --config docker/gunicorn.conf.py
+ExecStart=__APP_DIR__/start.sh gunicorn maxhrms.wsgi:application --bind 0.0.0.0:8000 --config docker/gunicorn.conf.py
 Restart=always
 RestartSec=5
 # Give gunicorn time to finish release tasks on boot.

@@ -6,7 +6,7 @@ from django.test import TestCase
 from django.utils.datastructures import MultiValueDict
 
 from base.models import Department, JobPosition
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.forms.component_forms import (
     AllowanceForm,
     DeductionForm,
@@ -25,8 +25,8 @@ from payroll.system_components import policy_fields, tax_field
 class Fixture(TestCase):
     def setUp(self):
         company = make_company("Tax Override Co")
-        self.adam = make_employee(company=company, email="adam-tax@test.horilla")
-        self.bea = make_employee(company=company, email="bea-tax@test.horilla")
+        self.adam = make_employee(company=company, email="adam-tax@test.maxhrms")
+        self.bea = make_employee(company=company, email="bea-tax@test.maxhrms")
 
     def _loan(self, employee):
         return LoanAccount.objects.create(
@@ -211,13 +211,13 @@ class PickerTests(Fixture):
         super().setUp()
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         self.reverse = reverse
         user = make_user("pickadmin", is_superuser=True)
         make_employee(
             company=self.adam.employee_work_info.company_id,
-            email="pickadmin@test.horilla",
+            email="pickadmin@test.maxhrms",
             user=user,
         )
         self.client.force_login(user)

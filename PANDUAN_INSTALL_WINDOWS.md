@@ -1,8 +1,8 @@
-# Panduan Instalasi Horilla HRMS di Windows 10
+# Panduan Instalasi Maxhrms HRMS di Windows 10
 
 Dokumen ini menjawab dua pertanyaan utama:
 
-1. **Apakah Docker wajib?** → **Tidak wajib.** Docker adalah cara yang direkomendasikan dan paling mirip production, tetapi Horilla bisa jalan native di Windows 10 memakai SQLite (untuk development/ukuran kecil) atau PostgreSQL (untuk production).
+1. **Apakah Docker wajib?** → **Tidak wajib.** Docker adalah cara yang direkomendasikan dan paling mirip production, tetapi Maxhrms bisa jalan native di Windows 10 memakai SQLite (untuk development/ukuran kecil) atau PostgreSQL (untuk production).
 2. **Apa saja opsinya?** → Dua jalur: **(A) Docker** dan **(B) Native Windows**.
 
 ---
@@ -48,11 +48,11 @@ Pastikan Docker Desktop sedang berjalan (ikon paus di system tray).
 
 ```powershell
 cd C:\
-git clone <url-repo-anda> horilla-hr
-cd horilla-hr\horilla-hr-2.4.0
+git clone <url-repo-anda> maxhrms-hr
+cd maxhrms-hr\maxhrms-hr-2.4.0
 ```
 
-Atau extract ZIP source ke folder misal `C:\horilla`.
+Atau extract ZIP source ke folder misal `C:\maxhrms`.
 
 ### A.4 Jalankan stack development
 
@@ -135,8 +135,8 @@ git --version
 
 ```powershell
 cd C:\
-git clone <url-repo-anda> horilla-hr
-cd horilla-hr\horilla-hr-2.4.0
+git clone <url-repo-anda> maxhrms-hr
+cd maxhrms-hr\maxhrms-hr-2.4.0
 ```
 
 ### B.4 Buat virtual environment & install dependencies
@@ -164,7 +164,7 @@ Untuk **SQLite** (paling mudah, tanpa database server), pastikan bagian DB memak
 # biarkan DATABASE_URL kosong / tidak diset,
 # dan pastikan baris ini aktif:
 DB_ENGINE=django.db.backends.sqlite3
-DB_NAME=horilla_dev.sqlite3
+DB_NAME=maxhrms_dev.sqlite3
 ```
 
 Variabel penting lain yang perlu diisi:
@@ -179,7 +179,7 @@ CSRF_TRUSTED_ORIGINS=http://localhost:8000
 Untuk **PostgreSQL** (disarankan jika multi-user), set `DATABASE_URL`:
 
 ```env
-DATABASE_URL=postgres://horilla_user:password_anda@localhost:5432/horilla_db
+DATABASE_URL=postgres://maxhrms_user:password_anda@localhost:5432/maxhrms_db
 ```
 
 Redis **tidak wajib** — hanya uncomment `REDIS_URL` jika Redis terinstall dan mau dipakai untuk cache.
@@ -189,7 +189,7 @@ Redis **tidak wajib** — hanya uncomment `REDIS_URL` jika Redis terinstall dan 
 Buka **Git Bash** di folder project (klik kanan → *Git Bash Here*), lalu:
 
 ```bash
-cd /c/horilla-hr/horilla-hr-2.4.0
+cd /c/maxhrms-hr/maxhrms-hr-2.4.0
 ./start.sh python manage.py migrate
 ./start.sh python manage.py compilemessages
 ./start.sh python manage.py collectstatic --noinput
@@ -223,7 +223,7 @@ atau via Git Bash dengan auto release-tasks:
 ```powershell
 pip install gunicorn        # atau biarkan via requirements bila sudah ada
 python manage.py migrate && python manage.py collectstatic --noinput
-python -m gunicorn horilla.wsgi:application --bind 0.0.0.0:8000 --workers 3
+python -m gunicorn maxhrms.wsgi:application --bind 0.0.0.0:8000 --workers 3
 ```
 
 > Catatan: `run_scheduler` (background jobs) perlu dijalankan di terminal terpisah:

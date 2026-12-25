@@ -27,7 +27,7 @@ nano base/signals.py
 
 ## 3. Configure Ban Time & Max Attempt
 
-Set the retry and ban duration in `horilla/settings.py` to match Fail2Ban configuration:
+Set the retry and ban duration in `maxhrms/settings.py` to match Fail2Ban configuration:
 
 ```Python
 FAIL2BAN_MAX_RETRY = 3       # Same as maxretry in jail.local
@@ -36,7 +36,7 @@ FAIL2BAN_BAN_TIME = 10       # Same as bantime in jail.local (in seconds)
 
 ## 4. Configure Logging
 
-Add the following LOGGING configuration inside `horilla/settings.py` to write failed login attempts to a security log:
+Add the following LOGGING configuration inside `maxhrms/settings.py` to write failed login attempts to a security log:
 
 ```Python
 import os
@@ -60,13 +60,13 @@ LOGGING = {
     },
 }
 ```
-If you already configured another loggings for horilla then you can add the `security_file` block from `handlers` and `django.security` block from `loggers` block to your configured `LOGGING` accordingly.
+If you already configured another loggings for maxhrms then you can add the `security_file` block from `handlers` and `django.security` block from `loggers` block to your configured `LOGGING` accordingly.
 
 ## 5. Fail2Ban Filter Configuration
 
 Create a custom filter that matches MAX HRMS's security log pattern:
 ```bash
-sudo nano /etc/fail2ban/filter.d/horilla-auth.conf
+sudo nano /etc/fail2ban/filter.d/maxhrms-auth.conf
 ```
 add the following regex block
 ```ini
@@ -82,10 +82,10 @@ sudo nano /etc/fail2ban/jail.local
 ```
 Add the following block
 ```ini
-[horilla-auth]
+[maxhrms-auth]
 enabled = true
-filter = horilla-auth
-# path to installed horilla Base dir's security log
+filter = maxhrms-auth
+# path to installed maxhrms Base dir's security log
 logpath = /opt/MAX_HRMS/security.log 
 maxretry = 3
 findtime = 600
@@ -105,7 +105,7 @@ sudo systemctl status fail2ban
 ```
 Check jail status:
 ```bash
-sudo fail2ban-client status horilla-auth
+sudo fail2ban-client status maxhrms-auth
 ```
 
 ## 8. Make Log File Writable by Ubuntu User & Readable by Fail2Ban
@@ -119,17 +119,17 @@ sudo chmod 644 security.log
 ```
 
 ## 9. Check Fail2Ban Jail Status
-After configuring and starting Fail2Ban, it's important to verify that your Django jail (in this case, horilla-auth) is working as expected.
+After configuring and starting Fail2Ban, it's important to verify that your Django jail (in this case, maxhrms-auth) is working as expected.
 
-Use the following command to check the status of the horilla-auth jail:
+Use the following command to check the status of the maxhrms-auth jail:
 
 ```bash
-sudo fail2ban-client status horilla-auth
+sudo fail2ban-client status maxhrms-auth
 ```
 This will output information similar to:
 
 ```yaml
-Status for the jail: horilla-auth
+Status for the jail: maxhrms-auth
 |- Filter
 |  |- Currently failed: 2
 |  |- Total failed: 5

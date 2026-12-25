@@ -13,7 +13,7 @@ from django.urls import reverse
 
 from base.models import Department, EmployeeShift, Roster
 from employee.models import Employee, EmployeeWorkInformation
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from leave.models import (
     AvailableLeave,
     CompensatoryLeaveRequest,
@@ -40,10 +40,10 @@ class Base(TestCase):
         company = make_company("Remaining Co")
         self.manager_user = make_user("remmanager")
         self.manager = make_employee(
-            company=company, email="remmanager@test.horilla", user=self.manager_user
+            company=company, email="remmanager@test.maxhrms", user=self.manager_user
         )
-        self.report = make_employee(company=company, email="remreport@test.horilla")
-        self.stranger = make_employee(company=company, email="remstranger@test.horilla")
+        self.report = make_employee(company=company, email="remreport@test.maxhrms")
+        self.stranger = make_employee(company=company, email="remstranger@test.maxhrms")
         EmployeeWorkInformation.objects.filter(employee_id=self.report).update(
             reporting_manager_id=self.manager
         )

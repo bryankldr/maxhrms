@@ -18,7 +18,7 @@ from base.models import (
     EmployeeShiftSchedule,
 )
 from employee.models import Employee
-from horilla.testkit.factories import make_company, make_employee, make_user
+from maxhrms.testkit.factories import make_company, make_employee, make_user
 
 MONDAY, FRIDAY = date(2026, 10, 5), date(2026, 10, 9)
 

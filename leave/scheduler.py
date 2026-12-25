@@ -1,8 +1,8 @@
 from django.utils import timezone
 from django.utils.translation import gettext_noop
 
-from horilla.scheduling import register_job
-from horilla.signals import post_scheduler, pre_scheduler
+from maxhrms.scheduling import register_job
+from maxhrms.signals import post_scheduler, pre_scheduler
 
 
 def leave_reset():

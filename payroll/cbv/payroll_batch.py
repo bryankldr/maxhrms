@@ -8,15 +8,15 @@ from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import HorillaListView, HorillaNavView
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import MaxhrmsListView, MaxhrmsNavView
 from payroll.filters import PayrollBatchFilter
 from payroll.models.payroll_batch import PayrollBatch
 
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required("payroll.view_payslip"), name="dispatch")
-class PayrollBatchList(HorillaListView):
+class PayrollBatchList(MaxhrmsListView):
     """Every run, newest first."""
 
     model = PayrollBatch
@@ -75,7 +75,7 @@ class PayrollBatchList(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required("payroll.view_payslip"), name="dispatch")
-class PayrollBatchNav(HorillaNavView):
+class PayrollBatchNav(MaxhrmsNavView):
     """Search and the slide-over filter for the runs list."""
 
     nav_title = _("Batches")

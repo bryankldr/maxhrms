@@ -12,7 +12,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils.translation import gettext as _
 
-from horilla.decorators import login_required, permission_required
+from maxhrms.decorators import login_required, permission_required
 
 
 def _parse_period(request):
@@ -150,7 +150,7 @@ def offboarding_pipeline(request):
 
     from offboarding.models import OffboardingEmployee
 
-    # HorillaCompanyManager.get_queryset() applies .distinct() whenever the
+    # MaxhrmsCompanyManager.get_queryset() applies .distinct() whenever the
     # company OR-filter is active, which silently corrupts any aggregation
     # built on top of it. This isn't limited to .values().annotate(Count())
     # -- a *plain* .values_list("stage_id__type", flat=True) is just as

@@ -3,8 +3,8 @@
 from django.contrib.auth.models import Permission
 from django.test import Client, TestCase
 
-from horilla.testkit import make_company, make_employee, make_user
-from horilla_views.generic.cbv.views import register_dynamic_url
+from maxhrms.testkit import make_company, make_employee, make_user
+from maxhrms_views.generic.cbv.views import register_dynamic_url
 from recruitment.cbv.candidates import TalentPoolDynamicCreateFormView
 
 # The "Add to Talent Pool" modal registers this route per session when it opens;
@@ -19,10 +19,10 @@ class TalentPoolInlineCreateAuthorizationTests(TestCase):
         company = make_company("Talent Pool Co")
         cls.plain_user = make_user("tp_plain", password="secret123")
         make_employee(
-            company=company, email="tp_plain@test.horilla", user=cls.plain_user
+            company=company, email="tp_plain@test.maxhrms", user=cls.plain_user
         )
         cls.hr_user = make_user("tp_hr", password="secret123")
-        make_employee(company=company, email="tp_hr@test.horilla", user=cls.hr_user)
+        make_employee(company=company, email="tp_hr@test.maxhrms", user=cls.hr_user)
         cls.hr_user.user_permissions.add(
             Permission.objects.get(codename="add_skillzone")
         )

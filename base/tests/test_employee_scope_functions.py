@@ -17,7 +17,7 @@ from rest_framework.test import APIClient
 
 from base.models import RotatingShift
 from employee.models import Employee, EmployeeWorkInformation
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 HX = {"HTTP_HX_REQUEST": "true"}
 DENIED = "decorator_404.html"
@@ -36,10 +36,10 @@ class FunctionScopeBase(TestCase):
         company = make_company("Function Scope Co")
         self.manager_user = make_user("fnmanager")
         self.manager = make_employee(
-            company=company, email="fnmanager@test.horilla", user=self.manager_user
+            company=company, email="fnmanager@test.maxhrms", user=self.manager_user
         )
-        self.report = make_employee(company=company, email="fnreport@test.horilla")
-        self.stranger = make_employee(company=company, email="fnstranger@test.horilla")
+        self.report = make_employee(company=company, email="fnreport@test.maxhrms")
+        self.stranger = make_employee(company=company, email="fnstranger@test.maxhrms")
         EmployeeWorkInformation.objects.filter(employee_id=self.report).update(
             reporting_manager_id=self.manager
         )

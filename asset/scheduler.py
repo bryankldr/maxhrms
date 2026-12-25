@@ -10,7 +10,7 @@ from datetime import date, timedelta
 from django.urls import reverse
 from django.utils.translation import gettext_noop
 
-from horilla.scheduling import register_job
+from maxhrms.scheduling import register_job
 from notifications.signals import notify
 
 
@@ -19,14 +19,14 @@ def notify_expiring_assets():
     Finds all Expiring Assets and send a notification on the notify_before date.
     """
     from asset.models import Asset
-    from horilla_auth.models import HorillaUser
+    from maxhrms_auth.models import MaxhrmsUser
 
     today = date.today()
     assets = Asset.objects.all()
 
     # Cache bot & superuser once
-    bot = HorillaUser.objects.filter(username=f"{settings.APP_NAME} Bot").only("id").first()
-    superuser = HorillaUser.objects.filter(is_superuser=True).only("id").first()
+    bot = MaxhrmsUser.objects.filter(username=f"{settings.APP_NAME} Bot").only("id").first()
+    superuser = MaxhrmsUser.objects.filter(is_superuser=True).only("id").first()
 
     # Query only assets that are expiring today
     assets = Asset.objects.filter(
@@ -76,12 +76,12 @@ def notify_expiring_documents():
     """
     Finds all Expiring Documents and send a notification on the notify_before date.
     """
-    from horilla_auth.models import HorillaUser
-    from horilla_documents.models import Document
+    from maxhrms_auth.models import MaxhrmsUser
+    from maxhrms_documents.models import Document
 
     today = date.today()
     documents = Document.objects.all()
-    bot = HorillaUser.objects.filter(username=f"{settings.APP_NAME} Bot").first()
+    bot = MaxhrmsUser.objects.filter(username=f"{settings.APP_NAME} Bot").first()
     for document in documents:
         if document.expiry_date:
             expiry_date = document.expiry_date

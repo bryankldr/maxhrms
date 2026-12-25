@@ -19,7 +19,7 @@ from attendance.views.summary import (
     half_leave_conflict,
 )
 from employee.models import Employee
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 DAY = datetime.date(2026, 9, 2)  # a Wednesday
 SHIFT = (time(9, 0), time(18, 0))  # the halves split at 13:30
@@ -150,7 +150,7 @@ class RuleMatrixTests(SimpleTestCase):
 class DayFixture(TestCase):
     def setUp(self):
         company = make_company("Half Clash Co")
-        self.employee = make_employee(company=company, email="halfclash@test.horilla")
+        self.employee = make_employee(company=company, email="halfclash@test.maxhrms")
 
     def leave(self, breakdown="second_half", payment="paid"):
         from leave.models import LeaveRequest, LeaveType
@@ -272,7 +272,7 @@ class DayScenarioTests(DayFixture):
                 # A fresh employee each time: nothing to delete, nothing carried over.
                 self.employee = make_employee(
                     company=self.employee.get_company(),
-                    email=f"scenario{i}@test.horilla",
+                    email=f"scenario{i}@test.maxhrms",
                 )
                 self.leave(breakdown)
                 self.punch(cin, cout, worked)
@@ -345,7 +345,7 @@ class ExplanationTests(DayFixture):
         self.user = make_user("clash-admin", is_superuser=True)
         make_employee(
             company=self.employee.get_company(),
-            email="clash-admin@test.horilla",
+            email="clash-admin@test.maxhrms",
             user=self.user,
         )
         self.client.force_login(self.user)

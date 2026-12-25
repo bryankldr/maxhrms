@@ -8,8 +8,8 @@ from django.urls import reverse
 
 from base.models import Department, JobPosition
 from employee.models import EmployeeWorkInformation
-from horilla.testkit import make_company, make_employee, make_user
-from horilla.testkit.factories import make_job_position, make_recruitment
+from maxhrms.testkit import make_company, make_employee, make_user
+from maxhrms.testkit.factories import make_job_position, make_recruitment
 from recruitment.forms import RecruitmentCreationForm
 
 
@@ -25,7 +25,7 @@ class Fixture(TestCase):
         return type(recruitment).objects.entire().get(pk=recruitment.pk)
 
     def employ(self, number, active=True):
-        employee = make_employee(company=self.company, email=f"v{number}@vac.horilla", first_name=f"V{number}")
+        employee = make_employee(company=self.company, email=f"v{number}@vac.maxhrms", first_name=f"V{number}")
         EmployeeWorkInformation.objects.filter(employee_id=employee).update(job_position_id=self.position)
         if not active:
             employee.is_active = False
@@ -110,7 +110,7 @@ class EndpointTests(Fixture):
     def setUp(self):
         super().setUp()
         self.user = make_user("vacadmin", is_superuser=True)
-        make_employee(company=self.company, email="vacadmin@vac.horilla", user=self.user)
+        make_employee(company=self.company, email="vacadmin@vac.maxhrms", user=self.user)
         self.client.force_login(self.user)
         self.url = reverse("recruitment-position-vacancy")
 
@@ -127,11 +127,11 @@ class EndpointTests(Fixture):
         )
 
     def test_it_counts_who_applied_and_who_was_selected_for_a_recruitment(self):
-        from horilla.testkit.factories import make_candidate
+        from maxhrms.testkit.factories import make_candidate
 
         recruitment = self.recruit(vacancy=3)
-        make_candidate(recruitment=recruitment, email="a1@vac.horilla", name="A1")
-        make_candidate(recruitment=recruitment, email="a2@vac.horilla", name="A2", hired=True)
+        make_candidate(recruitment=recruitment, email="a1@vac.maxhrms", name="A1")
+        make_candidate(recruitment=recruitment, email="a2@vac.maxhrms", name="A2", hired=True)
         data = self.client.get(
             self.url, {"open_positions": [self.position.pk], "recruitment": recruitment.pk}
         ).json()
@@ -148,7 +148,7 @@ class EndpointTests(Fixture):
     def test_it_is_for_people_who_can_add_or_change_recruitments(self):
         self.client.logout()
         plain = make_user("plainvac")
-        make_employee(company=self.company, email="plainvac@vac.horilla", user=plain)
+        make_employee(company=self.company, email="plainvac@vac.maxhrms", user=plain)
         self.client.force_login(plain)
         self.assertEqual(self.client.get(self.url, {"open_positions": [self.position.pk]}).status_code, 403)
 
@@ -163,7 +163,7 @@ class JobPositionFormTests(Fixture):
 class RecruitmentFormPageTests(Fixture):
     def test_the_add_form_carries_the_vacancy_lookup(self):
         user = make_user("vacform", is_superuser=True)
-        make_employee(company=self.company, email="vacform@vac.horilla", user=user)
+        make_employee(company=self.company, email="vacform@vac.maxhrms", user=user)
         self.client.force_login(user)
         response = self.client.get(reverse("recruitment-create"), HTTP_HX_REQUEST="true")
         self.assertContains(response, reverse("recruitment-position-vacancy"))
@@ -177,7 +177,7 @@ class MultiPositionWizardTests(Fixture):
         super().setUp()
         self.second = make_job_position(title="Analyst", department=self.position.department_id)
         self.user = make_user("vacwiz", is_superuser=True)
-        self.boss = make_employee(company=self.company, email="vacwiz@vac.horilla", user=self.user)
+        self.boss = make_employee(company=self.company, email="vacwiz@vac.maxhrms", user=self.user)
         self.client.force_login(self.user)
 
     def extended(self, lines, positions=None, validate_step=None, instance=None):
@@ -487,7 +487,7 @@ class MultiPositionWizardTests(Fixture):
         recruitment = self.recruit(vacancy=3, title="Existing")
         recruitment.set_vacancy_lines({self.position: 3})
         # as seeded data has it: the Hired stage carries the type "hired", which the app now calls "shortlisted"
-        from horilla.testkit.factories import make_stage
+        from maxhrms.testkit.factories import make_stage
 
         made = make_stage(recruitment=recruitment, stage="Hired Here", stage_type="shortlisted")
         Stage.objects.filter(pk=made.pk).update(stage_type="hired")
@@ -515,7 +515,7 @@ class VacancyProgressTests(Fixture):
 
         return Candidate.objects.create(
             name=f"C{number}",
-            email=f"c{number}@prog.horilla",
+            email=f"c{number}@prog.maxhrms",
             recruitment_id=recruitment,
             job_position_id=position or self.position,
             hired=hired,
@@ -562,7 +562,7 @@ class VacancyProgressTests(Fixture):
     def test_the_indicator_can_be_loaded_again_on_its_own_with_current_figures(self):
         """After candidates are selected or moved the bar is fetched again and shows the new count."""
         user = make_user("refreshadmin", is_superuser=True)
-        make_employee(company=self.company, email="refreshadmin@prog.horilla", user=user)
+        make_employee(company=self.company, email="refreshadmin@prog.maxhrms", user=user)
         self.client.force_login(user)
         recruitment = self.recruit(vacancy=2)
         recruitment.set_vacancy_lines({self.position: 2})
@@ -591,7 +591,7 @@ class VacancyProgressTests(Fixture):
 
     def test_the_pipeline_tab_shows_the_indicator_and_the_popover(self):
         user = make_user("progadmin", is_superuser=True)
-        make_employee(company=self.company, email="progadmin@prog.horilla", user=user)
+        make_employee(company=self.company, email="progadmin@prog.maxhrms", user=user)
         self.client.force_login(user)
         recruitment = self.recruit(vacancy=3)
         recruitment.set_vacancy_lines({self.position: 3})

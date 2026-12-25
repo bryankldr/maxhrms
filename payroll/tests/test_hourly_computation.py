@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.methods import compute_salary_on_period, hourly_computation
 from payroll.models.models import Contract
 from payroll.tests.factories_payroll import make_active_contract
@@ -15,7 +15,7 @@ from payroll.tests.factories_payroll import make_active_contract
 class HourlyComputationTests(TestCase):
     def setUp(self):
         company = make_company("Hourly Co")
-        self.employee = make_employee(company=company, email="hourly@test.horilla")
+        self.employee = make_employee(company=company, email="hourly@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         self.workday = date(2024, 1, 8)  # Monday
         self.start = date(2024, 1, 1)
@@ -93,7 +93,7 @@ class HourlyWageFieldTests(TestCase):
 
     def setUp(self):
         company = make_company("Hourly Co")
-        self.employee = make_employee(company=company, email="hw@test.horilla")
+        self.employee = make_employee(company=company, email="hw@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def test_an_hourly_contract_pays_from_the_hourly_box(self):
@@ -143,11 +143,11 @@ class HourlyWithNoAttendanceTests(TestCase):
     """
 
     def setUp(self):
-        from horilla.testkit import make_company, make_employee
+        from maxhrms.testkit import make_company, make_employee
         from payroll.models.models import Contract
 
         company = make_company("Hourly Zero Co")
-        self.employee = make_employee(company=company, email="hourlyzero@test.horilla")
+        self.employee = make_employee(company=company, email="hourlyzero@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def _contract(self, **kwargs):

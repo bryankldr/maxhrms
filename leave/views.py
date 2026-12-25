@@ -51,7 +51,7 @@ from base.methods import (
 )
 from base.models import CompanyLeaves, Holidays, PenaltyAccounts
 from employee.models import Employee
-from horilla.decorators import (
+from maxhrms.decorators import (
     hx_request_required,
     logger,
     login_required,
@@ -59,14 +59,14 @@ from horilla.decorators import (
     owner_can_enter,
     permission_required,
 )
-from horilla.group_by import group_by_queryset
-from horilla.http.response import HorillaRedirect, with_bulk_result
-from horilla.methods import (
-    get_horilla_model_class,
+from maxhrms.group_by import group_by_queryset
+from maxhrms.http.response import MaxhrmsRedirect, with_bulk_result
+from maxhrms.methods import (
+    get_maxhrms_model_class,
     handle_no_permission,
     remove_dynamic_url,
 )
-from horilla.week import week_start
+from maxhrms.week import week_start
 from leave.decorators import *
 from leave.filters import *
 from leave.forms import *
@@ -137,9 +137,9 @@ def _leave_type_saved_response():
     """
     Close the modal, show the message and reload the leave type list.
     """
-    from horilla_views.generic.cbv.views import HorillaFormView
+    from maxhrms_views.generic.cbv.views import MaxhrmsFormView
 
-    response = HorillaFormView.HttpResponse()
+    response = MaxhrmsFormView.HttpResponse()
     response["HX-Trigger"] = json.dumps({"reloadLeaveTypeList": {"target": "body"}})
     return response
 
@@ -616,11 +616,11 @@ def leave_request_creation(request, type_id=None, emp_id=None):
                     )
                 form = LeaveRequestCreationForm()
                 if referer_parts[-2] == "employee-view":
-                    return HorillaRedirect(request)
+                    return MaxhrmsRedirect(request)
 
             leave_requests = LeaveRequest.objects.all()
             if len(leave_requests) == 1:
-                return HorillaRedirect(request)
+                return MaxhrmsRedirect(request)
     referrer = request.META.get("HTTP_REFERER", "")
     referrer = "/" + "/".join(referrer.split("/")[3:])
     if referrer == "/":
@@ -685,7 +685,7 @@ def leave_request_view(request):
         for leave_request in leave_requests:
 
             # Fetch interviews for the employee within the requested leave period
-            InterviewSchedule = get_horilla_model_class(
+            InterviewSchedule = get_maxhrms_model_class(
                 app_label="recruitment", model="interviewschedule"
             )
 
@@ -914,7 +914,7 @@ def leave_request_filter(request):
         for leave_request in leave_requests:
 
             # Fetch interviews for the employee within the requested leave period
-            InterviewSchedule = get_horilla_model_class(
+            InterviewSchedule = get_maxhrms_model_class(
                 app_label="recruitment", model="interviewschedule"
             )
 
@@ -1032,7 +1032,7 @@ def leave_request_update(request, id):
                         icon="people-circle",
                         redirect=reverse("request-view") + f"?id={leave_request.id}",
                     )
-                return HorillaRedirect(request)
+                return MaxhrmsRedirect(request)
     else:
         form = LeaveRequestUpdationForm(instance=leave_request)
         form = choosesubordinates(request, form, "leave.add_leaverequest")
@@ -1086,13 +1086,13 @@ def _comment_on(model, comment_id, request_id):
 
 def _leave_decision_denied(request):
     """Denial in the shape the approve/reject callers read: the leave list
-    and the calendar take the outcome from HX-Trigger's horillaMessage."""
+    and the calendar take the outcome from HX-Trigger's maxhrmsMessage."""
     if not request.headers.get("HX-Request"):
         return handle_no_permission(request)
     response = HttpResponse("", status=200)
     response["HX-Trigger"] = json.dumps(
         {
-            "horillaMessage": {
+            "maxhrmsMessage": {
                 "level": "error",
                 "text": str(_("You don't have permission.")),
             }
@@ -1134,7 +1134,7 @@ def leave_request_delete(request, id):
         if leave_requests.exists():
             return redirect(f"/leave/request-filter?{previous_data}")
         else:
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
     return redirect(reverse("request-filter"))
 
 
@@ -1156,7 +1156,7 @@ def leave_request_approve(request, id, emp_id=None):
     """
     leave_request = LeaveRequest.find(id)
     if not leave_request:
-        return HorillaRedirect(
+        return MaxhrmsRedirect(
             request, message=_("No leave request found matching the query.")
         )
     if not _may_act_on_leave_request(
@@ -1177,7 +1177,7 @@ def leave_request_approve(request, id, emp_id=None):
             if emp_id is not None:
                 employee_id = emp_id
                 return redirect(f"/employee/employee-view/{employee_id}/")
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
     leave_type_id = leave_request.leave_type_id
     try:
         available_leave = AvailableLeave.objects.get(
@@ -1193,7 +1193,7 @@ def leave_request_approve(request, id, emp_id=None):
             response["HX-Trigger"] = json.dumps(
                 {
                     "reloadLeaveRequestList": {"target": "body"},
-                    "horillaMessage": {
+                    "maxhrmsMessage": {
                         "level": "error",
                         "text": str(
                             _(
@@ -1204,7 +1204,7 @@ def leave_request_approve(request, id, emp_id=None):
                 }
             )
             return response
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
 
     total_available_leave = (
         available_leave.available_days + available_leave.carryforward_days
@@ -1309,12 +1309,12 @@ def leave_request_approve(request, id, emp_id=None):
         response = HttpResponse("", status=200)
         trigger_data = {"reloadLeaveRequestList": {"target": "body"}}
         if approved:
-            trigger_data["horillaMessage"] = {
+            trigger_data["maxhrmsMessage"] = {
                 "level": "success",
                 "text": str(_("Leave request approved successfully..")),
             }
         elif error_message:
-            trigger_data["horillaMessage"] = {
+            trigger_data["maxhrmsMessage"] = {
                 "level": "error",
                 "text": error_message,
             }
@@ -1323,7 +1323,7 @@ def leave_request_approve(request, id, emp_id=None):
     if emp_id is not None:
         employee_id = emp_id
         return redirect(f"/employee/employee-view/{employee_id}/")
-    return HorillaRedirect(request)
+    return MaxhrmsRedirect(request)
 
 
 def _posted_ids(request):
@@ -1353,7 +1353,7 @@ def leave_request_bulk_approve(request):
     (X-Hlv-Bulk-Result); the browser shows them in a result dialog.
     """
     if request.method != "POST":
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     request_ids = _posted_ids(request)
     pending = []
     for request_id in request_ids:
@@ -1513,7 +1513,7 @@ def leave_request_cancel(request, id, emp_id=None):
                 response["HX-Trigger"] = json.dumps(
                     {
                         "reloadLeaveRequestList": {"target": "body"},
-                        "horillaMessage": {
+                        "maxhrmsMessage": {
                             "level": "success",
                             "text": str(_("Leave request rejected successfully..")),
                         },
@@ -1523,7 +1523,7 @@ def leave_request_cancel(request, id, emp_id=None):
             if emp_id is not None:
                 employee_id = emp_id
                 return redirect(f"/employee/employee-view/{employee_id}/")
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
     return render(
         request, "leave/leave_request/cancel_form.html", {"form": form, "id": id}
     )
@@ -1556,7 +1556,7 @@ def user_leave_cancel(request, id):
         request.user.is_superuser or employee_id.employee_user_id_id == request.user.id
     ):
         messages.error(request, _("You don't have the permission."))
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     if (
         leave_request.status != "approved"
         or leave_request.end_date < date.today()
@@ -1573,7 +1573,7 @@ def user_leave_cancel(request, id):
             )
         else:
             messages.error(request, _("You can't cancel this leave request."))
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     form = RejectForm(request.POST or None)
     form.fields["reason"].widget.attrs["placeholder"] = _("Reason for Cancellation")
     if request.method == "POST":
@@ -1583,7 +1583,7 @@ def user_leave_cancel(request, id):
             )
             if error:
                 messages.error(request, error)
-                return HorillaRedirect(request)
+                return MaxhrmsRedirect(request)
             messages.success(request, _("Leave cancellation requested successfully.."))
             approver = employee_id.get_reporting_manager()
             with contextlib.suppress(Exception):
@@ -1599,7 +1599,7 @@ def user_leave_cancel(request, id):
                 )
             mail_thread = LeaveMailSendThread(request, leave_request, type="cancel")
             mail_thread.start()
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
     return render(
         request,
         "leave/leave_request/user_cancel_form.html",
@@ -1618,11 +1618,11 @@ def _cancellation_response(request, level, text):
         response["HX-Trigger"] = json.dumps(
             {
                 "reloadLeaveRequestList": {"target": "body"},
-                "horillaMessage": {"level": level, "text": str(text)},
+                "maxhrmsMessage": {"level": level, "text": str(text)},
             }
         )
         return response
-    return HorillaRedirect(request)
+    return MaxhrmsRedirect(request)
 
 
 def _cancellation_decision_denied(request, leave_request):
@@ -2116,7 +2116,7 @@ def leave_assign(request):
                 )
 
         if page_reload:
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
     return render(
         request, "leave/leave_assign/leave_assign_form.html", {"assign_form": form}
@@ -2189,7 +2189,7 @@ def leave_assign_delete(request, obj_id):
         messages.error(request, _("Related entries exists"))
     if not request.GET.get("instances_ids"):
         if not AvailableLeave.objects.filter():
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
         return redirect("/leave/assign-filter?field=leave_type_id")
     else:
         instances_ids = request.GET.get("instances_ids")
@@ -2806,7 +2806,7 @@ def restrict_creation(request):
             form = RestrictLeaveForm()
             messages.success(request, _("Restricted day created successfully.."))
             if RestrictLeave.objects.filter().count() == 1:
-                return HorillaRedirect(request)
+                return MaxhrmsRedirect(request)
     return render(
         request,
         "leave/restrict/restrict_form.html",
@@ -2942,7 +2942,7 @@ def restrict_delete(request, id):
                 f"/leave/restricted-days-detail-view/{next_instance}/?{previous_data}&instance_ids={instances_list}&deleted=true"
             )
     if not RestrictLeave.objects.filter():
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     return redirect(f"/leave/restrict-filter?{query_string}")
 
 
@@ -3144,7 +3144,7 @@ def user_leave_request(request, id):
                 ) == 1 or request.META.get("HTTP_REFERER").endswith(
                     "employee-profile/"
                 ):
-                    return HorillaRedirect(request)
+                    return MaxhrmsRedirect(request)
 
         return render(
             request,
@@ -3272,7 +3272,7 @@ def user_request_update(request, id):
             )
         else:
             messages.error(request, _("You can't update this leave request..."))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
     except Exception as e:
         messages.error(request, _("User has no leave request.."))
     return render(
@@ -3313,10 +3313,10 @@ def user_request_delete(request, id):
     except ProtectedError:
         messages.error(request, _("Related entries exists"))
     if hx_target and hx_target == "genericModalBody":
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
 
     if not LeaveRequest.objects.filter(employee_id=request.user.employee_get):
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     else:
         return redirect(f"/leave/user-request-filter?{previous_data}")
 
@@ -3377,7 +3377,7 @@ def user_request_view(request):
             for leave_request in leave_requests:
 
                 # Fetch interviews for the employee within the requested leave period
-                InterviewSchedule = get_horilla_model_class(
+                InterviewSchedule = get_maxhrms_model_class(
                     app_label="recruitment", model="interviewschedule"
                 )
 
@@ -3453,7 +3453,7 @@ def user_request_filter(request):
             for leave_request in leave_requests:
 
                 # Fetch interviews for the employee within the requested leave period
-                InterviewSchedule = get_horilla_model_class(
+                InterviewSchedule = get_maxhrms_model_class(
                     app_label="recruitment", model="interviewschedule"
                 )
 
@@ -4204,7 +4204,7 @@ def leave_request_create(request):
                     mail_thread.start()
                     form = UserLeaveRequestCreationForm(employee=emp)
                     if len(LeaveRequest.objects.filter(employee_id=emp_id)) == 1:
-                        return HorillaRedirect(request)
+                        return MaxhrmsRedirect(request)
             return render(
                 request,
                 "leave/user_leave/request_form.html",
@@ -4215,7 +4215,7 @@ def leave_request_create(request):
             )
         else:
             messages.error(request, _("You don't have permission"))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
     return render(
         request,
         "leave/user_leave/request_form.html",
@@ -4231,7 +4231,7 @@ def employee_leave_details(request):
     balance_count = ""
     employee = request.POST.get("employee_id")
     if not employee:
-        return HorillaRedirect(request, message=_("No leave found matching the query."))
+        return MaxhrmsRedirect(request, message=_("No leave found matching the query."))
     date = request.POST.get("date", "")
     if request.POST["leave_type"] and request.POST["employee_id"]:
         leave_type_id = request.POST["leave_type"]
@@ -4399,7 +4399,7 @@ def leave_allocation_request_create(request):
                     redirect=reverse("leave-allocation-request-view")
                     + f"?id={leave_allocation_request.id}",
                 )
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
     context = {"form": form}
     return render(
         request,
@@ -4540,7 +4540,7 @@ def leave_allocation_request_update(request, req_id):
                         redirect=reverse("leave-allocation-request-view")
                         + f"?id={leave_allocation_request.id}",
                     )
-                return HorillaRedirect(request)
+                return MaxhrmsRedirect(request)
         return render(
             request,
             "leave/leave_allocation_request/leave_allocation_request_update.html",
@@ -4548,7 +4548,7 @@ def leave_allocation_request_update(request, req_id):
         )
     else:
         messages.error(request, _("You can't update this request..."))
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
 
 
 def _approve_leave_allocation(request, leave_allocation_request):
@@ -4644,7 +4644,7 @@ def leave_allocation_request_approve(request, req_id):
         messages.success(request, _("Leave allocation request approved successfully"))
     else:
         messages.error(request, _("The leave allocation request can't be approved"))
-    return HorillaRedirect(request)
+    return MaxhrmsRedirect(request)
 
 
 @login_required
@@ -4677,7 +4677,7 @@ def leave_allocation_request_reject(request, req_id):
                 messages.success(
                     request, _("Leave allocation request rejected successfully")
                 )
-                return HorillaRedirect(request)
+                return MaxhrmsRedirect(request)
         return render(
             request,
             "leave/leave_allocation_request/leave_allocation_request_reject_form.html",
@@ -4685,7 +4685,7 @@ def leave_allocation_request_reject(request, req_id):
         )
     else:
         messages.error(request, _("The leave allocation request can't be rejected"))
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
 
 
 @login_required
@@ -4730,7 +4730,7 @@ def leave_allocation_request_delete(request, req_id):
         if leave_allocations.exists():
             return redirect(f"/leave/leave-allocation-request-filter?{previous_data}")
         else:
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
     elif hx_target and hx_target == "genericModalBody":
         instances_ids = request.GET.get("instances_ids")
         instances_list = json.loads(instances_ids)
@@ -5220,7 +5220,7 @@ def create_leaverequest_comment(request, leave_id):
     """
     leave = LeaveRequest.objects.filter(id=leave_id).first()
     if not leave:
-        return HorillaRedirect(request, message=_("Leave request not found."))
+        return MaxhrmsRedirect(request, message=_("Leave request not found."))
     # Same visibility rule as reading: commenting on a request you cannot see
     # both writes to another employee's record and confirms the id exists.
     if not can_view_leave_request(request, leave):
@@ -5391,7 +5391,7 @@ def create_allocationrequest_comment(request, leave_id):
     previous_data = request.GET.urlencode()
     leave = LeaveAllocationRequest.objects.filter(id=leave_id).first()
     if not leave:
-        return HorillaRedirect(
+        return MaxhrmsRedirect(
             request, message=_("Leave allocation request not found.")
         )
 
@@ -5594,7 +5594,7 @@ def delete_allocation_comment_file(request):
     comment_id = request.GET.get("comment_id")
     comment = LeaveallocationrequestComment.find(comment_id)
     if not comment:
-        return HorillaRedirect(
+        return MaxhrmsRedirect(
             request, message=_("No comment found matching the query.")
         )
     if request.user.employee_get == comment.employee_id or _may_act_on_leave_request(
@@ -5686,7 +5686,7 @@ def _get_or_create_compensatory_leave_type(selected_company):
     company_id_id=selected_company, ...) used to be called directly here --
     but that extra company_id_id lookup ignores an already-existing
     *shared* (company_id=None) compensatory leave type, which
-    HorillaCompanyManager's own scoping would otherwise find under any
+    MaxhrmsCompanyManager's own scoping would otherwise find under any
     company. The result: visiting this settings page under a specific
     company minted a brand new per-company duplicate every time, even
     though a perfectly usable shared one already existed -- exactly the
@@ -5854,11 +5854,11 @@ def delete_leave_comment_file(request):
     ids = request.GET.getlist("ids")
     leave_id = request.GET.get("leave_id")
     if not leave_id:
-        return HorillaRedirect(request, message=_("No leave found matching the query."))
+        return MaxhrmsRedirect(request, message=_("No leave found matching the query."))
     comment_id = request.GET.get("comment_id")
     comment = LeaverequestComment.find(comment_id)
     if not comment:
-        return HorillaRedirect(
+        return MaxhrmsRedirect(
             request, message=_("No comment found matching the query.")
         )
     if request.user.employee_get == comment.employee_id or _may_act_on_leave_request(
@@ -5913,7 +5913,7 @@ if apps.is_installed("attendance"):
                 },
             )
             return HttpResponse(f"{attendance_id}")
-        return HorillaRedirect(
+        return MaxhrmsRedirect(
             request, message=_("No attendance found matching the query.")
         )
 
@@ -5925,7 +5925,7 @@ if apps.is_installed("attendance"):
         ids = request.GET.getlist("ids")
         leave_id = request.GET.get("leave_id")
         if not leave_id:
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("No leave comment found matching the query.")
             )
         comments = CompensatoryLeaverequestComment.objects.all()
@@ -6151,7 +6151,7 @@ if apps.is_installed("attendance"):
                     messages.success(request, _("Compensatory Leave updated."))
                 else:
                     messages.success(request, _("Compensatory Leave created."))
-                return HorillaRedirect(request)
+                return MaxhrmsRedirect(request)
 
         context = {
             "employee": employee,
@@ -6188,7 +6188,7 @@ if apps.is_installed("attendance"):
         if request.GET.get("list") == "True":
             return redirect(filter_compensatory_leave)
         else:
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
     @login_required
     @is_compensatory_leave_enabled()
@@ -6226,7 +6226,7 @@ if apps.is_installed("attendance"):
         except:
             messages.error(request, _("Sorry, something went wrong!"))
         if request.GET.get("individual"):
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
         return redirect("compensatory-tab-view")
 
     @login_required
@@ -6268,7 +6268,7 @@ if apps.is_installed("attendance"):
                             redirect=reverse("view-compensatory-leave")
                             + f"?id={comp_leave_req.id}",
                         )
-                    return HorillaRedirect(request)
+                    return MaxhrmsRedirect(request)
             return render(
                 request,
                 "leave/compensatory_leave/compensatory_leave_reject_form..html",
@@ -6276,7 +6276,7 @@ if apps.is_installed("attendance"):
             )
         else:
             messages.error(request, _("The leave allocation request can't be rejected"))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
     @login_required
     @is_compensatory_leave_enabled()
@@ -6377,7 +6377,7 @@ if apps.is_installed("attendance"):
         """
         comp_leave = CompensatoryLeaveRequest.objects.filter(id=comp_leave_id).first()
         if not comp_leave:
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("Compensatory leave request not found.")
             )
         if not _may_act_on_leave_request(
@@ -6515,7 +6515,7 @@ if apps.is_installed("recruitment"):
             date_list = [
                 start_date_obj + timedelta(days=i) for i in range(delta.days + 1)
             ]
-            InterviewSchedule = get_horilla_model_class(
+            InterviewSchedule = get_maxhrms_model_class(
                 app_label="recruitment", model="interviewschedule"
             )
 
@@ -6531,7 +6531,7 @@ if apps.is_installed("recruitment"):
             return JsonResponse(response)
         except Exception as e:
             logger.error(e)
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("No interview found matching the query.")
             )
 
@@ -6568,7 +6568,7 @@ def employee_past_leave_restriction(request):
             messages.success(
                 request, _("Past Date Leave Request Restriction has been disabled")
             )
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
 
     # This endpoint is now only a toggle handler for the merged "Leave Rules"
     # page; direct GET access should land on that unified settings page.
@@ -6623,7 +6623,7 @@ def employee_view_individual_leave_tab(request, pk, **kwargs):
     """
     employee = Employee.objects.filter(id=pk).first()
     if not employee:
-        return HorillaRedirect(
+        return MaxhrmsRedirect(
             request, message=_("No leave request found matching the query.")
         )
     if not can_view_employee_leave(request, employee):

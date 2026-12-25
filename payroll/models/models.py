@@ -21,7 +21,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 
-from base.horilla_company_manager import HorillaCompanyManager
+from base.maxhrms_company_manager import MaxhrmsCompanyManager
 from base.methods import get_nth_month_same_date
 from base.models import (
     Company,
@@ -34,11 +34,11 @@ from base.models import (
 )
 from employee.methods.duration_methods import strtime_seconds
 from employee.models import BonusPoint, Employee, EmployeeWorkInformation
-from horilla import horilla_middlewares
-from horilla.horilla_middlewares import _thread_locals
-from horilla.models import HorillaModel, upload_path
-from horilla_audit.models import HorillaAuditInfo, HorillaAuditLog
-from horilla_views.cbv_methods import render_template
+from maxhrms import maxhrms_middlewares
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.models import MaxhrmsModel, upload_path
+from maxhrms_audit.models import MaxhrmsAuditInfo, MaxhrmsAuditLog
+from maxhrms_views.cbv_methods import render_template
 from payroll.methods.proration import BASIS_CHOICES
 
 logger = logging.getLogger(__name__)
@@ -162,12 +162,12 @@ def get_date_range(start_date, end_date):
     return date_list
 
 
-class FilingStatus(HorillaModel):
+class FilingStatus(MaxhrmsModel):
     """
     FilingStatus model
     """
 
-    # python_code holds Python source, not prose or markup, and HorillaModel's
+    # python_code holds Python source, not prose or markup, and MaxhrmsModel's
     # XSS regex is built for HTML. Its inline-event-handler pattern (on\w+\s*=)
     # matches any assignment to a variable containing "on" — "month_taxable =",
     # "contribution =", "bonus =" — so a perfectly ordinary tax formula was
@@ -251,7 +251,7 @@ class FilingStatus(HorillaModel):
     company_id = models.ForeignKey(
         Company, null=True, editable=False, on_delete=models.PROTECT
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def __str__(self) -> str:
         return str(self.filing_status)
@@ -361,7 +361,7 @@ class FilingStatus(HorillaModel):
         verbose_name_plural = _("Filing Statuses")
 
 
-class Contract(HorillaModel):
+class Contract(MaxhrmsModel):
     """
     Contract Model
     """
@@ -607,14 +607,14 @@ class Contract(HorillaModel):
     )
 
     note = models.TextField(null=True, blank=True)
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
 
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     def get_contract_detail_col(self):
         """
@@ -1287,7 +1287,7 @@ class WorkRecord(models.Model):
     is_leave_record = models.BooleanField(default=False)
     day_percentage = models.FloatField(default=0)
     last_update = models.DateTimeField(null=True, blank=True)
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     def save(self, *args, **kwargs):
         self.last_update = timezone.now()
@@ -1635,10 +1635,10 @@ class SystemSafeQuerySet(models.QuerySet):
         return super().delete()
 
 
-SystemSafeCompanyManagerBase = HorillaCompanyManager.from_queryset(SystemSafeQuerySet)
+SystemSafeCompanyManagerBase = MaxhrmsCompanyManager.from_queryset(SystemSafeQuerySet)
 
 
-class Allowance(HorillaModel):
+class Allowance(MaxhrmsModel):
     """
     Allowance model
     """
@@ -2397,7 +2397,7 @@ class AllowanceSlab(models.Model):
         return f"{self.from_hours}-{end}h x{self.multiplier}"
 
 
-class Deduction(HorillaModel):
+class Deduction(MaxhrmsModel):
     """
     Deduction model
     """
@@ -3098,7 +3098,7 @@ class SystemComponentTaxOverride(models.Model):
         return f"{self.system_key}: {self.employee_id} = {self.value}"
 
 
-class PayAdjustment(HorillaModel):
+class PayAdjustment(MaxhrmsModel):
     """
     Arrears owed to an employee, or excess pay to take back from them: one amount, paid or taken on
     one pay date.
@@ -3162,7 +3162,7 @@ class PayAdjustment(HorillaModel):
         related_name="+",
     )
 
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         ordering = ["-pay_date", "-pk"]
@@ -3409,7 +3409,7 @@ class PayAdjustment(HorillaModel):
         return updated, problems
 
 
-class SalaryStructure(HorillaModel):
+class SalaryStructure(MaxhrmsModel):
     """
     Salary Structure model
 
@@ -3459,7 +3459,7 @@ class SalaryStructure(HorillaModel):
     company_id = models.ForeignKey(
         Company, null=True, editable=False, on_delete=models.PROTECT
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         """
@@ -3953,7 +3953,7 @@ class SalaryStructure(HorillaModel):
         )
 
 
-class Payslip(HorillaModel):
+class Payslip(MaxhrmsModel):
     """
     Payslip model
     """
@@ -3996,12 +3996,12 @@ class Payslip(HorillaModel):
         max_length=20, null=True, default="draft", choices=status_choices
     )
     sent_to_employee = models.BooleanField(null=True, default=False)
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
     installment_ids = models.ManyToManyField(Deduction, editable=False)
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
 
@@ -4192,7 +4192,7 @@ class Payslip(HorillaModel):
         ]
 
 
-class LoanAccount(HorillaModel):
+class LoanAccount(MaxhrmsModel):
     """
     This modal is used to store the loan Account details
     """
@@ -4236,7 +4236,7 @@ class LoanAccount(HorillaModel):
             null=True,
             editable=False,
         )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     def __str__(self):
         return f"{self.title} - {self.employee_id}"
@@ -4377,7 +4377,7 @@ class ReimbursementMultipleAttachment(models.Model):
     objects = models.Manager()
 
 
-class Reimbursement(HorillaModel):
+class Reimbursement(MaxhrmsModel):
     """
     Reimbursement Model
     """
@@ -4447,13 +4447,13 @@ class Reimbursement(HorillaModel):
     allowance_id = models.ForeignKey(
         Allowance, on_delete=models.SET_NULL, null=True, editable=False
     )
-    objects = HorillaCompanyManager("employee_id__employee_work_info__company_id")
+    objects = MaxhrmsCompanyManager("employee_id__employee_work_info__company_id")
 
     class Meta:
         ordering = ["-id"]
 
     def save(self, *args, **kwargs) -> None:
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
         amount_for_leave = (
             EncashmentGeneralSettings.objects.first().leave_amount
             if EncashmentGeneralSettings.objects.first()
@@ -4501,7 +4501,7 @@ class Reimbursement(HorillaModel):
                         bonus_points.save()
                     else:
                         request = getattr(
-                            horilla_middlewares._thread_locals, "request", None
+                            maxhrms_middlewares._thread_locals, "request", None
                         )
                         if request:
                             messages.info(
@@ -4527,7 +4527,7 @@ class Reimbursement(HorillaModel):
                             assigned_leave.save()
                         else:
                             request = getattr(
-                                horilla_middlewares._thread_locals, "request", None
+                                maxhrms_middlewares._thread_locals, "request", None
                             )
                             if request:
                                 messages.info(
@@ -4593,7 +4593,7 @@ class Reimbursement(HorillaModel):
                     self.allowance_id.delete()
 
     def delete(self, *args, **kwargs):
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
         if self.status == "approved":
             message = messages.info(
                 request,
@@ -4706,7 +4706,7 @@ class ReimbursementFile(models.Model):
     objects = models.Manager()
 
 
-class ReimbursementrequestComment(HorillaModel):
+class ReimbursementrequestComment(MaxhrmsModel):
     """
     ReimbursementRequestComment Model
     """
@@ -4736,7 +4736,7 @@ class PayrollGeneralSetting(models.Model):
         default=30,
     )
     company_id = models.ForeignKey(Company, on_delete=models.CASCADE, null=True)
-    objects = HorillaCompanyManager("company_id")
+    objects = MaxhrmsCompanyManager("company_id")
 
 
 class EncashmentGeneralSettings(models.Model):
@@ -4842,7 +4842,7 @@ class PayslipAutoGenerate(models.Model):
         blank=True,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager(related_company_field="company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="company_id")
 
     def get_generate_day_display(self):
         """

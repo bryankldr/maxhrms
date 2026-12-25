@@ -6,7 +6,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
 const { Layout } = DefaultTheme
 const { page } = useData()
 
-const DEMO_URL = 'https://demo.horilla.com'
+const DEMO_URL = 'https://demo.maxhrms.com'
 const VERSION = '2.4.0'
 
 // Which product and version a page belongs to (top-bar pill and sidebar strip).
@@ -15,15 +15,15 @@ const VERSION = '2.4.0'
 const SECTIONS = [
   {
     prefix: 'hr/functional/v2/',
-    product: 'Horilla',
+    product: 'Maxhrms',
     version: VERSION,
-    issues: 'https://github.com/horilla-opensource/horilla/issues',
+    issues: 'https://github.com/maxhrms-opensource/maxhrms/issues',
   },
   {
     prefix: 'crm/',
-    product: 'Horilla CRM',
+    product: 'Maxhrms CRM',
     version: '1.0',
-    issues: 'https://github.com/horilla/horilla-crm/issues',
+    issues: 'https://github.com/maxhrms/maxhrms-crm/issues',
   },
 ]
 
@@ -45,7 +45,7 @@ const MODULES: Record<string, [string, string]> = {
   report: ['Reports', 'Insights'],
   settings: ['Settings', 'Administration'],
   'getting-started': ['Getting started', 'Start here'],
-  concepts: ['How Horilla HR Fits Together', 'Reference'],
+  concepts: ['How Maxhrms HR Fits Together', 'Reference'],
   glossary: ['Glossary', 'Reference'],
 }
 
@@ -70,7 +70,7 @@ const GUIDES = [
     base: '/hr/functional/v2',
     modules: MODULES,
     home: ['Introduction', 'Start here'] as [string, string],
-    homeGuide: 'Horilla HR guide',
+    homeGuide: 'Maxhrms HR guide',
   },
   {
     id: 'crm',
@@ -78,7 +78,7 @@ const GUIDES = [
     base: '/crm/functional/v1.0',
     modules: CRM_MODULES,
     home: ['Introduction', 'Start here'] as [string, string],
-    homeGuide: 'Horilla CRM guide',
+    homeGuide: 'Maxhrms CRM guide',
   },
 ]
 
@@ -273,7 +273,7 @@ watch(
         <div v-if="isGuide && meta" class="hz-foot">
           <div>
             <span class="hz-foot-label">You're reading</span>
-            <strong>{{ moduleLabel }} · {{ section ? `${section.product} ${section.version}` : `Horilla ${VERSION}` }}</strong>
+            <strong>{{ moduleLabel }} · {{ section ? `${section.product} ${section.version}` : `Maxhrms ${VERSION}` }}</strong>
           </div>
           <button type="button" class="hz-top" @click="toTop">Back to top <span class="hz-up"></span></button>
         </div>

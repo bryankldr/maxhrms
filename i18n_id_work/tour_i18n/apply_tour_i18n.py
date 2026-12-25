@@ -4,16 +4,16 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/horilla-hr-2.4.0")
+sys.path.insert(0, "/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/maxhrms-hr-2.4.0")
 import os
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "horilla.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "maxhrms.settings")
 
 import django
 django.setup()
 
-from horilla_tour.models import Tour, TourStep
+from maxhrms_tour.models import Tour, TourStep
 
-BASE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/horilla-hr-2.4.0/i18n_id_work/tour_i18n")
+BASE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/maxhrms-hr-2.4.0/i18n_id_work/tour_i18n")
 
 tours_updated = 0
 steps_updated = 0

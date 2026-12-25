@@ -1,7 +1,7 @@
 
 # General Decorators
 
-This document provides detailed descriptions and usage guidelines for the class based decorators implemented in `horilla/decorators.py`  These decorators check 
+This document provides detailed descriptions and usage guidelines for the class based decorators implemented in `maxhrms/decorators.py`  These decorators check 
 permissions, validate user roles, and enforce access control based on the user's role 
 and permissions.
 

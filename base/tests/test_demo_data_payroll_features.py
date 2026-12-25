@@ -13,7 +13,7 @@ from datetime import date
 from django.test import TestCase
 
 from base.demo_data.modules.payroll_features import backfill_payroll_feature_coverage
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.payroll_run import payroll_calculation
 from payroll.models.models import Allowance, Contract, Deduction, SalaryStructure
 from payroll.tests.factories_payroll import make_active_contract
@@ -51,7 +51,7 @@ class BackfillPayrollFeatureCoverageCtcDownTests(TestCase):
         self.company = make_company("Coverage Co")
         self.employees = []
         for i in range(8):
-            employee = make_employee(company=self.company, email=f"cov{i}@test.horilla")
+            employee = make_employee(company=self.company, email=f"cov{i}@test.maxhrms")
             # Employee.save() auto-creates a starter contract; the factory's
             # own active-contract-per-employee guard refuses a second one.
             Contract.objects.filter(employee_id=employee).delete()

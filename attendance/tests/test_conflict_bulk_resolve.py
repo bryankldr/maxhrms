@@ -12,8 +12,8 @@ from django.test import TestCase
 from django.urls import reverse
 
 from attendance.models import Attendance, AttendanceConflictResolution
-from horilla.testkit import make_company, make_employee, make_user
-from horilla.testkit.factories import make_attendance
+from maxhrms.testkit import make_company, make_employee, make_user
+from maxhrms.testkit.factories import make_attendance
 
 FROM_DATE = datetime.date(2026, 9, 1)
 TO_DATE = datetime.date(2026, 9, 30)
@@ -30,12 +30,12 @@ class Fixture(TestCase):
         self.user = make_user("bulkadmin", is_superuser=True)
         self.company = make_company("Bulk Co")
         make_employee(
-            company=self.company, email="bulkadmin@test.horilla", user=self.user
+            company=self.company, email="bulkadmin@test.maxhrms", user=self.user
         )
         self.client.force_login(self.user)
 
         self.employee = make_employee(
-            company=self.company, email="bulkworker@test.horilla"
+            company=self.company, email="bulkworker@test.maxhrms"
         )
 
     def _get(self, dates=DATES):

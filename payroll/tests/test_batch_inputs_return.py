@@ -3,7 +3,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.models.payroll_batch import PayrollBatch
 from payroll.views.batch_views import SESSION_LAST_BATCH
 
@@ -12,7 +12,7 @@ class ReviewCrumbTests(TestCase):
     def setUp(self):
         user = make_user("inputsadmin", is_superuser=True)
         make_employee(
-            company=make_company("Inputs Co"), email="inputs@test.horilla", user=user
+            company=make_company("Inputs Co"), email="inputs@test.maxhrms", user=user
         )
         self.client.force_login(user)
         self.batch = PayrollBatch.objects.create(
@@ -55,7 +55,7 @@ class InputsPageTests(TestCase):
     def setUp(self):
         user = make_user("inputsadmin2", is_superuser=True)
         make_employee(
-            company=make_company("Inputs Co 2"), email="inputs2@test.horilla", user=user
+            company=make_company("Inputs Co 2"), email="inputs2@test.maxhrms", user=user
         )
         self.client.force_login(user)
         self.batch = PayrollBatch.objects.create(

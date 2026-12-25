@@ -7,7 +7,7 @@
    Clone or pull the MAX HRMS source code to `/opt/MAX_HRMS`:
 
    ```bash
-   sudo git pull https://github.com/horilla-opensource/horilla.git master
+   sudo git pull https://github.com/maxhrms-opensource/maxhrms.git master
    ```
 
 2. **Set Directory Ownership**  
@@ -43,7 +43,7 @@ After completing these steps, continue with setting up the systemd service.
    Create a systemd service file to manage the MAX HRMS application:
 
    ```bash
-   sudo nano /etc/systemd/system/horilla.service
+   sudo nano /etc/systemd/system/maxhrms.service
    ```
 
 2. **Add Configuration**  
@@ -58,7 +58,7 @@ After completing these steps, continue with setting up the systemd service.
    User=ubuntu
    Group=ubuntu
    WorkingDirectory=/opt/MAX_HRMS
-   Environment="DJANGO_SETTINGS_MODULE=horilla.settings"
+   Environment="DJANGO_SETTINGS_MODULE=maxhrms.settings"
 
    ExecStart=/opt/MAX_HRMS/maxhrmsvenv/bin/python3 manage.py runserver 0.0.0.0:8000
    Restart=always
@@ -73,14 +73,14 @@ Reload systemd to recognize the new service file, enable the service to start on
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable horilla.service
-sudo systemctl start horilla.service
+sudo systemctl enable maxhrms.service
+sudo systemctl start maxhrms.service
 ```
 
 To check if MAX HRMS is running correctly:
 
 ```bash
-sudo systemctl status horilla.service
+sudo systemctl status maxhrms.service
 ```
 
 ---
@@ -103,7 +103,7 @@ python3 manage.py collectstatic
    Open `settings.py` and set `DEBUG` to `False`:
 
    ```bash
-   sudo nano horilla/settings.py
+   sudo nano maxhrms/settings.py
    ```
 
    Inside `settings.py`:
@@ -129,7 +129,7 @@ If media files are not loading, add a route in `urls.py` to serve them.
    Open `urls.py`:
 
    ```bash
-   sudo nano horilla/urls.py
+   sudo nano maxhrms/urls.py
    ```
 
 2. **Add Media Route**  
@@ -161,7 +161,7 @@ If media files are not loading, add a route in `urls.py` to serve them.
 After making all changes, restart the MAX HRMS service to apply updates:
 
 ```bash
-sudo systemctl restart horilla.service
+sudo systemctl restart maxhrms.service
 ```
 
 ---

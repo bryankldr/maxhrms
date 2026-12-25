@@ -12,11 +12,11 @@ from base.forms import PenaltyAccountCreateForm
 from base.methods import filtersubordinates
 from base.models import PenaltyAccounts
 from employee.models import Employee
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import (
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
 )
 
 LEAVE_PENALTY_COLUMNS = (
@@ -31,7 +31,7 @@ LEAVE_PENALTY_COLUMNS = (
 
 
 @method_decorator(login_required, name="dispatch")
-class ViewPenaltyList(HorillaListView):
+class ViewPenaltyList(MaxhrmsListView):
     """
     List view of penalty
     """
@@ -64,7 +64,7 @@ class ViewPenaltyList(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class PenaltyRecordsList(HorillaListView):
+class PenaltyRecordsList(MaxhrmsListView):
     """
     List view of the Penalty tab under Policies & Discipline
     """
@@ -111,7 +111,7 @@ class PenaltyRecordsList(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class PenaltyRecordsNav(HorillaNavView):
+class PenaltyRecordsNav(MaxhrmsNavView):
     """
     Navigation bar of the Penalty tab under Policies & Discipline
     """
@@ -127,7 +127,7 @@ class PenaltyRecordsNav(HorillaNavView):
         super().__init__(**kwargs)
         self.search_url = reverse("penalty-records-list")
         # filter_instance alone doesn't render the Filter button/panel --
-        # HorillaNavView (horilla_views/generic/cbv/views.py) only shows it
+        # MaxhrmsNavView (maxhrms_views/generic/cbv/views.py) only shows it
         # when filter_body_template is set too (same pattern DisciplinaryActionsNav
         # uses, employee/cbv/disciplinary_actions.py), which this class never did.
         if self.request.user.has_perm("base.view_penaltyaccounts"):
@@ -144,7 +144,7 @@ class PenaltyRecordsNav(HorillaNavView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="base.add_penaltyaccounts"), name="dispatch")
-class PenaltyRecordsFormView(HorillaFormView):
+class PenaltyRecordsFormView(MaxhrmsFormView):
     """
     Create form of the Penalty tab under Policies & Discipline
     """

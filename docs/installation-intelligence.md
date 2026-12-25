@@ -1,6 +1,6 @@
-# Installation intelligence (Horilla client)
+# Installation intelligence (Maxhrms client)
 
-Horilla sends three small, separate reports to `telemetry.horilla.com`. None of them
+Maxhrms sends three small, separate reports to `telemetry.maxhrms.com`. None of them
 contains who your employees are, or any payroll, leave, attendance or other HR record.
 
 | | Anonymous usage statistics | Trend report | Version and security notices |
@@ -9,13 +9,13 @@ contains who your employees are, or any payroll, leave, attendance or other HR r
 | Sent | Once a week | Once a week (replaces the anonymous report) | Once a week |
 | Identifier | **None** | A random installation ID | None |
 | Employees | A size range, such as `51-200` | The exact number of active employees | Not sent |
-| Switch off | Settings → Privacy & Product Insights, or `HORILLA_TELEMETRY=0` | Same page, or `HORILLA_TELEMETRY=0` | Same page, or `HORILLA_VERSION_CHECK=0` |
+| Switch off | Settings → Privacy & Product Insights, or `MAXHRMS_TELEMETRY=0` | Same page, or `MAXHRMS_TELEMETRY=0` | Same page, or `MAXHRMS_VERSION_CHECK=0` |
 
 ## Who receives it, where it is kept, and for how long
 
-- **Controller:** Horilla, contact support@horilla.com.
-- **Where:** `telemetry.horilla.com`, a server run by Horilla on Amazon Web Services in
-  Mumbai, India. Horilla staff in India have access to it. No analytics vendor or
+- **Controller:** Maxhrms, contact support@maxhrms.com.
+- **Where:** `telemetry.maxhrms.com`, a server run by Maxhrms on Amazon Web Services in
+  Mumbai, India. Maxhrms staff in India have access to it. No analytics vendor or
   other third party receives the data.
 - **How long:** an installation's trend record (the one with the random ID) is kept for
   three years after its last report. It is then reduced to one anonymous row (the month it
@@ -31,8 +31,8 @@ contains who your employees are, or any payroll, leave, attendance or other HR r
   country database is configured, to work out the **country** (a two-letter code such as
   `IN`), which is kept with the report. The country is the only location detail kept.
 - **Why:** to know which versions, databases, deployment types, sizes and countries
-  Horilla runs in, to plan support and upgrades, and to show security notices. The basis
-  for the anonymous report and the version notice is Horilla's legitimate interest, with
+  Maxhrms runs in, to plan support and upgrades, and to show security notices. The basis
+  for the anonymous report and the version notice is Maxhrms's legitimate interest, with
   the notice below given before anything is sent and a switch to turn each off. The trend
   report, which carries an ID, is sent only if an administrator turns it on.
 
@@ -44,7 +44,7 @@ Notice" on every page. It lists what is and is not shared, and has two switches:
 - **Share Anonymous Usage Statistics**: on to start with (off if the time zone suggests
   Europe, where rules on reading information from a user's system are strictest and a
   pre-ticked box is not valid consent).
-- **Let Horilla Follow This Installation Over Time**: set the same way. While on, it adds an
+- **Let Maxhrms Follow This Installation Over Time**: set the same way. While on, it adds an
   installation ID and the exact employee count, and replaces the anonymous report.
 
 It has one button, "Accept And Continue". There is no "later", and Escape does not
@@ -58,7 +58,7 @@ screen version changes and every superuser is asked to accept again.
 
 Anonymous usage statistics, once a week, only these JSON keys:
 
-schema_version, horilla_version, python_version, django_version, database_engine,
+schema_version, maxhrms_version, python_version, django_version, database_engine,
 deployment, os, architecture, enabled_modules, edition, employee_band, terms_version
 
 `employee_band` is one of `0`, `1-10`, `11-50`, `51-200`, `201-1000`, `1001+`, worked out
@@ -74,12 +74,12 @@ immediately so you can check it in your own logs).
 
 ## Record of acceptance
 
-Horilla can show that the terms were accepted before any report was sent, without learning
+Maxhrms can show that the terms were accepted before any report was sent, without learning
 who accepted:
 
 - **On your installation:** the username that accepted, when, which version, and the switches
   chosen. This never leaves your installation.
-- **On Horilla's server:** every report carries `terms_version`, the version of the text it
+- **On Maxhrms's server:** every report carries `terms_version`, the version of the text it
   was sent under, and nothing is sent before the terms are accepted. A trend report also
   carries `terms_accepted_on`, so the record of that installation shows the day it accepted.
   The username is never sent.
@@ -95,22 +95,22 @@ employees, as a range (or exact, if the trend report is on).
 
 ## Version notices (on by default)
 
-Once a week Horilla GETs `/v1/advisories?horilla_version=…&python_version=…` from
-`telemetry.horilla.com`, **without** an installation ID. Like the usage reports, it starts
-only after the terms screen has been accepted. (If an operator sets `HORILLA_TELEMETRY=0`,
-which removes that screen, the check runs on its own switch, `HORILLA_VERSION_CHECK`.) The server keeps only a
-count of requests per day and version. Horilla reads at most 16 KB, within 8 seconds, and shows a notice only if its version looks
-like a version number and its link is https on `horilla.com`, `docs.horilla.com` or
-`github.com/horilla/`. A notice cannot switch anything off or run anything on your server.
+Once a week Maxhrms GETs `/v1/advisories?maxhrms_version=…&python_version=…` from
+`telemetry.maxhrms.com`, **without** an installation ID. Like the usage reports, it starts
+only after the terms screen has been accepted. (If an operator sets `MAXHRMS_TELEMETRY=0`,
+which removes that screen, the check runs on its own switch, `MAXHRMS_VERSION_CHECK`.) The server keeps only a
+count of requests per day and version. Maxhrms reads at most 16 KB, within 8 seconds, and shows a notice only if its version looks
+like a version number and its link is https on `maxhrms.com`, `docs.maxhrms.com` or
+`github.com/maxhrms/`. A notice cannot switch anything off or run anything on your server.
 
 ## Disable / air-gap
 
 - Settings → Privacy & Product Insights: all three switches
-- `HORILLA_TELEMETRY=0` forbids both usage reports even if the switches are on, and hides the terms screen
-- `HORILLA_VERSION_CHECK=0` forbids version notices
-- DEBUG installs send nothing unless `HORILLA_TELEMETRY_FORCE=1`
-- One in-process scheduler per machine (file lock). Set `HORILLA_TELEMETRY_SCHEDULER=0` and cron `manage.py telemetry send` / `telemetry advisories` instead if you prefer.
-- If `telemetry.horilla.com` is unreachable, HR keeps working (fail-open)
+- `MAXHRMS_TELEMETRY=0` forbids both usage reports even if the switches are on, and hides the terms screen
+- `MAXHRMS_VERSION_CHECK=0` forbids version notices
+- DEBUG installs send nothing unless `MAXHRMS_TELEMETRY_FORCE=1`
+- One in-process scheduler per machine (file lock). Set `MAXHRMS_TELEMETRY_SCHEDULER=0` and cron `manage.py telemetry send` / `telemetry advisories` instead if you prefer.
+- If `telemetry.maxhrms.com` is unreachable, HR keeps working (fail-open)
 
 ## Process model
 
@@ -120,21 +120,21 @@ starts at a random time within two hours of its slot.
 
 - **`gunicorn --preload`** is handled: the master defers instead of starting a
   scheduler thread that would never fire, and the first worker to serve a
-  request starts it. (Horilla's own `docker/gunicorn.conf.py` sets
+  request starts it. (Maxhrms's own `docker/gunicorn.conf.py` sets
   `preload_app = False`, so this only matters for custom invocations.)
 - **Containers and Kubernetes pods** do not share a temp directory, so the lock
   cannot coordinate across them: an N-pod deployment sends N heartbeats a week.
   Trend-report install counts stay correct regardless — every pod reports the same
   database-held `installation_id` and ingest upserts on it — only the ping rate
   is multiplied. Anonymous reports have no ID to merge on, so each pod's report is counted:
-  the dashboard counts reports, not installations. Set `HORILLA_TELEMETRY_SCHEDULER=0` on all but one replica, or
+  the dashboard counts reports, not installations. Set `MAXHRMS_TELEMETRY_SCHEDULER=0` on all but one replica, or
   on all of them plus a single CronJob, if that matters to you.
 - **Platforms without file locking** start no scheduler at all rather than one
   per worker; use the cron route there.
 
 ## Firewall
 
-Allow outbound HTTPS to `telemetry.horilla.com` for version notices (on by
+Allow outbound HTTPS to `telemetry.maxhrms.com` for version notices (on by
 default) and usage reports. Blocking it is safe: every call fails silently.
 The Community client does not let you set a custom telemetry URL.
 
@@ -146,7 +146,7 @@ staging copies the ID — use **Regenerate ID** on the staging copy.
 **Regenerate ID erases the previous record** on the telemetry service before
 minting the new ID, so the copy does not leave an orphaned record behind. If
 the service is unreachable at that moment you get a warning telling you the
-old record survived; mail support@horilla.com to have it removed.
+old record survived; mail support@maxhrms.com to have it removed.
 
 **Delete history** erases everything reported for this installation and then
 discards the local ID, so a later heartbeat cannot recreate it. Both usage
@@ -154,4 +154,4 @@ reports are switched off at the same time, so sharing does not carry on anonymou
 nothing is deleted and your ID is left intact so you can retry — the page
 always tells you which of the two happened.
 
-Production endpoint: `https://telemetry.horilla.com` (hardcoded).
+Production endpoint: `https://telemetry.maxhrms.com` (hardcoded).

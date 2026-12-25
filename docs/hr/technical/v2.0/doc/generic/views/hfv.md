@@ -1,6 +1,6 @@
 # MAX HRMS Form View (HFV)
 
-`HorillaFormView` is a Django `FormView` class designed to manage and streamline the form submission process with added support for dynamic fields, customized button attributes, and caching.
+`MaxhrmsFormView` is a Django `FormView` class designed to manage and streamline the form submission process with added support for dynamic fields, customized button attributes, and caching.
 
 ## Class Attributes
 
@@ -10,7 +10,7 @@
 | **view_id**                | `str`             | Unique identifier for the view, generated using `get_short_uuid`. Default length is 4 characters. |
 | **hx_confirm**             | `str`             | Optional message to confirm before submitting the form.                                           |
 | **form_class**             | `forms.ModelForm` | Django ModelForm class to be used for rendering the form.                                         |
-| **template_name**          | `str`             | Template used for rendering the view. Default is `"generic/horilla_form.html"`.                   |
+| **template_name**          | `str`             | Template used for rendering the view. Default is `"generic/maxhrms_form.html"`.                   |
 | **ids_key**                | `str`             | Key to retrieve instance IDs from the request’s GET parameters. Default is `"instance_ids"`.      |
 | **form_disaply_attr**      | `str`             | Field or method on the model to be displayed as the form title.                                   |
 | **new_display_title**      | `str`             | Title to display when adding a new record. Default is `"Add New"`.                                |
@@ -26,7 +26,7 @@
 Here’s how to use `HFV` in MAX HRMS:
 
 ```python
-class DepartmentCreateForm(HorillaFormView):
+class DepartmentCreateForm(MaxhrmsFormView):
     """
     DepartmentCreateForm
     """
@@ -81,7 +81,7 @@ class DepartmentCreateForm(HorillaFormView):
 ### Method Details
 
 1. **`get_initial`**: 
-   This method sets initial data for form fields, often used to prefill fields with default values based on specific criteria or user roles. In `HorillaFormView`, `get_initial` can be overridden to provide custom initial values that will display in the form when it loads. 
+   This method sets initial data for form fields, often used to prefill fields with default values based on specific criteria or user roles. In `MaxhrmsFormView`, `get_initial` can be overridden to provide custom initial values that will display in the form when it loads. 
 
    **Example**:
    ```python
@@ -113,7 +113,7 @@ class DepartmentCreateForm(HorillaFormView):
 
 
 4. **`get_form`**:
-   Returns an instance of the form, enabling custom configurations or field adjustments before it is rendered. In `HorillaFormView`, `get_form` can dynamically modify fields based on request parameters, permissions, or other conditions.
+   Returns an instance of the form, enabling custom configurations or field adjustments before it is rendered. In `MaxhrmsFormView`, `get_form` can dynamically modify fields based on request parameters, permissions, or other conditions.
 
    **Example**:
    ```python

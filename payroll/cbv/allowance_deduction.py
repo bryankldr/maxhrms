@@ -15,11 +15,11 @@ from django.utils.translation import gettext_lazy as _
 
 from employee.models import Employee
 from employee.views import return_none
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaListView,
-    HorillaTabView,
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsListView,
+    MaxhrmsTabView,
 )
 from payroll.cbv.allowances import AllowanceListView
 from payroll.cbv.deduction import DeductionListView
@@ -39,7 +39,7 @@ operator_mapping = {
 
 
 @method_decorator(login_required, name="dispatch")
-class AllowanceDeductionTabView(HorillaTabView):
+class AllowanceDeductionTabView(MaxhrmsTabView):
     """
     generic tab view for allowance and deduction
     """
@@ -177,7 +177,7 @@ class AllowanceTabList(AllowanceListView):
         the employee's active contract and specific conditions
         """
 
-        queryset = HorillaListView.get_queryset(self)
+        queryset = MaxhrmsListView.get_queryset(self)
         pk = self.kwargs.get("pk")
         employee = Employee.objects.get(id=pk)
         active_contracts = (
@@ -306,7 +306,7 @@ class DeductionTab(DeductionListView):
         the employee's active contract and specific conditions
         """
 
-        queryset = HorillaListView.get_queryset(self)
+        queryset = MaxhrmsListView.get_queryset(self)
         pk = self.kwargs.get("pk")
         employee = Employee.objects.get(id=pk)
         active_contracts = (
@@ -359,7 +359,7 @@ class DeductionTab(DeductionListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class DeductionDetailView(HorillaDetailedView):
+class DeductionDetailView(MaxhrmsDetailedView):
     """
     Detail View
     """
@@ -386,7 +386,7 @@ class DeductionDetailView(HorillaDetailedView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AllowanceDetailView(HorillaDetailedView):
+class AllowanceDetailView(MaxhrmsDetailedView):
     """
     detail view for allowance tab
     """

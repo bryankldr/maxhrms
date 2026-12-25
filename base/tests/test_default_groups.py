@@ -15,7 +15,7 @@ from django.urls import reverse
 
 from base.models import CompanyGroupAssignment, Department, EmployeeShift, Roster
 from base.signals import _sync_default_hrms_groups
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 ROSTER = {
     ("base", "add_roster"),
@@ -73,7 +73,7 @@ class AttendanceManagerPlannerTests(TestCase):
         _sync_default_hrms_groups()
         company = make_company("Planner Co")
         user = make_user("attmanager")
-        make_employee(company=company, email="attmanager@test.horilla", user=user)
+        make_employee(company=company, email="attmanager@test.maxhrms", user=user)
         # Group permissions are resolved per company, so the role is granted
         # through a company assignment, not plain group membership.
         CompanyGroupAssignment.objects.create(
@@ -81,8 +81,8 @@ class AttendanceManagerPlannerTests(TestCase):
             company=company,
             group=Group.objects.get(name="Attendance Manager"),
         )
-        first = make_employee(company=company, email="first@test.horilla")
-        second = make_employee(company=company, email="second@test.horilla")
+        first = make_employee(company=company, email="first@test.maxhrms")
+        second = make_employee(company=company, email="second@test.maxhrms")
         department = Department.objects.create(department="Planning")
         shift = EmployeeShift.objects.create(employee_shift="Day")
         day = date.today() + timedelta(days=2)

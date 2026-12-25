@@ -15,17 +15,17 @@ from django.utils.translation import gettext_lazy as _
 from django.utils.translation import gettext_noop
 
 from employee.models import Employee
-from horilla_views.cbv_methods import (
+from maxhrms_views.cbv_methods import (
     EmployeeScopeMixin,
     login_required,
     permission_required,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaCardView,
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsCardView,
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from leave.filters import LeaveTypeFilter
@@ -61,7 +61,7 @@ class LeaveTypeView(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="leave.view_leavetype"), name="dispatch")
-class LeaveTypeListView(HorillaListView):
+class LeaveTypeListView(MaxhrmsListView):
     """
     list view
     """
@@ -74,7 +74,7 @@ class LeaveTypeListView(HorillaListView):
     model = LeaveType
 
     def get_queryset(self, queryset=None, filtered=False, *args, **kwargs):
-        # Same signature as HorillaListView.get_queryset: subclasses (e.g. the
+        # Same signature as MaxhrmsListView.get_queryset: subclasses (e.g. the
         # employee Allocations "Add types" list) call it with extra arguments.
         queryset = super().get_queryset(queryset, filtered, *args, **kwargs)
         # Assigned back so callers that read self.queryset afterwards (like
@@ -141,7 +141,7 @@ class LeaveTypeListView(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="leave.view_leavetype"), name="dispatch")
-class LeaveTypeNavView(HorillaNavView):
+class LeaveTypeNavView(MaxhrmsNavView):
     """
     navbar
     """
@@ -181,7 +181,7 @@ class LeaveTypeNavView(HorillaNavView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="leave.view_leavetype"), name="dispatch")
-class LeaveTypeDetailView(HorillaDetailedView):
+class LeaveTypeDetailView(MaxhrmsDetailedView):
     """
     detail view
     """
@@ -258,7 +258,7 @@ class LeaveTypeDetailView(HorillaDetailedView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="leave.view_leavetype"), name="dispatch")
-class LeaveTypeCardView(HorillaCardView):
+class LeaveTypeCardView(MaxhrmsCardView):
     """
     card view
     """
@@ -354,7 +354,7 @@ class LeaveTypeCardView(HorillaCardView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="leave.view_leavetype"), name="dispatch")
-class LeaveTypeAssignForm(EmployeeScopeMixin, HorillaFormView):
+class LeaveTypeAssignForm(EmployeeScopeMixin, MaxhrmsFormView):
     """
     form view
     """

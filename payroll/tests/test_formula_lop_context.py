@@ -16,7 +16,7 @@ from unittest.mock import patch
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.payroll_run import payroll_calculation
 from payroll.models.models import Contract, Deduction
 from payroll.tests.factories_payroll import make_active_contract
@@ -41,7 +41,7 @@ class Fixture(TestCase):
     def setUp(self):
         company = make_company("Formula Context Co")
         self.employee = make_employee(
-            company=company, email="formula-context@test.horilla"
+            company=company, email="formula-context@test.maxhrms"
         )
         Contract.objects.filter(employee_id=self.employee).delete()
         self.contract = make_active_contract(self.employee, wage=30000.0)

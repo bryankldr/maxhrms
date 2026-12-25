@@ -7,7 +7,7 @@ You can also run the MAX HRMS application using a shell script.
 
 ## Windows
 
-For Windows: [Click Here To Download](https://www.horilla.com/wp-content/uploads/2023/06/horilla-install-windows.zip).
+For Windows: [Click Here To Download](https://www.maxhrms.com/wp-content/uploads/2023/06/maxhrms-install-windows.zip).
 
 1. Download the `install.bat` file from the provided link.
 2. Open a command prompt window and navigate to the directory where the `install.bat` file is located.
@@ -28,30 +28,30 @@ python manage.py runserver
 
 ## Ubuntu & macOS
 
-- For Ubuntu: [Click Here To Download](https://www.horilla.com/wp-content/uploads/2023/06/horilla_install_ubuntu.zip)
-- For macOS: [Click Here To Download](https://www.horilla.com/wp-content/uploads/2023/06/horilla_install_macOS.zip)
+- For Ubuntu: [Click Here To Download](https://www.maxhrms.com/wp-content/uploads/2023/06/maxhrms_install_ubuntu.zip)
+- For macOS: [Click Here To Download](https://www.maxhrms.com/wp-content/uploads/2023/06/maxhrms_install_macOS.zip)
 ### For Ubuntu:
 
-1. Download the `horilla_install_ubuntu.sh` script.
+1. Download the `maxhrms_install_ubuntu.sh` script.
 2. Open the terminal in the directory where the file is located and run the following command to add the necessary permission:
    ```bash
-   chmod +x horilla_install_ubuntu.sh
+   chmod +x maxhrms_install_ubuntu.sh
    ```
 3. Run the `install.sh` script:
    ```bash
-   ./horilla_install_ubuntu.sh
+   ./maxhrms_install_ubuntu.sh
    ```
 
 ### For macOS:
 
-1. Download the `horilla_install_macOS.sh` script.
+1. Download the `maxhrms_install_macOS.sh` script.
 2. Open the terminal in the directory where the file is located and run the following command to add the necessary permission:
    ```bash
-   chmod +x horilla_install_macOS.sh
+   chmod +x maxhrms_install_macOS.sh
    ```
 3. Run the `install.sh` script:
    ```bash
-   ./horilla_install_macOS.sh
+   ./maxhrms_install_macOS.sh
    ```
 
 After running the script, if everything runs correctly, the server will be started automatically, and you can access the MAX HRMS app by going to:
@@ -70,14 +70,14 @@ python manage.py runserver
   - **Username**: `admin`
   - **Password**: `admin`
   
-- If you want to start with a fresh database, you can modify the database settings in the `horilla/settings.py` file. Change the database name as per your requirement.
+- If you want to start with a fresh database, you can modify the database settings in the `maxhrms/settings.py` file. Change the database name as per your requirement.
 
 In the `DATABASES` section of the `settings.py` file, you will find:
 ```python
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "TestDB_Horilla.sqlite3",
+        "NAME": BASE_DIR / "TestDB_Maxhrms.sqlite3",
     }
 }
 ```

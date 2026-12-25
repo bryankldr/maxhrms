@@ -9,7 +9,7 @@ from attendance.models import (
     AttendanceValidationCondition,
 )
 from attendance.views.summary import approve_overtime_if_eligible, ot_counts
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 
 
 class RealOvertimeTests(SimpleTestCase):
@@ -50,7 +50,7 @@ class ApproveOvertimeTests(TestCase):
 
     def setUp(self):
         company = make_company("Approve OT Co")
-        self.employee = make_employee(company=company, email="approve-ot@test.horilla")
+        self.employee = make_employee(company=company, email="approve-ot@test.maxhrms")
         AttendanceValidationCondition.objects.all().delete()
         AttendanceValidationCondition.objects.create(
             validation_at_work="09:00",

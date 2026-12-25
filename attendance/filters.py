@@ -36,7 +36,7 @@ from base.models import (
 )
 from employee.filters import EmployeeFilter
 from employee.models import Employee
-from horilla.filters import HorillaFilterSet, filter_by_name, filter_name_or_badge_terms
+from maxhrms.filters import MaxhrmsFilterSet, filter_by_name, filter_name_or_badge_terms
 
 
 class DurationInSecondsFilter(django_filters.CharFilter):
@@ -63,7 +63,7 @@ class DurationInSecondsFilter(django_filters.CharFilter):
         return qs
 
 
-class AttendanceOverTimeFilter(HorillaFilterSet):
+class AttendanceOverTimeFilter(MaxhrmsFilterSet):
     """
     Filter set class for AttendanceOverTime model
 
@@ -143,7 +143,7 @@ class AttendanceOverTimeFilter(HorillaFilterSet):
         ] = _("Work Location")
 
 
-class LateComeEarlyOutFilter(HorillaFilterSet):
+class LateComeEarlyOutFilter(MaxhrmsFilterSet):
     """
     LateComeEarlyOutFilter class
     """
@@ -156,7 +156,7 @@ class LateComeEarlyOutFilter(HorillaFilterSet):
     # Dedicated comma-separated "Name or Badge ID" search, alongside the
     # AJAX employee_id picker below rather than instead of it -- same
     # field/behavior as AttendanceFilters.name_or_badge and
-    # AttendanceActivityFilter.name_or_badge; see horilla.filters.
+    # AttendanceActivityFilter.name_or_badge; see maxhrms.filters.
     # filter_name_or_badge_terms for the shared matching logic.
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
@@ -181,7 +181,7 @@ class LateComeEarlyOutFilter(HorillaFilterSet):
         widget=forms.RadioSelect,
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
     # see EmployeeFilter.ajax_fields for the full explanation) -- mirrors
     # AttendanceFilters.ajax_fields, keys prefixed "late-" so they don't
     # collide with the other Attendance FilterSets' ajax-choices keys.
@@ -394,7 +394,7 @@ class LateComeEarlyOutFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters.filter_queryset.
         """
@@ -404,7 +404,7 @@ class LateComeEarlyOutFilter(HorillaFilterSet):
     def filter_name_or_badge(self, queryset, name, value):
         """
         Filter panel's dedicated "Name or Badge ID" field (see
-        name_or_badge above) -- see horilla.filters.
+        name_or_badge above) -- see maxhrms.filters.
         filter_name_or_badge_terms for the shared comma-separated
         matching logic (also used by EmployeeFilter and
         AttendanceFilters).
@@ -426,7 +426,7 @@ class LateComeEarlyOutFilter(HorillaFilterSet):
         )
 
 
-class AttendanceActivityFilter(HorillaFilterSet):
+class AttendanceActivityFilter(MaxhrmsFilterSet):
     """
     Filter set class for AttendanceActivity model
 
@@ -478,13 +478,13 @@ class AttendanceActivityFilter(HorillaFilterSet):
     # Dedicated comma-separated "Name or Badge ID" search, alongside the
     # AJAX employee_id picker below rather than instead of it -- same
     # field/behavior as AttendanceFilters.name_or_badge and
-    # EmployeeFilter.name_or_badge; see horilla.filters.
+    # EmployeeFilter.name_or_badge; see maxhrms.filters.
     # filter_name_or_badge_terms for the shared matching logic.
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
     # see EmployeeFilter.ajax_fields for the full explanation) -- mirrors
     # AttendanceFilters.ajax_fields field-for-field (same employee_id__
     # employee_work_info__* paths, since AttendanceActivity also has an
@@ -625,7 +625,7 @@ class AttendanceActivityFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters.filter_queryset.
         """
@@ -635,7 +635,7 @@ class AttendanceActivityFilter(HorillaFilterSet):
     def filter_name_or_badge(self, queryset, name, value):
         """
         Filter panel's dedicated "Name or Badge ID" field (see
-        name_or_badge above) -- see horilla.filters.
+        name_or_badge above) -- see maxhrms.filters.
         filter_name_or_badge_terms for the shared comma-separated
         matching logic (also used by EmployeeFilter and
         AttendanceFilters).
@@ -661,7 +661,7 @@ class AttendanceActivityFilter(HorillaFilterSet):
         )
 
 
-class AttendanceFilters(HorillaFilterSet):
+class AttendanceFilters(MaxhrmsFilterSet):
     """
     Filter set class for Attendance model
 
@@ -683,7 +683,7 @@ class AttendanceFilters(HorillaFilterSet):
     # AJAX employee_id picker above rather than instead of it -- e.g.
     # "PEP01, PEP02, jane" matches any attendance whose employee's name
     # or badge matches ANY one of those terms. Same field/behavior as
-    # EmployeeFilter.name_or_badge; see horilla.filters.
+    # EmployeeFilter.name_or_badge; see maxhrms.filters.
     # filter_name_or_badge_terms for the shared matching logic.
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
@@ -693,7 +693,7 @@ class AttendanceFilters(HorillaFilterSet):
     # the leading empty choice is what lets the field clear back to
     # unfiltered (a plain Yes/No ChoiceField, or the auto-generated
     # BooleanFilter/NullBooleanSelect Meta.fields would otherwise produce
-    # for these two, can't express that -- see HorillaNavView.
+    # for these two, can't express that -- see MaxhrmsNavView.
     # _get_applied_filter_count's own comment on why "unknown" being non-
     # empty matters for the filter-count badge).
     attendance_validated = django_filters.ChoiceFilter(
@@ -747,7 +747,7 @@ class AttendanceFilters(HorillaFilterSet):
         widget=forms.RadioSelect,
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
     # see EmployeeFilter.ajax_fields for the full explanation) -- every
     # model/queryset-backed field in the modern filter panel opts in here
     # instead of pre-rendering its whole queryset as <option> tags.
@@ -938,7 +938,7 @@ class AttendanceFilters(HorillaFilterSet):
         Is) rather than a separate fixed-direction entry per side --
         attendance_clock_in/attendance_clock_out are plain TimeField
         columns, so any of gte/lte/gt/lt/exact is just a normal ORM
-        lookup (see HorillaFilterSet._build_custom_filter_fields's
+        lookup (see MaxhrmsFilterSet._build_custom_filter_fields's
         docstring), no per-direction Filter object needed.
 
         Pending Hour and OT use the "declared-filter" shape instead
@@ -999,7 +999,7 @@ class AttendanceFilters(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically (see its own docstring) -- this is
         the minimal "call it at the end" hookup, same as EmployeeFilter's
         own filter_queryset does alongside its own extra logic.
@@ -1066,7 +1066,7 @@ class AttendanceFilters(HorillaFilterSet):
     def filter_name_or_badge(self, queryset, name, value):
         """
         Filter panel's dedicated "Name or Badge ID" field (see
-        name_or_badge above) -- see horilla.filters.
+        name_or_badge above) -- see maxhrms.filters.
         filter_name_or_badge_terms for the shared comma-separated
         matching logic (also used by EmployeeFilter).
         """
@@ -1263,7 +1263,7 @@ class AttendanceBreakpointFilter(FilterSet):
         ]
 
 
-class GraceTimeFilter(HorillaFilterSet):
+class GraceTimeFilter(MaxhrmsFilterSet):
 
     search = django_filters.CharFilter(method="search_method")
 
@@ -1279,7 +1279,7 @@ class GraceTimeFilter(HorillaFilterSet):
         return ((queryset.filter(company_id__company__icontains=value))).distinct()
 
 
-class AttendanceGeneralSettingFilter(HorillaFilterSet):
+class AttendanceGeneralSettingFilter(MaxhrmsFilterSet):
 
     search = django_filters.CharFilter(method="search_method")
 

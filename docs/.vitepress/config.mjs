@@ -114,7 +114,7 @@ export default defineConfig({
     ],
     footer: {
       message: "Released under the LGPL-2.1 License.",
-      copyright: "Copyright © MAX HRMS — derived from Horilla HRMS.",
+      copyright: "Copyright © MAX HRMS — derived from Maxhrms HRMS.",
     },
   },
 });

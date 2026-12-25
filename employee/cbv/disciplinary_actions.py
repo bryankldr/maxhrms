@@ -18,12 +18,12 @@ from base.methods import filtersubordinates
 from employee.filters import DisciplinaryActionFilter
 from employee.forms import ActiontypeForm, DisciplinaryActionForm
 from employee.models import Actiontype, DisciplinaryAction
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from notifications.signals import notify
@@ -39,7 +39,7 @@ class DisciplinaryActionsView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class DisciplinaryActionsList(HorillaListView):
+class DisciplinaryActionsList(MaxhrmsListView):
     """
     List view of disciplinary actions
     """
@@ -99,7 +99,7 @@ class DisciplinaryActionsList(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class DisciplinaryActionsNav(HorillaNavView):
+class DisciplinaryActionsNav(MaxhrmsNavView):
     """
     For nav bar
     """
@@ -123,14 +123,14 @@ class DisciplinaryActionsNav(HorillaNavView):
     search_swap_target = "#listContainer"
     template_name = "generic/inline_nav.html"
     # Modern slide-over filter panel (generic/inline_nav.html's own
-    # {% if modern_filter %} branch, mirroring horilla_nav.html's
+    # {% if modern_filter %} branch, mirroring maxhrms_nav.html's
     # .oh-filter-modern styles) -- same treatment as every other panel
     # this session. DisciplinaryActionFilter.ajax_fields carries the
     # AJAX-loaded comboboxes this needs.
     modern_filter = True
 
 
-class DynamicActionTypeFormView(HorillaFormView):
+class DynamicActionTypeFormView(MaxhrmsFormView):
 
     model = Actiontype
     form_class = ActiontypeForm
@@ -152,7 +152,7 @@ class DynamicActionTypeFormView(HorillaFormView):
 @method_decorator(
     permission_required("employee.add_disciplinaryaction"), name="dispatch"
 )
-class DisciplinaryActionsFormView(HorillaFormView):
+class DisciplinaryActionsFormView(MaxhrmsFormView):
     """
     Form View
     """
@@ -210,7 +210,7 @@ class DisciplinaryActionsFormView(HorillaFormView):
 @method_decorator(
     permission_required("employee.add_disciplinaryaction"), name="dispatch"
 )
-class DisciplinaryActionsFormDuplicate(HorillaFormView):
+class DisciplinaryActionsFormDuplicate(MaxhrmsFormView):
     """
     Duplicate form view
     """
@@ -254,7 +254,7 @@ class DisciplinaryActionsFormDuplicate(HorillaFormView):
 
 
 @method_decorator(login_required, name="dispatch")
-class DisciplinaryActionsDetailView(HorillaDetailedView):
+class DisciplinaryActionsDetailView(MaxhrmsDetailedView):
     """
     detail view of page
     """

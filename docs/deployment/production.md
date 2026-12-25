@@ -14,7 +14,7 @@ cp .env.dist .env
 |---|---|
 | `SECRET_KEY` | String acak panjang. Generate: `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"` |
 | `DEBUG` | `False` |
-| `HORILLA_ENV` | `production` — mengaktifkan security gates |
+| `MAXHRMS_ENV` | `production` — mengaktifkan security gates |
 | `ALLOWED_HOSTS` | Domain/IP server, koma-separated, **tanpa `*`**. Contoh: `hrma.example.com,www.hrma.example.com` |
 | `CSRF_TRUSTED_ORIGINS` | Harus include scheme. Contoh: `https://hrma.example.com` |
 | `DATABASE_URL` | `postgres://USER:PASS@db:5432/DBNAME` — host `db` = service compose |
@@ -29,10 +29,10 @@ cp .env.dist .env
 |---|---|---|
 | `SECURE_SSL_REDIRECT` | `False` | Set `True` setelah HTTPS aktif |
 | `SECURE_HSTS_SECONDS` | unset | `31536000` setelah HTTPS stabil |
-| `HORILLA_TRUSTED_PROXIES` | `nginx` (di prod overlay) | Proxy yang dipercaya untuk X-Forwarded-For |
+| `MAXHRMS_TRUSTED_PROXIES` | `nginx` (di prod overlay) | Proxy yang dipercaya untuk X-Forwarded-For |
 | `GUNICORN_WORKERS` | auto | Jumlah worker gunicorn |
-| `HORILLA_REQUIRE_SCHEDULER` | `0` | `1` = `/ready/` return 503 jika scheduler mati (hati-hati dengan load balancer) |
-| `HORILLA_SCHEDULER_HISTORY_DAYS` | `7` | Retensi histori job |
+| `MAXHRMS_REQUIRE_SCHEDULER` | `0` | `1` = `/ready/` return 503 jika scheduler mati (hati-hati dengan load balancer) |
+| `MAXHRMS_SCHEDULER_HISTORY_DAYS` | `7` | Retensi histori job |
 
 > **Jangan commit `.env`** — sudah di `.gitignore`. Backup `.env` di tempat aman terpisah dari repo.
 
@@ -46,7 +46,7 @@ Atau via Make (butuh `make`): `make prod`
 
 Perbedaan prod overlay vs dev:
 
-- `DEBUG=0`, `HORILLA_ENV=production`
+- `DEBUG=0`, `MAXHRMS_ENV=production`
 - **Tanpa bind-mount source** — image berisi kode ter-build (update via `git pull` + rebuild)
 - Port web hanya `127.0.0.1:8000` — tidak terekspos langsung
 - `nginx` aktif di port 80 (profiles di-reset oleh overlay)
@@ -96,7 +96,7 @@ systemctl restart maxhrms-web                    # restart setelah update kode
 systemctl stop maxhrms-web maxhrms-scheduler     # stop total
 ```
 
-> Native production tetap butuh `.env` production (DEBUG=0, HORILLA_ENV=production, SECRET_KEY kuat, ALLOWED_HOSTS domain). SQLite **tidak direkomendasikan** untuk multi-user — pakai PostgreSQL via `DATABASE_URL`/`DB_*`.
+> Native production tetap butuh `.env` production (DEBUG=0, MAXHRMS_ENV=production, SECRET_KEY kuat, ALLOWED_HOSTS domain). SQLite **tidak direkomendasikan** untuk multi-user — pakai PostgreSQL via `DATABASE_URL`/`DB_*`.
 
 ## Catatan environment
 

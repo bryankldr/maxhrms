@@ -16,16 +16,16 @@ from django.utils.translation import gettext_noop
 from base.methods import eval_validate, has_export_access
 from employee import views as employee_view
 from employee.cbv.employee_profile import EmployeeProfileView
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import (
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import (
     hx_request_required,
     login_required,
     permission_required,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from notifications.signals import notify
@@ -62,7 +62,7 @@ class PayslipView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class PayslipList(HorillaListView):
+class PayslipList(MaxhrmsListView):
     """
     list view
     """
@@ -225,7 +225,7 @@ class PayslipList(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class PayslipNav(HorillaNavView):
+class PayslipNav(MaxhrmsNavView):
     """
     navbar
     """
@@ -317,7 +317,7 @@ class PayslipNav(HorillaNavView):
     filter_instance = PayslipFilter()
     filter_form_context_name = "form"
     search_swap_target = "#listContainer"
-    # Modern slide-over filter panel (generic/horilla_nav.html's own
+    # Modern slide-over filter panel (generic/maxhrms_nav.html's own
     # {% if modern_filter %} branch) -- same treatment as every other
     # panel this session. PayslipFilter.ajax_fields carries the
     # AJAX-loaded Employee combobox this needs.
@@ -386,7 +386,7 @@ class PayslipRunList(PayslipList):
         )
         if not self.request.user.has_perm("payroll.view_payslip"):
             base = base.filter(employee_id__employee_user_id=self.request.user)
-        return HorillaListView.get_queryset(self, base, *args, **kwargs)
+        return MaxhrmsListView.get_queryset(self, base, *args, **kwargs)
 
 
 @method_decorator(login_required, name="dispatch")
@@ -424,7 +424,7 @@ class PayslipBulkExport(TemplateView):
 
     def get(self, request, *args, **kwargs):
         if not has_export_access(request, Payslip):
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("You don't have access to export this data")
             )
         return super().get(request, *args, **kwargs)
@@ -448,7 +448,7 @@ class PayslipBulkExport(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required("payroll.add_payslip"), name="dispatch")
-class PayrollCreateFormView(HorillaFormView):
+class PayrollCreateFormView(MaxhrmsFormView):
     """
     form view for creating payslip
     """

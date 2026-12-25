@@ -1,0 +1,1 @@
+# maxhrms_auth tests

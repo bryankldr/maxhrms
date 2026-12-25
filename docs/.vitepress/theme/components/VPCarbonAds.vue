@@ -8,13 +8,13 @@ import { useData } from 'vitepress/dist/client/theme-default/composables/data'
 
 const { page } = useData()
 
-// the card names the product the reader is looking at: CRM pages promote Horilla CRM,
-// every other page promotes Horilla HRMS
+// the card names the product the reader is looking at: CRM pages promote Maxhrms CRM,
+// every other page promotes Maxhrms HRMS
 const isCrm = computed(() => (page.value.relativePath || '').startsWith('crm/'))
 const promo = computed(() =>
   isCrm.value
-    ? { name: 'Horilla CRM', link: 'https://www.horilla.com/crm/' }
-    : { name: 'Horilla HRMS', link: 'https://horilla.com' }
+    ? { name: 'Maxhrms CRM', link: 'https://www.maxhrms.com/crm/' }
+    : { name: 'Maxhrms HRMS', link: 'https://maxhrms.com' }
 )
 const props = defineProps<{
   carbonAds: DefaultTheme.CarbonAdsOptions

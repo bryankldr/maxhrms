@@ -1,6 +1,6 @@
 """The currency shown must be the selected company's, not a leftover "$".
 
-PayrollSettings is per company, but HorillaCompanyManager also lets the row
+PayrollSettings is per company, but MaxhrmsCompanyManager also lets the row
 without a company through. A typical install ends up with two rows:
 
     id 1  "$"  no company   created by default_currency() on the first page
@@ -22,8 +22,8 @@ from django.http import HttpResponse
 from django.test import RequestFactory, TestCase
 
 from base.models import Company
-from base.templatetags.horillafilters import currency_symbol_position
-from horilla.horilla_middlewares import _thread_locals, set_selected_company
+from base.templatetags.maxhrmsfilters import currency_symbol_position
+from maxhrms.maxhrms_middlewares import _thread_locals, set_selected_company
 from payroll.context_processors import default_currency
 from payroll.models.tax_models import PayrollSettings
 from payroll.threadings.mail import MailSendThread
@@ -143,7 +143,7 @@ class RememberedPerRequestTests(TestCase):
 
     def test_looked_up_once(self):
         # The first call also warms Django's ContentType cache, which the
-        # filter's get_horilla_model_class() hits once per process.
+        # filter's get_maxhrms_model_class() hits once per process.
         self.assertEqual(currency_symbol_position("100"), "£ 100")
         with self.assertNumQueries(0):
             self.assertEqual(currency_symbol_position("100"), "£ 100")

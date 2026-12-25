@@ -2,7 +2,7 @@ from datetime import date
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.component_engine import eligible_allowances
 from payroll.models.models import Allowance
 
@@ -14,7 +14,7 @@ class IncludeAllTests(TestCase):
 
     def setUp(self):
         self.company = make_company("Targeting Co")
-        self.existing = make_employee(company=self.company, email="old@test.horilla")
+        self.existing = make_employee(company=self.company, email="old@test.maxhrms")
 
     def _allowance(self, title, **fields):
         return Allowance.objects.create(
@@ -26,7 +26,7 @@ class IncludeAllTests(TestCase):
 
     def test_new_joiners_get_an_include_all_allowance_without_being_added(self):
         everyone = self._allowance("Everyone", include_active_employees=True)
-        joiner = make_employee(company=self.company, email="new@test.horilla")
+        joiner = make_employee(company=self.company, email="new@test.maxhrms")
         self.assertIn(everyone, self._eligible(joiner))
 
     def test_an_excluded_employee_is_left_out_of_include_all(self):
@@ -38,7 +38,7 @@ class IncludeAllTests(TestCase):
         picked = self._allowance("Picked")
         self.assertFalse(picked.include_active_employees)
         picked.specific_employees.add(self.existing)
-        joiner = make_employee(company=self.company, email="new2@test.horilla")
+        joiner = make_employee(company=self.company, email="new2@test.maxhrms")
         self.assertIn(picked, self._eligible(self.existing))
         self.assertNotIn(picked, self._eligible(joiner))
 
@@ -82,9 +82,9 @@ class GroupTargetingTests(TestCase):
         bonus = self._allowance(
             "Sales Bonus", "department", apply_departments=[self.sales]
         )
-        member = self._employee("s1@test.horilla", department=self.sales)
-        outsider = self._employee("o1@test.horilla", department=self.support)
-        joiner = self._employee("s2@test.horilla", department=self.sales)
+        member = self._employee("s1@test.maxhrms", department=self.sales)
+        outsider = self._employee("o1@test.maxhrms", department=self.support)
+        joiner = self._employee("s2@test.maxhrms", department=self.sales)
         self.assertIn(bonus, self._eligible(member))
         self.assertIn(bonus, self._eligible(joiner))
         self.assertNotIn(bonus, self._eligible(outsider))
@@ -93,7 +93,7 @@ class GroupTargetingTests(TestCase):
         bonus = self._allowance(
             "Sales Bonus", "department", apply_departments=[self.sales]
         )
-        employee = self._employee("m1@test.horilla", department=self.support)
+        employee = self._employee("m1@test.maxhrms", department=self.support)
         self.assertNotIn(bonus, self._eligible(employee))
         info = employee.employee_work_info
         info.department_id = self.sales
@@ -105,8 +105,8 @@ class GroupTargetingTests(TestCase):
             "Lead Pay", "job_position", apply_job_positions=[self.lead]
         )
         by_role = self._allowance("Closer Pay", "job_role", apply_job_roles=[self.role])
-        holder = self._employee("p1@test.horilla", position=self.lead, role=self.role)
-        other = self._employee("p2@test.horilla")
+        holder = self._employee("p1@test.maxhrms", position=self.lead, role=self.role)
+        other = self._employee("p2@test.maxhrms")
         self.assertLessEqual({by_position, by_role}, self._eligible(holder))
         self.assertFalse({by_position, by_role} & self._eligible(other))
 
@@ -114,11 +114,11 @@ class GroupTargetingTests(TestCase):
         bonus = self._allowance(
             "Sales Bonus", "department", apply_departments=[self.sales]
         )
-        member = self._employee("x1@test.horilla", department=self.sales)
+        member = self._employee("x1@test.maxhrms", department=self.sales)
         bonus.exclude_employees.add(member)
         self.assertNotIn(bonus, self._eligible(member))
 
     def test_groups_are_ignored_unless_apply_by_names_them(self):
         picked = self._allowance("Picked", "employees", apply_departments=[self.sales])
-        member = self._employee("n1@test.horilla", department=self.sales)
+        member = self._employee("n1@test.maxhrms", department=self.sales)
         self.assertNotIn(picked, self._eligible(member))

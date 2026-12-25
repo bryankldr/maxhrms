@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge translated fragment .po files back into horilla/locale/id/.
+"""Merge translated fragment .po files back into maxhrms/locale/id/.
 
 Each fragment partNN.po corresponds to a contiguous slice of the emptied
 entries recorded in <tag>_manifest.json. Agents were told to preserve entry
@@ -10,15 +10,15 @@ import re
 import sys
 from pathlib import Path
 
-BE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/horilla-hr-2.4.0")
+BE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/maxhrms-hr-2.4.0")
 WORK = BE / "i18n_id_work"
-LOCALE = BE / "horilla" / "locale"
+LOCALE = BE / "maxhrms" / "locale"
 CHUNK = 600
 
 ID_HEADER = '''#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Horilla HR 2.4.0\\n"
+"Project-Id-Version: Maxhrms HR 2.4.0\\n"
 "Report-Msgid-Bugs-To: \\n"
 "POT-Creation-Date: 2026-11-05 12:04+0530\\n"
 "PO-Revision-Date: 2026-12-06 00:00+0000\\n"

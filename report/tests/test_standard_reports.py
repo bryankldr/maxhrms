@@ -7,7 +7,7 @@ from datetime import date
 from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.utils.datastructures import MultiValueDict
 
-from horilla.testkit.factories import make_company, make_employee
+from maxhrms.testkit.factories import make_company, make_employee
 from report.engine import ReportFilters, month_bounds, month_offset, parse_period
 from report.export import export_csv, export_xlsx
 from report.pivot_limits import MAX_PIVOT_ROWS, capped_list
@@ -144,7 +144,7 @@ class RegistryTests(SimpleTestCase):
         from report.registry import get_report
 
         definition = get_report("document-expiry-aging")
-        self.assertIn("horilla_documents.view_document", definition.alt_permissions)
+        self.assertIn("maxhrms_documents.view_document", definition.alt_permissions)
 
         class _User:
             is_authenticated = True
@@ -158,7 +158,7 @@ class RegistryTests(SimpleTestCase):
 
         # Granted on its own subject-matter permission ...
         self.assertTrue(
-            definition.user_has_permission(_User({"horilla_documents.view_document"}))
+            definition.user_has_permission(_User({"maxhrms_documents.view_document"}))
         )
         # ... without revoking anyone who only holds the original one.
         self.assertTrue(
@@ -386,7 +386,7 @@ class ExportTests(SimpleTestCase):
                     "logo_path": None,
                 },
                 "user": "Admin",
-                "product_name": "Horilla HR · Standard Reports",
+                "product_name": "Maxhrms HR · Standard Reports",
                 "filters_label": "This month · Active",
                 "slug": "workforce-composition",
                 "domain": "workforce",
@@ -501,12 +501,12 @@ class AttendanceDecimalTests(TestCase):
         from django.test import Client
         from django.urls import reverse
 
-        from horilla.testkit.factories import make_attendance, make_user
+        from maxhrms.testkit.factories import make_attendance, make_user
 
         user = make_user("pivot_admin", password="secret123", is_superuser=True)
         company = make_company("Pivot Co")
-        make_employee(company=company, email="pivot_admin@test.horilla", user=user)
-        employee = make_employee(company=company, email="pivot@test.horilla")
+        make_employee(company=company, email="pivot_admin@test.maxhrms", user=user)
+        employee = make_employee(company=company, email="pivot@test.maxhrms")
         for offset in (1, 2):
             make_attendance(
                 employee=employee,
@@ -540,7 +540,7 @@ class ReimbursementRegisterTests(TestCase):
         from report.registry import run_report
 
         employee = make_employee(
-            company=make_company("Claims Co"), email="claims@test.horilla"
+            company=make_company("Claims Co"), email="claims@test.maxhrms"
         )
         # bulk_create: Reimbursement.save() needs a live request.
         undated, _dated = Reimbursement.objects.bulk_create(
@@ -773,7 +773,7 @@ class SubscriptionDeliveryTests(SimpleTestCase):
         # Nothing starts at import now, so there is no argv to guard -- the job
         # is registered and run_scheduler owns execution.
         import report.scheduler  # noqa: F401
-        from horilla.scheduling import get_registered_jobs
+        from maxhrms.scheduling import get_registered_jobs
 
         job = next(
             (j for j in get_registered_jobs() if j.job_id == "report_subscriptions"),

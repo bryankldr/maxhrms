@@ -55,5 +55,5 @@ web → redis:6379 (cache)
 - `.env` — semua konfigurasi runtime (gitignored, jangan commit)
 - `.env.dist` — template (dual-mode: produksi aktif + blok dev)
 - `docker/entrypoint.sh` — auto SECRET_KEY + release tasks (migrate/compilemessages/collectstatic)
-- `horilla/settings/` — konfigurasi Django (baca env vars)
+- `maxhrms/settings/` — konfigurasi Django (baca env vars)
 - `PANDUAN_INSTALL_WINDOWS.md` — panduan instalasi Windows 10

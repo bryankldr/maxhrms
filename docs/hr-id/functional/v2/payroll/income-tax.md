@@ -38,6 +38,6 @@ Klik **How this works the tax out** di bawah sebuah baris untuk melihat slab-nya
 
 Pemilih ini menawarkan aturan siap pakai untuk India (rezim baru dan lama, FY 2025-26), Amerika Serikat (single dan married filing jointly, 2025), dan Inggris Raya (PAYE untuk England dan Northern Ireland, 2025-26). Centang yang Anda inginkan dan klik **Load selected**. Apa pun yang sudah dimuat ditandai *Already loaded* dan dibiarkan apa adanya. Tarif dan batas pajak berubah setiap tahun, jadi periksa masing-masing terhadap peraturan yang berlaku sebelum membayar siapa pun.
 
-Anda juga dapat klik **Create** untuk menulis filing status sendiri dengan slab. Rumus yang ditulis dalam Python dinonaktifkan kecuali server dijalankan dengan `HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True`. Rumus yang sudah tersimpan tetap berjalan.
+Anda juga dapat klik **Create** untuk menulis filing status sendiri dengan slab. Rumus yang ditulis dalam Python dinonaktifkan kecuali server dijalankan dengan `MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True`. Rumus yang sudah tersimpan tetap berjalan.
 
 Pajak penghasilan bekerja berdampingan dengan, dan ditambahkan ke, setiap potongan yang Anda tandai sebagai statutory deduction di Konfigurasi. Tidak ada yang menggabungkan keduanya menjadi satu angka pajak.

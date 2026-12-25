@@ -6,7 +6,7 @@
 
 > **A comprehensive, free, and open-source Human Resource Management System (HRMS) designed to streamline HR operations and enhance organizational efficiency.**
 
-MAX HRMS is a rebranded distribution of Horilla HRMS with Indonesian + English localization, `Asia/Jakarta` default timezone, multi-location branches with server-side geofencing, and a MAX-branded PWA/mobile experience.
+MAX HRMS is a rebranded distribution of Maxhrms HRMS with Indonesian + English localization, `Asia/Jakarta` default timezone, multi-location branches with server-side geofencing, and a MAX-branded PWA/mobile experience.
 
 ## 🚀 Features
 
@@ -124,7 +124,7 @@ Mode Native menawarkan install **systemd service** di akhir (auto-start saat boo
 
 ## 💾 Backup & Restore
 
-- **Docker:** `horilla_backup` app — Settings → Backup di UI (pg_dump + media zip, retensi `keep_count`), atau `docker compose exec db pg_dump`
+- **Docker:** `maxhrms_backup` app — Settings → Backup di UI (pg_dump + media zip, retensi `keep_count`), atau `docker compose exec db pg_dump`
 - **Native SQLite:** copy file `*.sqlite3` (stop app dulu)
 - **Native PostgreSQL / Bundle PG:** `pg_dump`/`pg_restore` tersedia; Bundle menyertakan full PostgreSQL binaries
 - **Restore:** UI Settings → Backup → Restore, atau manual via `pg_restore`/file copy
@@ -202,7 +202,7 @@ Please report security vulnerabilities via [GitHub Private Vulnerability Reporti
 
 ## 📄 License
 
-This project is licensed under the [LGPL-2.1 License](LICENSE) - see the LICENSE file for details. MAX HRMS is derived from Horilla HRMS (LGPL-2.1); upstream copyright notices are retained.
+This project is licensed under the [LGPL-2.1 License](LICENSE) - see the LICENSE file for details. MAX HRMS is derived from Maxhrms HRMS (LGPL-2.1); upstream copyright notices are retained.
 
 <div align="center">
 

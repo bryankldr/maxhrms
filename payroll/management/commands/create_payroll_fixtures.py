@@ -680,10 +680,10 @@ def _as_request():
     """
     from django.contrib.auth import get_user_model
 
-    from horilla.horilla_middlewares import _thread_locals
+    from maxhrms.maxhrms_middlewares import _thread_locals
 
-    # A real user row, because HorillaModel.save() assigns request.user to
-    # created_by and that has to be a HorillaUser. Where there is no superuser
+    # A real user row, because MaxhrmsModel.save() assigns request.user to
+    # created_by and that has to be a MaxhrmsUser. Where there is no superuser
     # -- a fresh database, or a test -- the first user is promoted in memory
     # and never saved: has_perm() then answers True without the fixture
     # granting anybody anything that outlives it.

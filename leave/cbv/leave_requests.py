@@ -28,18 +28,18 @@ from base.methods import (
     is_reportingmanager,
 )
 from base.models import PenaltyAccounts
-from horilla.horilla_middlewares import _thread_locals
-from horilla.methods import get_horilla_model_class
-from horilla_views.cbv_methods import (
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.methods import get_maxhrms_model_class
+from maxhrms_views.cbv_methods import (
     EmployeeScopeMixin,
     hx_request_required,
     login_required,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from leave.filters import LeaveRequestFilter
@@ -63,7 +63,7 @@ class LeaveRequestsView(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("leave.view_leaverequest"), name="dispatch")
-class LeaveRequestsListView(HorillaListView):
+class LeaveRequestsListView(MaxhrmsListView):
     """
     Lits view of the page
     """
@@ -122,7 +122,7 @@ class LeaveRequestsListView(HorillaListView):
         rows = [row for row in page if row.end_date is not None]
         if not rows:
             return
-        Schedule = get_horilla_model_class(
+        Schedule = get_maxhrms_model_class(
             app_label="recruitment", model="interviewschedule"
         )
         interview_dates = defaultdict(list)
@@ -134,9 +134,9 @@ class LeaveRequestsListView(HorillaListView):
             ],
         ).values_list("employee_id", "interview_date"):
             interview_dates[employee_id].append(interview_date)
-        cache = getattr(request, "_horilla_interview_clash_cache", None)
+        cache = getattr(request, "_maxhrms_interview_clash_cache", None)
         if cache is None:
-            cache = request._horilla_interview_clash_cache = {}
+            cache = request._maxhrms_interview_clash_cache = {}
         for row in rows:
             cache[(row.employee_id_id, row.start_date, row.end_date)] = any(
                 row.start_date <= interview_date <= row.end_date
@@ -292,7 +292,7 @@ class LeaveRequestsListView(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("leave.view_leaverequest"), name="dispatch")
-class LeaveRequestsNavView(HorillaNavView):
+class LeaveRequestsNavView(MaxhrmsNavView):
     """
     nav bar
     """
@@ -376,7 +376,7 @@ class LeaveRequestsNavView(HorillaNavView):
     filter_body_template = "cbv/leave_requests/filter.html"
     filter_form_context_name = "form"
     search_swap_target = "#listContainer"
-    # Modern slide-over filter panel (horilla_nav.html's .oh-filter-modern
+    # Modern slide-over filter panel (maxhrms_nav.html's .oh-filter-modern
     # styles) -- same treatment as every other panel this session.
     # LeaveRequestFilter.ajax_fields carries the AJAX-loaded comboboxes
     # this needs.
@@ -448,7 +448,7 @@ class LeaveRequestsExportNav(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("leave.view_leaverequest"), name="dispatch")
-class LeaveRequestsDetailView(HorillaDetailedView):
+class LeaveRequestsDetailView(MaxhrmsDetailedView):
     """
     detail view of page
     """
@@ -514,7 +514,7 @@ class LeaveRequestsDetailView(HorillaDetailedView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("leave.add_leaverequest"), name="dispatch")
-class LeaveRequestFormView(EmployeeScopeMixin, HorillaFormView):
+class LeaveRequestFormView(EmployeeScopeMixin, MaxhrmsFormView):
     """
     form view
     """
@@ -782,7 +782,7 @@ class LeaveClashListView(LeaveRequestsListView):
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
-        queryset = HorillaListView.get_queryset(self)
+        queryset = MaxhrmsListView.get_queryset(self)
         pk = self.kwargs.get("pk")
         record = LeaveRequest.objects.filter(id=pk).first()
         if not record:

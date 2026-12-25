@@ -22,19 +22,19 @@ from base.methods import closest_numbers, eval_validate, paginator_qry, sortby
 from base.models import Department, JobPosition
 from base.views import general_settings
 from employee.models import Employee
-from horilla import horilla_middlewares
-from horilla.decorators import (
+from maxhrms import maxhrms_middlewares
+from maxhrms.decorators import (
     hx_request_required,
     login_required,
     manager_can_enter,
     owner_can_enter,
     permission_required,
 )
-from horilla.group_by import group_by_queryset as group_by
-from horilla.http.response import HorillaRedirect
-from horilla.methods import get_horilla_model_class
-from horilla_auth.models import HorillaUser
-from horilla_views.generic.cbv.views import HorillaFormView
+from maxhrms.group_by import group_by_queryset as group_by
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms.methods import get_maxhrms_model_class
+from maxhrms_auth.models import MaxhrmsUser
+from maxhrms_views.generic.cbv.views import MaxhrmsFormView
 from notifications.signals import notify
 from offboarding.decorators import (
     any_manager_can_enter,
@@ -95,7 +95,7 @@ def any_manager(employee: Employee):
 
 def pipeline_grouper(filters={}, offboardings=[]):
     groups = []
-    request = getattr(horilla_middlewares._thread_locals, "request", None)
+    request = getattr(maxhrms_middlewares._thread_locals, "request", None)
     for offboarding in offboardings:
         employees = []
         stages = PipelineStageFilter(
@@ -264,7 +264,7 @@ def create_offboarding(request):
                 redirect=reverse("offboarding-pipeline"),
             )
 
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
     return render(
         request,
@@ -320,7 +320,7 @@ def create_stage(request):
                 icon="people-circle",
                 redirect=reverse("offboarding-pipeline"),
             )
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
     return render(request, "offboarding/stage/form.html", {"form": form})
 
@@ -333,7 +333,7 @@ def update_stage_order(request, pk):
     """
     offboarding = Offboarding.find(pk)
     if not offboarding:
-        return HorillaRedirect(request, message=_("Offboarding not found"))
+        return MaxhrmsRedirect(request, message=_("Offboarding not found"))
 
     if request.method == "POST":
         try:
@@ -403,7 +403,7 @@ def add_employee(request):
                     redirect=reverse("offboarding-pipeline"),
                     icon="information",
                 )
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
     return render(request, "offboarding/employee/form.html", {"form": form})
 
@@ -421,7 +421,7 @@ def delete_employee(request):
         messages.success(request, _("Offboarding employee deleted"))
         notify.send(
             request.user.employee_get,
-            recipient=HorillaUser.objects.filter(
+            recipient=MaxhrmsUser.objects.filter(
                 id__in=instances.values_list("employee_id__employee_user_id", flat=True)
             ),
             verb=gettext_noop("You have been removed from the offboarding"),
@@ -449,7 +449,7 @@ def delete_stage(request):
             messages.error(request, _("Stage not found"))
     except OverflowError:
         messages.error(request, _("Stage not found"))
-    return HorillaRedirect(request)
+    return MaxhrmsRedirect(request)
 
 
 def _blocked_required_tasks_message(employees, stage):
@@ -539,7 +539,7 @@ def change_stage(request):
     employee_ids = employees.values_list("employee_id__id", flat=True)
     # Saved one at a time rather than through a queryset update(), because
     # update() skips save() and therefore sync_login_access(). Authentication
-    # reads HorillaUser.is_active, not Employee.is_active, so updating in bulk
+    # reads MaxhrmsUser.is_active, not Employee.is_active, so updating in bulk
     # archived the employee record while leaving the person's login working --
     # and the API issues 30-day refresh tokens, so a leaver kept API access for
     # up to a month. Syncing both directions also means moving someone back out
@@ -563,7 +563,7 @@ def change_stage(request):
     )
     notify.send(
         request.user.employee_get,
-        recipient=HorillaUser.objects.filter(
+        recipient=MaxhrmsUser.objects.filter(
             id__in=employees.values_list("employee_id__employee_user_id", flat=True)
         ),
         verb=gettext_noop("Offboarding stage has been changed"),
@@ -603,7 +603,7 @@ def change_offboarding_stage(request):
 
     blocked_message = _blocked_required_tasks_message(employees, stage)
     if blocked_message:
-        return HorillaFormView.HttpResponse(
+        return MaxhrmsFormView.HttpResponse(
             script=(
                 "Swal.fire({"
                 f"icon: 'error', title: {json.dumps(str(_('Cannot Change Stage')))}, "
@@ -634,7 +634,7 @@ def change_offboarding_stage(request):
     )
     notify.send(
         request.user.employee_get,
-        recipient=HorillaUser.objects.filter(
+        recipient=MaxhrmsUser.objects.filter(
             id__in=employees.values_list("employee_id__employee_user_id", flat=True)
         ),
         verb=gettext_noop("Offboarding stage has been changed"),
@@ -645,7 +645,7 @@ def change_offboarding_stage(request):
     for item in groups:
         setattr(item["offboarding"], "stages", item["stages"])
 
-    return HorillaFormView.HttpResponse()
+    return MaxhrmsFormView.HttpResponse()
 
 
 @login_required
@@ -692,10 +692,10 @@ def add_note(request):
     """
     employee_id = request.GET.get("employee_id")
     if not employee_id:
-        return HorillaRedirect(request, message=_("Missing required parameter."))
+        return MaxhrmsRedirect(request, message=_("Missing required parameter."))
     employee = OffboardingEmployee.find(employee_id)
     if not employee:
-        return HorillaRedirect(request, message=_("Employee not found."))
+        return MaxhrmsRedirect(request, message=_("Employee not found."))
     form = NoteForm()
     if request.method == "POST":
         form = NoteForm(request.POST, request.FILES)
@@ -726,7 +726,7 @@ def offboarding_note_delete(request, note_id):
         note.delete()
         messages.success(request, _("The note has been successfully deleted."))
     except OffboardingNote.DoesNotExist:
-        return HorillaRedirect(request, message=_("Note not found."))
+        return MaxhrmsRedirect(request, message=_("Note not found."))
     return HttpResponse(script)
 
 
@@ -796,7 +796,7 @@ def update_task_status(request, *args, **kwargs):
     task_id = request.GET.get("task_id")
     status = request.GET.get("task_status")
     if not task_id or not status or not stage_id or not employee_ids:
-        return HorillaRedirect(request, message=_("Missing required parameters."))
+        return MaxhrmsRedirect(request, message=_("Missing required parameters."))
     employee_task = EmployeeTask.objects.filter(
         employee_id__id__in=employee_ids, task_id__id=task_id
     )
@@ -804,7 +804,7 @@ def update_task_status(request, *args, **kwargs):
     messages.success(request, _("Task status updated successfully..."))
     notify.send(
         request.user.employee_get,
-        recipient=HorillaUser.objects.filter(
+        recipient=MaxhrmsUser.objects.filter(
             id__in=employee_task.values_list(
                 "task_id__managers__employee_user_id", flat=True
             )
@@ -815,7 +815,7 @@ def update_task_status(request, *args, **kwargs):
     )
     stage = OffboardingStage.find(stage_id)
     if not stage:
-        return HorillaRedirect(request, message=_("Stage not found"))
+        return MaxhrmsRedirect(request, message=_("Stage not found"))
     stage_forms = {}
     stage_forms[str(stage.offboarding_id.id)] = StageSelectForm(
         offboarding=stage.offboarding_id
@@ -845,7 +845,7 @@ def task_assign(request):
     employees = OffboardingEmployee.objects.filter(id__in=employee_ids)
     task = OffboardingTask.find(task_id)
     if not task:
-        return HorillaRedirect(request, message=_("Task not found"))
+        return MaxhrmsRedirect(request, message=_("Task not found"))
     failed = []
     for employee in employees:
         try:
@@ -969,7 +969,7 @@ def request_view(request):
 def request_single_view(request, id):
     letter = ResignationLetter.find(id)
     if not letter:
-        return HorillaRedirect(request, message=_("Resignation letter not found"))
+        return MaxhrmsRedirect(request, message=_("Resignation letter not found"))
     context = {
         "letter": letter,
     }
@@ -1072,7 +1072,7 @@ def resignation_tab(request, pk):
 def resignation_list_swap_response(original_request):
     """
     Render the resignation list CBV fragment for hx-target=\"#listContainer\" swaps.
-    Subrequest keeps session (Horilla CACHE filters) without relying on client-side JS reload.
+    Subrequest keeps session (Maxhrms CACHE filters) without relying on client-side JS reload.
     """
     from django.test import RequestFactory
 
@@ -1191,7 +1191,7 @@ def create_resignation_request(request):
                     "A rejected resignation letter cannot be modified. Only deletion is allowed."
                 ),
             )
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
         if not (
             request.user.has_perm("offboarding.change_resignationletter")
             or instance.employee_id == request.user.employee_get
@@ -1203,7 +1203,7 @@ def create_resignation_request(request):
         if form.is_valid():
             if form.save() is not None:
                 messages.success(request, _("Resignation letter saved"))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
 
     return render(request, "offboarding/resignation/form.html", {"form": form})
 
@@ -1220,7 +1220,7 @@ def update_status(request):
     employee_id = request.GET.get("employee_id")
     offboarding_id = request.GET.get("offboarding_id")
     contract_notice_end_date = (
-        get_horilla_model_class(app_label="payroll", model="contract")
+        get_maxhrms_model_class(app_label="payroll", model="contract")
         .objects.filter(employee_id=employee_id, contract_status="active")
         .first()
         if apps.is_installed("payroll")
@@ -1348,7 +1348,7 @@ def cancel_resignation_request(request, id):
     denied = _resignation_cancel_denied(request, letter)
     if denied:
         messages.error(request, denied)
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     direct = letter.status == "requested"
     form = ResignationCancelForm(request.POST or None)
     if request.method == "GET" or not form.is_valid():
@@ -1368,7 +1368,7 @@ def cancel_resignation_request(request, id):
         letter, error = request_resignation_cancellation(id, reason)
     if error:
         messages.error(request, error)
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     if direct:
         messages.success(request, _("Resignation request cancelled"))
     else:
@@ -1387,7 +1387,7 @@ def cancel_resignation_request(request, id):
                     redirect=reverse("resignation-request-view")
                     + "?status=cancellation_requested",
                 )
-    return HorillaRedirect(request)
+    return MaxhrmsRedirect(request)
 
 
 @login_required
@@ -1406,7 +1406,7 @@ def decide_resignation_cancellation_request(request, id, action):
     letter = ResignationLetter.objects.filter(id=id).first()
     if letter is None:
         messages.error(request, _("Resignation request not found."))
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     if (
         not request.user.is_superuser
         and letter.employee_id.employee_user_id_id == request.user.id
@@ -1415,16 +1415,16 @@ def decide_resignation_cancellation_request(request, id, action):
             request,
             _("You cannot decide on the cancellation of your own resignation."),
         )
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     if letter.status != "cancellation_requested":
         messages.error(
             request, _("This resignation request has no pending cancellation request.")
         )
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     letter, error = decide_resignation_cancellation(id, approve)
     if error:
         messages.error(request, error)
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     if approve:
         messages.success(
             request,
@@ -1449,7 +1449,7 @@ def decide_resignation_cancellation_request(request, id, action):
             icon="information",
             redirect="#",
         )
-    return HorillaRedirect(request)
+    return MaxhrmsRedirect(request)
 
 
 @login_required
@@ -1524,7 +1524,7 @@ def get_notice_period(request):
     """
     employee_id = request.GET.get("employee_id")
     if apps.is_installed("payroll"):
-        Contract = get_horilla_model_class(app_label="payroll", model="contract")
+        Contract = get_maxhrms_model_class(app_label="payroll", model="contract")
         employee_contract = (
             (
                 Contract.objects.order_by("-id")
@@ -1585,7 +1585,7 @@ def offboarding_dashboard(request):
 
     onboarding_employees = []
     if apps.is_installed("recruitment"):
-        Candidate = get_horilla_model_class("recruitment", "candidate")
+        Candidate = get_maxhrms_model_class("recruitment", "candidate")
         onboarding_employees = Candidate.objects.filter(
             onboarding_stage__isnull=False, converted_employee_id__isnull=True
         )
@@ -1640,7 +1640,7 @@ if apps.is_installed("asset"):
         """
         This method is used to render the employee assets table page in the dashboard.
         """
-        AssetAssignment = get_horilla_model_class(
+        AssetAssignment = get_maxhrms_model_class(
             app_label="asset", model="assetassignment"
         )
 
@@ -1668,7 +1668,7 @@ if apps.is_installed("pms"):
         This method is used to render the employee assets table page in the dashboard.
         """
 
-        Feedback = get_horilla_model_class(app_label="pms", model="feedback")
+        Feedback = get_maxhrms_model_class(app_label="pms", model="feedback")
 
         offboarding_employees = OffboardingEmployee.objects.entire().values_list(
             "employee_id__id", "notice_period_starts"

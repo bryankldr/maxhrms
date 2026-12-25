@@ -10,15 +10,15 @@ from django.views.generic import View
 
 from dynamic_fields import forms, models
 from dynamic_fields.methods import structured
-from horilla.decorators import login_required, permission_required
-from horilla_views.generic.cbv.views import HorillaFormView
+from maxhrms.decorators import login_required, permission_required
+from maxhrms_views.generic.cbv.views import MaxhrmsFormView
 
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(
-    permission_required("horilla_automations.change_mailautomation"), name="dispatch"
+    permission_required("maxhrms_automations.change_mailautomation"), name="dispatch"
 )
-class ChoiceFormView(HorillaFormView):
+class ChoiceFormView(MaxhrmsFormView):
     """
     ChoiceFormView
     """
@@ -30,9 +30,9 @@ class ChoiceFormView(HorillaFormView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(
-    permission_required("horilla_automations.change_mailautomation"), name="dispatch"
+    permission_required("maxhrms_automations.change_mailautomation"), name="dispatch"
 )
-class DynamicFieldFormView(HorillaFormView):
+class DynamicFieldFormView(MaxhrmsFormView):
     """
     DynamicFieldFormView
     """
@@ -63,7 +63,7 @@ class DynamicFieldFormView(HorillaFormView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(
-    permission_required("horilla_automations.change_mailautomation"), name="dispatch"
+    permission_required("maxhrms_automations.change_mailautomation"), name="dispatch"
 )
 class RemoveDf(View):
     """

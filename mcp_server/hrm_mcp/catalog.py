@@ -1,6 +1,6 @@
 """Endpoint catalog for the MAX HRMS API.
 
-Generated from horilla_api/api_urls/*/urls.py — 348 URL shapes.
+Generated from maxhrms_api/api_urls/*/urls.py — 348 URL shapes.
 Trailing-slash presence matches the real Django patterns (52 paths
 have no trailing slash, e.g. /attendance/checking-in).
 Each named tool wraps one path; pass method= to override the default

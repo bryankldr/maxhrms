@@ -23,7 +23,7 @@ Annual Leave   2026-11-19   2026-11-24   6.0   Requested
 ![My Leave requests list with 6.0 requested days highlighted for Lena Fischer's Annual Leave request](../media/my-leave-requests-weekend-counted.png)
 *Saturday 21 and Sunday 22 November are counted. Sample data.*
 
-This question was asked in [horilla-hr #414](https://github.com/horilla/horilla-hr/issues/414).
+This question was asked in [maxhrms-hr #414](https://github.com/maxhrms/maxhrms-hr/issues/414).
 
 ::: info Scope
 Verified for Maya Chen (administrator) and Lena Fischer (employee).

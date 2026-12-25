@@ -24,13 +24,13 @@ from base.methods import (
 )
 from base.models import RotatingWorkTypeAssign
 from employee.models import Employee
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import hx_request_required, login_required
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import hx_request_required, login_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from notifications.signals import notify
@@ -50,7 +50,7 @@ class RotatingWorkRequestView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class GeneralParent(HorillaListView):
+class GeneralParent(MaxhrmsListView):
     """
     main parent class for list view
     """
@@ -140,7 +140,7 @@ class RotatingWorkListView(GeneralParent):
 @method_decorator(
     manager_can_enter("base.view_rotatingworktypeassign"), name="dispatch"
 )
-class RotatingWorkNavView(HorillaNavView):
+class RotatingWorkNavView(MaxhrmsNavView):
     """
     Nav view of the page
     """
@@ -219,7 +219,7 @@ class RotatingWorkNavView(HorillaNavView):
     filter_form_context_name = "form"
     search_swap_target = "#listContainer"
     # Modern slide-over filter panel (generic/inline_nav.html's own
-    # {% if modern_filter %} branch, mirroring horilla_nav.html's
+    # {% if modern_filter %} branch, mirroring maxhrms_nav.html's
     # .oh-filter-modern styles) -- same treatment as every other panel
     # this session. RotatingWorkTypeAssignFilter.ajax_fields carries the
     # AJAX-loaded comboboxes this needs.
@@ -243,7 +243,7 @@ class RotatingWorkNavView(HorillaNavView):
 @method_decorator(
     manager_can_enter("base.view_rotatingworktypeassign"), name="dispatch"
 )
-class RotatingWorkDetailView(HorillaDetailedView):
+class RotatingWorkDetailView(MaxhrmsDetailedView):
     """
     Detail view of page
     """
@@ -309,7 +309,7 @@ class RotatingWorkExport(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("base.add_rotatingworktypeassign"), name="dispatch")
-class RotatingWorkTypeFormView(HorillaFormView):
+class RotatingWorkTypeFormView(MaxhrmsFormView):
     """
     form view
     """
@@ -386,7 +386,7 @@ class RotatingWorkTypeFormView(HorillaFormView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("base.add_rotatingworktypeassign"), name="dispatch")
-class RotatingWorkTypeDuplicateForm(HorillaFormView):
+class RotatingWorkTypeDuplicateForm(MaxhrmsFormView):
     """
     duplicate from view
     """
@@ -422,6 +422,6 @@ class RotatingWorkTypeDuplicateForm(HorillaFormView):
             message = _("Rotating Work Assign Created")
             messages.success(self.request, message)
             form.save()
-            return HorillaRedirect(self.request)
+            return MaxhrmsRedirect(self.request)
 
         return self.form_invalid(form)

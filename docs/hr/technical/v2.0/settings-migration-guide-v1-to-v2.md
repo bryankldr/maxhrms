@@ -12,9 +12,9 @@ In version 2, we've restructured our Django settings to follow a modular approac
 ```
 | project/
 ├── settings.py
-├── horilla_apps.py
-├── horilla_settings.py
-├── horilla_context_processors.py
+├── maxhrms_apps.py
+├── maxhrms_settings.py
+├── maxhrms_context_processors.py
 └── rest_conf.py
 ```
 
@@ -36,8 +36,8 @@ In version 2, we've restructured our Django settings to follow a modular approac
 Before upgrading, review the files where you made custom changes in v1:
 
 * **`settings.py`** \- Core Django settings  
-* **`horilla_apps.py`** \- Application configurations  
-* **`horilla_settings.py`** \- Project-specific settings
+* **`maxhrms_apps.py`** \- Application configurations  
+* **`maxhrms_settings.py`** \- Project-specific settings
 
 Make note of all variables you modified or added.
 
@@ -88,13 +88,13 @@ SECRET_KEY = 'your-custom-secret-key'
 
 ---
 
-#### **For settings previously in `horilla_apps.py`:**
+#### **For settings previously in `maxhrms_apps.py`:**
 
 Move any custom app configurations to `local_settings.py`.
 
 **Example:**
 ```python
-# Old: horilla_apps.py
+# Old: maxhrms_apps.py
 INSTALLED_APPS += [
     'your_custom_app',
 ]
@@ -112,13 +112,13 @@ TWO_FACTORS_AUTHENTICATION = True
 ```
 ---
 
-#### **For settings previously in `horilla_settings.py`:**
+#### **For settings previously in `maxhrms_settings.py`:**
 
 Move all custom project-specific settings to `local_settings.py`.
 
 **Example:**
 ```python
-# Old: horilla_settings.py
+# Old: maxhrms_settings.py
 CUSTOM_FEATURE_ENABLED = True
 MAX_UPLOAD_SIZE = 10485760
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
@@ -159,7 +159,7 @@ SECRET_KEY = 'my-secret-key'
 ```
 | :---- |
 
-**horilla\_apps.py:**
+**maxhrms\_apps.py:**
 
 ```python
 INSTALLED_APPS += ['custom_reports']
@@ -169,7 +169,7 @@ TWO_FACTORS_AUTHENTICATION = True
 ```
 
 
-**horilla\_settings.py:**
+**maxhrms\_settings.py:**
 
 ```python
 CUSTOM_ATTRS= “your_custom_attrs”

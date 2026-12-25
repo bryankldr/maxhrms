@@ -1,7 +1,7 @@
 
 # CBV Decorators
 
-This document provides detailed descriptions and usage guidelines for the class based decorators implemented in `horilla_views/methods.py` within the MAX HRMS project. These methods serve various purposes, including managing user permissions,  and processing requests. Each decorator method is accompanied by its signature, a brief overview of its functionality.
+This document provides detailed descriptions and usage guidelines for the class based decorators implemented in `maxhrms_views/methods.py` within the MAX HRMS project. These methods serve various purposes, including managing user permissions,  and processing requests. Each decorator method is accompanied by its signature, a brief overview of its functionality.
 
 
 
@@ -26,11 +26,11 @@ This document provides detailed descriptions and usage guidelines for the class 
 **Example Usage:**
 ```python
 from django.utils.decorators import method_decorator
-from horilla_views.methods import login_required
-from horilla_views.generic.cbv.views import HorillaListView
+from maxhrms_views.methods import login_required
+from maxhrms_views.generic.cbv.views import MaxhrmsListView
 
 @method_decorator(login_required, name="dispatch")
-class EmployeeList(HorillaListView):
+class EmployeeList(MaxhrmsListView):
     ...
 
 ```

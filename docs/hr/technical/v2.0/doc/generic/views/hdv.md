@@ -1,13 +1,13 @@
 # MAX HRMS Detailed View (HDV)
 
-`HorillaDetailedView` is a Django `DetailView` class that provides a detailed view of an instance with support for navigation, actions, and caching.
+`MaxhrmsDetailedView` is a Django `DetailView` class that provides a detailed view of an instance with support for navigation, actions, and caching.
 
 ## Class Attributes
 
 | Attribute         | Type   | Description                                                                                                                               |
 | ----------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | **title**         | `str`  | Title of the view, shown in the template. Default is `"Detailed View"`.                                                                   |
-| **template_name** | `str`  | Template used for rendering the view. Default is `"generic/horilla_detailed_view.html"`.                                                  |
+| **template_name** | `str`  | Template used for rendering the view. Default is `"generic/maxhrms_detailed_view.html"`.                                                  |
 | **header**        | `dict` | Dictionary containing `title` and `subtitle` for the view header. Default is `{"title": "MAX HRMS", "subtitle": "MAX HRMS Detailed View"}`. |
 | **body**          | `list` | List defining the content of the body section, can be customized with specific content sections.                                          |
 | **action_method** | `list` | Custom model method that render actions section for HDV                                                                                   |
@@ -19,10 +19,10 @@
 Here’s how to use `HDV` in MAX HRMS:
 
 ```python
-from horilla_views.generic.cbv.views import HorillaDetailedView
+from maxhrms_views.generic.cbv.views import MaxhrmsDetailedView
 from employee.models import Employee
 
-class EmployeeDetailedView(HorillaDetailedView):
+class EmployeeDetailedView(MaxhrmsDetailedView):
   """
   EmployeeDetailedView
   """
@@ -61,7 +61,7 @@ class EmployeeDetailedView(HorillaDetailedView):
 
 
 ## Action Method
-Action method in the HDV is used to render custom html section at the bottom of hdv. To do that You need to add a method in model that return the template using `render_template` method from `horilla_views.cbv_methods`
+Action method in the HDV is used to render custom html section at the bottom of hdv. To do that You need to add a method in model that return the template using `render_template` method from `maxhrms_views.cbv_methods`
 
 ```python
     action_method = "employee_actions"

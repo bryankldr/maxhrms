@@ -5,7 +5,7 @@ import re
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.models.models import Allowance, Deduction
 
 HX = {"HTTP_HX_REQUEST": "true"}
@@ -15,7 +15,7 @@ class ConfigurationListsTests(TestCase):
     def setUp(self):
         user = make_user("listsadmin", is_superuser=True)
         make_employee(
-            company=make_company("Lists Co"), email="lists@test.horilla", user=user
+            company=make_company("Lists Co"), email="lists@test.maxhrms", user=user
         )
         self.client.force_login(user)
         Allowance.objects.create(title="Plain Allowance Row", is_fixed=True, amount=10)
@@ -66,7 +66,7 @@ class AlwaysAppliedTabTests(TestCase):
     def setUp(self):
         user = make_user("aaadmin", is_superuser=True)
         make_employee(
-            company=make_company("Always Co"), email="always@test.horilla", user=user
+            company=make_company("Always Co"), email="always@test.maxhrms", user=user
         )
         self.client.force_login(user)
 
@@ -161,7 +161,7 @@ class ListColumnTests(TestCase):
     def setUp(self):
         user = make_user("colsadmin", is_superuser=True)
         make_employee(
-            company=make_company("Cols Co"), email="cols@test.horilla", user=user
+            company=make_company("Cols Co"), email="cols@test.maxhrms", user=user
         )
         self.client.force_login(user)
 
@@ -192,7 +192,7 @@ class ListColumnTests(TestCase):
 
     def test_applied_to_names_who_it_reaches(self):
         company = make_company("Applied Co")
-        adam = make_employee(company=company, email="adam-applied@test.horilla")
+        adam = make_employee(company=company, email="adam-applied@test.maxhrms")
         everyone = Allowance.objects.create(
             title="Cols Everyone",
             is_fixed=True,

@@ -41,7 +41,7 @@ def queue_export_email(
 
     ``company_id`` is the caller's selected company. It has to be passed in
     explicitly: the worker runs outside the request, so neither the session
-    nor the ``current_company_id`` ContextVar that HorillaCompanyManager
+    nor the ``current_company_id`` ContextVar that MaxhrmsCompanyManager
     scopes on is available to it. Without it the emailed workbook spans every
     company while its letterhead names one.
     """
@@ -50,7 +50,7 @@ def queue_export_email(
         try:
             import report.metrics  # noqa: F401
             from base.backends import ConfiguredEmailBackend
-            from horilla.horilla_middlewares import set_selected_company
+            from maxhrms.maxhrms_middlewares import set_selected_company
             from report.engine import filters_from_dict
             from report.export import export_csv, export_pdf, export_xlsx
             from report.registry import get_report, run_report

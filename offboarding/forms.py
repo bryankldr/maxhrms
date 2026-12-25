@@ -20,9 +20,9 @@ from base.methods import reload_queryset
 from employee.filters import EmployeeFilter
 from employee.forms import MultipleFileField
 from employee.models import Employee
-from horilla import horilla_middlewares
-from horilla_widgets.widgets.horilla_multi_select_field import HorillaMultiSelectField
-from horilla_widgets.widgets.select_widgets import HorillaMultiSelectWidget
+from maxhrms import maxhrms_middlewares
+from maxhrms_widgets.widgets.maxhrms_multi_select_field import MaxhrmsMultiSelectField
+from maxhrms_widgets.widgets.select_widgets import MaxhrmsMultiSelectWidget
 from notifications.signals import notify
 from offboarding.models import (
     EmployeeTask,
@@ -101,9 +101,9 @@ def _managers_field(form, label):
     Swap the plain managers multi-select for the employee picker widget the
     onboarding stage/task forms use (searchable, with the Filter button).
     """
-    form.fields["managers"] = HorillaMultiSelectField(
+    form.fields["managers"] = MaxhrmsMultiSelectField(
         queryset=Employee.objects.filter(is_active=True),
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -120,7 +120,7 @@ def _clean_managers(form):
     The picker posts raw ids, so drop the default field error and require at
     least one manager (same behaviour as the onboarding forms).
     """
-    if isinstance(form.fields["managers"], HorillaMultiSelectField):
+    if isinstance(form.fields["managers"], MaxhrmsMultiSelectField):
         form.errors.pop("managers", None)
         ids = form.data.getlist("managers")
         if not ids:
@@ -579,7 +579,7 @@ class ResignationLetterForm(ModelForm):
                 self.instance.employee_id.get_full_name() + "'s Resignation Letter"
             )
 
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
         if request and not request.user.has_perm("offboarding.add_resignationletter"):
             # A regular employee can only resign for themselves, so there is
             # nothing to choose: drop the field and bind the letter to them.
@@ -596,7 +596,7 @@ class ResignationLetterForm(ModelForm):
             self.fields.pop(field, None)
 
     def save(self, commit: bool = ...) -> Any:
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
         instance = self.instance
         if (
             not request.user.has_perm("offboarding.add_resignationletter")

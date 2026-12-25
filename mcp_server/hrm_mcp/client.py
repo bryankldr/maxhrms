@@ -1,4 +1,4 @@
-"""HTTP client for the Horilla REST API with JWT auto-refresh.
+"""HTTP client for the Maxhrms REST API with JWT auto-refresh.
 
 The backend rotates refresh tokens on every use (ROTATE_REFRESH_TOKENS +
 BLACKLIST_AFTER_ROTATION), so the rotated token is persisted back to .env —

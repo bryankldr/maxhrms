@@ -18,7 +18,7 @@ from unittest.mock import patch
 from django.test import TestCase
 
 from employee.models import Employee
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods import batch_run
 from payroll.models.models import (
     Allowance,
@@ -37,7 +37,7 @@ def day(n):
 class StructureTypeFixture(TestCase):
     def setUp(self):
         self.employee = make_employee(
-            company=make_company("Structure Co"), email="structure@test.horilla"
+            company=make_company("Structure Co"), email="structure@test.maxhrms"
         )
         Contract.objects.filter(employee_id=self.employee).delete()
 

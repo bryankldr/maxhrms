@@ -30,7 +30,7 @@ if (typeof i18nMessages === 'undefined') {
 }
 
 // Blanket safety net for every htmx request on the page, including
-// programmatic htmx.ajax() calls (e.g. HorillaTabView's tab-content loads)
+// programmatic htmx.ajax() calls (e.g. MaxhrmsTabView's tab-content loads)
 // that don't set their own hx-timeout. htmx's own default (0) never times
 // out a hung request, so without this a stalled server response leaves
 // the swap target empty indefinitely with no error ever surfacing.
@@ -252,7 +252,7 @@ function clearSelection(storeKey) {
 }
 
 /**
- * Clear list-row selections when switching Horilla tabs. Lists may use a
+ * Clear list-row selections when switching Maxhrms tabs. Lists may use a
  * custom store (#selectedTickets, etc.) instead of #selectedInstances — the
  * generic tab onclick used to only clear selectedInstances, so selections
  * from one tab (e.g. My Tickets) leaked into another (Suggested Tickets).
@@ -466,11 +466,11 @@ function syncBulkSelectAllCheckbox(viewId) {
 // The preference is still persisted server-side via the existing hx-get
 // (unchanged), but the visual change now applies instantly client-side, and
 // the reload that follows is skipped (see window.__skipNextToggleReload,
-// checked in horilla_list_table.html / group_by_table.html's
+// checked in maxhrms_list_table.html / group_by_table.html's
 // hx-on::after-request). Column *reordering* (drag-and-drop) still reloads
 // normally, since re-ordering actual table cells isn't a simple show/hide.
 function toggleColumnVisibility(checkboxEl, fieldName, visible) {
-    // Scope to this list only. HorillaTabView keeps visited tabs in the DOM,
+    // Scope to this list only. MaxhrmsTabView keeps visited tabs in the DOM,
     // so a global th[id$=...] lookup can match History (or any column) from
     // another tab and wrongly skip the reload this list needs.
     // Group-by tables also use .hlv-container; fall back to [data-list-path]
@@ -1121,7 +1121,7 @@ function htmxLoadIndicator(e) {}
 
 /**
  * Shared failure fallback for any lazy-loaded swap target (the nav filter
- * form's hx-get for list/card views, and HorillaTabView's own tab-content
+ * form's hx-get for list/card views, and MaxhrmsTabView's own tab-content
  * htmx.ajax() loads). Without this, a non-2xx response, a network failure,
  * or a hung request leaves the swap target exactly as it was (empty, on
  * first load) with no indication anything went wrong, indistinguishable
@@ -1179,7 +1179,7 @@ function htmxLoadFailIndicator(e, evt) {
  * unaffected and only the redundant refetch-on-restore is skipped.
  *
  * `selector` (e.g. "#listContainer") is reused verbatim by every
- * HorillaNavView/HorillaListView pair in the app, so a HorillaTabView page
+ * MaxhrmsNavView/MaxhrmsListView pair in the app, so a MaxhrmsTabView page
  * with more than one tab already loaded has several elements answering to it
  * at once -- a bare `document.querySelector` always grabs the FIRST one,
  * which belongs to whichever tab loaded earliest, not the tab this call is
@@ -1192,7 +1192,7 @@ function htmxLoadFailIndicator(e, evt) {
  * this look inside that one pane (its nearest `.oh-tabs__content` ancestor)
  * instead of the whole document, so each tab resolves its own target.
  *
- * A per-tab shell (generic/horilla_tab_content_shell.html,
+ * A per-tab shell (generic/maxhrms_tab_content_shell.html,
  * cbv/work_shift_tab/profile_tab_shell.html) renders `selector`'s container
  * with a ".animated-background" skeleton div already inside it, before its
  * Nav has even loaded -- so on a genuine first load the container already

@@ -23,7 +23,7 @@ Annual Leave   2026-11-19   2026-11-24   6.0   Requested
 ![Daftar Permohonan Cuti Saya dengan 6.0 hari diminta disorot untuk permohonan Annual Leave Lena Fischer](../media/my-leave-requests-weekend-counted.png)
 *Sabtu, 21 dan Minggu, 22 November dihitung. Data sampel.*
 
-Pertanyaan ini diajukan di [horilla-hr #414](https://github.com/horilla/horilla-hr/issues/414).
+Pertanyaan ini diajukan di [maxhrms-hr #414](https://github.com/maxhrms/maxhrms-hr/issues/414).
 
 ::: info Cakupan
 Diverifikasi untuk Maya Chen (administrator) dan Lena Fischer (karyawan).

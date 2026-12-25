@@ -6,7 +6,7 @@
 
 **Who:** The menu entry shows to people with the *view permission* permission. Changing a rule needs *change permission* (read from the product code). The administrator can open it; Ravi, Sofia and Tom were sent back to their dashboard.
 
-The menu calls this page **Menu Access Restrictions**, but the title on the page is **Default Accessibility** (hover the small ⓘ for "Limit default view access to horilla feature"). It does not hide ordinary menu items. It decides which regular employees may use a short list of employee-related features.
+The menu calls this page **Menu Access Restrictions**, but the title on the page is **Default Accessibility** (hover the small ⓘ for "Limit default view access to maxhrms feature"). It does not hide ordinary menu items. It decides which regular employees may use a short list of employee-related features.
 
 ![Default Accessibility list with seven features](media/settings-menu-access-restrictions.png)
 

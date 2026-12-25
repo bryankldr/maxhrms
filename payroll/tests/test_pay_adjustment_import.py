@@ -10,7 +10,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.methods.pay_adjustment_import import (
     HEADERS,
     MAX_ROWS,
@@ -29,13 +29,13 @@ class Fixture(TestCase):
     def setUp(self):
         self.company = make_company("Import Co")
         self.adam = make_employee(
-            company=self.company, email="adam-imp@test.horilla", first_name="Adam"
+            company=self.company, email="adam-imp@test.maxhrms", first_name="Adam"
         )
         self.bea = make_employee(
-            company=self.company, email="bea-imp@test.horilla", first_name="Bea"
+            company=self.company, email="bea-imp@test.maxhrms", first_name="Bea"
         )
         self.gone = make_employee(
-            company=self.company, email="gone-imp@test.horilla", first_name="Gone"
+            company=self.company, email="gone-imp@test.maxhrms", first_name="Gone"
         )
         for employee, badge in (
             (self.adam, "IMP001"),
@@ -317,7 +317,7 @@ class ImportViewTests(Fixture):
     def setUp(self):
         super().setUp()
         user = make_user("impadmin", is_superuser=True)
-        make_employee(company=self.company, email="impadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="impadmin@test.maxhrms", user=user)
         self.client.force_login(user)
 
     def sheet(self, *rows, name="sheet.xlsx"):
@@ -352,7 +352,7 @@ class ImportViewTests(Fixture):
 
     def test_without_permission_to_add_there_is_no_import(self):
         user = make_user("noadd", is_superuser=False)
-        make_employee(company=self.company, email="noadd@test.horilla", user=user)
+        make_employee(company=self.company, email="noadd@test.maxhrms", user=user)
         self.client.force_login(user)
         # A refused request gets the "no permission" fragment, not the page: no file box, no sheet.
         modal = self.client.get(reverse("pay-adjustment-import"), **HX)

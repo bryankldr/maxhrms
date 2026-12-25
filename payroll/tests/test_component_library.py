@@ -14,7 +14,7 @@ from unittest.mock import patch
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.component_library import COMPONENT_LIBRARY, library_rows, load_components
 from payroll.methods.payroll_run import payroll_calculation
 from payroll.models.models import Allowance, Contract, Deduction
@@ -152,7 +152,7 @@ class LoadedComponentsComputeTests(TestCase):
 
     def setUp(self):
         company = make_company("Lib Co")
-        self.employee = make_employee(company=company, email="lib@test.horilla")
+        self.employee = make_employee(company=company, email="lib@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         make_active_contract(self.employee, wage=30000.0)
 
@@ -224,7 +224,7 @@ class LibraryViewTests(TestCase):
     def setUp(self):
         user = make_user("libadmin", is_superuser=True)
         company = make_company("Lib View Co")
-        make_employee(company=company, email="libadmin@test.horilla", user=user)
+        make_employee(company=company, email="libadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
 
@@ -294,7 +294,7 @@ class LibraryPermissionTests(TestCase):
     def setUp(self):
         self.user = make_user("halfperms")
         company = make_company("Half Co")
-        make_employee(company=company, email="halfperms@test.horilla", user=self.user)
+        make_employee(company=company, email="halfperms@test.maxhrms", user=self.user)
         self.client.force_login(self.user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
 

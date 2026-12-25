@@ -30,11 +30,11 @@ from base.forms import RosterCellUpdateForm
 from base.methods import get_subordinate_employee_ids
 from base.models import CompanyLeaves, EmployeeShift, Holidays, Roster, RosterPublishLog
 from employee.models import Employee
-from horilla.decorators import hx_request_required
-from horilla.methods import handle_no_permission
-from horilla.week import week_start
-from horilla_views.cbv_methods import login_required, paginator_qry
-from horilla_views.generic.cbv.views import HorillaCardView, HorillaNavView
+from maxhrms.decorators import hx_request_required
+from maxhrms.methods import handle_no_permission
+from maxhrms.week import week_start
+from maxhrms_views.cbv_methods import login_required, paginator_qry
+from maxhrms_views.generic.cbv.views import MaxhrmsCardView, MaxhrmsNavView
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -92,7 +92,7 @@ class RosterHomeView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class RosterNavView(HorillaNavView):
+class RosterNavView(MaxhrmsNavView):
     nav_title = _("Roster Planner")
     template_name = "generic/inline_nav.html"
     search_url = reverse_lazy("roster-grid")
@@ -102,7 +102,7 @@ class RosterNavView(HorillaNavView):
     filter_form_context_name = "form"
     apply_first_filter = True
     # Modern slide-over filter panel (generic/inline_nav.html's own
-    # {% if modern_filter %} branch, mirroring horilla_nav.html's
+    # {% if modern_filter %} branch, mirroring maxhrms_nav.html's
     # .oh-filter-modern styles) -- same treatment as every other panel
     # this session. RosterFilter.ajax_fields carries the AJAX-loaded
     # Employee/Department comboboxes this needs.
@@ -148,7 +148,7 @@ class RosterNavView(HorillaNavView):
         # blank on first load (apply_first_filter submits the form empty)
         # while the grid behind them is in fact showing this week's data.
         # Set directly on the widget rather than passed as the form's
-        # `initial=` (which HorillaNavView's own filterset construction
+        # `initial=` (which MaxhrmsNavView's own filterset construction
         # doesn't expose a hook for), and only when nothing was actually
         # submitted -- an explicitly empty From/To after the user clears
         # it themselves must stay empty, not silently snap back to
@@ -166,7 +166,7 @@ class RosterNavView(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class RosterGridView(HorillaCardView):
+class RosterGridView(MaxhrmsCardView):
     model = Roster
     filter_class = RosterFilter
     template_name = "base/roster/roster_grid.html"

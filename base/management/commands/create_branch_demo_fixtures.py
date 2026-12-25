@@ -51,8 +51,8 @@ WAGE_BY_COMPANY = {NORTHWIND: 6500.0, MERIDIAN: 5200.0}
 # load_data/base_data.json points its own demo companies at -- so each
 # branch gets a distinct, real icon rather than the "no icon" fallback.
 ICON_BY_COMPANY = {
-    NORTHWIND: "base/icon/Horilla_1.png",
-    MERIDIAN: "base/icon/Horilla_2.png",
+    NORTHWIND: "base/icon/Maxhrms_1.png",
+    MERIDIAN: "base/icon/Maxhrms_2.png",
 }
 WEEKEND_CHECKINS_PER_COMPANY = 6
 # Employees per branch left out of the payroll run, so the dashboard has
@@ -1334,7 +1334,7 @@ class ExtrasMixin:
         from employee.models import Employee, EmployeeWorkInformation
         from payroll.models.models import Contract, FilingStatus
 
-        admin = Employee.objects.get(email="adam@horilla.com")
+        admin = Employee.objects.get(email="adam@maxhrms.com")
         Contract.objects.filter(employee_id=admin).delete()
         contract = Contract.objects.create(
             contract_name="Adam Admin — Standard",
@@ -1413,12 +1413,12 @@ class ExtrasMixin:
             EmployeeBankDetails,
             EmployeeWorkInformation,
         )
-        from horilla_documents.models import Document
+        from maxhrms_documents.models import Document
         from leave.models import AvailableLeave, LeaveType
         from pms.models import EmployeeKeyResult, EmployeeObjective, Objective
         from project.models import Task
 
-        admin = Employee.objects.filter(email="adam@horilla.com").first()
+        admin = Employee.objects.filter(email="adam@maxhrms.com").first()
         work_info = getattr(admin, "employee_work_info", None) if admin else None
         if not admin or not work_info or work_info.company_id_id != company.pk:
             return
@@ -1590,7 +1590,7 @@ class ExtrasMixin:
     def _document_requests_for(self, company, employees, today):
         """5 document requests in total, sent to 10 employees (5 per company),
         with a mix of request statuses."""
-        from horilla_documents.models import Document, DocumentRequest
+        from maxhrms_documents.models import Document, DocumentRequest
 
         statuses = ["approved", "requested", "rejected", "approved", "requested"]
         group = employees[:5]
@@ -2683,7 +2683,7 @@ class Command(ExtrasMixin, BaseCommand):
             EmployeeShiftDay,
             EmployeeShiftSchedule,
         )
-        from horilla.testkit import make_company
+        from maxhrms.testkit import make_company
 
         name = company_spec["name"]
         overrides = {k: v for k, v in company_spec.items() if k != "name"}
@@ -2734,23 +2734,23 @@ class Command(ExtrasMixin, BaseCommand):
 
     def _superuser(self, company):
         """
-        Adam Admin -- the same name Horilla's own load_data/user_data.json
+        Adam Admin -- the same name Maxhrms's own load_data/user_data.json
         seeds as pk=1 ("admin", is_superuser). ``flush`` wipes every
-        HorillaUser along with everything else, and a demo dataset nobody
+        MaxhrmsUser along with everything else, and a demo dataset nobody
         can log in to isn't actually usable, so it's recreated here rather
         than left for whoever runs this command to notice is missing.
         """
-        from horilla.testkit import make_employee, make_user
+        from maxhrms.testkit import make_employee, make_user
 
         user = make_user(
             "admin",
             password="admin",
-            email="adam@horilla.com",
+            email="adam@maxhrms.com",
             is_superuser=True,
         )
         make_employee(
             company=company,
-            email="adam@horilla.com",
+            email="adam@maxhrms.com",
             first_name="Adam",
             last_name="Admin",
             user=user,
@@ -2920,7 +2920,7 @@ class Command(ExtrasMixin, BaseCommand):
         shape exists.
         """
         from employee.models import Employee, EmployeeWorkInformation
-        from horilla.testkit import make_employee
+        from maxhrms.testkit import make_employee
         from payroll.models.models import Contract, FilingStatus
 
         # Income tax is only worked out for a contract with a filing status; one
@@ -2935,7 +2935,7 @@ class Command(ExtrasMixin, BaseCommand):
         # promoted to that department's head (reporting to Admin) the first
         # time that department is seen, everyone else in it reporting to
         # that head -- so the Organization Chart has more than a lone node.
-        admin_employee = Employee.objects.filter(email="adam@horilla.com").first()
+        admin_employee = Employee.objects.filter(email="adam@maxhrms.com").first()
         dept_heads = {}
         employees = []
         for i in range(EMPLOYEES_PER_COMPANY):
@@ -3769,7 +3769,7 @@ class Command(ExtrasMixin, BaseCommand):
 
         from base.models import ShiftRequest, WorkType, WorkTypeRequest
         from employee.models import EmployeeWorkInformation
-        from horilla_documents.models import Document
+        from maxhrms_documents.models import Document
 
         month_start = today.replace(day=1)
 
@@ -4942,14 +4942,14 @@ def _as_request():
     Stand in a request, for model code that expects to be inside one.
 
     Same helper as create_payroll_fixtures.py's own -- several payroll models
-    read the current user from thread-locals (HorillaModel.save() assigns it
+    read the current user from thread-locals (MaxhrmsModel.save() assigns it
     to created_by, and some signals notify request.user), and in a command
     there is nobody. A superuser is the right stand-in: a fixture is not
     being restricted by anybody's permissions.
     """
     from django.contrib.auth import get_user_model
 
-    from horilla.horilla_middlewares import _thread_locals
+    from maxhrms.maxhrms_middlewares import _thread_locals
 
     User = get_user_model()
     user = User.objects.filter(is_superuser=True).first()

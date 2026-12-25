@@ -39,21 +39,21 @@ from asset.models import (
 )
 from base.methods import filtersubordinates
 from employee.models import Employee
-from horilla.horilla_middlewares import _thread_locals
-from horilla.http.response import HorillaRedirect
-from horilla.methods import horilla_users_with_perms
-from horilla_views.cbv_methods import (
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms.methods import maxhrms_users_with_perms
+from maxhrms_views.cbv_methods import (
     login_required,
     owner_can_enter,
     permission_required,
 )
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
-    HorillaTabContentShell,
-    HorillaTabView,
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
+    MaxhrmsTabContentShell,
+    MaxhrmsTabView,
     TemplateView,
 )
 from notifications.signals import notify
@@ -79,7 +79,7 @@ class RequestAndAllocationView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AllocationList(HorillaListView):
+class AllocationList(MaxhrmsListView):
     """
     For both  asset allocation and asset tab
     """
@@ -122,7 +122,7 @@ class AllocationList(HorillaListView):
         data-toggle="oh-modal-toggle"
     """
 
-    # Mixed fields from both tabs' models; HorillaListView falls back silently
+    # Mixed fields from both tabs' models; MaxhrmsListView falls back silently
     # for whichever fields don't exist on the currently active tab's model.
     nested_group_by_fields = [
         ("requested_employee_id", _("Asset Request / Employee")),
@@ -214,7 +214,7 @@ class AssetAllocationList(AllocationList):
 
 
 @method_decorator(login_required, name="dispatch")
-class AssetRequestList(HorillaListView):
+class AssetRequestList(MaxhrmsListView):
     """
     Asset Request Tab
     """
@@ -301,7 +301,7 @@ class AssetRequestList(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AssetServiceRequestList(HorillaListView):
+class AssetServiceRequestList(MaxhrmsListView):
     """
     Service Request Tab -- every service request for managers with
     asset.change_assetassignment, otherwise only the user's own and their
@@ -432,7 +432,7 @@ class AssetAllocationDelete(DeleteView):
             asset_item.save()
         messages.success(request, _("Allocation deleted successfully"))
 
-        return HorillaFormView.HttpResponse()
+        return MaxhrmsFormView.HttpResponse()
 
 
 @method_decorator(login_required, name="dispatch")
@@ -452,7 +452,7 @@ class AssetRequestDelete(DeleteView):
         self.object.delete()
         messages.success(request, _("Asset request deleted successfully"))
 
-        return HorillaFormView.HttpResponse()
+        return MaxhrmsFormView.HttpResponse()
 
 
 def _query_for_tab(params, filter_class, all_filters):
@@ -487,7 +487,7 @@ def _query_for_tab(params, filter_class, all_filters):
 
 
 @method_decorator(login_required, name="dispatch")
-class RequestAndAllocationTab(HorillaTabView):
+class RequestAndAllocationTab(MaxhrmsTabView):
     """
     Tab View
     """
@@ -594,7 +594,7 @@ class RequestAndAllocationTab(HorillaTabView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AssetNav(HorillaNavView):
+class AssetNav(MaxhrmsNavView):
     """
     Independent Nav for the Asset tab. No create flow of its own (this tab
     just lists the logged-in employee's own allocations).
@@ -604,7 +604,7 @@ class AssetNav(HorillaNavView):
     filter_instance = CustomAssetFilter()
     filter_form_context_name = "form"
     filter_body_template = "cbv/request_and_allocation/asset_filter.html"
-    # Modern slide-over filter panel (generic/horilla_nav.html's {% if modern_filter %} branch).
+    # Modern slide-over filter panel (generic/maxhrms_nav.html's {% if modern_filter %} branch).
     modern_filter = True
 
     group_by_fields = [
@@ -620,7 +620,7 @@ class AssetNav(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AssetRequestNav(HorillaNavView):
+class AssetRequestNav(MaxhrmsNavView):
     """
     Independent Nav for the Asset Request tab.
     """
@@ -656,7 +656,7 @@ class AssetRequestNav(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AssetServiceRequestNav(HorillaNavView):
+class AssetServiceRequestNav(MaxhrmsNavView):
     """
     Independent Nav for the Service Request tab. No create flow of its
     own -- employees file a service request from their own My Assets tab.
@@ -690,7 +690,7 @@ class AssetServiceRequestNav(HorillaNavView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AssetAllocationNav(HorillaNavView):
+class AssetAllocationNav(MaxhrmsNavView):
     """
     Independent Nav for the Asset Allocation tab.
     """
@@ -733,25 +733,25 @@ class AssetAllocationNav(HorillaNavView):
             ]
 
 
-class AssetTabShell(HorillaTabContentShell):
+class AssetTabShell(MaxhrmsTabContentShell):
     nav_url_name = "req-alloc-asset-nav"
     container_id = "assetListContainer"
     tabs_root_id = "assetReqAllocContainer"
 
 
-class AssetRequestTabShell(HorillaTabContentShell):
+class AssetRequestTabShell(MaxhrmsTabContentShell):
     nav_url_name = "req-alloc-asset-request-nav"
     container_id = "assetRequestListContainer"
     tabs_root_id = "assetReqAllocContainer"
 
 
-class AssetAllocationTabShell(HorillaTabContentShell):
+class AssetAllocationTabShell(MaxhrmsTabContentShell):
     nav_url_name = "req-alloc-asset-allocation-nav"
     container_id = "assetAllocationListContainer"
     tabs_root_id = "assetReqAllocContainer"
 
 
-class AssetServiceRequestTabShell(HorillaTabContentShell):
+class AssetServiceRequestTabShell(MaxhrmsTabContentShell):
     nav_url_name = "req-alloc-service-request-nav"
     container_id = "assetServiceRequestListContainer"
     tabs_root_id = "assetReqAllocContainer"
@@ -766,7 +766,7 @@ class AssetServiceRequestTabShell(HorillaTabContentShell):
     ),
     name="dispatch",
 )
-class AssetDetailView(HorillaDetailedView):
+class AssetDetailView(MaxhrmsDetailedView):
     """
     detail view of asset tab
     """
@@ -804,7 +804,7 @@ class AssetDetailView(HorillaDetailedView):
     ),
     name="dispatch",
 )
-class AssetRequestDetailView(HorillaDetailedView):
+class AssetRequestDetailView(MaxhrmsDetailedView):
     """
     detail view of asset request tab
     """
@@ -841,7 +841,7 @@ class AssetRequestDetailView(HorillaDetailedView):
     ),
     name="dispatch",
 )
-class AssetAllocationDetailView(HorillaDetailedView):
+class AssetAllocationDetailView(MaxhrmsDetailedView):
     """
     detail view of asset allocation tab
     """
@@ -882,7 +882,7 @@ class AssetAllocationDetailView(HorillaDetailedView):
     ),
     name="dispatch",
 )
-class AssetServiceRequestHistoryView(HorillaDetailedView):
+class AssetServiceRequestHistoryView(MaxhrmsDetailedView):
     """
     Read-only view of every service request ever raised against one
     allocation, newest first -- opened from a button on that request's
@@ -917,7 +917,7 @@ class AssetServiceRequestHistoryView(HorillaDetailedView):
     ),
     name="dispatch",
 )
-class AssetServiceRequestDetailView(HorillaDetailedView):
+class AssetServiceRequestDetailView(MaxhrmsDetailedView):
     """
     Detail view of a single service request. Status is a stepper at the
     top right (self-submits back to this same view); notes accumulate
@@ -989,7 +989,7 @@ class AssetServiceRequestDetailView(HorillaDetailedView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AssetRequestCreateForm(HorillaFormView):
+class AssetRequestCreateForm(MaxhrmsFormView):
     """
     Create Asset request
     """
@@ -1009,7 +1009,7 @@ class AssetRequestCreateForm(HorillaFormView):
                 has_perm = request.user.has_perm("asset.change_assetrequest")
                 if not (is_owner or has_perm):
                     messages.error(request, _("You don't have permission."))
-                    return HorillaRedirect(request)
+                    return MaxhrmsRedirect(request)
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -1038,7 +1038,7 @@ class AssetRequestCreateForm(HorillaFormView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AssetServiceRequestCreateForm(HorillaFormView):
+class AssetServiceRequestCreateForm(MaxhrmsFormView):
     """
     Create Asset Service Request -- self-service, launched from an
     employee's own My Assets row.
@@ -1065,7 +1065,7 @@ class AssetServiceRequestCreateForm(HorillaFormView):
             messages.success(self.request, _("Service request raised successfully."))
             notify.send(
                 instance.requested_employee_id,
-                recipient=horilla_users_with_perms("asset.change_assetassignment"),
+                recipient=maxhrms_users_with_perms("asset.change_assetassignment"),
                 verb=gettext_noop(
                     "Service request for %(asset_id)s raised by %(employee)s"
                 ),
@@ -1082,7 +1082,7 @@ class AssetServiceRequestCreateForm(HorillaFormView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="asset.add_asset"), name="dispatch")
-class AssetAllocationFormView(HorillaFormView):
+class AssetAllocationFormView(MaxhrmsFormView):
     """
     Create Asset Allocation
     """
@@ -1095,7 +1095,7 @@ class AssetAllocationFormView(HorillaFormView):
         pk = kwargs.get("pk")
         if pk and not AssetAssignment.objects.filter(id=pk).exists():
             messages.error(request, _("Asset allocation not found."))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -1148,7 +1148,7 @@ class AssetAllocationFormView(HorillaFormView):
 @method_decorator(
     permission_required(perm="asset.add_assetassignment"), name="dispatch"
 )
-class AssetApproveFormView(HorillaFormView):
+class AssetApproveFormView(MaxhrmsFormView):
     """
     Create Asset Allocation
     """
@@ -1248,7 +1248,7 @@ class AssetRenewalView(TemplateView):
 @method_decorator(
     permission_required(perm="asset.change_assetassignment"), name="dispatch"
 )
-class AssetRenewalNav(HorillaNavView):
+class AssetRenewalNav(MaxhrmsNavView):
     """
     Nav bar for the asset renewal page.
     """
@@ -1268,7 +1268,7 @@ class AssetRenewalNav(HorillaNavView):
 @method_decorator(
     permission_required(perm="asset.change_assetassignment"), name="dispatch"
 )
-class ExpiringAssignmentList(HorillaListView):
+class ExpiringAssignmentList(MaxhrmsListView):
     """
     Lists active assignments whose asset expires within 30 days (or is already expired).
     """
@@ -1312,7 +1312,7 @@ class ExpiringAssignmentList(HorillaListView):
 @method_decorator(
     permission_required(perm="asset.change_assetassignment"), name="dispatch"
 )
-class AssetReassignFormView(HorillaFormView):
+class AssetReassignFormView(MaxhrmsFormView):
     """
     Modal form to swap the asset on an existing assignment to a replacement.
     """

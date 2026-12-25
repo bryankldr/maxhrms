@@ -8,7 +8,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from base.models import AttendanceAllowedIP
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 
 class EditAllowedIpTests(TestCase):
@@ -17,7 +17,7 @@ class EditAllowedIpTests(TestCase):
         cls.company = make_company("Acme")
         cls.admin_user = make_user("root", password="pw-not-real", is_superuser=True)
         make_employee(
-            company=cls.company, email="root@test.horilla", user=cls.admin_user
+            company=cls.company, email="root@test.maxhrms", user=cls.admin_user
         )
 
     def setUp(self):

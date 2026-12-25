@@ -16,13 +16,13 @@ from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
 from base.models import IntegrationApps
-from horilla.decorators import hx_request_required
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms.decorators import hx_request_required
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
 from recruitment.filters import RecruitmentFilter
@@ -117,7 +117,7 @@ class RecruitmentView(TemplateView):
 @method_decorator(
     permission_required(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class RecruitmentList(HorillaListView):
+class RecruitmentList(MaxhrmsListView):
     """
     List view of recruitment
     """
@@ -216,7 +216,7 @@ class RecruitmentList(HorillaListView):
 @method_decorator(
     permission_required(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class RecruitmentNav(HorillaNavView):
+class RecruitmentNav(MaxhrmsNavView):
     """
     For nav bar
     """
@@ -650,7 +650,7 @@ class RecruitmentCreationFormExtended(RecruitmentCreationForm):
 
 
 @method_decorator(login_required, name="dispatch")
-class RecruitmentNewSkillForm(HorillaFormView):
+class RecruitmentNewSkillForm(MaxhrmsFormView):
     """
     form view for add new skill
     """
@@ -673,7 +673,7 @@ class RecruitmentNewSkillForm(HorillaFormView):
 @method_decorator(
     permission_required(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class RecruitmentForm(HorillaFormView):
+class RecruitmentForm(MaxhrmsFormView):
     """
     Form View
     """
@@ -766,7 +766,7 @@ class RecruitmentForm(HorillaFormView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(hx_request_required, name="dispatch")
-class AddCandidateFormView(HorillaFormView):
+class AddCandidateFormView(MaxhrmsFormView):
     """
     form view for add candidate
     """
@@ -866,7 +866,7 @@ class RecruitmentFormDuplicate(RecruitmentForm):
 @method_decorator(
     permission_required(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class RecruitmentDetailView(HorillaDetailedView):
+class RecruitmentDetailView(MaxhrmsDetailedView):
     """
     detail view of page
     """

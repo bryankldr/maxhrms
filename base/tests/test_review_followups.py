@@ -23,7 +23,7 @@ from employee.models import (
     EmployeeWorkInformation,
     NoteFiles,
 )
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from leave.models import (
     LeaveAllocationRequest,
     LeaveallocationrequestComment,
@@ -49,11 +49,11 @@ class Base(TestCase):
         self.company = make_company("Followup Co")
         self.manager_user = make_user("fumanager")
         self.manager = make_employee(
-            company=self.company, email="fumanager@test.horilla", user=self.manager_user
+            company=self.company, email="fumanager@test.maxhrms", user=self.manager_user
         )
-        self.report = make_employee(company=self.company, email="fureport@test.horilla")
+        self.report = make_employee(company=self.company, email="fureport@test.maxhrms")
         self.stranger = make_employee(
-            company=self.company, email="fustranger@test.horilla"
+            company=self.company, email="fustranger@test.maxhrms"
         )
         self._manage(self.manager, self.report)
         self.client.force_login(self.manager_user)
@@ -207,7 +207,7 @@ class MonthlySummaryReadTests(Base):
         super().setUp()
         self.plain_user = make_user("fuplain")
         self.plain = make_employee(
-            company=self.company, email="fuplain@test.horilla", user=self.plain_user
+            company=self.company, email="fuplain@test.maxhrms", user=self.plain_user
         )
         self.client.force_login(self.plain_user)
 
@@ -259,7 +259,7 @@ class RotatingImportNestedTests(Base):
     def test_a_report_of_a_report_is_in_scope(self):
         from django.core.files.uploadedfile import SimpleUploadedFile
 
-        grandchild = make_employee(company=self.company, email="fugrand@test.horilla")
+        grandchild = make_employee(company=self.company, email="fugrand@test.maxhrms")
         self._manage(self.report, grandchild)
         Employee.objects.filter(pk=grandchild.pk).update(badge_id="B-GRAND")
         csv = (
@@ -320,7 +320,7 @@ class LeaveRequestApproverTests(Base):
         LeaveRequestConditionApproval.objects.create(
             sequence=1, leave_request_id=leave, manager_id=self.manager
         )
-        other = make_employee(company=self.company, email="fuother@test.horilla")
+        other = make_employee(company=self.company, email="fuother@test.maxhrms")
         url = reverse("request-update", kwargs={"pk": leave.pk})
         response = self.client.post(url, {"employee_id": [other.pk]}, **HX)
         self.assertDenied(response)

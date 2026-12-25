@@ -20,7 +20,7 @@ from unittest.mock import patch
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.methods import compute_salary_on_period, get_daily_salary
 from payroll.models.models import Contract
 from payroll.tests.factories_payroll import make_active_contract
@@ -39,7 +39,7 @@ AUGUST = {
 class DailyAmountFollowsTheContractTests(TestCase):
     def setUp(self):
         company = make_company("LOP Co")
-        self.employee = make_employee(company=company, email="lop@test.horilla")
+        self.employee = make_employee(company=company, email="lop@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def _contract(self, **kwargs):
@@ -106,7 +106,7 @@ class AttendanceBranchUsesTheSameRuleTests(TestCase):
 
     def setUp(self):
         company = make_company("LOP Branch Co")
-        self.employee = make_employee(company=company, email="lopb@test.horilla")
+        self.employee = make_employee(company=company, email="lopb@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def _run(self, **contract_kwargs):

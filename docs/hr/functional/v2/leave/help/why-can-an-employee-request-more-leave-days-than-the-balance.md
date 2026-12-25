@@ -28,7 +28,7 @@ To reproduce it, sign in as Ravi:
 ![My Leave requests page for Ravi Menon with the Annual Leave card at 18.0 and three Requested rows highlighted](../media/my-leave-requests-three-pending-requests.png)
 *Three requests, 19 days in all, against 18.0 available. Sample data.*
 
-This is the situation described in [horilla-hr #751](https://github.com/horilla/horilla-hr/issues/751), where an employee with 2 days left can send more than one request for those days. The thread says a check was added; in this 2.4.0 installation, pending requests are not added up.
+This is the situation described in [maxhrms-hr #751](https://github.com/maxhrms/maxhrms-hr/issues/751), where an employee with 2 days left can send more than one request for those days. The thread says a check was added; in this 2.4.0 installation, pending requests are not added up.
 
 ::: info Scope
 Verified for Ravi Menon (employee), Lena Fischer (employee) and Daniel Okafor (HR Manager).

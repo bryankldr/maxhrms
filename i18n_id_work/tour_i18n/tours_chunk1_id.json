@@ -7,7 +7,7 @@
    {
     "id": 1,
     "seq": 1,
-    "title": "Selamat datang di Horilla 👋",
+    "title": "Selamat datang di Maxhrms 👋",
     "description": "Mari siapkan sistem HR Anda dalam beberapa langkah cepat. Ini hanya butuh sekitar tiga menit — Anda bisa melewati dan melanjutkan kapan saja."
    },
    {
@@ -45,13 +45,13 @@
  {
   "id": 2,
   "title": "Ikhtisar Dasbor",
-  "description": "Sekilas dasbor utama Horilla Anda.",
+  "description": "Sekilas dasbor utama Maxhrms Anda.",
   "steps": [
    {
     "id": 7,
     "seq": 1,
     "title": "Dasbor Anda",
-    "description": "Ini adalah basis utama Anda. KPI, bagan, dan aksi cepat diperbarui otomatis saat tim Anda menggunakan Horilla."
+    "description": "Ini adalah basis utama Anda. KPI, bagan, dan aksi cepat diperbarui otomatis saat tim Anda menggunakan Maxhrms."
    },
    {
     "id": 8,
@@ -370,7 +370,7 @@
     "id": 52,
     "seq": 5,
     "title": "Jalankan penggajian",
-    "description": "Hasilkan slip gaji untuk satu periode gaji dengan satu klik — Horilla menghitung gaji kotor, potongan, dan gaji bersih secara otomatis."
+    "description": "Hasilkan slip gaji untuk satu periode gaji dengan satu klik — Maxhrms menghitung gaji kotor, potongan, dan gaji bersih secara otomatis."
    }
   ]
  },
@@ -660,13 +660,13 @@
  {
   "id": 17,
   "title": "Penyiapan Perusahaan",
-  "description": "Cara menambahkan dan mengonfigurasi profil perusahaan Anda di Horilla.",
+  "description": "Cara menambahkan dan mengonfigurasi profil perusahaan Anda di Maxhrms.",
   "steps": [
    {
     "id": 129,
     "seq": 1,
     "title": "Pengaturan Perusahaan",
-    "description": "Ini adalah halaman Perusahaan. Segala sesuatu di Horilla — karyawan, cuti, penggajian — tercakup dalam satu perusahaan, jadi Anda harus membuatnya terlebih dahulu."
+    "description": "Ini adalah halaman Perusahaan. Segala sesuatu di Maxhrms — karyawan, cuti, penggajian — tercakup dalam satu perusahaan, jadi Anda harus membuatnya terlebih dahulu."
    },
    {
     "id": 130,

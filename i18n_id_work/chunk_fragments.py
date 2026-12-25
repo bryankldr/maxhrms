@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-BE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/horilla-hr-2.4.0")
+BE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/maxhrms-hr-2.4.0")
 WORK = BE / "i18n_id_work"
 CHUNK = 600  # entries per fragment
 

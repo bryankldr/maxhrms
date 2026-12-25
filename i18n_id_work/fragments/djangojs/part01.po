@@ -136,8 +136,8 @@ msgstr "Urutan tahap diperbarui"
 msgid "Dashboard"
 msgstr "Dasbor"
 
-msgid "Horilla dashboard section"
-msgstr "Bagian dasbor Horilla"
+msgid "Maxhrms dashboard section"
+msgstr "Bagian dasbor Maxhrms"
 
 msgid "Mark Attendance"
 msgstr "Tandai Kehadiran"
@@ -178,8 +178,8 @@ msgstr "Opsi profil dan ubah kata sandi"
 msgid "Dashboard Tiles"
 msgstr "Ubin Dasbor"
 
-msgid "Horilla Dashboard Tiles"
-msgstr "Ubin Dasbor Horilla"
+msgid "Maxhrms Dashboard Tiles"
+msgstr "Ubin Dasbor Maxhrms"
 
 msgid "Dashboard Actions"
 msgstr "Aksi Dasbor"
@@ -208,8 +208,8 @@ msgstr "Akses perusahaan Anda saat ini"
 msgid "App"
 msgstr "Aplikasi"
 
-msgid "Horilla Hr Apps. eg Dashboard"
-msgstr "Aplikasi Horilla HR, mis. Dasbor"
+msgid "Maxhrms Hr Apps. eg Dashboard"
+msgstr "Aplikasi Maxhrms HR, mis. Dasbor"
 
 msgid "Pipeline"
 msgstr "Pipeline"

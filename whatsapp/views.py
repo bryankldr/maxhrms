@@ -20,8 +20,8 @@ from django.views.decorators.csrf import csrf_exempt
 
 from base.models import Announcement, IntegrationApps
 from employee.models import Employee
-from horilla.decorators import check_integration_enabled, login_required
-from horilla.horilla_middlewares import _thread_locals
+from maxhrms.decorators import check_integration_enabled, login_required
+from maxhrms.maxhrms_middlewares import _thread_locals
 from notifications.models import translate_notification_params
 from notifications.signals import notify
 from whatsapp.flows import (

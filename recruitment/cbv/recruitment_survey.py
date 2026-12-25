@@ -12,16 +12,16 @@ from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
-from horilla.decorators import hx_request_required
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
-    HorillaTabContentShell,
-    HorillaTabView,
+from maxhrms.decorators import hx_request_required
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
+    MaxhrmsTabContentShell,
+    MaxhrmsTabView,
     TemplateView,
 )
 from recruitment.filters import SurveyFilter, SurveyTemplateFilter
@@ -33,7 +33,7 @@ from recruitment.models import RecruitmentSurvey, SurveyTemplate
 @method_decorator(
     permission_required("recruitment.add_recruitmentsurvey"), name="dispatch"
 )
-class QuestionFormView(HorillaFormView):
+class QuestionFormView(MaxhrmsFormView):
     """
     form view for create button
     """
@@ -69,7 +69,7 @@ class QuestionFormView(HorillaFormView):
 @method_decorator(
     permission_required("recruitment.add_recruitmentsurvey"), name="dispatch"
 )
-class QuestionDuplicateFormView(HorillaFormView):
+class QuestionDuplicateFormView(MaxhrmsFormView):
     """
     form view for create duplicate for asset
     """
@@ -116,7 +116,7 @@ class QuestionDuplicateFormView(HorillaFormView):
 @method_decorator(
     permission_required("recruitment.add_recruitmentsurvey"), name="dispatch"
 )
-class SurveyTemplateQuestionCreateFormView(HorillaFormView):
+class SurveyTemplateQuestionCreateFormView(MaxhrmsFormView):
     """
     Nested "Create question" form opened from the Questions field on the
     Survey Template.
@@ -139,7 +139,7 @@ class SurveyTemplateQuestionCreateFormView(HorillaFormView):
 @method_decorator(
     permission_required("recruitment.add_surveytemplate"), name="dispatch"
 )
-class SurveyTemplateFormView(HorillaFormView):
+class SurveyTemplateFormView(MaxhrmsFormView):
     """
     form view for create and edit survey templates
     """
@@ -200,7 +200,7 @@ class SurveyTemplateDuplicateFormView(SurveyTemplateFormView):
 
 
 @method_decorator(login_required, name="dispatch")
-class RecruitmentSurveyDetailView(HorillaDetailedView):
+class RecruitmentSurveyDetailView(MaxhrmsDetailedView):
     """
     detail view of the page
     """
@@ -233,7 +233,7 @@ class SurveyTemplateSettingsView(TemplateView):
 @method_decorator(
     permission_required(perm="recruitment.view_recruitmentsurvey"), name="dispatch"
 )
-class SurveyTemplateTabView(HorillaTabView):
+class SurveyTemplateTabView(MaxhrmsTabView):
     """
     tab view for survey templates, shows template and questions as tabs
     """
@@ -260,7 +260,7 @@ class SurveyTemplateTabView(HorillaTabView):
 @method_decorator(
     permission_required(perm="recruitment.view_recruitmentsurvey"), name="dispatch"
 )
-class SurveyTemplateNavView(HorillaNavView):
+class SurveyTemplateNavView(MaxhrmsNavView):
     """
     navbar of the Template tab
     """
@@ -283,7 +283,7 @@ class SurveyTemplateNavView(HorillaNavView):
     filter_form_context_name = "form"
     filter_body_template = "survey/filter.html"
     search_swap_target = "#view-container"
-    # Modern slide-over filter panel (horilla_nav.html's .oh-filter-modern
+    # Modern slide-over filter panel (maxhrms_nav.html's .oh-filter-modern
     # styles) -- same treatment as every other modernized nav view this
     # session. Presentational only; no change needed to SurveyFilter.
     modern_filter = True
@@ -293,7 +293,7 @@ class SurveyTemplateNavView(HorillaNavView):
 @method_decorator(
     permission_required(perm="recruitment.view_recruitmentsurvey"), name="dispatch"
 )
-class SurveyQuestionNavView(HorillaNavView):
+class SurveyQuestionNavView(MaxhrmsNavView):
     """
     navbar of the Questions tab
     """
@@ -316,7 +316,7 @@ class SurveyQuestionNavView(HorillaNavView):
     filter_form_context_name = "form"
     filter_body_template = "survey/filter.html"
     search_swap_target = "#questionViewContainer"
-    # Modern slide-over filter panel (horilla_nav.html's .oh-filter-modern
+    # Modern slide-over filter panel (maxhrms_nav.html's .oh-filter-modern
     # styles) -- same treatment as every other modernized nav view this
     # session. Presentational only; no change needed to SurveyFilter.
     modern_filter = True
@@ -339,7 +339,7 @@ def _recruitment_survey_queryset_for(request):
 
 
 @method_decorator(login_required, name="dispatch")
-class SurveyTemplateQuestionsTab(HorillaTabView):
+class SurveyTemplateQuestionsTab(MaxhrmsTabView):
     """
     Tab View for the Survey Templates page
     """
@@ -362,7 +362,7 @@ class SurveyTemplateQuestionsTab(HorillaTabView):
 
 
 @method_decorator(login_required, name="dispatch")
-class SurveyTemplateList(HorillaListView):
+class SurveyTemplateList(MaxhrmsListView):
     """
     List view of the Templates tab
     """
@@ -378,7 +378,7 @@ class SurveyTemplateList(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class SurveyQuestionList(HorillaListView):
+class SurveyQuestionList(MaxhrmsListView):
     """
     List view of the Questions tab
     """
@@ -403,14 +403,14 @@ class SurveyQuestionList(HorillaListView):
         return queryset
 
 
-class SurveyTemplateTabShell(HorillaTabContentShell):
+class SurveyTemplateTabShell(MaxhrmsTabContentShell):
     nav_url_name = "survey-template-nav"
     container_id = "view-container"
     tabs_root_id = "surveyTemplateSettingsTab"
     selected_instances_key_id = "surveyTemplateSelectedInstances"
 
 
-class SurveyQuestionTabShell(HorillaTabContentShell):
+class SurveyQuestionTabShell(MaxhrmsTabContentShell):
     nav_url_name = "survey-question-nav"
     container_id = "questionViewContainer"
     tabs_root_id = "surveyTemplateSettingsTab"

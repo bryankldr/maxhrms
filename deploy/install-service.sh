@@ -7,7 +7,7 @@
 #   maxhrms-web        -> gunicorn on :8000 (migrate + collectstatic first)
 #   maxhrms-scheduler  -> background jobs (backups, reminders, reports)
 #
-# Usage:  sudo ./deploy/install-service.sh [/path/to/horilla-hr]
+# Usage:  sudo ./deploy/install-service.sh [/path/to/maxhrms-hr]
 # ============================================================================
 set -euo pipefail
 

@@ -13,8 +13,8 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils.translation import gettext as _
 
-from base.templatetags.horillafilters import is_check_in_enabled
-from horilla.decorators import login_required
+from base.templatetags.maxhrmsfilters import is_check_in_enabled
+from maxhrms.decorators import login_required
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -66,10 +66,10 @@ def ess_dashboard(request):
     if not employee:
         from django.contrib import messages
 
-        from horilla.http.response import HorillaRedirect
+        from maxhrms.http.response import MaxhrmsRedirect
 
         messages.error(request, _("Your account is not linked to an employee record."))
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
 
     from base.dashboard_roles import can_see_analytics_home, resolve_home_role
 

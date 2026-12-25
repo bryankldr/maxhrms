@@ -12,7 +12,7 @@ from django.template.loader import render_to_string
 
 from base.backends import ConfiguredEmailBackend
 from employee.models import EmployeeWorkInformation
-from horilla.horilla_middlewares import get_selected_company, set_selected_company
+from maxhrms.maxhrms_middlewares import get_selected_company, set_selected_company
 from payroll.models.models import Payslip
 from payroll.views.views import payslip_pdf
 

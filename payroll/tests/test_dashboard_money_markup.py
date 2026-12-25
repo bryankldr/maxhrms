@@ -7,7 +7,7 @@ markup, and must reach the script as a JS-escaped string.
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.models.tax_models import PayrollSettings
 
 SYMBOL = "<b>\"'"
@@ -18,7 +18,7 @@ class DashboardMoneyMarkupTests(TestCase):
     def setUpTestData(cls):
         company = make_company("Money Markup Co")
         cls.user = make_user("money_admin", password="secret123", is_superuser=True)
-        make_employee(company=company, email="money_admin@test.horilla", user=cls.user)
+        make_employee(company=company, email="money_admin@test.maxhrms", user=cls.user)
         PayrollSettings.objects.all().delete()
         PayrollSettings.objects.create(
             currency_symbol=SYMBOL, position="prefix", company_id=company

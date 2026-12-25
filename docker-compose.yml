@@ -18,10 +18,10 @@ services:
       - media:/app/media
     environment:
       - DEBUG=1
-      - HORILLA_ENV=development
+      - MAXHRMS_ENV=development
       - DB_HOST=db
-      # Believe X-Forwarded-For only from the nginx service (horilla/client_ip.py)
-      - HORILLA_TRUSTED_PROXIES=nginx
+      # Believe X-Forwarded-For only from the nginx service (maxhrms/client_ip.py)
+      - MAXHRMS_TRUSTED_PROXIES=nginx
       - SECRET_KEY=dev-secret-key-change-in-production
       # dev only: '*' allows LAN access (http://<PC-IP>:8000); prod uses .env
       - ALLOWED_HOSTS=*
@@ -56,10 +56,10 @@ services:
       - media:/app/media
     environment:
       - DEBUG=1
-      - HORILLA_ENV=development
+      - MAXHRMS_ENV=development
       - DB_HOST=db
-      # Believe X-Forwarded-For only from the nginx service (horilla/client_ip.py)
-      - HORILLA_TRUSTED_PROXIES=nginx
+      # Believe X-Forwarded-For only from the nginx service (maxhrms/client_ip.py)
+      - MAXHRMS_TRUSTED_PROXIES=nginx
       - SECRET_KEY=dev-secret-key-change-in-production
       # dev only: '*' allows LAN access (http://<PC-IP>:8000); prod uses .env
       - ALLOWED_HOSTS=*
@@ -68,7 +68,7 @@ services:
       - REDIS_URL=redis://:maxhrms_pass@redis:6379/0
       # web owns migrate/collectstatic; racing them from here can deadlock on
       # DDL and would wipe STATIC_ROOT while web is serving from it.
-      - HORILLA_SKIP_RELEASE_TASKS=1
+      - MAXHRMS_SKIP_RELEASE_TASKS=1
     depends_on:
       db:
         condition: service_healthy

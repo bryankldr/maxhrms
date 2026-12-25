@@ -1,7 +1,7 @@
 """
 A company without a logo must not put "/404/" in an <img src>.
 
-FieldFile.url answers "/404/" for an empty field (horilla/models.py). The company
+FieldFile.url answers "/404/" for an empty field (maxhrms/models.py). The company
 session entry, the company switcher list and the sidebar used to print it, so a
 workspace whose company has no icon showed a broken image next to its name.
 """
@@ -12,7 +12,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from base.context_processors import company_icon_url
-from horilla.testkit.factories import make_company, make_employee, make_user
+from maxhrms.testkit.factories import make_company, make_employee, make_user
 
 BROKEN = re.compile(r'<img[^>]*src="/404/"')
 

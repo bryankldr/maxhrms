@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.models.models import Contract
 from payroll.tests.factories_payroll import (
     PERIOD_END,
@@ -51,7 +51,7 @@ HOURLY = {
 class HourlyPayslipCarriesItsHoursTests(TestCase):
     def setUp(self):
         company = make_company("Hours Co")
-        self.employee = make_employee(company=company, email="hours@test.horilla")
+        self.employee = make_employee(company=company, email="hours@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         make_active_contract(
             self.employee, wage_type="hourly", wage=0, hourly_wage=100.0
@@ -132,7 +132,7 @@ class MonthlyPayslipHasNoHoursTests(TestCase):
 
     def setUp(self):
         company = make_company("Monthly Co")
-        self.employee = make_employee(company=company, email="monthly@test.horilla")
+        self.employee = make_employee(company=company, email="monthly@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         make_active_contract(self.employee, wage=30000.0)
 
@@ -201,7 +201,7 @@ class TheRenderedPayslipTests(TestCase):
     """
     Asserted against the template that actually renders.
 
-    horilla_theme/templates/ shadows payroll/templates/ for this file, so
+    maxhrms_theme/templates/ shadows payroll/templates/ for this file, so
     editing the app copy changed nothing on screen. Rendering through the view
     is the only check that cannot be fooled by that.
     """
@@ -209,13 +209,13 @@ class TheRenderedPayslipTests(TestCase):
     def setUp(self):
         user = make_user("slipadmin", is_superuser=True)
         company = make_company("Slip Co")
-        make_employee(company=company, email="slipadmin@test.horilla", user=user)
+        make_employee(company=company, email="slipadmin@test.maxhrms", user=user)
         self.client.force_login(user)
 
         from payroll.models.tax_models import PayrollSettings
 
         PayrollSettings.objects.create(currency_symbol="$", position="postfix")
-        self.employee = make_employee(company=company, email="slip@test.horilla")
+        self.employee = make_employee(company=company, email="slip@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         make_active_contract(
             self.employee, wage_type="hourly", wage=0, hourly_wage=100.0
@@ -304,7 +304,7 @@ class CurrencyWithoutSettingsTests(TestCase):
     """
 
     def test_the_filter_survives_no_settings_row(self):
-        from base.templatetags.horillafilters import currency_symbol_position
+        from base.templatetags.maxhrmsfilters import currency_symbol_position
         from payroll.models.tax_models import PayrollSettings
 
         PayrollSettings._base_manager.all().delete()
@@ -312,7 +312,7 @@ class CurrencyWithoutSettingsTests(TestCase):
         self.assertEqual(currency_symbol_position("100.00"), "$ 100.00")
 
     def test_it_uses_the_row_when_there_is_one(self):
-        from base.templatetags.horillafilters import currency_symbol_position
+        from base.templatetags.maxhrmsfilters import currency_symbol_position
         from payroll.models.tax_models import PayrollSettings
 
         PayrollSettings._base_manager.all().delete()

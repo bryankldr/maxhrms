@@ -28,7 +28,7 @@ To set up a postgresql database for the project, first you have to install the P
 ```bash
 pip install psycopg2
 ```
-- In the project settings file (horilla/settings.py), add the following database settings:
+- In the project settings file (maxhrms/settings.py), add the following database settings:
 ```python
 DATABASES = {
     'default': {

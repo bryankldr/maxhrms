@@ -24,12 +24,12 @@ from biometric.views import (
     str_time_seconds,
     zk_biometric_attendance_scheduler,
 )
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import (
-    HorillaCardView,
-    HorillaFormView,
-    HorillaNavView,
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsCardView,
+    MaxhrmsFormView,
+    MaxhrmsNavView,
 )
 
 logger = logging.getLogger(__name__)
@@ -39,7 +39,7 @@ logger = logging.getLogger(__name__)
 @method_decorator(
     permission_required(perm="biometric.view_biometricdevices"), name="dispatch"
 )
-class BiometricNavBar(HorillaNavView):
+class BiometricNavBar(MaxhrmsNavView):
     """
     nav bar of the page
     """
@@ -82,7 +82,7 @@ class BiometricNavBar(HorillaNavView):
 @method_decorator(
     permission_required(perm="biometric.view_biometricdevices"), name="dispatch"
 )
-class BiometricCardView(HorillaCardView):
+class BiometricCardView(MaxhrmsCardView):
     """
     card view of the page
     """
@@ -207,7 +207,7 @@ class BiometricCardView(HorillaCardView):
 @method_decorator(
     permission_required(perm="biometric.add_biometricdevices"), name="dispatch"
 )
-class BiometricFormView(HorillaFormView):
+class BiometricFormView(MaxhrmsFormView):
     """
     from view for create and update biometric devices
     """
@@ -242,7 +242,7 @@ class BiometricFormView(HorillaFormView):
 @method_decorator(
     permission_required(perm="biometric.change_biometricdevices"), name="dispatch"
 )
-class BiometricSheduleForm(HorillaFormView):
+class BiometricSheduleForm(MaxhrmsFormView):
     """
     form view for shedule biometric device
     """
@@ -294,7 +294,7 @@ class BiometricSheduleForm(HorillaFormView):
                             seconds=str_time_seconds(device.scheduler_duration),
                         )
                         scheduler.start()
-                        return HorillaRedirect(self.request)
+                        return MaxhrmsRedirect(self.request)
                     except Exception as error:
                         logger.error(
                             "An error comes in biometric_device_schedule ", error
@@ -327,7 +327,7 @@ class BiometricSheduleForm(HorillaFormView):
                         seconds=str_time_seconds(device.scheduler_duration),
                     )
                     scheduler.start()
-                    return HorillaRedirect(self.request)
+                    return MaxhrmsRedirect(self.request)
                 else:
                     duration = self.request.POST.get("scheduler_duration")
                     device.is_scheduler = True
@@ -345,7 +345,7 @@ class BiometricSheduleForm(HorillaFormView):
                         seconds=str_time_seconds(device.scheduler_duration),
                     )
                     scheduler.start()
-                    return HorillaRedirect(self.request)
+                    return MaxhrmsRedirect(self.request)
             # else:
             #     message = _("Biometric device added successfully.")
             form.save()

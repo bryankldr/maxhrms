@@ -11,7 +11,7 @@
         </p>
     </div>
 
-    {% if perms.horilla_audit.view_audittag %}
+    {% if perms.maxhrms_audit.view_audittag %}
         <div class="border border-[#ebebeb] rounded-md mb-5">
             <div hx-get="{% url 'audit-tag-navbar' %}" hx-trigger="load"></div>
             <p class="text-xs text-gray-500 mt-1 ml-5">
@@ -36,7 +36,7 @@
         <script src="{% static 'cbv/deleteFunc.js' %}"></script>
     {% endif %}
 
-    {% if perms.horilla_audit.view_auditmodelconfig %}
-        {% include "horilla_audit/audit_tracking_section.html" %}
+    {% if perms.maxhrms_audit.view_auditmodelconfig %}
+        {% include "maxhrms_audit/audit_tracking_section.html" %}
     {% endif %}
 {% endblock settings %}

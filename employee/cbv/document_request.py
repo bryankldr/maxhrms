@@ -27,24 +27,24 @@ from base.methods import (
 )
 from employee.filters import DocumentPipelineFilter, DocumentRequestFilter
 from employee.models import Employee
-from horilla.decorators import manager_can_enter
-from horilla.http.response import HorillaRedirect
-from horilla_documents.forms import DocumentForm
-from horilla_documents.forms import DocumentRejectCbvForm as RejectForm
-from horilla_documents.forms import DocumentRequestForm, DocumentUpdateForm
-from horilla_documents.models import Document, DocumentRequest
-from horilla_views import models as horilla_views_models
-from horilla_views.cbv_methods import (
+from maxhrms.decorators import manager_can_enter
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_documents.forms import DocumentForm
+from maxhrms_documents.forms import DocumentRejectCbvForm as RejectForm
+from maxhrms_documents.forms import DocumentRequestForm, DocumentUpdateForm
+from maxhrms_documents.models import Document, DocumentRequest
+from maxhrms_views import models as maxhrms_views_models
+from maxhrms_views.cbv_methods import (
     EmployeeScopeMixin,
     hx_request_required,
     login_required,
     saved_filter_path_query,
 )
-from horilla_views.generic.cbv.pipeline import Pipeline
-from horilla_views.generic.cbv.views import (
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.generic.cbv.pipeline import Pipeline
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
 )
 from notifications.signals import notify
 
@@ -95,14 +95,14 @@ def htmx_refresh_document_request_container(request) -> Optional[HttpResponse]:
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(
-    manager_can_enter("horilla_documents.add_documentrequest"), name="dispatch"
+    manager_can_enter("maxhrms_documents.add_documentrequest"), name="dispatch"
 )
-class DocumentRequestCreateForm(EmployeeScopeMixin, HorillaFormView):
+class DocumentRequestCreateForm(EmployeeScopeMixin, MaxhrmsFormView):
     """
     form view for create and update document request
     """
 
-    scope_perm = "horilla_documents.add_documentrequest"
+    scope_perm = "maxhrms_documents.add_documentrequest"
     scope_include_self = False
 
     form_class = DocumentRequestForm
@@ -112,7 +112,7 @@ class DocumentRequestCreateForm(EmployeeScopeMixin, HorillaFormView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         self.form = choosesubordinates(
-            self.request, self.form, "horilla_documents.add_documentrequest"
+            self.request, self.form, "maxhrms_documents.add_documentrequest"
         )
         if self.form.instance.pk:
             self.form_class.verbose_name = _("Update Document Request")
@@ -150,18 +150,18 @@ class DocumentRequestCreateForm(EmployeeScopeMixin, HorillaFormView):
             refreshed = htmx_refresh_document_request_container(self.request)
             if refreshed is not None:
                 return refreshed
-            return HorillaRedirect(self.request)
+            return MaxhrmsRedirect(self.request)
 
         return super().form_valid(form)
 
 
 @method_decorator(login_required, name="dispatch")
-class DocumentCreateForm(EmployeeScopeMixin, HorillaFormView):
+class DocumentCreateForm(EmployeeScopeMixin, MaxhrmsFormView):
     """
     form view for upload document
     """
 
-    scope_perm = "horilla_documents.add_document"
+    scope_perm = "maxhrms_documents.add_document"
     scope_include_self = True
 
     form_class = DocumentForm
@@ -186,19 +186,19 @@ class DocumentCreateForm(EmployeeScopeMixin, HorillaFormView):
                 refreshed = htmx_refresh_document_request_container(self.request)
                 if refreshed is not None:
                     return refreshed
-                return HorillaRedirect(self.request)
+                return MaxhrmsRedirect(self.request)
 
         form.save()
         messages.success(self.request, _("Document Uploaded Successfully"))
         refreshed = htmx_refresh_document_request_container(self.request)
         if refreshed is not None:
             return refreshed
-        return HorillaRedirect(self.request)
+        return MaxhrmsRedirect(self.request)
 
 
 @method_decorator(login_required, name="dispatch")
-@method_decorator(manager_can_enter("horilla_documents.add_document"), name="dispatch")
-class DocumentRejectCbvForm(HorillaFormView):
+@method_decorator(manager_can_enter("maxhrms_documents.add_document"), name="dispatch")
+class DocumentRejectCbvForm(MaxhrmsFormView):
     """
     form view for rejecting document on document request and employee individual view
     """
@@ -224,13 +224,13 @@ class DocumentRejectCbvForm(HorillaFormView):
             refreshed = htmx_refresh_document_request_container(self.request)
             if refreshed is not None:
                 return refreshed
-            return HorillaRedirect(self.request)
+            return MaxhrmsRedirect(self.request)
 
         return super().form_valid(form)
 
 
 @method_decorator(login_required, name="dispatch")
-class DocumentUploadForm(HorillaFormView):
+class DocumentUploadForm(MaxhrmsFormView):
     """
     form view for upload documents on document request and employee individual view
     """
@@ -264,7 +264,7 @@ class DocumentUploadForm(HorillaFormView):
                 refreshed = htmx_refresh_document_request_container(self.request)
                 if refreshed is not None:
                     return refreshed
-                return HorillaRedirect(self.request)
+                return MaxhrmsRedirect(self.request)
 
         if form.is_valid():
             if form.instance.pk:
@@ -290,13 +290,13 @@ class DocumentUploadForm(HorillaFormView):
             refreshed = htmx_refresh_document_request_container(self.request)
             if refreshed is not None:
                 return refreshed
-            return HorillaRedirect(self.request)
+            return MaxhrmsRedirect(self.request)
 
         return super().form_valid(form)
 
 
 @method_decorator(login_required, name="dispatch")
-class DocumentRequestNav(HorillaNavView):
+class DocumentRequestNav(MaxhrmsNavView):
     """
     For nav bar
     """
@@ -315,7 +315,7 @@ class DocumentRequestNav(HorillaNavView):
             "employee.change_employee"
         ) or is_reportingmanager(self.request):
             if self.request.user.has_perm(
-                "horilla_documents.change_documentrequest"
+                "maxhrms_documents.change_documentrequest"
             ) or is_reportingmanager(self.request):
                 self.actions = [
                     {
@@ -407,7 +407,7 @@ class DocumentRequestPipelineView(Pipeline):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Pipeline never builds filter_dict itself (unlike HorillaListView), so build it here
+        # Pipeline never builds filter_dict itself (unlike MaxhrmsListView), so build it here
         # the same way, or the nav's "remove filter" tags would render empty.
         data_dict = parse_qs(self.request.GET.urlencode())
         data_dict = {
@@ -424,7 +424,7 @@ class DocumentRequestPipelineView(Pipeline):
         context["keys_to_remove"] = []
 
         context["saved_filters"] = self.request.GET
-        context["stored_filters"] = horilla_views_models.SavedFilter.objects.filter(
+        context["stored_filters"] = maxhrms_views_models.SavedFilter.objects.filter(
             saved_filter_path_query(self.request), created_by=self.request.user
         ).distinct()
 
@@ -475,7 +475,7 @@ class DocumentRequestPipelineView(Pipeline):
 
 
 @method_decorator(login_required, name="dispatch")
-class DocumentListView(HorillaListView):
+class DocumentListView(MaxhrmsListView):
     """
     List view for document request
     """
@@ -521,7 +521,7 @@ class DocumentListView(HorillaListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["stored_filters"] = horilla_views_models.SavedFilter.objects.none()
+        context["stored_filters"] = maxhrms_views_models.SavedFilter.objects.none()
         return context
 
     row_attrs = """
@@ -586,7 +586,7 @@ class DocumentIndividualTabList(DocumentListView):
         if queryset is None:
             pk = self.kwargs.get("pk")
             queryset = self.model.objects.filter(employee_id=pk)
-        return HorillaListView.get_queryset(self, queryset, filtered, *args, **kwargs)
+        return MaxhrmsListView.get_queryset(self, queryset, filtered, *args, **kwargs)
 
 
 @method_decorator(login_required, name="dispatch")
@@ -602,7 +602,7 @@ class DocumentIndividualTabShell(ProfileTabShellView):
 
 
 @method_decorator(login_required, name="dispatch")
-class DocumentIndividualNav(HorillaNavView):
+class DocumentIndividualNav(MaxhrmsNavView):
     """
     Minimal nav (Create button only) for the Documents profile tab.
     """

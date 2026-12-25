@@ -11,7 +11,7 @@ import datetime
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.batch_run import BLOCKING, _exceptions_for
 from payroll.models.models import Allowance, Contract, Deduction, SalaryStructure
 
@@ -19,7 +19,7 @@ from payroll.models.models import Allowance, Contract, Deduction, SalaryStructur
 class ContractStructureValidationTests(TestCase):
     def setUp(self):
         company = make_company("Validation Co")
-        self.employee = make_employee(company=company, email="v@test.horilla")
+        self.employee = make_employee(company=company, email="v@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         self.gross_up = SalaryStructure.objects.create(
             title="Gross Up Structure", structure_mode="gross_up"
@@ -83,7 +83,7 @@ class ReviewWarningNamesTheWageTypeTests(TestCase):
 
     def setUp(self):
         company = make_company("Warning Co")
-        self.employee = make_employee(company=company, email="w@test.horilla")
+        self.employee = make_employee(company=company, email="w@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def _message(self, wage_type):
@@ -120,7 +120,7 @@ class StructureMembershipFollowsTheContractTests(TestCase):
 
     def setUp(self):
         company = make_company("Membership Co")
-        self.employee = make_employee(company=company, email="m@test.horilla")
+        self.employee = make_employee(company=company, email="m@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         self.hra = Allowance.objects.create(
             title="HRA", code="HRA", sequence=10, is_fixed=True, amount=1000
@@ -187,7 +187,7 @@ class PayFrequencyChoicesTests(TestCase):
 
         self.form_class = ContractForm
         company = make_company("Frequency Co")
-        self.employee = make_employee(company=company, email="f@test.horilla")
+        self.employee = make_employee(company=company, email="f@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def test_a_posted_weekly_is_refused(self):

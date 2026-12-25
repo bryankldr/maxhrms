@@ -14,18 +14,18 @@ from django.utils.translation import gettext_lazy as _
 from base.filters import JobRoleFilter
 from base.forms import JobRoleForm
 from base.models import JobPosition, JobRole
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
 )
 
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="base.view_jobrole"), name="dispatch")
-class JobRoleListView(HorillaListView):
+class JobRoleListView(MaxhrmsListView):
     """
     List view of the page
     """
@@ -61,7 +61,7 @@ class JobRoleListView(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="base.view_jobrole"), name="dispatch")
-class JobRoleNav(HorillaNavView):
+class JobRoleNav(MaxhrmsNavView):
     """
     Nav bar
     """
@@ -85,7 +85,7 @@ class JobRoleNav(HorillaNavView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="base.view_jobrole"), name="dispatch")
-class JobRoleDetailView(HorillaDetailedView):
+class JobRoleDetailView(MaxhrmsDetailedView):
     """
     detail view for job role, also registered as the related-object-link
     target for JobRole via detail_view_url_name
@@ -110,7 +110,7 @@ class JobRoleDetailView(HorillaDetailedView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="base.add_jobrole"), name="dispatch")
-class JobRoleFormView(HorillaFormView):
+class JobRoleFormView(MaxhrmsFormView):
     """
     Create and edit form
     """

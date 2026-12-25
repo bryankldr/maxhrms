@@ -11,7 +11,7 @@ from django.urls import reverse
 from openpyxl import load_workbook
 
 from attendance.models import Attendance, AttendanceConflictResolution
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 DAY = datetime.date(2026, 9, 2)  # a Wednesday, in the past
 HEADER_ROW = 2  # openpyxl is 1-based: weekdays, then the headers with the dates
@@ -20,9 +20,9 @@ HEADER_ROW = 2  # openpyxl is 1-based: weekdays, then the headers with the dates
 class DayWiseImportTests(TestCase):
     def setUp(self):
         company = make_company("Day Wise Co")
-        self.employee = make_employee(company=company, email="dw@test.horilla")
+        self.employee = make_employee(company=company, email="dw@test.maxhrms")
         user = make_user("dw-admin", is_superuser=True)
-        make_employee(company=company, email="dw-admin@test.horilla", user=user)
+        make_employee(company=company, email="dw-admin@test.maxhrms", user=user)
         self.client.force_login(user)
         session = self.client.session
         session["selected_company"] = "all"

@@ -12,7 +12,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils.translation import gettext as _
 
-from horilla.decorators import login_required, permission_required
+from maxhrms.decorators import login_required, permission_required
 
 
 def _current_month_bounds(today=None):
@@ -573,7 +573,7 @@ def payroll_reimbursement_summary(request):
 @permission_required("payroll.view_payslip")
 def payroll_pending_requests_by_type(request):
     """Pending reimbursement and encashment requests per type for the selected period."""
-    from base.templatetags.horillafilters import currency_symbol_position
+    from base.templatetags.maxhrmsfilters import currency_symbol_position
     from payroll.decorators import leave_encashment_visible_to
     from payroll.models.models import Reimbursement
 

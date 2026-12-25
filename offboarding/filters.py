@@ -20,7 +20,7 @@ from base.models import (
     WorkType,
 )
 from employee.models import Employee
-from horilla.filters import HorillaFilterSet, filter_name_or_badge_terms
+from maxhrms.filters import MaxhrmsFilterSet, filter_name_or_badge_terms
 from offboarding.models import (
     EmployeeTask,
     Offboarding,
@@ -30,7 +30,7 @@ from offboarding.models import (
 )
 
 
-class LetterFilter(HorillaFilterSet):
+class LetterFilter(MaxhrmsFilterSet):
     """
     LetterFilter class
     """
@@ -43,7 +43,7 @@ class LetterFilter(HorillaFilterSet):
     # Dedicated comma-separated "Name or Badge ID" search, alongside the
     # AJAX employee_id picker below rather than instead of it -- same
     # field/behavior as every other modernized panel this session; see
-    # horilla.filters.filter_name_or_badge_terms for the shared matching
+    # maxhrms.filters.filter_name_or_badge_terms for the shared matching
     # logic.
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
@@ -61,7 +61,7 @@ class LetterFilter(HorillaFilterSet):
     # (see _build_custom_filter_fields below), but that mechanism submits
     # gte/lte as two rows sharing the same custom_field/custom_lookup/
     # custom_value <select> names -- fine for the builder's own UI, but the
-    # generic filter-tag chip bar (horilla_views/templates/generic/
+    # generic filter-tag chip bar (maxhrms_views/templates/generic/
     # filter_tags.html) has no way to tell those rows apart and renders
     # garbled tags ("Custom field: Created at" / "Custom lookup: GteLte").
     # A uniquely-named field per direction (same "_from"/"_till" convention
@@ -120,7 +120,7 @@ class LetterFilter(HorillaFilterSet):
     # note in this same module).
     exit_reason = django_filters.CharFilter(method="filter_exit_reason")
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- every model/queryset-backed field in the modern filter panel opts
     # in here instead of pre-rendering its whole queryset as <option> tags.
     ajax_fields = {
@@ -181,7 +181,7 @@ class LetterFilter(HorillaFilterSet):
     def filter_name_or_badge(self, queryset, name, value):
         """
         Filter panel's dedicated "Name or Badge ID" field (see
-        name_or_badge above) -- see horilla.filters.
+        name_or_badge above) -- see maxhrms.filters.
         filter_name_or_badge_terms for the shared comma-separated
         matching logic.
         """
@@ -206,7 +206,7 @@ class LetterFilter(HorillaFilterSet):
     def _build_custom_filter_fields(self):
         """
         Registry backing the Advanced section's "+ Add filter" builder
-        (see HorillaFilterSet._build_custom_filter_fields's docstring
+        (see MaxhrmsFilterSet._build_custom_filter_fields's docstring
         for the two supported entry shapes) -- same "choose field, then
         lookup, then value" pattern used by AttendanceFilters/
         EmployeeFilter/AssetFilter. Planned To Leave On stays available
@@ -255,7 +255,7 @@ class LetterFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters/FeedbackFilter/
         AssetFilter.
@@ -270,7 +270,7 @@ class LetterFilter(HorillaFilterSet):
         )
 
 
-class EmployeeTaskListFilter(HorillaFilterSet):
+class EmployeeTaskListFilter(MaxhrmsFilterSet):
     """
     Filter for the standalone offboarding task list page
     """
@@ -317,7 +317,7 @@ class EmployeeTaskListFilter(HorillaFilterSet):
         ).distinct()
 
 
-class PipelineFilter(HorillaFilterSet):
+class PipelineFilter(MaxhrmsFilterSet):
     """
     PipelineFilter
     """
@@ -333,7 +333,7 @@ class PipelineFilter(HorillaFilterSet):
     # PipelineEmployeeFilter.employee_id's own deep-link filter.
     offboarding_id = django_filters.CharFilter(field_name="id")
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- Managers opts into an AJAX-searched combobox instead of
     # pre-rendering its whole queryset as <option> tags.
     ajax_fields = {
@@ -365,7 +365,7 @@ class PipelineFilter(HorillaFilterSet):
     def _build_custom_filter_fields(self):
         """
         Registry backing the Advanced section's "+ Add filter" builder
-        (see HorillaFilterSet._build_custom_filter_fields's docstring
+        (see MaxhrmsFilterSet._build_custom_filter_fields's docstring
         for the two supported entry shapes) -- same "choose field, then
         lookup, then value" pattern used by AttendanceFilters/
         EmployeeFilter/AssetFilter. Created At is the only real date
@@ -388,7 +388,7 @@ class PipelineFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters/FeedbackFilter/
         AssetFilter.
@@ -397,14 +397,14 @@ class PipelineFilter(HorillaFilterSet):
         return self._apply_custom_filters(queryset)
 
 
-class PipelineStageFilter(HorillaFilterSet):
+class PipelineStageFilter(MaxhrmsFilterSet):
     """
     PipelineStageFilter
     """
 
     search = django_filters.CharFilter(method="search_method", lookup_expr="icontains")
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- Offboarding opts into an AJAX-searched combobox instead of
     # pre-rendering its whole queryset as <option> tags.
     ajax_fields = {
@@ -440,7 +440,7 @@ class PipelineStageFilter(HorillaFilterSet):
     def _build_custom_filter_fields(self):
         """
         Registry backing the Advanced section's "+ Add filter" builder
-        (see HorillaFilterSet._build_custom_filter_fields's docstring
+        (see MaxhrmsFilterSet._build_custom_filter_fields's docstring
         for the two supported entry shapes) -- same "choose field, then
         lookup, then value" pattern used by AttendanceFilters/
         EmployeeFilter/AssetFilter. Created At is the only real date
@@ -463,7 +463,7 @@ class PipelineStageFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters/FeedbackFilter/
         AssetFilter.
@@ -472,7 +472,7 @@ class PipelineStageFilter(HorillaFilterSet):
         return self._apply_custom_filters(queryset)
 
 
-class PipelineEmployeeFilter(HorillaFilterSet):
+class PipelineEmployeeFilter(MaxhrmsFilterSet):
     """
     PipelineEmployeeFilter
     """
@@ -516,7 +516,7 @@ class PipelineEmployeeFilter(HorillaFilterSet):
     def filter_exit_reason(self, queryset, name, value):
         return queryset.filter(exitreason__title=value)
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- Department/Job Position/Job Role/Employee Type/Shift/Work Type
     # opt into AJAX-searched comboboxes instead of pre-rendering their
     # whole queryset as <option> tags.
@@ -595,7 +595,7 @@ class PipelineEmployeeFilter(HorillaFilterSet):
     def _build_custom_filter_fields(self):
         """
         Registry backing the Advanced section's "+ Add filter" builder
-        (see HorillaFilterSet._build_custom_filter_fields's docstring
+        (see MaxhrmsFilterSet._build_custom_filter_fields's docstring
         for the two supported entry shapes) -- same "choose field, then
         lookup, then value" pattern used by AttendanceFilters/
         EmployeeFilter/AssetFilter. Notice Period Starts/Ends used to
@@ -638,7 +638,7 @@ class PipelineEmployeeFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters/FeedbackFilter/
         AssetFilter.

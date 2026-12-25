@@ -24,7 +24,7 @@ from base.methods import (
     get_working_days,
 )
 from base.models import CompanyLeaves, Holidays
-from horilla.methods import get_horilla_model_class
+from maxhrms.methods import get_maxhrms_model_class
 from payroll.methods.component_formula import ComponentFormulaError
 from payroll.methods.contract_periods import forced_contract
 from payroll.methods.employer_cost import employer_amount
@@ -177,7 +177,7 @@ if apps.is_installed("attendance"):
             start_date (obj): start date of the period
             end_date (obj): end date of the period
         """
-        Attendance = get_horilla_model_class(app_label="attendance", model="attendance")
+        Attendance = get_maxhrms_model_class(app_label="attendance", model="attendance")
         attendances_on_period = Attendance.objects.filter(
             employee_id=employee,
             attendance_date__range=(start_date, end_date),

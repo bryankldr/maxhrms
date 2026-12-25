@@ -38,6 +38,6 @@ Click **How this works the tax out** under a row to see its slabs and each step 
 
 The picker offers ready-made rules for India (new and old regime, FY 2025-26), the United States (single and married filing jointly, 2025) and the United Kingdom (PAYE for England and Northern Ireland, 2025-26). Tick the ones you want and click **Load selected**. Anything already loaded is marked *Already loaded* and is left alone. Tax rates and limits change every year, so check each one against the current law before paying anyone.
 
-You can also click **Create** to write your own filing status with slabs. A formula written in Python is switched off unless the server is started with `HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True`. Formulas already stored keep running.
+You can also click **Create** to write your own filing status with slabs. A formula written in Python is switched off unless the server is started with `MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True`. Formulas already stored keep running.
 
 Income tax works alongside, and is added to, any deduction you mark as a statutory deduction in Configuration. Nothing joins them into one tax figure.

@@ -33,8 +33,8 @@ from django.utils.translation import gettext_lazy as _
 
 from base.methods import paginator_qry
 from employee.models import Employee
-from horilla.decorators import hx_request_required, login_required, permission_required
-from horilla.http.response import HorillaRedirect
+from maxhrms.decorators import hx_request_required, login_required, permission_required
+from maxhrms.http.response import MaxhrmsRedirect
 from payroll.forms.batch_forms import PayPeriodSettingsForm, PayrollBatchScopeForm
 from payroll.methods import batch_run
 from payroll.models.models import (
@@ -189,7 +189,7 @@ def _status_answer(request, batch):
             {"reloadPayrollPayslips": {"target": "body"}}
         )
         return response
-    return HorillaRedirect(request, reverse("payroll-batch-detail", args=[batch.pk]))
+    return MaxhrmsRedirect(request, reverse("payroll-batch-detail", args=[batch.pk]))
 
 
 @login_required
@@ -214,12 +214,12 @@ def batch_delete(request, batch_id):
             request,
             _("A paid batch cannot be deleted. Correct it with another batch."),
         )
-        return HorillaRedirect(
+        return MaxhrmsRedirect(
             request, reverse("payroll-batch-detail", args=[batch.pk])
         )
 
     if request.method != "POST":
-        return HorillaRedirect(
+        return MaxhrmsRedirect(
             request, reverse("payroll-batch-detail", args=[batch.pk])
         )
 
@@ -234,7 +234,7 @@ def batch_delete(request, batch_id):
         _("Deleted the batch %(name)s and its %(count)s payslip(s).")
         % {"name": name, "count": removed},
     )
-    return HorillaRedirect(request, reverse("payroll-batch-home"))
+    return MaxhrmsRedirect(request, reverse("payroll-batch-home"))
 
 
 @login_required
@@ -287,7 +287,7 @@ def batch_reopen(request, batch_id):
     detail = reverse("payroll-batch-detail", args=[batch.pk])
 
     if request.method != "POST":
-        return HorillaRedirect(request, detail)
+        return MaxhrmsRedirect(request, detail)
 
     if (
         batch.status != PayrollBatch.DRAFT
@@ -297,7 +297,7 @@ def batch_reopen(request, batch_id):
             request,
             _("Only a draft batch can be sent back to check its inputs."),
         )
-        return HorillaRedirect(request, detail)
+        return MaxhrmsRedirect(request, detail)
 
     state = {
         "batch_name": batch.batch_name,
@@ -317,7 +317,7 @@ def batch_reopen(request, batch_id):
             "what needs fixing and generate again."
         ),
     )
-    return HorillaRedirect(request, reverse("payroll-batch-review"))
+    return MaxhrmsRedirect(request, reverse("payroll-batch-review"))
 
 
 # ---------------------------------------------------------------------------
@@ -481,7 +481,7 @@ def wizard_start(request):
             request, _("Nobody in this batch can be paid yet. Fix the problems listed.")
         )
         if request.headers.get("HX-Request"):
-            return HorillaRedirect(request, reverse("payroll-batch-review"))
+            return MaxhrmsRedirect(request, reverse("payroll-batch-review"))
         return redirect("payroll-batch-review")
 
     batch = batch_run.create_batch(
@@ -603,7 +603,7 @@ def pay_period_settings(request, pk=None):
             if modal:
                 # The page behind the dialog shows dates drawn from this setting.
                 return HttpResponse("<script>window.location.reload();</script>")
-            return HorillaRedirect(request, reverse("pay-period-settings"))
+            return MaxhrmsRedirect(request, reverse("pay-period-settings"))
     else:
         form = PayPeriodSettingsForm(
             instance=instance, modal=modal, with_company=with_company
@@ -636,14 +636,14 @@ def pay_period_settings(request, pk=None):
 def pay_period_delete(request, pk):
     """Remove one company's pay period; that company then falls back to the all-companies one."""
     if request.method != "POST":
-        return HorillaRedirect(request, reverse("payroll-settings"))
+        return MaxhrmsRedirect(request, reverse("payroll-settings"))
     row = PayPeriodSettings.objects.entire().filter(pk=pk).first()
     if row is None:
         messages.error(request, _("Pay period not found."))
     else:
         row.delete()
         messages.success(request, _("Pay period deleted."))
-    return HorillaRedirect(request)
+    return MaxhrmsRedirect(request)
 
 
 @login_required
@@ -651,13 +651,13 @@ def pay_period_delete(request, pk):
 def pay_period_generate(request, pk):
     """Generate payslips now for a company's last completed pay period."""
     if request.method != "POST":
-        return HorillaRedirect(request, reverse("payroll-settings"))
+        return MaxhrmsRedirect(request, reverse("payroll-settings"))
     from payroll.scheduler import generate_for_setting
 
     row = PayPeriodSettings.objects.entire().filter(pk=pk).first()
     if row is None:
         messages.error(request, _("Pay period not found."))
-        return HorillaRedirect(request)
+        return MaxhrmsRedirect(request)
     start, end = row.manual_period()
     created = generate_for_setting(row, date.today(), force=True)
     period = f"{start.day} {start:%b %Y} \u2013 {end.day} {end:%b %Y}"
@@ -673,4 +673,4 @@ def pay_period_generate(request, pk):
             _("No new payslips: everyone already has one for %(period)s.")
             % {"period": period},
         )
-    return HorillaRedirect(request)
+    return MaxhrmsRedirect(request)

@@ -19,18 +19,18 @@ from base.models import (
 )
 from base.urls import urlpatterns
 from employee.models import EmployeeGeneralSetting, ProfileEditFeature
-from horilla.__version__ import __version__
-from horilla.decorators import hx_request_required, login_required
-from horilla.http.response import HorillaRedirect
-from horilla.methods import get_horilla_model_class
-from horilla.week import first_day_of_week as _first_day_of_week
+from maxhrms.__version__ import __version__
+from maxhrms.decorators import hx_request_required, login_required
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms.methods import get_maxhrms_model_class
+from maxhrms.week import first_day_of_week as _first_day_of_week
 
 
 def company_icon_url(company):
     """
     The company's logo URL, or "" when it has none.
 
-    FieldFile.url is patched in horilla/models.py to answer "/404/" for an empty
+    FieldFile.url is patched in maxhrms/models.py to answer "/404/" for an empty
     field; that string must not reach the session or an <img src>.
     """
     icon = getattr(company, "icon", None)
@@ -161,10 +161,10 @@ def update_selected_company(request):
                 target_allowed = False
         if not target_allowed:
             messages.error(request, _("You do not have access to that company."))
-            return HorillaRedirect(request, redirect_to=next_url)
+            return MaxhrmsRedirect(request, redirect_to=next_url)
     elif not request.user.has_perm("base.change_company"):
         messages.error(request, _("You do not have permission to switch the company."))
-        return HorillaRedirect(request, redirect_to=next_url)
+        return MaxhrmsRedirect(request, redirect_to=next_url)
     user = request.user.employee_get
     user_company = getattr(
         getattr(user, "employee_work_info", None), "company_id", None
@@ -205,7 +205,7 @@ def update_selected_company(request):
         "id": company.id,
     }
     request.session["selected_company_instance"] = company
-    return HorillaRedirect(request, redirect_to=next_url)
+    return MaxhrmsRedirect(request, redirect_to=next_url)
 
 
 urlpatterns.append(
@@ -252,7 +252,7 @@ def doc_base_url(request):
     white-labelled deployments.
     """
     return {
-        "DOC_BASE_URL": getattr(settings, "DOC_BASE_URL", "https://www.horilla.com")
+        "DOC_BASE_URL": getattr(settings, "DOC_BASE_URL", "https://www.maxhrms.com")
     }
 
 
@@ -264,7 +264,7 @@ def resignation_request_enabled(request):
     enabled_resignation_request = False
     first = None
     if apps.is_installed("offboarding"):
-        OffboardingGeneralSetting = get_horilla_model_class(
+        OffboardingGeneralSetting = get_maxhrms_model_class(
             app_label="offboarding", model="offboardinggeneralsetting"
         )
         if selected_company and selected_company != "all":
@@ -286,7 +286,7 @@ def timerunner_enabled(request):
     """
     enabled_timerunner = True
     if apps.is_installed("attendance"):
-        AttendanceGeneralSetting = get_horilla_model_class(
+        AttendanceGeneralSetting = get_maxhrms_model_class(
             app_label="attendance", model="attendancegeneralsetting"
         )
         selected_company = request.session.get("selected_company")
@@ -309,7 +309,7 @@ def intial_notice_period(request):
     initial = 30
     first = None
     if apps.is_installed("payroll"):
-        PayrollGeneralSetting = get_horilla_model_class(
+        PayrollGeneralSetting = get_maxhrms_model_class(
             app_label="payroll", model="payrollgeneralsetting"
         )
         selected_company = request.session.get("selected_company")
@@ -333,7 +333,7 @@ def check_candidate_recruitment_setting(request):
     if hasattr(request, "_recruitment_general_setting_cache"):
         return request._recruitment_general_setting_cache
 
-    RecruitmentGeneralSetting = get_horilla_model_class(
+    RecruitmentGeneralSetting = get_maxhrms_model_class(
         app_label="recruitment", model="recruitmentgeneralsetting"
     )
     candidate_id = request.session.get("candidate_id")
@@ -341,7 +341,7 @@ def check_candidate_recruitment_setting(request):
     # Anonymous candidate sessions never carry selected_company, so resolve via
     # the candidate's own company instead of the company_id IS NULL fallback.
     if not request.user.is_authenticated and candidate_id:
-        Candidate = get_horilla_model_class(app_label="recruitment", model="candidate")
+        Candidate = get_maxhrms_model_class(app_label="recruitment", model="candidate")
         candidate = Candidate.objects.filter(pk=candidate_id).first()
         company_id = getattr(
             getattr(candidate, "recruitment_id", None), "company_id_id", None
@@ -528,11 +528,11 @@ def navbar_languages(request):
     return {"navbar_languages": [], "show_language_switcher": False}
 
 
-def horilla_version(request):
+def maxhrms_version(request):
     """
     Expose the running product version to every template.
 
-    Until now `horilla/__version__.py` was read only by the build -- the Docker
+    Until now `maxhrms/__version__.py` was read only by the build -- the Docker
     label, and the CI check that the tag matches it. Nothing showed it to the
     people running the product, so "which version are you on?" could not be
     answered from the screen. Support threads answered it with a branch name,
@@ -543,12 +543,12 @@ def horilla_version(request):
     and publicly reachable, and a version string there hands any scanner the
     exact set of advisories that apply.
     """
-    return {"horilla_version": __version__}
+    return {"maxhrms_version": __version__}
 
 
 def first_day_of_week(request):
     """
-    Exposes settings.HORILLA_FIRST_DAY_OF_WEEK (0 = Sunday ... 6 = Saturday,
+    Exposes settings.MAXHRMS_FIRST_DAY_OF_WEEK (0 = Sunday ... 6 = Saturday,
     Monday when unset or invalid) so the dashboards' "This Week" presets
     start the week on the same day as the server-side filters.
     """

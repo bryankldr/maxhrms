@@ -13,7 +13,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from employee.models import Employee, EmployeeWorkInformation
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 HX = {"HTTP_HX_REQUEST": "true"}
 DENIED = "decorator_404.html"
@@ -37,19 +37,19 @@ class AllocationBase(TestCase):
         company = make_company("Allocation Co")
         self.manager_user = make_user("almanager")
         self.manager = make_employee(
-            company=company, email="almanager@test.horilla", user=self.manager_user
+            company=company, email="almanager@test.maxhrms", user=self.manager_user
         )
         self.report_user = make_user("alreport")
         self.report = make_employee(
-            company=company, email="alreport@test.horilla", user=self.report_user
+            company=company, email="alreport@test.maxhrms", user=self.report_user
         )
         self.stranger_user = make_user("alstranger")
         self.stranger = make_employee(
-            company=company, email="alstranger@test.horilla", user=self.stranger_user
+            company=company, email="alstranger@test.maxhrms", user=self.stranger_user
         )
         self.boss_user = make_user("alboss", is_superuser=True)
         self.boss = make_employee(
-            company=company, email="alboss@test.horilla", user=self.boss_user
+            company=company, email="alboss@test.maxhrms", user=self.boss_user
         )
         for employee in (self.report, self.boss):
             EmployeeWorkInformation.objects.filter(employee_id=employee).update(

@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
 /* ==========================================================================
-   Horilla docs design
+   Maxhrms docs design
    Tokens, chrome (nav bar, sidebar), page typography, callouts, tables,
    numbered sections and page cards. Sections with the class .hz-func
    (the HR functional guide) get the full page treatment; everything else
@@ -1772,7 +1772,7 @@ html .VPLocalSearchBox .search-keyboard-shortcuts kbd {
   color: var(--vp-c-text-2);
 }
 html .VPLocalSearchBox .search-keyboard-shortcuts::after {
-  content: "Horilla Docs";
+  content: "Maxhrms Docs";
   margin-left: auto;
   font-family: var(--hz-display);
   font-weight: 600;

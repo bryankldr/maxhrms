@@ -14,7 +14,7 @@ from django.core.management import call_command
 from django.test import SimpleTestCase
 from django.utils.module_loading import module_has_submodule
 
-from horilla.scheduling import (
+from maxhrms.scheduling import (
     ScheduledJob,
     clear_registry,
     get_registered_jobs,
@@ -23,7 +23,7 @@ from horilla.scheduling import (
 
 # Reconfigured at runtime rather than statically registered, so they still own a
 # live scheduler. See the ponytail: comments in those modules.
-RUNTIME_CONFIGURED = {"horilla_backup", "pg_backup"}
+RUNTIME_CONFIGURED = {"maxhrms_backup", "pg_backup"}
 
 
 class RegistryTests(SimpleTestCase):
@@ -109,7 +109,7 @@ class NoSchedulerStartsAtImportTests(SimpleTestCase):
             offenders,
             [],
             "Scheduler started at import time -- this runs once per gunicorn "
-            "worker. Register the job with horilla.scheduling.register_job "
+            "worker. Register the job with maxhrms.scheduling.register_job "
             "instead; run_scheduler owns execution.",
         )
 
@@ -190,7 +190,7 @@ class DeploymentWiringTests(SimpleTestCase):
         for name, compose in (("dev", dev), ("prod", prod)):
             with self.subTest(compose=name):
                 self.assertEqual(
-                    str(self._scheduler_env(compose)["HORILLA_SKIP_RELEASE_TASKS"]),
+                    str(self._scheduler_env(compose)["MAXHRMS_SKIP_RELEASE_TASKS"]),
                     "1",
                 )
 

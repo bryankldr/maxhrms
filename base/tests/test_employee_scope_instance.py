@@ -15,7 +15,7 @@ from django.urls import reverse
 from attendance.models import AttendanceOverTime
 from base.models import WorkType, WorkTypeRequest
 from employee.models import EmployeeWorkInformation
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 HX = {"HTTP_HX_REQUEST": "true"}
 DENIED = "decorator_404.html"
@@ -27,15 +27,15 @@ class UpdateByIdScopeTests(TestCase):
         company = make_company("Instance Co")
         self.manager_user = make_user("instmanager")
         self.manager = make_employee(
-            company=company, email="instmanager@test.horilla", user=self.manager_user
+            company=company, email="instmanager@test.maxhrms", user=self.manager_user
         )
-        self.owner = make_employee(company=company, email="owner@test.horilla")
-        self.stranger = make_employee(company=company, email="stranger@test.horilla")
+        self.owner = make_employee(company=company, email="owner@test.maxhrms")
+        self.stranger = make_employee(company=company, email="stranger@test.maxhrms")
         EmployeeWorkInformation.objects.filter(employee_id=self.owner).update(
             reporting_manager_id=self.manager
         )
         # A second employee the manager manages, so manager_can_enter admits them.
-        self.other_report = make_employee(company=company, email="report@test.horilla")
+        self.other_report = make_employee(company=company, email="report@test.maxhrms")
         EmployeeWorkInformation.objects.filter(employee_id=self.other_report).update(
             reporting_manager_id=self.manager
         )

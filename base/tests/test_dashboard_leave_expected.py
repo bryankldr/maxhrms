@@ -14,7 +14,7 @@ from attendance.filters import get_checked_in_on
 from attendance.models import Attendance, AttendanceLateComeEarlyOut
 from base.models import EmployeeShift, EmployeeShiftDay, EmployeeShiftSchedule
 from employee.models import Employee
-from horilla.testkit.factories import (
+from maxhrms.testkit.factories import (
     make_company,
     make_employee,
     make_leave_request,

@@ -2,7 +2,7 @@
 Expired sessions are deleted daily.
 
 Django keeps expired sessions until `clearsessions` runs, and nothing in
-Horilla ran it, so the table only grew (one install had 92,543 expired rows,
+Maxhrms ran it, so the table only grew (one install had 92,543 expired rows,
 29% of its database).
 """
 
@@ -15,7 +15,7 @@ from django.contrib.sessions.models import Session
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
-from horilla.scheduling import get_registered_jobs
+from maxhrms.scheduling import get_registered_jobs
 
 
 def make_session(expired=False):

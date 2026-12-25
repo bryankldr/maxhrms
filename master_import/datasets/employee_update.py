@@ -23,7 +23,7 @@ from employee.methods.methods import (
     optimize_reporting_manager_lookup,
 )
 from employee.models import Employee, EmployeeBankDetails, EmployeeWorkInformation
-from horilla_auth.models import HorillaUser
+from maxhrms_auth.models import MaxhrmsUser
 from payroll.models.models import SalaryStructure
 
 from .base import Checked
@@ -140,7 +140,7 @@ class EmployeeUpdater:
         managers = managers_by_name()
         self.structures = structure_table()
         taken_emails = {
-            e.lower() for e in HorillaUser.objects.values_list("username", flat=True)
+            e.lower() for e in MaxhrmsUser.objects.values_list("username", flat=True)
         }
         seen_people, new_emails, new_badges = {}, set(), set()
         all_badges = {
@@ -528,7 +528,7 @@ class EmployeeUpdater:
                         **apply["person"]
                     )
                 if apply["user"]:
-                    HorillaUser.objects.filter(pk=emp.employee_user_id_id).update(
+                    MaxhrmsUser.objects.filter(pk=emp.employee_user_id_id).update(
                         username=apply["user"], email=apply["user"]
                     )
 

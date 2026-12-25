@@ -8,7 +8,7 @@ REM
 REM Usage:
 REM   start.bat manage.py runserver 0.0.0.0:8000
 REM   start.bat manage.py run_scheduler
-REM HORILLA_SKIP_RELEASE_TASKS=1 skips migrate/compilemessages/collectstatic.
+REM MAXHRMS_SKIP_RELEASE_TASKS=1 skips migrate/compilemessages/collectstatic.
 REM ============================================================================
 cd /d "%~dp0"
 
@@ -30,8 +30,8 @@ shift
 goto checkarg
 :argsdone
 
-if "%HORILLA_SKIP_RELEASE_TASKS%"=="1" (
-    echo HORILLA_SKIP_RELEASE_TASKS=1 -- skipping migrate/compilemessages/collectstatic.
+if "%MAXHRMS_SKIP_RELEASE_TASKS%"=="1" (
+    echo MAXHRMS_SKIP_RELEASE_TASKS=1 -- skipping migrate/compilemessages/collectstatic.
     "%PYTHON%" %*
     exit /b %errorlevel%
 )

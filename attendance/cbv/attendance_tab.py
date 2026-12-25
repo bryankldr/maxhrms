@@ -18,11 +18,11 @@ from base.cbv.work_shift_tab import ProfileTabShellView
 from base.methods import filtersubordinates
 from base.request_and_approve import paginator_qry
 from employee.models import Employee
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.views import (
-    HorillaListView,
-    HorillaNavView,
-    HorillaTabView,
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsListView,
+    MaxhrmsNavView,
+    MaxhrmsTabView,
 )
 
 
@@ -41,7 +41,7 @@ def _badge_count_from_individual_tab(request, pk, view_cls):
 
 
 @method_decorator(login_required, name="dispatch")
-class AttendanceTabView(HorillaTabView):
+class AttendanceTabView(MaxhrmsTabView):
     """
     generic tab view for attendance
     """
@@ -126,7 +126,7 @@ class RequestedAttendanceIndividualTabShell(ProfileTabShellView):
 
 
 @method_decorator(login_required, name="dispatch")
-class RequestedAttendanceIndividualNav(HorillaNavView):
+class RequestedAttendanceIndividualNav(MaxhrmsNavView):
     """
     Minimal nav (Create button only) for the Requested Attendances profile
     tab - "Create Attendance Request" is self-service only, matching the

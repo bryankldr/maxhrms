@@ -18,16 +18,16 @@ from base.decorators import manager_can_enter
 from base.methods import is_reportingmanager
 from employee.cbv.employee_profile import EmployeeProfileView
 from employee.models import Employee
-from horilla.http.response import HorillaRedirect
-from horilla_auth.models import HorillaUser
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.views import (
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
-    HorillaTabContentShell,
-    HorillaTabView,
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_auth.models import MaxhrmsUser
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
+    MaxhrmsTabContentShell,
+    MaxhrmsTabView,
     TemplateView,
 )
 from notifications.signals import notify
@@ -47,7 +47,7 @@ class FeedbackViewPage(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class FeedbackListView(HorillaListView):
+class FeedbackListView(MaxhrmsListView):
     """
     list view
     """
@@ -190,7 +190,7 @@ class FeedbackListView(HorillaListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class FeedbackGenericTabView(HorillaTabView):
+class FeedbackGenericTabView(MaxhrmsTabView):
     """
     tab view of the page
     """
@@ -368,7 +368,7 @@ class AllFeedbackTab(FeedbackListView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AnonymousFeedbackTab(HorillaListView):
+class AnonymousFeedbackTab(MaxhrmsListView):
     """
     anonymous feedback tab
     """
@@ -432,7 +432,7 @@ class AnonymousFeedbackTab(HorillaListView):
                 """
 
 
-class _FeedbackTabNavBase(HorillaNavView):
+class _FeedbackTabNavBase(MaxhrmsNavView):
     """
     Shared Search/Filter/Create/Actions wiring for each 360 Feedback tab's
     own, independent Nav - only search_url/search_swap_target differ per
@@ -504,7 +504,7 @@ class _FeedbackTabNavBase(HorillaNavView):
     filter_body_template = "cbv/360_feedback/feedback_filter.html"
     filter_instance = FeedbackFilter()
     filter_form_context_name = "feedback_filter_form"
-    # Modern slide-over filter panel (generic/horilla_nav.html's own
+    # Modern slide-over filter panel (generic/maxhrms_nav.html's own
     # {% if modern_filter %} branch) -- same treatment as every other
     # panel this session. FeedbackFilter.ajax_fields carries the
     # AJAX-loaded comboboxes this needs.
@@ -566,25 +566,25 @@ class AnonymousFeedbackNav(_FeedbackTabNavBase):
         """
 
 
-class SelfFeedbackTabShell(HorillaTabContentShell):
+class SelfFeedbackTabShell(MaxhrmsTabContentShell):
     nav_url_name = "self-feedback-nav"
     container_id = "selfFeedbackListContainer"
     tabs_root_id = "feedbackTabs"
 
 
-class RequestedFeedbackTabShell(HorillaTabContentShell):
+class RequestedFeedbackTabShell(MaxhrmsTabContentShell):
     nav_url_name = "requested-feedback-nav"
     container_id = "requestedFeedbackListContainer"
     tabs_root_id = "feedbackTabs"
 
 
-class AllFeedbackTabShell(HorillaTabContentShell):
+class AllFeedbackTabShell(MaxhrmsTabContentShell):
     nav_url_name = "all-feedback-nav"
     container_id = "allFeedbackListContainer"
     tabs_root_id = "feedbackTabs"
 
 
-class AnonymousFeedbackTabShell(HorillaTabContentShell):
+class AnonymousFeedbackTabShell(MaxhrmsTabContentShell):
     nav_url_name = "anonymous-feedback-nav"
     container_id = "anonymousFeedbackListContainer"
     tabs_root_id = "feedbackTabs"
@@ -604,7 +604,7 @@ class AnonymousFeedbackTabShell(HorillaTabContentShell):
 
 
 @method_decorator(login_required, name="dispatch")
-class AddAnonymousFeedbackForm(HorillaFormView):
+class AddAnonymousFeedbackForm(MaxhrmsFormView):
     """
     form view
     """
@@ -645,7 +645,7 @@ class AddAnonymousFeedbackForm(HorillaFormView):
                 message = _("Feedback Created Successfully")
                 if feedback.based_on == "employee":
                     notify.send(
-                        HorillaUser.objects.filter(username=f"{settings.APP_NAME} Bot").first(),
+                        MaxhrmsUser.objects.filter(username=f"{settings.APP_NAME} Bot").first(),
                         recipient=feedback.employee_id.employee_user_id,
                         verb=gettext_noop("You received anonymous feedback!"),
                         redirect=reverse("feedback-view"),
@@ -653,7 +653,7 @@ class AddAnonymousFeedbackForm(HorillaFormView):
                     )
             feedback.save()
             messages.success(self.request, message)
-            return HorillaRedirect(self.request)
+            return MaxhrmsRedirect(self.request)
         return super().form_valid(form)
 
 
@@ -670,7 +670,7 @@ class PerformanceTab(SelfFeedbacktab):
         super().__init__(**kwargs)
         pk = self.request.resolver_match.kwargs.get("pk")
         self.search_url = reverse("individual-performance-tab-list", kwargs={"pk": pk})
-        # HorillaListView defaults selected_instances_key_id to the shared
+        # MaxhrmsListView defaults selected_instances_key_id to the shared
         # "selectedInstances" bucket, so a bulk-select made on any other list
         # using that same default (most don't override it) leaked into this
         # tab's "Select"/"Unselect" count. Scope it to this tab instead.
@@ -700,7 +700,7 @@ class PerformanceTab(SelfFeedbacktab):
 
 
 @method_decorator(login_required, name="dispatch")
-class PerformanceTabView(HorillaTabView):
+class PerformanceTabView(MaxhrmsTabView):
     """
     Performance tab in employee profile, holding the Feedback and Key Results sub-tabs
     """
@@ -742,7 +742,7 @@ EmployeeProfileView.add_tab(
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter("pms.change_feedback"), name="dispatch")
-class FeedbackUpdateFormView(HorillaFormView):
+class FeedbackUpdateFormView(MaxhrmsFormView):
     """
     Form View for update feedback
     """
@@ -797,7 +797,7 @@ class FeedbackUpdateFormView(HorillaFormView):
 
 
 @method_decorator(login_required, name="dispatch")
-class AnounyFeedbackDetailView(HorillaDetailedView):
+class AnounyFeedbackDetailView(MaxhrmsDetailedView):
 
     model = AnonymousFeedback
 

@@ -12,8 +12,8 @@ from django.utils.translation import gettext_lazy as _
 from base.models import Tags
 from helpdesk.filter import DepartmentManagerFilter, TagsFilter, TicketTypeFilter
 from helpdesk.models import DepartmentManager, TicketType
-from horilla_views.cbv_methods import hx_request_required, login_required
-from horilla_views.generic.cbv.views import HorillaTabView, TemplateView
+from maxhrms_views.cbv_methods import hx_request_required, login_required
+from maxhrms_views.generic.cbv.views import MaxhrmsTabView, TemplateView
 
 
 @method_decorator(login_required, name="dispatch")
@@ -26,7 +26,7 @@ class HelpdeskSettingsView(TemplateView):
 
 
 @method_decorator(login_required, name="dispatch")
-class HelpdeskSettingsTabView(HorillaTabView):
+class HelpdeskSettingsTabView(MaxhrmsTabView):
     """
     tab view for helpdesk settings
     """

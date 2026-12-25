@@ -10,8 +10,8 @@ from django.shortcuts import render
 from django.utils.translation import gettext as _
 
 from employee.models import Employee
-from horilla.decorators import login_required
-from horilla.methods import handle_no_permission
+from maxhrms.decorators import login_required
+from maxhrms.methods import handle_no_permission
 from recruitment.models import Recruitment, Stage
 
 

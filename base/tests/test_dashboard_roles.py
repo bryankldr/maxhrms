@@ -18,7 +18,7 @@ from base.dashboard_roles import (
     role_default_prefs,
 )
 from base.views import _charts_use_modern_prefs
-from horilla.testkit.factories import make_company, make_employee, make_user
+from maxhrms.testkit.factories import make_company, make_employee, make_user
 
 
 class ResolveHomeRoleTests(SimpleTestCase):

@@ -10,7 +10,7 @@ from django.test import SimpleTestCase, TestCase
 
 from attendance.models import Attendance
 from employee.models import Employee
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.component_summary import calculation_summary
 from payroll.methods.earning_working import earning_workings, overtime_kind
 from payroll.models.models import Allowance, AllowanceSlab, Contract, Payslip
@@ -74,7 +74,7 @@ class OvertimeKindTests(SimpleTestCase):
 class SlabPayslipTests(TestCase):
     def setUp(self):
         self.employee = make_employee(
-            company=make_company("Slab Pay Co"), email="slab@test.horilla"
+            company=make_company("Slab Pay Co"), email="slab@test.maxhrms"
         )
         Contract.objects.filter(employee_id=self.employee).delete()
         allowance = Allowance.objects.create(

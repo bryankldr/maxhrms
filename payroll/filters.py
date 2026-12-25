@@ -25,7 +25,7 @@ from base.models import (
     WorkType,
 )
 from employee.models import Employee, EmployeeTag
-from horilla.filters import HorillaFilterSet, filter_by_name, filter_name_or_badge_terms
+from maxhrms.filters import MaxhrmsFilterSet, filter_by_name, filter_name_or_badge_terms
 from payroll.models.models import (
     Allowance,
     Contract,
@@ -42,7 +42,7 @@ from payroll.models.payroll_batch import PayPeriodSettings, PayrollBatch
 from payroll.models.tax_models import TaxBracket
 
 
-class ContractFilter(HorillaFilterSet):
+class ContractFilter(MaxhrmsFilterSet):
     """
     Filter set class for Contract model
 
@@ -86,13 +86,13 @@ class ContractFilter(HorillaFilterSet):
     # Dedicated comma-separated "Name or Badge ID" search, alongside the
     # AJAX employee_id picker below rather than instead of it -- same
     # field/behavior as every other modernized panel this session; see
-    # horilla.filters.filter_name_or_badge_terms for the shared matching
+    # maxhrms.filters.filter_name_or_badge_terms for the shared matching
     # logic.
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- every model/queryset-backed field in the modern filter panel opts
     # in here instead of pre-rendering its whole queryset as <option> tags.
     # Note: department/job_position/job_role/shift/work_type are FK fields
@@ -196,7 +196,7 @@ class ContractFilter(HorillaFilterSet):
     def filter_name_or_badge(self, queryset, name, value):
         """
         Filter panel's dedicated "Name or Badge ID" field (see
-        name_or_badge above) -- see horilla.filters.
+        name_or_badge above) -- see maxhrms.filters.
         filter_name_or_badge_terms for the shared comma-separated
         matching logic.
         """
@@ -237,7 +237,7 @@ class ContractFilter(HorillaFilterSet):
         return queryset
 
 
-class AllowanceFilter(HorillaFilterSet):
+class AllowanceFilter(MaxhrmsFilterSet):
     """
     Filter set class for Allowance model.
     """
@@ -288,7 +288,7 @@ class AllowanceFilter(HorillaFilterSet):
     def _build_custom_filter_fields(self):
         """
         Registry backing the Advanced section's "+ Add filter" builder
-        (see HorillaFilterSet._build_custom_filter_fields's docstring
+        (see MaxhrmsFilterSet._build_custom_filter_fields's docstring
         for the two supported entry shapes) -- same "choose field, then
         lookup, then value" pattern used by AttendanceFilters/
         EmployeeFilter/AssetFilter. Created At is the only real date
@@ -311,7 +311,7 @@ class AllowanceFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters/FeedbackFilter/
         AssetFilter.
@@ -320,7 +320,7 @@ class AllowanceFilter(HorillaFilterSet):
         return self._apply_custom_filters(queryset)
 
 
-class DeductionFilter(HorillaFilterSet):
+class DeductionFilter(MaxhrmsFilterSet):
     """
     Filter set class for Deduction model.
     """
@@ -371,7 +371,7 @@ class DeductionFilter(HorillaFilterSet):
     def _build_custom_filter_fields(self):
         """
         Registry backing the Advanced section's "+ Add filter" builder
-        (see HorillaFilterSet._build_custom_filter_fields's docstring
+        (see MaxhrmsFilterSet._build_custom_filter_fields's docstring
         for the two supported entry shapes) -- same "choose field, then
         lookup, then value" pattern used by AttendanceFilters/
         EmployeeFilter/AssetFilter. Created At is the only real date
@@ -394,7 +394,7 @@ class DeductionFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters/FeedbackFilter/
         AssetFilter.
@@ -403,7 +403,7 @@ class DeductionFilter(HorillaFilterSet):
         return self._apply_custom_filters(queryset)
 
 
-class SalaryStructureFilter(HorillaFilterSet):
+class SalaryStructureFilter(MaxhrmsFilterSet):
     """
     Filter set class for SalaryStructure model.
     """
@@ -419,7 +419,7 @@ class SalaryStructureFilter(HorillaFilterSet):
         fields = ["title"]
 
 
-class PayslipFilter(HorillaFilterSet):
+class PayslipFilter(MaxhrmsFilterSet):
     """
     Filter set class for payslip model.
     """
@@ -433,13 +433,13 @@ class PayslipFilter(HorillaFilterSet):
     # Dedicated comma-separated "Name or Badge ID" search, alongside the
     # AJAX employee_id picker below rather than instead of it -- same
     # field/behavior as every other modernized panel this session; see
-    # horilla.filters.filter_name_or_badge_terms for the shared matching
+    # maxhrms.filters.filter_name_or_badge_terms for the shared matching
     # logic.
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- Employee is opted into an AJAX-searched combobox instead of a
     # pre-rendered <option> list.
     ajax_fields = {
@@ -454,9 +454,9 @@ class PayslipFilter(HorillaFilterSet):
 
     def filter_by_name(self, queryset, name, value):
         """
-        Delegates to the shared horilla.filters.filter_by_name, except when
+        Delegates to the shared maxhrms.filters.filter_by_name, except when
         search_field is set (field-scoped search takes over instead -- see
-        HorillaFilterSet.search_in).
+        MaxhrmsFilterSet.search_in).
         """
         if self.data.get("search_field"):
             return queryset
@@ -622,7 +622,7 @@ class PayslipFilter(HorillaFilterSet):
     def filter_name_or_badge(self, queryset, name, value):
         """
         Filter panel's dedicated "Name or Badge ID" field (see
-        name_or_badge above) -- see horilla.filters.
+        name_or_badge above) -- see maxhrms.filters.
         filter_name_or_badge_terms for the shared comma-separated
         matching logic.
         """
@@ -643,7 +643,7 @@ class PayslipFilter(HorillaFilterSet):
         )
 
 
-class LoanAccountFilter(HorillaFilterSet):
+class LoanAccountFilter(MaxhrmsFilterSet):
     """
     LoanAccountFilter
     """
@@ -668,13 +668,13 @@ class LoanAccountFilter(HorillaFilterSet):
     # Dedicated comma-separated "Name or Badge ID" search, alongside the
     # AJAX employee_id picker below rather than instead of it -- same
     # field/behavior as every other modernized panel this session; see
-    # horilla.filters.filter_name_or_badge_terms for the shared matching
+    # maxhrms.filters.filter_name_or_badge_terms for the shared matching
     # logic.
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- every model/queryset-backed field in the modern filter panel opts
     # in here instead of pre-rendering its whole queryset as <option> tags.
     ajax_fields = {
@@ -720,7 +720,7 @@ class LoanAccountFilter(HorillaFilterSet):
     def filter_name_or_badge(self, queryset, name, value):
         """
         Filter panel's dedicated "Name or Badge ID" field (see
-        name_or_badge above) -- see horilla.filters.
+        name_or_badge above) -- see maxhrms.filters.
         filter_name_or_badge_terms for the shared comma-separated
         matching logic.
         """
@@ -735,7 +735,7 @@ class LoanAccountFilter(HorillaFilterSet):
     def _build_custom_filter_fields(self):
         """
         Registry backing the Advanced section's "+ Add filter" builder
-        (see HorillaFilterSet._build_custom_filter_fields's docstring
+        (see MaxhrmsFilterSet._build_custom_filter_fields's docstring
         for the two supported entry shapes) -- same "choose field, then
         lookup, then value" pattern used by AttendanceFilters/
         EmployeeFilter/AssetFilter. Provided Date is a plain DateField
@@ -776,7 +776,7 @@ class LoanAccountFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters/FeedbackFilter/
         AssetFilter.
@@ -805,7 +805,7 @@ class LoanAccountFilter(HorillaFilterSet):
         )
 
 
-class ReimbursementFilter(HorillaFilterSet):
+class ReimbursementFilter(MaxhrmsFilterSet):
     """
     ReimbursementFilter
     """
@@ -823,13 +823,13 @@ class ReimbursementFilter(HorillaFilterSet):
     # Dedicated comma-separated "Name or Badge ID" search, alongside the
     # AJAX employee_id picker below rather than instead of it -- same
     # field/behavior as every other modernized panel this session; see
-    # horilla.filters.filter_name_or_badge_terms for the shared matching
+    # maxhrms.filters.filter_name_or_badge_terms for the shared matching
     # logic.
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
     )
 
-    # HorillaFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- every model/queryset-backed field in the modern filter panel opts
     # in here instead of pre-rendering its whole queryset as <option> tags.
     ajax_fields = {
@@ -891,7 +891,7 @@ class ReimbursementFilter(HorillaFilterSet):
     def filter_name_or_badge(self, queryset, name, value):
         """
         Filter panel's dedicated "Name or Badge ID" field (see
-        name_or_badge above) -- see horilla.filters.
+        name_or_badge above) -- see maxhrms.filters.
         filter_name_or_badge_terms for the shared comma-separated
         matching logic.
         """
@@ -906,7 +906,7 @@ class ReimbursementFilter(HorillaFilterSet):
     def _build_custom_filter_fields(self):
         """
         Registry backing the Advanced section's "+ Add filter" builder
-        (see HorillaFilterSet._build_custom_filter_fields's docstring
+        (see MaxhrmsFilterSet._build_custom_filter_fields's docstring
         for the two supported entry shapes) -- same "choose field, then
         lookup, then value" pattern used by AttendanceFilters/
         EmployeeFilter/AssetFilter/LoanAccountFilter. Allowance On and
@@ -936,7 +936,7 @@ class ReimbursementFilter(HorillaFilterSet):
 
     def filter_queryset(self, queryset):
         """
-        HorillaFilterSet._apply_custom_filters isn't wired into the base
+        MaxhrmsFilterSet._apply_custom_filters isn't wired into the base
         filter_queryset automatically -- this is the minimal "call it at
         the end" hookup, same as AttendanceFilters/FeedbackFilter/
         AssetFilter/LoanAccountFilter.
@@ -951,7 +951,7 @@ class ReimbursementFilter(HorillaFilterSet):
         )
 
 
-class TaxBracketFilter(HorillaFilterSet):
+class TaxBracketFilter(MaxhrmsFilterSet):
     """
     Filter set class for TaxBracket model.
     """
@@ -972,7 +972,7 @@ class TaxBracketFilter(HorillaFilterSet):
         ).distinct()
 
 
-class FilingStatusFilter(HorillaFilterSet):
+class FilingStatusFilter(MaxhrmsFilterSet):
     """
     Filter set class for TaxBracket model.
     """
@@ -1035,7 +1035,7 @@ class PayslipReGroup:
     ]
 
 
-class PayslipAutoGenerateFilter(HorillaFilterSet):
+class PayslipAutoGenerateFilter(MaxhrmsFilterSet):
 
     search = django_filters.CharFilter(method="search_method")
 
@@ -1051,7 +1051,7 @@ class PayslipAutoGenerateFilter(HorillaFilterSet):
         return ((queryset.filter(company_id__company__icontains=value))).distinct()
 
 
-class PayPeriodSettingsFilter(HorillaFilterSet):
+class PayPeriodSettingsFilter(MaxhrmsFilterSet):
     """Search the pay period settings by company."""
 
     search = django_filters.CharFilter(method="search_method")
@@ -1064,7 +1064,7 @@ class PayPeriodSettingsFilter(HorillaFilterSet):
         return queryset.filter(company_id__company__icontains=value).distinct()
 
 
-class PayrollBatchFilter(HorillaFilterSet):
+class PayrollBatchFilter(MaxhrmsFilterSet):
     """Filter set for the payroll runs list."""
 
     search = django_filters.CharFilter(method="filter_search")
@@ -1098,7 +1098,7 @@ class PayrollBatchFilter(HorillaFilterSet):
         return queryset.filter(batch_name__icontains=value)
 
 
-class PayAdjustmentFilter(HorillaFilterSet):
+class PayAdjustmentFilter(MaxhrmsFilterSet):
     """
     The arrears and recovery list: search, and filter by type, status, where it was applied, pay date
     and the employee, who is found the way the Employee list finds one (name or badge ID, and the

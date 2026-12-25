@@ -34,15 +34,15 @@ from django.utils.html import format_html
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
-from base.horilla_company_manager import HorillaCompanyManager
+from base.maxhrms_company_manager import MaxhrmsCompanyManager
 from base.models import Company, JobPosition
 from employee.models import Employee
-from horilla.horilla_middlewares import _thread_locals
-from horilla.models import HorillaModel, upload_path
-from horilla_audit.methods import get_diff
-from horilla_audit.models import HorillaAuditInfo, HorillaAuditLog
-from horilla_auth.models import HorillaUser
-from horilla_views.cbv_methods import render_template
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.models import MaxhrmsModel, upload_path
+from maxhrms_audit.methods import get_diff
+from maxhrms_audit.models import MaxhrmsAuditInfo, MaxhrmsAuditLog
+from maxhrms_auth.models import MaxhrmsUser
+from maxhrms_views.cbv_methods import render_template
 
 # Create your models here.
 
@@ -86,7 +86,7 @@ def candidate_photo_upload_path(instance, filename):
     return os.path.join("recruitment/profile/", filename)
 
 
-class SurveyTemplate(HorillaModel):
+class SurveyTemplate(MaxhrmsModel):
     """
     SurveyTemplate Model
     """
@@ -101,7 +101,7 @@ class SurveyTemplate(HorillaModel):
         blank=True,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager("company_id")
+    objects = MaxhrmsCompanyManager("company_id")
 
     def __str__(self) -> str:
         return self.title
@@ -112,7 +112,7 @@ class SurveyTemplate(HorillaModel):
         ordering = ["-id"]
 
 
-class Skill(HorillaModel):
+class Skill(MaxhrmsModel):
     title = models.CharField(max_length=100)
 
     def save(self, *args, **kwargs):
@@ -159,7 +159,7 @@ class Skill(HorillaModel):
         verbose_name_plural = _("Skills")
 
 
-class Recruitment(HorillaModel):
+class Recruitment(MaxhrmsModel):
     """
     Recruitment model
     """
@@ -236,7 +236,7 @@ class Recruitment(HorillaModel):
         ),
         verbose_name=_("Post on LinkedIn"),
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
     default = models.manager.Manager()
     optional_profile_image = models.BooleanField(
         default=False,
@@ -649,7 +649,7 @@ class RecruitmentVacancy(models.Model):
         return f"{self.job_position_id} ({self.vacancy if self.vacancy is not None else _('Not Specified')})"
 
 
-class Stage(HorillaModel):
+class Stage(MaxhrmsModel):
     """
     Stage model
     """
@@ -677,11 +677,11 @@ class Stage(HorillaModel):
         verbose_name=_("Stage Type"),
     )
     sequence = models.IntegerField(null=True, default=0)
-    objects = HorillaCompanyManager(related_company_field="recruitment_id__company_id")
-    history = HorillaAuditLog(
+    objects = MaxhrmsCompanyManager(related_company_field="recruitment_id__company_id")
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
 
@@ -873,7 +873,7 @@ def candidate_upload_path(instance, filename):
     return f"recruitment/{name_slug}/{unique_filename}"
 
 
-class Candidate(HorillaModel):
+class Candidate(MaxhrmsModel):
     """
     Candidate model
     """
@@ -1013,10 +1013,10 @@ class Candidate(HorillaModel):
     joining_date = models.DateField(
         blank=True, null=True, verbose_name=_("Joining Date")
     )
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
         excluded_fields=["portal_password"],
     )
@@ -1040,7 +1040,7 @@ class Candidate(HorillaModel):
         editable=False,
         verbose_name=_("Portal Password"),
     )
-    objects = HorillaCompanyManager(related_company_field="recruitment_id__company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="recruitment_id__company_id")
     last_updated = models.DateField(null=True, auto_now=True)
 
     converted_employee_id.exclude_from_automation = True
@@ -1292,7 +1292,7 @@ class Candidate(HorillaModel):
             mails = list(Candidate.objects.values_list("email", flat=True))
             setattr(request, "mails", mails)
 
-        emp_list = HorillaUser.objects.filter(username__in=mails).values_list(
+        emp_list = MaxhrmsUser.objects.filter(username__in=mails).values_list(
             "email", flat=True
         )
 
@@ -1851,7 +1851,7 @@ class Candidate(HorillaModel):
         verbose_name_plural = _("Candidates")
 
 
-class RejectReason(HorillaModel):
+class RejectReason(MaxhrmsModel):
     """
     RejectReason
     """
@@ -1867,7 +1867,7 @@ class RejectReason(HorillaModel):
         blank=True,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     def __str__(self) -> str:
         return self.title
@@ -1897,7 +1897,7 @@ class RejectReason(HorillaModel):
         verbose_name_plural = _("Rejection Reasons")
 
 
-class RejectedCandidate(HorillaModel):
+class RejectedCandidate(MaxhrmsModel):
     """
     RejectedCandidate
     """
@@ -1912,13 +1912,13 @@ class RejectedCandidate(HorillaModel):
         RejectReason, verbose_name="Reject reason", blank=True
     )
     description = models.TextField(max_length=255)
-    objects = HorillaCompanyManager(
+    objects = MaxhrmsCompanyManager(
         related_company_field="candidate_id__recruitment_id__company_id"
     )
-    history = HorillaAuditLog(
+    history = MaxhrmsAuditLog(
         related_name="history_set",
         bases=[
-            HorillaAuditInfo,
+            MaxhrmsAuditInfo,
         ],
     )
 
@@ -1937,14 +1937,14 @@ class RejectedCandidate(HorillaModel):
         return f"{self.candidate_id} - {reasons if reasons else _('No Reason')}"
 
 
-class StageFiles(HorillaModel):
+class StageFiles(MaxhrmsModel):
     files = models.FileField(upload_to=upload_path, blank=True, null=True)
 
     def __str__(self):
         return self.files.name.split("/")[-1]
 
 
-class StageNote(HorillaModel):
+class StageNote(MaxhrmsModel):
     """
     StageNote model
     """
@@ -1957,7 +1957,7 @@ class StageNote(HorillaModel):
         Employee, on_delete=models.CASCADE, null=True, blank=True
     )
     candidate_can_view = models.BooleanField(default=False)
-    objects = HorillaCompanyManager(
+    objects = MaxhrmsCompanyManager(
         related_company_field="candidate_id__recruitment_id__company_id"
     )
 
@@ -1971,7 +1971,7 @@ class StageNote(HorillaModel):
             return self.candidate_id
 
 
-class RecruitmentSurvey(HorillaModel):
+class RecruitmentSurvey(MaxhrmsModel):
     """
     RecruitmentSurvey model
     """
@@ -2007,7 +2007,7 @@ class RecruitmentSurvey(HorillaModel):
     options = models.TextField(
         null=True, default="", help_text=_("Separate choices by ',  '"), max_length=255
     )
-    objects = HorillaCompanyManager(related_company_field="template_id__company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="template_id__company_id")
 
     def __str__(self) -> str:
         return str(self.question)
@@ -2064,7 +2064,7 @@ class RecruitmentSurvey(HorillaModel):
         ]
 
 
-class QuestionOrdering(HorillaModel):
+class QuestionOrdering(MaxhrmsModel):
     """
     Survey Template model
     """
@@ -2072,10 +2072,10 @@ class QuestionOrdering(HorillaModel):
     question_id = models.ForeignKey(RecruitmentSurvey, on_delete=models.CASCADE)
     recruitment_id = models.ForeignKey(Recruitment, on_delete=models.CASCADE)
     sequence = models.IntegerField(default=0)
-    objects = HorillaCompanyManager(related_company_field="recruitment_id__company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="recruitment_id__company_id")
 
 
-class RecruitmentSurveyAnswer(HorillaModel):
+class RecruitmentSurveyAnswer(MaxhrmsModel):
     """
     RecruitmentSurveyAnswer
     """
@@ -2095,7 +2095,7 @@ class RecruitmentSurveyAnswer(HorillaModel):
     )
     answer_json = models.JSONField()
     attachment = models.FileField(upload_to=upload_path, null=True, blank=True)
-    objects = HorillaCompanyManager(related_company_field="recruitment_id__company_id")
+    objects = MaxhrmsCompanyManager(related_company_field="recruitment_id__company_id")
 
     @property
     def answer(self):
@@ -2112,7 +2112,7 @@ class RecruitmentSurveyAnswer(HorillaModel):
         return f"{self.candidate_id.name}-{self.recruitment_id}"
 
 
-class SkillZone(HorillaModel):
+class SkillZone(MaxhrmsModel):
     """ "
     Model for talent pool
     """
@@ -2126,7 +2126,7 @@ class SkillZone(HorillaModel):
         on_delete=models.CASCADE,
         verbose_name=_("Company"),
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         verbose_name = _("Talent Pool")
@@ -2161,7 +2161,7 @@ class SkillZone(HorillaModel):
         return f"{base_url}?{query_string}"
 
 
-class SkillZoneCandidate(HorillaModel):
+class SkillZoneCandidate(MaxhrmsModel):
     """
     Model for saving candidate data's for future recruitment
     """
@@ -2190,7 +2190,7 @@ class SkillZoneCandidate(HorillaModel):
 
     reason = models.CharField(max_length=200, verbose_name=_("Reason"))
     added_on = models.DateField(auto_now_add=True)
-    objects = HorillaCompanyManager(
+    objects = MaxhrmsCompanyManager(
         related_company_field="candidate_id__recruitment_id__company_id"
     )
 
@@ -2220,7 +2220,7 @@ class SkillZoneCandidate(HorillaModel):
         ordering = ["-id"]
 
 
-class CandidateRating(HorillaModel):
+class CandidateRating(MaxhrmsModel):
     employee_id = models.ForeignKey(
         Employee, on_delete=models.PROTECT, related_name="candidate_rating"
     )
@@ -2238,7 +2238,7 @@ class CandidateRating(HorillaModel):
         return f"{self.employee_id} - {self.candidate_id} rating {self.rating}"
 
 
-class RecruitmentGeneralSetting(HorillaModel):
+class RecruitmentGeneralSetting(MaxhrmsModel):
     """
     RecruitmentGeneralSettings model
     """
@@ -2257,10 +2257,10 @@ class RecruitmentGeneralSetting(HorillaModel):
     company_id = models.OneToOneField(
         Company, on_delete=models.CASCADE, null=True, blank=True, unique=True
     )
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
 
-class InterviewSchedule(HorillaModel):
+class InterviewSchedule(MaxhrmsModel):
     """
     Interview Scheduling Model
     """
@@ -2281,7 +2281,7 @@ class InterviewSchedule(HorillaModel):
     completed = models.BooleanField(
         default=False, verbose_name=_("Interview Completed")
     )
-    objects = HorillaCompanyManager("candidate_id__recruitment_id__company_id")
+    objects = MaxhrmsCompanyManager("candidate_id__recruitment_id__company_id")
 
     def __str__(self) -> str:
         return f"{self.candidate_id} -Interview."
@@ -2411,7 +2411,7 @@ FORMATS = [
 ]
 
 
-class CandidateDocumentRequest(HorillaModel):
+class CandidateDocumentRequest(MaxhrmsModel):
     title = models.CharField(max_length=100, verbose_name=_("Title"))
     candidate_id = models.ManyToManyField(Candidate)
     format = models.CharField(choices=FORMATS, max_length=10, verbose_name=_("Format"))
@@ -2419,7 +2419,7 @@ class CandidateDocumentRequest(HorillaModel):
         blank=True, null=True, verbose_name=_("Max size (In MB)")
     )
     description = models.TextField(blank=True, null=True, verbose_name=_("Description"))
-    objects = HorillaCompanyManager(
+    objects = MaxhrmsCompanyManager(
         related_company_field="candidate_id__recruitment_id__company_id"
     )
 
@@ -2427,7 +2427,7 @@ class CandidateDocumentRequest(HorillaModel):
         return self.title
 
 
-class CandidateDocument(HorillaModel):
+class CandidateDocument(MaxhrmsModel):
     title = models.CharField(max_length=250, verbose_name=_("Title"))
     candidate_id = models.ForeignKey(
         Candidate, on_delete=models.PROTECT, verbose_name=_("Candidate")
@@ -2511,7 +2511,7 @@ class CandidateDocument(HorillaModel):
         return reverse("candidate-view-file", args=[self.id])
 
 
-class LinkedInAccount(HorillaModel):
+class LinkedInAccount(MaxhrmsModel):
     username = models.CharField(max_length=250, verbose_name=_("App Name"))
     email = models.EmailField(max_length=254, verbose_name=_("Email"))
     api_token = models.CharField(max_length=500, verbose_name=_("API Token"))
@@ -2523,7 +2523,7 @@ class LinkedInAccount(HorillaModel):
     # pk (recruitment/cbvs.py, recruitment/views/linkedin.py) with no company
     # check of their own -- an IDOR on a credential. Scoping the manager fixes
     # every one of those call sites at once.
-    objects = HorillaCompanyManager()
+    objects = MaxhrmsCompanyManager()
 
     class Meta:
         verbose_name = _("LinkedIn Account")

@@ -24,7 +24,7 @@ from unittest.mock import patch
 
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.methods import calculate_employer_contribution
 from payroll.methods.payroll_run import payroll_calculation
 from payroll.models.models import Allowance, Contract, Deduction, SalaryStructure
@@ -50,7 +50,7 @@ class Fixture(TestCase):
     def setUp(self):
         self.company = make_company("Employer Co")
         self.employee = make_employee(
-            company=self.company, email="emp@test.horilla", first_name="Emp"
+            company=self.company, email="emp@test.maxhrms", first_name="Emp"
         )
         Contract.objects.filter(employee_id=self.employee).delete()
         self.contract = make_active_contract(self.employee, wage=30000.0)

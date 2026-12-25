@@ -1596,12 +1596,12 @@ msgid "Error occurred while deleting candidate rejection"
 msgstr "Terjadi kesalahan saat menghapus penolakan kandidat"
 
 #, python-format
-msgid "Horilla report ready: %(name)s"
-msgstr "Laporan Horilla siap: %(name)s"
+msgid "Maxhrms report ready: %(name)s"
+msgstr "Laporan Maxhrms siap: %(name)s"
 
 #, python-format
-msgid "Horilla report export failed: %(name)s"
-msgstr "Ekspor laporan Horilla gagal: %(name)s"
+msgid "Maxhrms report export failed: %(name)s"
+msgstr "Ekspor laporan Maxhrms gagal: %(name)s"
 
 #| msgid "report"
 msgid "Report Audit"
@@ -1649,8 +1649,8 @@ msgstr "Langganan diperbarui."
 msgid "Comparison"
 msgstr "Perbandingan"
 
-msgid "Attached is your scheduled Horilla report:"
-msgstr "Terlampir laporan Horilla terjadwal Anda:"
+msgid "Attached is your scheduled Maxhrms report:"
+msgstr "Terlampir laporan Maxhrms terjadwal Anda:"
 
 #, python-format
 msgid "Showing first %(n)s rows."
@@ -2043,8 +2043,8 @@ msgstr "Kualitas Sumber"
 msgid "Document Expiry Aging"
 msgstr "Penuaan Kedaluwarsa Dokumen"
 
-msgid "Overdue and upcoming horilla_documents expiry buckets (90-day horizon)."
-msgstr "Bucket kedaluwarsa horilla_documents yang jatuh tempo dan akan datang (horizon 90 hari)."
+msgid "Overdue and upcoming maxhrms_documents expiry buckets (90-day horizon)."
+msgstr "Bucket kedaluwarsa maxhrms_documents yang jatuh tempo dan akan datang (horizon 90 hari)."
 
 msgid "Headcount Bridge"
 msgstr "Jembatan Jumlah Karyawan"

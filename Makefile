@@ -15,7 +15,7 @@ local: ## Run locally without Docker (auto migrate + compilemessages + collectst
 	./start.sh python manage.py runserver 0.0.0.0:8000
 
 local-gunicorn: ## Run locally with gunicorn (auto release tasks)
-	./start.sh gunicorn horilla.wsgi:application --bind 0.0.0.0:8000
+	./start.sh gunicorn maxhrms.wsgi:application --bind 0.0.0.0:8000
 
 prod: ## Start production overlay (no source bind-mount; requires .env)
 	@test -f .env || (echo "Missing .env — copy .env.dist and set production secrets:" && echo "  cp .env.dist .env" && exit 1)
@@ -61,7 +61,7 @@ clean: ## Clean up (removes volumes — data loss!)
 
 # Unit-test coverage program (feature/unit-test-coverage)
 # Smoke = Phases 0–3 first-party app minimum bar.
-SMOKE_LABELS ?= leave attendance base horilla_auth employee accessibility payroll horilla_api biometric asset recruitment onboarding offboarding pms project helpdesk report whatsapp facedetection geofencing horilla_documents horilla_automations horilla_backup horilla_crumbs horilla_ldap horilla_meet horilla_theme horilla_widgets horilla_views horilla_audit horilla master_import horilla_tour
+SMOKE_LABELS ?= leave attendance base maxhrms_auth employee accessibility payroll maxhrms_api biometric asset recruitment onboarding offboarding pms project helpdesk report whatsapp facedetection geofencing maxhrms_documents maxhrms_automations maxhrms_backup maxhrms_crumbs maxhrms_ldap maxhrms_meet maxhrms_theme maxhrms_widgets maxhrms_views maxhrms_audit maxhrms master_import maxhrms_tour
 UNIT_LABELS ?= $(SMOKE_LABELS)
 
 test-smoke: ## Run CI smoke unit tests (min bar across first-party apps)
@@ -76,7 +76,7 @@ test-unit: ## Run unit-test labels (override UNIT_LABELS=...)
 # above it -- a gate that cannot fail is worse than none, because it reads
 # as one. Ratchet this up as suites land; never down to make a build pass.
 COV_FAIL_UNDER ?= 26
-COV_SOURCE ?= leave,attendance,base,payroll,recruitment,report,horilla_auth,employee,accessibility,horilla_api
+COV_SOURCE ?= leave,attendance,base,payroll,recruitment,report,maxhrms_auth,employee,accessibility,maxhrms_api
 
 test-cov: ## Smoke suite under coverage (low fail-under floor)
 	python -m coverage erase

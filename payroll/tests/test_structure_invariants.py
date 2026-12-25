@@ -23,7 +23,7 @@ from unittest.mock import patch
 
 from django.test import SimpleTestCase, TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.methods.payroll_run import StructureConfigurationError, payroll_calculation
 from payroll.methods.structure_rules import structure_problems
 from payroll.models.models import Allowance, Contract, Deduction, SalaryStructure
@@ -139,7 +139,7 @@ class BasicPayPrecedenceTests(TestCase):
 
     def setUp(self):
         company = make_company("Precedence Co")
-        self.employee = make_employee(company=company, email="prec@test.horilla")
+        self.employee = make_employee(company=company, email="prec@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
 
     def _run(self):
@@ -220,7 +220,7 @@ class BasicPayPrecedenceTests(TestCase):
 class CtcDownGuardTests(TestCase):
     def setUp(self):
         company = make_company("Guard Co")
-        self.employee = make_employee(company=company, email="guard@test.horilla")
+        self.employee = make_employee(company=company, email="guard@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         self.structure = SalaryStructure.objects.create(
             title="Broken CTC", structure_mode="ctc_down"

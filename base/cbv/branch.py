@@ -14,18 +14,18 @@ from django.utils.translation import gettext_lazy as _
 from base.filters import BranchFilter
 from base.forms import BranchForm
 from base.models import Branch
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.forms import DynamicBulkUpdateForm
-from horilla_views.generic.cbv.views import (
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.forms import DynamicBulkUpdateForm
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
 )
 
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="base.view_branch"), name="dispatch")
-class BranchListView(HorillaListView):
+class BranchListView(MaxhrmsListView):
     """
     list view for branch in settings
     """
@@ -105,7 +105,7 @@ class BranchListView(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="base.view_branch"), name="dispatch")
-class BranchNavView(HorillaNavView):
+class BranchNavView(MaxhrmsNavView):
     """
     nav bar of the branch view
     """
@@ -129,7 +129,7 @@ class BranchNavView(HorillaNavView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(permission_required(perm="base.add_branch"), name="dispatch")
-class BranchCreateForm(HorillaFormView):
+class BranchCreateForm(MaxhrmsFormView):
     """
     form view for creating and editing branch in settings
     """

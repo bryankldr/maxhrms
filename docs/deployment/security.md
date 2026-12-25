@@ -2,7 +2,7 @@
 
 ## Wajib sebelum go-live
 
-- [ ] `DEBUG=False` dan `HORILLA_ENV=production` di `.env`
+- [ ] `DEBUG=False` dan `MAXHRMS_ENV=production` di `.env`
 - [ ] `SECRET_KEY` kuat & random (bukan default `change-me-*`)
 - [ ] `DB_INIT_PASSWORD` unik & kuat — hanya dipakai sekali untuk init admin
 - [ ] `POSTGRES_PASSWORD` & `REDIS_PASSWORD` kuat, sinkron dengan `DATABASE_URL`/`REDIS_URL`
@@ -19,7 +19,7 @@
 - [ ] Buat akun per-user dengan role minimal (jangan share admin)
 - [ ] Review role & permission — prinsip least privilege
 - [ ] Matikan modul/addon yang tidak dipakai (LDAP, Meet, WhatsApp, dll.)
-- [ ] `HORILLA_ALLOW_PYTHON_TAX_FORMULAS` tetap `False` kecuali memang perlu
+- [ ] `MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS` tetap `False` kecuali memang perlu
 
 ## Infrastruktur
 
@@ -32,12 +32,12 @@
 
 ## Perlindungan bawaan yang sudah ada
 
-- Rate limit login di nginx (`horilla_login` zone, 5 req/m + burst 10)
+- Rate limit login di nginx (`maxhrms_login` zone, 5 req/m + burst 10)
 - Account lockout setelah failed login berulang
 - XSS checks pada saved text
 - Audit trail perubahan record
-- `HORILLA_TRUSTED_PROXIES` — batasi siapa yang dipercaya X-Forwarded-For
-- Security check saat startup: `horilla/settings/security.py` melempar error jika `DB_INIT_PASSWORD` masih default di mode produksi
+- `MAXHRMS_TRUSTED_PROXIES` — batasi siapa yang dipercaya X-Forwarded-For
+- Security check saat startup: `maxhrms/settings/security.py` melempar error jika `DB_INIT_PASSWORD` masih default di mode produksi
 
 ## Incident response
 

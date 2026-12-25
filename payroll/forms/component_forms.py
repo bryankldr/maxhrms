@@ -22,12 +22,12 @@ from base.methods import export_field_label, reload_queryset
 from base.models import Company
 from employee.filters import EmployeeFilter
 from employee.models import BonusPoint, Employee
-from horilla import horilla_middlewares
-from horilla.horilla_middlewares import _thread_locals
-from horilla.methods import get_horilla_model_class
-from horilla_widgets.forms import HorillaForm, default_select_option_template
-from horilla_widgets.widgets.horilla_multi_select_field import HorillaMultiSelectField
-from horilla_widgets.widgets.select_widgets import HorillaMultiSelectWidget
+from maxhrms import maxhrms_middlewares
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.methods import get_maxhrms_model_class
+from maxhrms_widgets.forms import MaxhrmsForm, default_select_option_template
+from maxhrms_widgets.widgets.maxhrms_multi_select_field import MaxhrmsMultiSelectField
+from maxhrms_widgets.widgets.select_widgets import MaxhrmsMultiSelectWidget
 from notifications.signals import notify
 from payroll.models import tax_models as models
 from payroll.models.models import (
@@ -1143,10 +1143,10 @@ class SalaryStructureForm(ModelForm):
     Form for SalaryStructure model
     """
 
-    employees = HorillaMultiSelectField(
+    employees = MaxhrmsMultiSelectField(
         queryset=Employee.objects.all(),
         required=False,
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -1429,7 +1429,7 @@ class PayslipForm(ModelForm):
         }
 
 
-class GeneratePayslipForm(HorillaForm):
+class GeneratePayslipForm(MaxhrmsForm):
     """
     Form for Payslip
     """
@@ -1439,9 +1439,9 @@ class GeneratePayslipForm(HorillaForm):
         required=False,
         # help_text="Enter +-something if you want to generate payslips by batches",
     )
-    employee_id = HorillaMultiSelectField(
+    employee_id = MaxhrmsMultiSelectField(
         queryset=Employee.objects.none(),
-        widget=HorillaMultiSelectWidget(
+        widget=MaxhrmsMultiSelectWidget(
             filter_route_name="employee-widget-filter",
             filter_class=EmployeeFilter,
             filter_instance_context_name="f",
@@ -1868,7 +1868,7 @@ class ReimbursementForm(ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.request = getattr(horilla_middlewares._thread_locals, "request", None)
+        self.request = getattr(maxhrms_middlewares._thread_locals, "request", None)
         self.employee = self.get_employee()  # 819
 
         if not self.instance.pk:
@@ -1910,7 +1910,7 @@ class ReimbursementForm(ModelForm):
         return employee_qs.first()
 
     def get_encashable_leaves(self, employee):
-        LeaveType = get_horilla_model_class(app_label="leave", model="leavetype")
+        LeaveType = get_maxhrms_model_class(app_label="leave", model="leavetype")
         return LeaveType.objects.filter(
             employee_available_leave__employee_id=employee,
             employee_available_leave__total_leave_days__gte=1,
@@ -1953,7 +1953,7 @@ class ReimbursementForm(ModelForm):
         if not apps.is_installed("leave") or not self.employee:
             return
 
-        AvailableLeave = get_horilla_model_class(
+        AvailableLeave = get_maxhrms_model_class(
             app_label="leave", model="availableleave"
         )
         assigned_leaves = self.get_encashable_leaves(self.employee)
@@ -2051,7 +2051,7 @@ class ReimbursementForm(ModelForm):
                 if leave_type not in encashable:
                     self.add_error("leave_type_id", "This leave type is not encashable")
                 else:
-                    AvailableLeave = get_horilla_model_class("leave", "availableleave")
+                    AvailableLeave = get_maxhrms_model_class("leave", "availableleave")
                     available_leave = AvailableLeave.objects.filter(
                         leave_type_id=leave_type, employee_id=employee
                     ).first()
@@ -2140,7 +2140,7 @@ class PayslipAutoGenerateForm(ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        active_company_id = horilla_middlewares.get_selected_company()
+        active_company_id = maxhrms_middlewares.get_selected_company()
         if active_company_id and active_company_id != "all":
             self.fields["company_id"].queryset = Company.objects.filter(
                 id=active_company_id
@@ -2206,7 +2206,7 @@ class PayAdjustmentForm(ModelForm):
         The modal's body: the generic form plus a Delete button for a draft. Put in place of
         ``structured`` by the form view, because the base view resets that on every request.
         """
-        request = getattr(horilla_middlewares._thread_locals, "request", None)
+        request = getattr(maxhrms_middlewares._thread_locals, "request", None)
         # With the request, so the template has the user's permissions (the Delete button needs them).
         return render_to_string(
             "payroll/pay_adjustment/form.html", {"form": self}, request=request
@@ -2325,7 +2325,7 @@ class PayAdjustmentForm(ModelForm):
         target = self.cleaned_data.get("status") or "draft"
         if commit and target != instance.status:
             if target == "approved":
-                request = getattr(horilla_middlewares._thread_locals, "request", None)
+                request = getattr(maxhrms_middlewares._thread_locals, "request", None)
                 user = getattr(request, "user", None)
                 instance.approve(approved_by=getattr(user, "employee_get", None))
             elif target == "draft" and instance.status == "approved":

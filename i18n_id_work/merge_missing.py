@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Append translated django_missing fragments into horilla/locale/id/LC_MESSAGES/django.po."""
+"""Append translated django_missing fragments into maxhrms/locale/id/LC_MESSAGES/django.po."""
 import re
 import sys
 from pathlib import Path
 
-BE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/horilla-hr-2.4.0")
+BE = Path("/home/bryankldr/PROYEK_2026/HRM/HRM_BACKEND/maxhrms-hr-2.4.0")
 FRAG = BE / "i18n_id_work" / "fragments" / "django_missing"
-TARGET = BE / "horilla" / "locale" / "id" / "LC_MESSAGES" / "django.po"
+TARGET = BE / "maxhrms" / "locale" / "id" / "LC_MESSAGES" / "django.po"
 
 
 def split_blocks(text):

@@ -9,8 +9,8 @@ from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
-from horilla_views.cbv_methods import login_required, permission_required
-from horilla_views.generic.cbv.views import HorillaListView, HorillaNavView
+from maxhrms_views.cbv_methods import login_required, permission_required
+from maxhrms_views.generic.cbv.views import MaxhrmsListView, MaxhrmsNavView
 from payroll.filters import PayPeriodSettingsFilter
 from payroll.models.models import PayPeriodSettings
 
@@ -19,7 +19,7 @@ from payroll.models.models import PayPeriodSettings
 @method_decorator(
     permission_required(perm="payroll.view_payslipautogenerate"), name="dispatch"
 )
-class PayPeriodListView(HorillaListView):
+class PayPeriodListView(MaxhrmsListView):
     """One row per company: when its pay period starts and when people are paid."""
 
     def __init__(self, **kwargs: Any) -> None:
@@ -86,7 +86,7 @@ class PayPeriodListView(HorillaListView):
 @method_decorator(
     permission_required(perm="payroll.view_payslipautogenerate"), name="dispatch"
 )
-class PayPeriodNav(HorillaNavView):
+class PayPeriodNav(MaxhrmsNavView):
     """The bar above the list: its title, search and the Create button."""
 
     template_name = "generic/inline_nav.html"

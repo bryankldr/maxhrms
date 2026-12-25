@@ -35,11 +35,11 @@ class PayrollListHeightTests(TestCase):
     def _page(self, name, **kwargs):
         from django.urls import reverse
 
-        from horilla.testkit import make_company, make_employee, make_user
+        from maxhrms.testkit import make_company, make_employee, make_user
 
         user = make_user("heightadmin", is_superuser=True)
         make_employee(
-            company=make_company("Height Co"), email="height@test.horilla", user=user
+            company=make_company("Height Co"), email="height@test.maxhrms", user=user
         )
         self.client.force_login(user)
         return self.client.get(reverse(name, kwargs=kwargs)).content.decode()

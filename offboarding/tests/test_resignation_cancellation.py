@@ -11,8 +11,8 @@ from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.horilla_middlewares import set_selected_company
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.maxhrms_middlewares import set_selected_company
+from maxhrms.testkit import make_company, make_employee, make_user
 from offboarding.models import (
     Offboarding,
     OffboardingEmployee,
@@ -31,21 +31,21 @@ class ResignationCancellationTests(TestCase):
         self.user = make_user("emp_user")
         self.employee = make_employee(
             company=self.company,
-            email="emp@test.horilla",
+            email="emp@test.maxhrms",
             first_name="Eve",
             user=self.user,
         )
         self.other_user = make_user("other_user")
         self.other = make_employee(
             company=self.company,
-            email="other@test.horilla",
+            email="other@test.maxhrms",
             first_name="Oz",
             user=self.other_user,
         )
         self.manager_user = make_user("mgr_user")
         make_employee(
             company=self.company,
-            email="mgr@test.horilla",
+            email="mgr@test.maxhrms",
             first_name="Max",
             user=self.manager_user,
         )

@@ -18,7 +18,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from employee.models import EmployeeWorkInformation
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 
 HX = {"HTTP_HX_REQUEST": "true"}
 DENIED = "decorator_404.html"
@@ -82,7 +82,7 @@ VIEWS = [
         "document request",
         "document-request-create",
         {},
-        "horilla_documents.add_documentrequest",
+        "maxhrms_documents.add_documentrequest",
         False,
     ),
 ]
@@ -101,10 +101,10 @@ class EmployeeScopeGateTests(TestCase):
         company = make_company("Scope Co")
         self.manager_user = make_user("scopemanager")
         self.manager = make_employee(
-            company=company, email="scopemanager@test.horilla", user=self.manager_user
+            company=company, email="scopemanager@test.maxhrms", user=self.manager_user
         )
-        self.report = make_employee(company=company, email="report@test.horilla")
-        self.stranger = make_employee(company=company, email="stranger@test.horilla")
+        self.report = make_employee(company=company, email="report@test.maxhrms")
+        self.stranger = make_employee(company=company, email="stranger@test.maxhrms")
         EmployeeWorkInformation.objects.filter(employee_id=self.report).update(
             reporting_manager_id=self.manager
         )
@@ -174,9 +174,9 @@ class DocumentCreateScopeTests(TestCase):
         company = make_company("Doc Co")
         self.user = make_user("docuser")
         self.me = make_employee(
-            company=company, email="docuser@test.horilla", user=self.user
+            company=company, email="docuser@test.maxhrms", user=self.user
         )
-        self.other = make_employee(company=company, email="other@test.horilla")
+        self.other = make_employee(company=company, email="other@test.maxhrms")
         self.client.force_login(self.user)
 
     def _post(self, employee):
@@ -201,5 +201,5 @@ class DocumentCreateScopeTests(TestCase):
         self.assertTemplateUsed(response, DENIED)
 
     def test_a_holder_of_the_add_permission_may_upload_for_anyone(self):
-        _grant(self.user, "horilla_documents.add_document")
+        _grant(self.user, "maxhrms_documents.add_document")
         self.assertTemplateNotUsed(self._post(self.other), DENIED)

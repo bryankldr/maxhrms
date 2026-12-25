@@ -16,8 +16,8 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from base.models import Company
-from horilla.testkit import make_employee
-from horilla_auth.models import HorillaUser
+from maxhrms.testkit import make_employee
+from maxhrms_auth.models import MaxhrmsUser
 
 AXES_LIMIT = 3
 NGINX = "172.19.0.3"
@@ -31,17 +31,17 @@ def _reset_axes():
 
 
 @override_settings(
-    AXES_FAILURE_LIMIT=AXES_LIMIT, HORILLA_TRUSTED_PROXIES=["172.16.0.0/12"]
+    AXES_FAILURE_LIMIT=AXES_LIMIT, MAXHRMS_TRUSTED_PROXIES=["172.16.0.0/12"]
 )
 class LoginClientIpTests(TestCase):
     def setUp(self):
         _reset_axes()
         self.addCleanup(_reset_axes)
         company = Company.objects.create(company="Acme", hq=True)
-        self.user = HorillaUser.objects.create_user(
-            username="alice", email="alice@test.horilla", password="correct-horse"
+        self.user = MaxhrmsUser.objects.create_user(
+            username="alice", email="alice@test.maxhrms", password="correct-horse"
         )
-        make_employee(company=company, email="alice@test.horilla", user=self.user)
+        make_employee(company=company, email="alice@test.maxhrms", user=self.user)
 
     def _attempt(self, password, xff, remote=NGINX):
         self.client.logout()
@@ -89,7 +89,7 @@ class LoginClientIpTests(TestCase):
         self._attempt("correct-horse", "192.168.1.50")
         self.assertIn("_auth_user_id", self.client.session)
 
-    @override_settings(HORILLA_TRUSTED_PROXIES=[])
+    @override_settings(MAXHRMS_TRUSTED_PROXIES=[])
     def test_with_no_trusted_proxy_remote_addr_is_used(self):
         self._attempt("wrong-password", "192.168.1.50", remote="203.0.113.9")
         self.assertEqual(

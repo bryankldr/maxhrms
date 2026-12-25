@@ -7,7 +7,7 @@
    {
     "id": 1,
     "seq": 1,
-    "title": "Welcome to Horilla 👋",
+    "title": "Welcome to Maxhrms 👋",
     "description": "Let's get your HR system ready in a few quick steps. This takes about three minutes — you can skip and resume anytime."
    },
    {
@@ -45,13 +45,13 @@
  {
   "id": 2,
   "title": "Dashboard Overview",
-  "description": "A quick look at your Horilla home dashboard.",
+  "description": "A quick look at your Maxhrms home dashboard.",
   "steps": [
    {
     "id": 7,
     "seq": 1,
     "title": "Your dashboard",
-    "description": "This is your home base. KPIs, charts and quick actions update automatically as your team uses Horilla."
+    "description": "This is your home base. KPIs, charts and quick actions update automatically as your team uses Maxhrms."
    },
    {
     "id": 8,
@@ -370,7 +370,7 @@
     "id": 52,
     "seq": 5,
     "title": "Run payroll",
-    "description": "Generate payslips for a pay period in one click — Horilla calculates gross pay, deductions and net pay automatically."
+    "description": "Generate payslips for a pay period in one click — Maxhrms calculates gross pay, deductions and net pay automatically."
    }
   ]
  },
@@ -660,13 +660,13 @@
  {
   "id": 17,
   "title": "Company Setup",
-  "description": "How to add and configure your company profile in Horilla.",
+  "description": "How to add and configure your company profile in Maxhrms.",
   "steps": [
    {
     "id": 129,
     "seq": 1,
     "title": "Company Settings",
-    "description": "This is the Company page. Everything in Horilla — employees, leave, payroll — is scoped to a company, so you must create one first."
+    "description": "This is the Company page. Everything in Maxhrms — employees, leave, payroll — is scoped to a company, so you must create one first."
    },
    {
     "id": 130,

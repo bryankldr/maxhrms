@@ -27,24 +27,24 @@ from xhtml2pdf import pisa
 
 from base.methods import has_export_access
 from employee.forms import BulkUpdateFieldForm
-from horilla.horilla_middlewares import _thread_locals
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import (
+from maxhrms.maxhrms_middlewares import _thread_locals
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import (
     export_xlsx,
     hx_request_required,
     login_required,
     permission_required,
 )
-from horilla_views.forms import DynamicBulkUpdateForm
-from horilla_views.generic.cbv.views import (
-    HorillaCardView,
-    HorillaDetailedView,
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
+from maxhrms_views.forms import DynamicBulkUpdateForm
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsCardView,
+    MaxhrmsDetailedView,
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
     TemplateView,
 )
-from horilla_views.templatetags.generic_template_filters import getattribute
+from maxhrms_views.templatetags.generic_template_filters import getattribute
 from recruitment.cbv.candidate_reject_reason import DynamicRejectReasonFormView
 from recruitment.cbv_decorators import all_manager_can_enter, manager_can_enter
 from recruitment.filters import CandidateFilter
@@ -96,7 +96,7 @@ class CandidatesView(TemplateView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter(perm="recruitment.view_candidate"), name="dispatch")
-class ListCandidates(HorillaListView):
+class ListCandidates(MaxhrmsListView):
     """
     List view of candidates
     """
@@ -317,7 +317,7 @@ class ListCandidates(HorillaListView):
 
         _model = self.model
 
-        class HorillaListViewResorce(resources.ModelResource):
+        class MaxhrmsListViewResorce(resources.ModelResource):
             """
             Instant Resource class
             """
@@ -426,7 +426,7 @@ class ListCandidates(HorillaListView):
                 cleaned_text = "\n".join(non_blank_lines)
                 return cleaned_text
 
-        book_resource = HorillaListViewResorce()
+        book_resource = MaxhrmsListViewResorce()
 
         # Export the data using the resource
         dataset = book_resource.export(queryset)
@@ -551,7 +551,7 @@ class ListCandidates(HorillaListView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter(perm="recruitment.view_candidate"), name="dispatch")
-class CardCandidates(HorillaCardView):
+class CardCandidates(MaxhrmsCardView):
     """
     For card view
     """
@@ -745,7 +745,7 @@ class CardCandidates(HorillaCardView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter(perm="recruitment.view_candidate"), name="dispatch")
-class CandidateNav(HorillaNavView):
+class CandidateNav(MaxhrmsNavView):
     """
     For nav bar
     """
@@ -855,7 +855,7 @@ class CandidateNav(HorillaNavView):
     filter_body_template = "cbv/candidates/filter.html"
     filter_form_context_name = "form"
     search_swap_target = "#listContainer"
-    # Modern slide-over filter panel (generic/horilla_nav.html's own
+    # Modern slide-over filter panel (generic/maxhrms_nav.html's own
     # {% if modern_filter %} branch) -- same treatment as every other
     # panel this session. CandidateFilter.ajax_fields carries the
     # AJAX-loaded comboboxes this needs.
@@ -955,7 +955,7 @@ class AddToRejectedCandidatesView(View):
         if form.is_valid():
             form.save()
             messages.success(request, _("Candidate reject reason saved"))
-            return HorillaRedirect(request)
+            return MaxhrmsRedirect(request)
         return render(request, self.template_name, {"form": form})
 
 
@@ -963,7 +963,7 @@ class AddToRejectedCandidatesView(View):
 @method_decorator(
     all_manager_can_enter(perm="recruitment.view_candidate"), name="dispatch"
 )
-class CandidateDetail(HorillaDetailedView):
+class CandidateDetail(MaxhrmsDetailedView):
     """
     Candidate detail
     """
@@ -995,7 +995,7 @@ class CandidateDetail(HorillaDetailedView):
 
 @method_decorator(login_required, name="dispatch")
 @method_decorator(manager_can_enter(perm="recruitment.add_skillzone"), name="dispatch")
-class TalentPoolDynamicCreateFormView(HorillaFormView):
+class TalentPoolDynamicCreateFormView(MaxhrmsFormView):
     """
     Sub-form used by ToSkillZoneFormView's "Talent Pools" field to create a
     new SkillZone (Talent Pool) inline, without leaving the "Add to Talent
@@ -1021,7 +1021,7 @@ class TalentPoolDynamicCreateFormView(HorillaFormView):
 @method_decorator(
     all_manager_can_enter(perm="recruitment.change_candidate"), name="dispatch"
 )
-class ToSkillZoneFormView(HorillaFormView):
+class ToSkillZoneFormView(MaxhrmsFormView):
     """
     Form View
     """
@@ -1096,7 +1096,7 @@ class ToSkillZoneFormView(HorillaFormView):
 @method_decorator(
     all_manager_can_enter(perm="recruitment.change_candidate"), name="dispatch"
 )
-class RejectReasonFormView(HorillaFormView):
+class RejectReasonFormView(MaxhrmsFormView):
     """
     Form View
     """

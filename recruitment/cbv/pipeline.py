@@ -15,19 +15,19 @@ from django.utils.decorators import method_decorator
 from django.utils.http import urlencode
 from django.utils.translation import gettext_lazy as _
 
-from horilla.decorators import hx_request_required
-from horilla.http.response import HorillaRedirect
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.kanban import HorillaKanbanView
-from horilla_views.generic.cbv.views import (
-    HorillaFormView,
-    HorillaListView,
-    HorillaNavView,
-    HorillaTabView,
+from maxhrms.decorators import hx_request_required
+from maxhrms.http.response import MaxhrmsRedirect
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.kanban import MaxhrmsKanbanView
+from maxhrms_views.generic.cbv.views import (
+    MaxhrmsFormView,
+    MaxhrmsListView,
+    MaxhrmsNavView,
+    MaxhrmsTabView,
     TemplateView,
     get_short_uuid,
 )
-from horilla_views.models import ActiveView
+from maxhrms_views.models import ActiveView
 from recruitment import filters, forms, models
 from recruitment.cbv_decorators import manager_can_enter
 from recruitment.templatetags.recruitmentfilters import (
@@ -194,7 +194,7 @@ def recruitment_pipeline_actions(request, rec):
 @method_decorator(
     manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class RecruitmentTabView(HorillaTabView):
+class RecruitmentTabView(MaxhrmsTabView):
     """
     RecruitmentTabView
     """
@@ -309,7 +309,7 @@ class RecruitmentPipelineContentShell(TemplateView):
     def dispatch(self, request, *args, **kwargs):
         rec_id = kwargs.get("rec_id")
         if not models.Recruitment.objects.entire().filter(id=rec_id).exists():
-            return HorillaRedirect(
+            return MaxhrmsRedirect(
                 request, message=_("No recruitment found matching the query.")
             )
         return super().dispatch(request, *args, **kwargs)
@@ -344,7 +344,7 @@ class RecruitmentPipelineContentShell(TemplateView):
 @method_decorator(
     manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class RecruitmentCandidateNav(HorillaNavView):
+class RecruitmentCandidateNav(MaxhrmsNavView):
     """
     Bar of a recruitment's pipeline tab with the Add candidate button and the
     recruitment actions.
@@ -511,7 +511,7 @@ def stage_reload_script(stage_ids):
 @method_decorator(
     manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class CandidateList(HorillaListView):
+class CandidateList(MaxhrmsListView):
     """
     CandidateList
     """
@@ -794,7 +794,7 @@ class CandidateList(HorillaListView):
 @method_decorator(
     manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class CandidateCard(HorillaKanbanView):
+class CandidateCard(MaxhrmsKanbanView):
     model = models.Candidate
     # The tab badge counts candidates (set server-side), not stage columns
     records_count_in_tab = False
@@ -1001,7 +1001,7 @@ class CandidateCard(HorillaKanbanView):
 @method_decorator(
     manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class PipelineNav(HorillaNavView):
+class PipelineNav(MaxhrmsNavView):
     """
     Search, view type, filter and Create for the recruitment pipeline page.
     """
@@ -1069,7 +1069,7 @@ class PipelineNav(HorillaNavView):
 @method_decorator(
     manager_can_enter(perm="recruitment.view_recruitment"), name="dispatch"
 )
-class ChangeStage(HorillaFormView):
+class ChangeStage(MaxhrmsFormView):
     """
     Change Candidate stage
     """

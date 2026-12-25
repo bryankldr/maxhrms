@@ -14,7 +14,7 @@ Both are now refused rather than offered.
 from django.http import QueryDict
 from django.test import TestCase
 
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.forms.component_forms import SalaryStructureForm
 from payroll.methods.structure_rules import assignable_employees, unassignable_reason
 from payroll.models.models import Contract, SalaryStructure
@@ -35,18 +35,18 @@ class AssignableEmployeeTests(TestCase):
         return employee
 
     def test_an_employee_with_a_free_active_contract_is_offered(self):
-        free = self._employee("free@test.horilla")
+        free = self._employee("free@test.maxhrms")
         self.assertIn(free, assignable_employees(self.structure))
         self.assertIsNone(unassignable_reason(free, self.structure))
 
     def test_an_employee_with_no_active_contract_is_not_offered(self):
         """There is nothing to write the structure onto."""
-        none = self._employee("none@test.horilla", active=False)
+        none = self._employee("none@test.maxhrms", active=False)
         self.assertNotIn(none, assignable_employees(self.structure))
         self.assertEqual(unassignable_reason(none, self.structure), "no_contract")
 
     def test_an_employee_on_another_structure_is_not_offered(self):
-        taken = self._employee("taken@test.horilla", salary_structure_id=self.other)
+        taken = self._employee("taken@test.maxhrms", salary_structure_id=self.other)
         self.assertNotIn(taken, assignable_employees(self.structure))
         self.assertEqual(unassignable_reason(taken, self.structure), self.other)
 
@@ -55,12 +55,12 @@ class AssignableEmployeeTests(TestCase):
         Otherwise editing a structure would offer to remove everyone on it and
         never offer to keep them.
         """
-        mine = self._employee("mine@test.horilla", salary_structure_id=self.structure)
+        mine = self._employee("mine@test.maxhrms", salary_structure_id=self.structure)
         self.assertIn(mine, assignable_employees(self.structure))
         self.assertIsNone(unassignable_reason(mine, self.structure))
 
     def test_a_draft_contract_does_not_make_someone_assignable(self):
-        employee = make_employee(company=self.company, email="draft@test.horilla")
+        employee = make_employee(company=self.company, email="draft@test.maxhrms")
         Contract.objects.filter(employee_id=employee).delete()
         make_active_contract(employee, contract_status="draft")
         self.assertNotIn(employee, assignable_employees(self.structure))
@@ -70,7 +70,7 @@ class AssignableEmployeeTests(TestCase):
         Both conditions have to hold on the SAME contract. An old ended
         contract naming another structure says nothing about today.
         """
-        employee = make_employee(company=self.company, email="both@test.horilla")
+        employee = make_employee(company=self.company, email="both@test.maxhrms")
         Contract.objects.filter(employee_id=employee).delete()
         make_active_contract(
             employee,
@@ -88,7 +88,7 @@ class AssignableEmployeeTests(TestCase):
         .save() refuses a second ACTIVE contract per employee, so the reachable
         case is an active one alongside an ended one.
         """
-        employee = make_employee(company=self.company, email="dupe@test.horilla")
+        employee = make_employee(company=self.company, email="dupe@test.maxhrms")
         Contract.objects.filter(employee_id=employee).delete()
         make_active_contract(
             employee, contract_name="Old", contract_status="terminated"
@@ -125,9 +125,9 @@ class StructureFormEmployeeTests(TestCase):
         return data
 
     def test_the_field_offers_only_assignable_employees(self):
-        free = self._employee("formfree@test.horilla")
-        taken = self._employee("formtaken@test.horilla", salary_structure_id=self.other)
-        none = self._employee("formnone@test.horilla", active=False)
+        free = self._employee("formfree@test.maxhrms")
+        taken = self._employee("formtaken@test.maxhrms", salary_structure_id=self.other)
+        none = self._employee("formnone@test.maxhrms", active=False)
 
         offered = (
             SalaryStructureForm(instance=self.structure).fields["employees"].queryset
@@ -142,7 +142,7 @@ class StructureFormEmployeeTests(TestCase):
         that knows nothing of this rule, so the offered list is not the last
         word on what can be submitted.
         """
-        taken = self._employee("posttaken@test.horilla", salary_structure_id=self.other)
+        taken = self._employee("posttaken@test.maxhrms", salary_structure_id=self.other)
 
         form = SalaryStructureForm(data=self._post(taken), instance=self.structure)
         self.assertFalse(form.is_valid())
@@ -151,14 +151,14 @@ class StructureFormEmployeeTests(TestCase):
         self.assertIn(str(self.other), message)
 
     def test_submitting_someone_with_no_active_contract_is_refused(self):
-        none = self._employee("postnone@test.horilla", active=False)
+        none = self._employee("postnone@test.maxhrms", active=False)
 
         form = SalaryStructureForm(data=self._post(none), instance=self.structure)
         self.assertFalse(form.is_valid())
         self.assertIn("no active contract", " ".join(form.errors["employees"]))
 
     def test_an_assignable_employee_passes(self):
-        free = self._employee("postfree@test.horilla")
+        free = self._employee("postfree@test.maxhrms")
 
         form = SalaryStructureForm(data=self._post(free), instance=self.structure)
         self.assertTrue(form.is_valid(), form.errors)
@@ -175,11 +175,11 @@ class MissingBasicWarningTests(TestCase):
     """
 
     def setUp(self):
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("warnadmin", is_superuser=True)
         self.company = make_company("Warn Co")
-        make_employee(company=self.company, email="warnadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="warnadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
         self.structure = SalaryStructure.objects.create(title="Warned")
@@ -194,12 +194,12 @@ class MissingBasicWarningTests(TestCase):
         return {str(row["employee"]): row for row in self.structure.employee_rows}
 
     def test_a_zero_wage_with_nothing_else_is_flagged(self):
-        self._employee("zero@test.horilla", wage=0)
+        self._employee("zero@test.maxhrms", wage=0)
         self.assertEqual(self.structure.employees_missing_basic, 1)
         self.assertTrue(list(self._rows().values())[0]["no_basic"])
 
     def test_a_paid_wage_is_not_flagged(self):
-        self._employee("paid@test.horilla", wage=30000)
+        self._employee("paid@test.maxhrms", wage=30000)
         self.assertEqual(self.structure.employees_missing_basic, 0)
         self.assertFalse(list(self._rows().values())[0]["no_basic"])
 
@@ -209,7 +209,7 @@ class MissingBasicWarningTests(TestCase):
         """
         from payroll.models.models import Allowance
 
-        self._employee("covered@test.horilla", wage=0)
+        self._employee("covered@test.maxhrms", wage=0)
         self.structure.allowances.add(
             Allowance.objects.create(
                 title="Basic Pay",
@@ -227,9 +227,9 @@ class MissingBasicWarningTests(TestCase):
         The summary bar counts without resolving the rows, so the two could
         drift apart and tell the user different numbers.
         """
-        self._employee("a@test.horilla", wage=0)
-        self._employee("b@test.horilla", wage=30000)
-        self._employee("c@test.horilla", wage=0)
+        self._employee("a@test.maxhrms", wage=0)
+        self._employee("b@test.maxhrms", wage=30000)
+        self._employee("c@test.maxhrms", wage=0)
 
         flagged = sum(1 for row in self.structure.employee_rows if row["no_basic"])
         self.assertEqual(self.structure.employees_missing_basic, flagged)
@@ -242,7 +242,7 @@ class MissingBasicWarningTests(TestCase):
         """
         self.structure.structure_mode = "ctc_down"
         self.structure.save()
-        self._employee("pot@test.horilla", wage=30000)
+        self._employee("pot@test.maxhrms", wage=30000)
 
         self.assertEqual(self.structure.employees_missing_basic, 1)
         self.assertTrue(list(self._rows().values())[0]["no_basic"])
@@ -250,7 +250,7 @@ class MissingBasicWarningTests(TestCase):
     def test_the_warning_reaches_the_page(self):
         from django.urls import reverse
 
-        self._employee("shown@test.horilla", wage=0)
+        self._employee("shown@test.maxhrms", wage=0)
 
         modal = self.client.get(
             reverse("salary-structure-detail-view", kwargs={"pk": self.structure.pk}),
@@ -273,12 +273,12 @@ class EmployeesTabLoadsOnDemandTests(TestCase):
     """
 
     def setUp(self):
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("lazyadmin", is_superuser=True)
         self.company = make_company("Lazy Co")
         self.employee = make_employee(
-            company=self.company, email="lazyadmin@test.horilla", user=user
+            company=self.company, email="lazyadmin@test.maxhrms", user=user
         )
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
@@ -357,7 +357,7 @@ class HourlyContractBasicTests(TestCase):
         return self.structure.employee_rows[0]
 
     def test_an_hourly_rate_is_a_basic_pay_source(self):
-        self._hourly("rate@test.horilla", wage=0, hourly_wage=10.0)
+        self._hourly("rate@test.maxhrms", wage=0, hourly_wage=10.0)
 
         self.assertEqual(self.structure.employees_missing_basic, 0)
         row = self._row()
@@ -369,18 +369,18 @@ class HourlyContractBasicTests(TestCase):
         The period's basic pay is the hours worked times the rate, so a figure
         here would be one payroll never produces.
         """
-        self._hourly("figure@test.horilla", wage=0, hourly_wage=10.0)
+        self._hourly("figure@test.maxhrms", wage=0, hourly_wage=10.0)
         self.assertIsNone(self._row()["basic_amount"])
 
     def test_an_hourly_contract_with_no_rate_is_still_flagged(self):
-        self._hourly("norate@test.horilla", wage=0, hourly_wage=0)
+        self._hourly("norate@test.maxhrms", wage=0, hourly_wage=0)
 
         self.assertEqual(self.structure.employees_missing_basic, 1)
         self.assertTrue(self._row()["no_basic"])
 
     def test_the_count_matches_the_flagged_rows_for_hourly_too(self):
-        self._hourly("ok@test.horilla", wage=0, hourly_wage=10.0)
-        employee = make_employee(company=self.company, email="bad@test.horilla")
+        self._hourly("ok@test.maxhrms", wage=0, hourly_wage=10.0)
+        employee = make_employee(company=self.company, email="bad@test.maxhrms")
         Contract.objects.filter(employee_id=employee).delete()
         make_active_contract(
             employee,
@@ -401,12 +401,12 @@ class HourlyContractBasicTests(TestCase):
         """
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("hourlyadmin", is_superuser=True)
-        make_employee(company=self.company, email="hourlyadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="hourlyadmin@test.maxhrms", user=user)
         self.client.force_login(user)
-        self._hourly("hint@test.horilla", wage=0, hourly_wage=10.0)
+        self._hourly("hint@test.maxhrms", wage=0, hourly_wage=10.0)
 
         panel = self.client.get(
             reverse("salary-structure-employees", kwargs={"pk": self.structure.pk}),
@@ -424,15 +424,15 @@ class HourlyContractBasicTests(TestCase):
         """A note about hourly pay on a wholly monthly structure is noise."""
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("monthlyadmin", is_superuser=True)
         make_employee(
-            company=self.company, email="monthlyadmin@test.horilla", user=user
+            company=self.company, email="monthlyadmin@test.maxhrms", user=user
         )
         self.client.force_login(user)
 
-        employee = make_employee(company=self.company, email="monthly@test.horilla")
+        employee = make_employee(company=self.company, email="monthly@test.maxhrms")
         Contract.objects.filter(employee_id=employee).delete()
         make_active_contract(employee, salary_structure_id=self.structure, wage=30000)
 
@@ -456,7 +456,7 @@ class HourlyContractBasicTests(TestCase):
         """
         from payroll.models.models import Allowance
 
-        self._hourly("wins@test.horilla", wage=0, hourly_wage=10.0)
+        self._hourly("wins@test.maxhrms", wage=0, hourly_wage=10.0)
         self.structure.allowances.add(
             Allowance.objects.create(
                 title="Basic Pay",
@@ -481,18 +481,18 @@ class EmployeeSortingTests(TestCase):
     """
 
     def setUp(self):
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("sortadmin", is_superuser=True)
         self.company = make_company("Sort Co")
-        make_employee(company=self.company, email="sortadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="sortadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.structure = SalaryStructure.objects.create(title="Sorted")
 
     def _employee(self, first_name, wage):
         employee = make_employee(
             company=self.company,
-            email=f"{first_name.lower()}@test.horilla",
+            email=f"{first_name.lower()}@test.maxhrms",
             first_name=first_name,
         )
         Contract.objects.filter(employee_id=employee).delete()
@@ -540,7 +540,7 @@ class EmployeeSortingTests(TestCase):
         from django.urls import reverse
 
         SalaryStructure.objects.filter(pk=self.structure.pk).update(structure_mode=mode)
-        self._employee(f"{mode}@test.horilla", 30000)
+        self._employee(f"{mode}@test.maxhrms", 30000)
         panel = self.client.get(
             reverse("salary-structure-employees", kwargs={"pk": self.structure.pk}),
             HTTP_HX_REQUEST="true",
@@ -591,15 +591,15 @@ class ContractLinkTests(TestCase):
     """
 
     def setUp(self):
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("linkadmin", is_superuser=True)
         self.company = make_company("Link Co")
-        make_employee(company=self.company, email="linkadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="linkadmin@test.maxhrms", user=user)
         self.client.force_login(user)
 
         self.structure = SalaryStructure.objects.create(title="Linked")
-        self.employee = make_employee(company=self.company, email="linked@test.horilla")
+        self.employee = make_employee(company=self.company, email="linked@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         make_active_contract(self.employee, salary_structure_id=self.structure)
 
@@ -654,10 +654,10 @@ class ContractLinkTests(TestCase):
     def test_someone_who_cannot_change_a_contract_gets_no_edit_link(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         plain = make_user("noedit")
-        make_employee(company=self.company, email="noedit@test.horilla", user=plain)
+        make_employee(company=self.company, email="noedit@test.maxhrms", user=plain)
         self.client.force_login(plain)
 
         contract = Contract.objects.get(employee_id=self.employee)

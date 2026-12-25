@@ -8,11 +8,11 @@ from django.test import TestCase, override_settings
 
 class LeaveLedgerBuildTests(TestCase):
     def setUp(self):
-        from horilla.testkit import make_company, make_employee
+        from maxhrms.testkit import make_company, make_employee
         from leave.models import AvailableLeave, LeaveType
 
         company = make_company("Ledger Co")
-        self.employee = make_employee(company=company, email="ledger@test.horilla")
+        self.employee = make_employee(company=company, email="ledger@test.maxhrms")
         self.LeaveType = LeaveType
         self.AvailableLeave = AvailableLeave
 
@@ -352,11 +352,11 @@ class LeaveLedgerBuildTests(TestCase):
 
 class ForecastNextResetTests(TestCase):
     def setUp(self):
-        from horilla.testkit import make_company, make_employee
+        from maxhrms.testkit import make_company, make_employee
         from leave.models import AvailableLeave, LeaveType
 
         company = make_company("Forecast Co")
-        self.employee = make_employee(company=company, email="forecast@test.horilla")
+        self.employee = make_employee(company=company, email="forecast@test.maxhrms")
         self.LeaveType = LeaveType
         self.AvailableLeave = AvailableLeave
 
@@ -442,13 +442,13 @@ class ForecastNextResetTests(TestCase):
 
 class LeaveLedgerViewTests(TestCase):
     def setUp(self):
-        from horilla.testkit import make_company, make_employee, make_user
+        from maxhrms.testkit import make_company, make_employee, make_user
         from leave.models import AvailableLeave, LeaveType
 
         company = make_company("Ledger View Co")
         user = make_user("ledger_view_user", is_superuser=True)
         self.employee = make_employee(
-            company=company, email="ledgerview@test.horilla", user=user
+            company=company, email="ledgerview@test.maxhrms", user=user
         )
         lt = LeaveType.objects.create(
             name="Ledger View Type",
@@ -477,12 +477,12 @@ class LeaveLedgerViewTests(TestCase):
 
 class LeaveLedgerResetExpiryKindTests(TestCase):
     def test_reset_and_expiry_rows_are_classified_with_breakdown(self):
-        from horilla.testkit import make_company, make_employee
+        from maxhrms.testkit import make_company, make_employee
         from leave.methods import reset_available_leave
         from leave.models import AvailableLeave, LeaveType
 
         company = make_company("Ledger Kind Co")
-        employee = make_employee(company=company, email="kind@test.horilla")
+        employee = make_employee(company=company, email="kind@test.maxhrms")
         lt = LeaveType.objects.create(
             name="Kind Type",
             total_days=10,
@@ -520,11 +520,11 @@ class LeaveLedgerResetExpiryKindTests(TestCase):
         self.assertEqual(expired_row["expired_amount"], 4)
 
     def test_forecast_carryforward_expiry_hidden_without_balance(self):
-        from horilla.testkit import make_company, make_employee
+        from maxhrms.testkit import make_company, make_employee
         from leave.models import AvailableLeave, LeaveType
 
         company = make_company("Ledger Fc Co")
-        employee = make_employee(company=company, email="fc@test.horilla")
+        employee = make_employee(company=company, email="fc@test.maxhrms")
         lt = LeaveType.objects.create(
             name="Fc Type", total_days=5, carryforward_type="no carryforward"
         )

@@ -227,9 +227,9 @@ msgstr ""
 "                        "
 
 msgid ""
-"Post job openings directly to LinkedIn and manage applicants from Horilla."
+"Post job openings directly to LinkedIn and manage applicants from Maxhrms."
 msgstr ""
-"Pasang lowongan kerja langsung ke LinkedIn dan kelola pelamar dari Horilla."
+"Pasang lowongan kerja langsung ke LinkedIn dan kelola pelamar dari Maxhrms."
 
 #, python-format
 msgid ""
@@ -507,10 +507,10 @@ msgstr ""
 "Kemudian gunakan Simpan perubahan & periksa ulang."
 
 msgid ""
-"Bring your data into Horilla. Every file is matched and checked before "
+"Bring your data into Maxhrms. Every file is matched and checked before "
 "anything is saved."
 msgstr ""
-"Masukkan data Anda ke Horilla. Setiap berkas dicocokkan dan diperiksa "
+"Masukkan data Anda ke Maxhrms. Setiap berkas dicocokkan dan diperiksa "
 "sebelum apa pun disimpan."
 
 msgid ""
@@ -992,10 +992,10 @@ msgstr ""
 
 msgid ""
 "Python formulas are turned off on this server. Use tax slabs, or ask whoever "
-"runs Horilla to set HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True."
+"runs Maxhrms to set MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True."
 msgstr ""
 "Formula Python dinonaktifkan di server ini. Gunakan tarif pajak (tax slabs), "
-"atau minta penanggung jawab Horilla mengatur HORILLA_ALLOW_PYTHON_TAX_FORMULAS=True."
+"atau minta penanggung jawab Maxhrms mengatur MAXHRMS_ALLOW_PYTHON_TAX_FORMULAS=True."
 
 #, python-format
 msgid ""

@@ -16,7 +16,7 @@ User=__RUN_USER__
 Group=__RUN_USER__
 WorkingDirectory=__APP_DIR__
 EnvironmentFile=-__APP_DIR__/.env
-Environment=HORILLA_SKIP_RELEASE_TASKS=1
+Environment=MAXHRMS_SKIP_RELEASE_TASKS=1
 ExecStart=__APP_DIR__/start.sh python manage.py run_scheduler
 Restart=always
 RestartSec=5

@@ -1,8 +1,8 @@
-"""Capture the README screenshots from the Horilla docs sample instance.
+"""Capture the README screenshots from the Maxhrms docs sample instance.
 
     python capture_screenshots.py <password-file> <out-dir> <light|dark> <base-url>
 
-Needs Playwright (pip install playwright; playwright install chromium) and a Horilla
+Needs Playwright (pip install playwright; playwright install chromium) and a Maxhrms
 docs sample instance (python manage.py seed_docs_sample) reachable at <base-url>.
 Convert the PNGs to WebP (quality 82, 1440 px wide) before committing.
 
@@ -41,7 +41,7 @@ TIDY = """() => {
   const hide = el => { if (el) el.style.display = 'none'; };
   document.querySelectorAll('.oh-alert-container, .tl-notice, #tl-question').forEach(hide);
   // the "Get started" setup card
-  [...document.querySelectorAll('div,section')].filter(e => (e.innerText||'').startsWith('Get started with Horilla HR') && e.innerText.length < 400)
+  [...document.querySelectorAll('div,section')].filter(e => (e.innerText||'').startsWith('Get started with Maxhrms HR') && e.innerText.length < 400)
     .forEach(e => hide(e.closest('div[class*=card], section') || e));
   document.activeElement && document.activeElement.blur();
 }"""

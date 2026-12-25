@@ -16,7 +16,7 @@ second way.
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.forms.component_layout import component_picker_rows
 from payroll.methods.component_summary import (
     applies_summary,
@@ -326,7 +326,7 @@ class ExamplePreviewTests(TestCase):
     def setUp(self):
         user = make_user("exadmin", is_superuser=True)
         company = make_company("Ex Co")
-        make_employee(company=company, email="exadmin@test.horilla", user=user)
+        make_employee(company=company, email="exadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
         self.structure = SalaryStructure.objects.create(title="Example")
@@ -727,7 +727,7 @@ class ComponentPickerTests(TestCase):
     def setUp(self):
         user = make_user("pickeradmin", is_superuser=True)
         company = make_company("Picker Co")
-        make_employee(company=company, email="pickeradmin@test.horilla", user=user)
+        make_employee(company=company, email="pickeradmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.hx = {"HTTP_HX_REQUEST": "true"}
 

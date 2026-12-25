@@ -12,7 +12,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils import timezone
 
-from horilla.decorators import login_required, permission_required
+from maxhrms.decorators import login_required, permission_required
 
 
 def _parse_period(request):

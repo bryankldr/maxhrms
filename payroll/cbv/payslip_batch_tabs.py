@@ -9,8 +9,8 @@ from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
 from base.methods import filter_own_records
-from horilla_views.cbv_methods import login_required
-from horilla_views.generic.cbv.views import HorillaTabContentShell, HorillaTabView
+from maxhrms_views.cbv_methods import login_required
+from maxhrms_views.generic.cbv.views import MaxhrmsTabContentShell, MaxhrmsTabView
 from payroll.models.models import Payslip
 from payroll.models.payroll_batch import PayrollBatch
 
@@ -18,7 +18,7 @@ TABS_ROOT_ID = "payslipBatchContainer"
 
 
 @method_decorator(login_required, name="dispatch")
-class PayslipsAndBatchesTabView(HorillaTabView):
+class PayslipsAndBatchesTabView(MaxhrmsTabView):
     """The Payslips and Batches tabs, with a count on each."""
 
     def __init__(self, **kwargs: Any) -> None:
@@ -43,7 +43,7 @@ class PayslipsAndBatchesTabView(HorillaTabView):
 
 
 @method_decorator(login_required, name="dispatch")
-class PayslipTabShell(HorillaTabContentShell):
+class PayslipTabShell(MaxhrmsTabContentShell):
     nav_url_name = "payslip-navbar"
     # The payslip list keeps the id its own actions and scripts already target.
     container_id = "listContainer"
@@ -51,7 +51,7 @@ class PayslipTabShell(HorillaTabContentShell):
 
 
 @method_decorator(login_required, name="dispatch")
-class PayrollBatchTabShell(HorillaTabContentShell):
+class PayrollBatchTabShell(MaxhrmsTabContentShell):
     """The batches tab: the pay period, then the batch list under its own nav."""
 
     template_name = "payroll/batch/_batch_tab_shell.html"

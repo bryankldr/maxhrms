@@ -9,7 +9,7 @@ at startup.
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
-from horilla.menu import settings_menu
+from maxhrms.menu import settings_menu
 
 
 def license_accessibility(request, submenu=None, user_perms=None, *args, **kwargs):

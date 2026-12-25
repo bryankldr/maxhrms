@@ -10,10 +10,10 @@ import django_filters
 
 from base.filters import FilterSet
 from biometric.models import BiometricDevices
-from horilla.filters import HorillaFilterSet
+from maxhrms.filters import MaxhrmsFilterSet
 
 
-class BiometricDeviceFilter(HorillaFilterSet):
+class BiometricDeviceFilter(MaxhrmsFilterSet):
     """
     Filter class for querying biometric devices.
 

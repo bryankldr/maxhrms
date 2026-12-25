@@ -12,7 +12,7 @@ from django.test import TestCase
 
 from base.models import Department, JobPosition, JobRole
 from employee.models import Employee
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.models.models import Allowance, Contract, Payslip
 from payroll.scheduler import generate_payslips
 
@@ -35,9 +35,9 @@ class TargetingFixture(TestCase):
         )
 
         self.old_sales = self._employee(
-            "old1@test.horilla", self.sales, self.lead, self.closer
+            "old1@test.maxhrms", self.sales, self.lead, self.closer
         )
-        self.old_support = self._employee("old2@test.horilla", self.support)
+        self.old_support = self._employee("old2@test.maxhrms", self.support)
 
         self._allowance("Picked").specific_employees.add(self.old_sales)
         self._allowance("Everyone", include_active_employees=True)
@@ -53,9 +53,9 @@ class TargetingFixture(TestCase):
 
         # Joined after every allowance was set up; nobody added them anywhere.
         self.new_sales = self._employee(
-            "new1@test.horilla", self.sales, self.lead, self.closer
+            "new1@test.maxhrms", self.sales, self.lead, self.closer
         )
-        self.new_support = self._employee("new2@test.horilla", self.support)
+        self.new_support = self._employee("new2@test.maxhrms", self.support)
 
     def _employee(self, email, department, position=None, role=None):
         employee = make_employee(
@@ -180,10 +180,10 @@ class TableShowsWhatPayrollPaysTests(TargetingFixture):
     def test_the_rows_endpoint_filters_by_group(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("tableadmin", is_superuser=True)
-        make_employee(company=self.company, email="tableadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="tableadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         response = self.client.get(
             reverse("component-applies-rows"),
@@ -277,11 +277,11 @@ class DeductionTargetingTests(TargetingFixture):
     ):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("deductionadmin", is_superuser=True)
         make_employee(
-            company=self.company, email="deductionadmin@test.horilla", user=user
+            company=self.company, email="deductionadmin@test.maxhrms", user=user
         )
         self.client.force_login(user)
         response = self.client.post(
@@ -318,10 +318,10 @@ class DeductionTargetingTests(TargetingFixture):
     def test_only_selected_with_nobody_chosen_applies_to_nobody(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("emptyadmin", is_superuser=True)
-        make_employee(company=self.company, email="emptyadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="emptyadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         self.client.post(
             reverse("create-deduction"),
@@ -367,10 +367,10 @@ class ReadOnlyListsShowGroupsTests(TargetingFixture):
     def test_the_employee_tab_lists_it_for_members_only(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("listadmin", is_superuser=True)
-        make_employee(company=self.company, email="listadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="listadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         hx = {"HTTP_HX_REQUEST": "true"}
         member = self.client.get(
@@ -385,10 +385,10 @@ class ReadOnlyListsShowGroupsTests(TargetingFixture):
     def test_the_allocations_tab_lists_it_for_members_only(self):
         from django.urls import reverse
 
-        from horilla.testkit import make_user
+        from maxhrms.testkit import make_user
 
         user = make_user("allocadmin", is_superuser=True)
-        make_employee(company=self.company, email="allocadmin@test.horilla", user=user)
+        make_employee(company=self.company, email="allocadmin@test.maxhrms", user=user)
         self.client.force_login(user)
         url = reverse("allocation-allowance-list")
         hx = {"HTTP_HX_REQUEST": "true"}

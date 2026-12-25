@@ -32,7 +32,7 @@ from employee.methods.methods import (
     set_initial_password,
 )
 from employee.models import Employee, EmployeeBankDetails, EmployeeWorkInformation
-from horilla_auth.models import HorillaUser
+from maxhrms_auth.models import MaxhrmsUser
 from payroll.models.models import SalaryStructure
 
 from .base import Checked, Context, Dataset, Field
@@ -494,7 +494,7 @@ class EmployeesDataset(Dataset):
         )
 
         structures = structure_table()
-        taken = set(HorillaUser.objects.values_list("username", flat=True))
+        taken = set(MaxhrmsUser.objects.values_list("username", flat=True))
         valid = []
         for row in success:
             too_long = self._too_long(row)
@@ -548,7 +548,7 @@ class EmployeesDataset(Dataset):
         username = row.get("Username")
         if username in taken:
             found["Username Error"] = "This username is already in use."
-        elif len(username) > HorillaUser._meta.get_field("username").max_length:
+        elif len(username) > MaxhrmsUser._meta.get_field("username").max_length:
             found["Username Error"] = "This username is too long."
         else:
             taken.add(username)

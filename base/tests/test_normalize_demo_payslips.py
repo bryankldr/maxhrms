@@ -18,7 +18,7 @@ from base.views import (
     DEMO_PAYROLL_RENAMED_PREFIX,
     normalize_demo_payslips,
 )
-from horilla.testkit import make_company, make_employee
+from maxhrms.testkit import make_company, make_employee
 from payroll.models.models import Contract, Payslip
 from payroll.tests.factories_payroll import make_active_contract
 
@@ -53,7 +53,7 @@ class NormalizeDemoPayslipsTests(TestCase):
     def setUp(self):
         self.company = make_company("Normalize Co")
         self.employee = make_employee(
-            company=self.company, email="normalize@test.horilla"
+            company=self.company, email="normalize@test.maxhrms"
         )
         Contract.objects.filter(employee_id=self.employee).delete()
         self.contract = make_active_contract(self.employee, wage=30000.0)

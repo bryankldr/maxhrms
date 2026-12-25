@@ -27,8 +27,8 @@ from django.test import TestCase
 from django.urls import reverse
 
 from base.models import Company
-from horilla.testkit import make_employee
-from horilla_auth.models import HorillaUser
+from maxhrms.testkit import make_employee
+from maxhrms_auth.models import MaxhrmsUser
 
 # Every view in the flow, including the edit/delete endpoints that are easy to
 # miss when auditing "the signup steps".
@@ -45,13 +45,13 @@ class InitializedDatabaseRejectsSetupFlow(TestCase):
 
     def setUp(self):
         company = Company.objects.create(company="Acme", hq=True)
-        user = HorillaUser.objects.create_superuser(
-            username="root", email="root@test.horilla", password="pw-not-real"
+        user = MaxhrmsUser.objects.create_superuser(
+            username="root", email="root@test.maxhrms", password="pw-not-real"
         )
         # initialize_database_condition() only counts setup as finished when a
         # superuser has an employee attached, so the guard is not armed without
         # this.
-        make_employee(company=company, email="root@test.horilla", user=user)
+        make_employee(company=company, email="root@test.maxhrms", user=user)
 
     def test_step_views_do_not_serve_the_wizard(self):
         for name in STEP_URL_NAMES:
@@ -79,7 +79,7 @@ class InitializedDatabaseRejectsSetupFlow(TestCase):
         # No DEBUG gate is involved (see the module docstring), and Django's
         # test runner already runs every test with DEBUG=False, so this is the
         # production-mode case too.
-        before = HorillaUser.objects.filter(is_superuser=True).count()
+        before = MaxhrmsUser.objects.filter(is_superuser=True).count()
 
         self.client.post(
             reverse("initialize-database-user"),
@@ -90,15 +90,15 @@ class InitializedDatabaseRejectsSetupFlow(TestCase):
                 "firstname": "Back",
                 "lastname": "Door",
                 "badge_id": "BD1",
-                "email": "backdoor@test.horilla",
+                "email": "backdoor@test.maxhrms",
                 "phone": "9999999999",
             },
             headers={"hx-request": "true"},
         )
 
         # The outcome is what matters, not the status code.
-        self.assertFalse(HorillaUser.objects.filter(username="backdoor").exists())
-        self.assertEqual(HorillaUser.objects.filter(is_superuser=True).count(), before)
+        self.assertFalse(MaxhrmsUser.objects.filter(username="backdoor").exists())
+        self.assertEqual(MaxhrmsUser.objects.filter(is_superuser=True).count(), before)
         # A block that still logged the caller in would defeat the point.
         self.assertNotIn("_auth_user_id", self.client.session)
 
@@ -107,7 +107,7 @@ class UninitializedDatabaseAllowsSetupFlow(TestCase):
     """A genuinely fresh install must still be able to complete setup."""
 
     def test_user_step_needs_the_init_password_first(self):
-        self.assertFalse(HorillaUser.objects.exists())
+        self.assertFalse(MaxhrmsUser.objects.exists())
 
         response = self.client.get(
             reverse("initialize-database-user"), headers={"hx-request": "true"}
@@ -122,7 +122,7 @@ class UninitializedDatabaseAllowsSetupFlow(TestCase):
         # The test runner runs with DEBUG=False, so this is that case.
         from django.conf import settings
 
-        self.assertFalse(HorillaUser.objects.exists())
+        self.assertFalse(MaxhrmsUser.objects.exists())
 
         self.client.post(
             reverse("initialize-database"),

@@ -50,4 +50,4 @@ Click **Create**, or use *Schedule Interview* on a card or in a profile.
 
 Editing an interview does not repeat the date check. An interviewer can edit their own interviews. Interviewers also see the interview in the **Scheduled Interviews** tab of their employee profile, and the dashboard panel lists upcoming ones.
 
-If the Google Meet integration (the *horilla_meet* app) is switched on, rows also show **Join Meeting** and **Send Meeting Link**. Without it the interview is a record only, and MAX HRMS does not send calendar invitations.
+If the Google Meet integration (the *maxhrms_meet* app) is switched on, rows also show **Join Meeting** and **Send Meeting Link**. Without it the interview is a record only, and MAX HRMS does not send calendar invitations.

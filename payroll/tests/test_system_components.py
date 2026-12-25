@@ -14,7 +14,7 @@ from django.contrib.messages import get_messages
 from django.test import TestCase
 from django.urls import reverse
 
-from horilla.testkit import make_company, make_employee, make_user
+from maxhrms.testkit import make_company, make_employee, make_user
 from payroll.forms.component_forms import AllowanceForm, DeductionForm
 from payroll.models.models import Allowance, Deduction, LoanAccount, Payslip
 from payroll.system_components import (
@@ -128,7 +128,7 @@ class UndeletableTests(TestCase):
     def test_the_view_refuses_and_says_so(self):
         user = make_user("delsys", is_superuser=True)
         company = make_company("Del Co")
-        make_employee(company=company, email="delsys@test.horilla", user=user)
+        make_employee(company=company, email="delsys@test.maxhrms", user=user)
         self.client.force_login(user)
 
         template = Allowance.objects.entire().get(system_key="reimbursement")
@@ -160,7 +160,7 @@ class NotPayableTests(TestCase):
 
     def setUp(self):
         self.company = make_company("Pay Co")
-        self.employee = make_employee(company=self.company, email="pay@test.horilla")
+        self.employee = make_employee(company=self.company, email="pay@test.maxhrms")
 
     def test_no_template_is_eligible_for_anyone(self):
         from payroll.methods.component_engine import eligible_allowances
@@ -218,7 +218,7 @@ class GeneratorsReadTheTemplateTests(TestCase):
 
     def setUp(self):
         self.company = make_company("Gen Co")
-        self.employee = make_employee(company=self.company, email="gen@test.horilla")
+        self.employee = make_employee(company=self.company, email="gen@test.maxhrms")
 
     def _loan(self, **kwargs):
         from datetime import date
@@ -376,7 +376,7 @@ class LossOfPayReachesTheEngineTests(TestCase):
         from payroll.models.models import Contract
 
         company = make_company("LOP Engine Co")
-        self.employee = make_employee(company=company, email="lopengine@test.horilla")
+        self.employee = make_employee(company=company, email="lopengine@test.maxhrms")
         Contract.objects.filter(employee_id=self.employee).delete()
         self.contract = None
 

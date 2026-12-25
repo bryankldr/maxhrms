@@ -1,14 +1,14 @@
 
 # MAX HRMS Tab View (HTV)
 
-`HorillaTabView` is a Django `TemplateView` class designed to manage a tabbed interface with support for caching, dynamic tabs, and user-specific tab tracking.
+`MaxhrmsTabView` is a Django `TemplateView` class designed to manage a tabbed interface with support for caching, dynamic tabs, and user-specific tab tracking.
 
 ## Class Attributes
 
 | Attribute         | Type   | Description                                                                                             |
 | ----------------- | ------ | ------------------------------------------------------------------------------------------------------- |
 | **view_id**       | `str`  | Unique identifier for the view, generated using `get_short_uuid`. Default prefix is `"htv"`.            |
-| **template_name** | `str`  | Template used to render the view. Default is `"generic/horilla_tabs.html"`.                             |
+| **template_name** | `str`  | Template used to render the view. Default is `"generic/maxhrms_tabs.html"`.                             |
 | **tabs**          | `list` | List of tab configurations. Each tab can be customized with attributes such as name, target, and order. |
 
 ## Usage Example
@@ -16,11 +16,11 @@
 Here’s how to use `HTV` in MAX HRMS:
 
 ```python
-from horilla_views.generic.cbv.views import HorillaTabView
+from maxhrms_views.generic.cbv.views import MaxhrmsTabView
 from django.urls import reverse_lazy
 
 
-class EmployeeTabView(HorillaTabView):
+class EmployeeTabView(MaxhrmsTabView):
     """
     EmployeeTabView
     """
@@ -52,11 +52,11 @@ class EmployeeTabView(HorillaTabView):
 
 ## Tab Content Caching
 
-To cache tab-specific content for efficient loading, `HorillaTabView` utilizes session-based caching. The cache stores the context based on the user's session key, ensuring personalized tab states.
+To cache tab-specific content for efficient loading, `MaxhrmsTabView` utilizes session-based caching. The cache stores the context based on the user's session key, ensuring personalized tab states.
 
 ### User-Specific Active Tab Tracking
 
-`HorillaTabView` supports tracking the last active tab for a user, so when a user revisits the view, the previously active tab is restored. This behavior relies on the `ActiveTab` model, which records the active tab for each user and view path.
+`MaxhrmsTabView` supports tracking the last active tab for a user, so when a user revisits the view, the previously active tab is restored. This behavior relies on the `ActiveTab` model, which records the active tab for each user and view path.
 
 
 ## Key Features
