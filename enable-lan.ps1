@@ -32,6 +32,7 @@ Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
     ForEach-Object { if (-not $hosts.Contains($_.IPAddress)) { $hosts.Add($_.IPAddress) } }
 $hn = $env:COMPUTERNAME
 if ($hn -and -not $hosts.Contains($hn)) { $hosts.Add($hn) }
+if (-not $hosts.Contains(".trycloudflare.com")) { $hosts.Add(".trycloudflare.com") }
 
 $allowed = $hosts -join ","
 $content = Get-Content $envPath -Raw

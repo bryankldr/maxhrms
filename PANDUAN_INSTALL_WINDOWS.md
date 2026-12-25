@@ -270,8 +270,11 @@ MAX-HRMS-Portable.zip
 ├── install-service.bat    ← install Windows Service (Task Scheduler)
 ├── uninstall-service.bat  ← hapus service
 ├── autostart-on.bat / autostart-off.bat  ← toggle autostart saat login
+├── enable-lan.bat         ← aktifkan akses LAN (otomatis saat setup)
+├── share-internet.bat     ← bagikan via link publik internet (Cloudflare)
 ├── python\    ← Python 3.12 embedded
 ├── postgres\  ← PostgreSQL embedded (OPSIONAL)
+├── tools\     ← cloudflared.exe (untuk share-internet)
 ├── deps\      ← semua library Python
 └── app\       ← source code MAX HRMS + media (APK mobile)
 ```
@@ -291,9 +294,27 @@ Setup otomatis: generate `.env` + password acak, migrasi database, collectstatic
 
 ### C.3 Akses & penggunaan
 
-- App: **http://localhost:8001** (atau `http://<IP-KOMPUTER>:8001` dari HP/PC lain)
+- App: **http://localhost:8001** (PC itu sendiri)
 - Login → wizard membuat admin pertama (`DB_INIT_PASSWORD` digenerate otomatis, ada di `app\.env`)
 - **APK Android** bisa didownload langsung dari halaman login di HP/tablet
+
+#### Akses dari perangkat lain di jaringan yang sama (LAN)
+
+Sudah **otomatis aktif** setelah `setup.bat` (enable-lan jalan sendiri): firewall rule dibuat + `ALLOWED_HOSTS` diisi IP komputer. Dari HP/PC lain yang satu WiFi/router:
+
+```
+http://<IP-KOMPUTER>:8001
+```
+
+IP komputer tertera di akhir output setup, atau jalankan `ipconfig` (lihat "IPv4 Address"). `ALLOWED_HOSTS` di-refresh otomatis tiap app start, jadi ganti IP DHCP tidak masalah.
+
+#### Akses dari internet mana saja (link publik sementara)
+
+Double-click **`share-internet.bat`** saat app sedang jalan → cloudflared membuat **URL HTTPS publik** (misal `https://xxx.trycloudflare.com`), otomatis disalin ke clipboard untuk dibagikan. Bisa dibuka dari HP/PC/internet mana pun, tanpa install apa pun di sisi penerima.
+
+- Link **sementara** — berubah setiap kali `share-internet.bat` dijalankan, dan mati saat window ditutup.
+- Butuh internet di komputer server.
+- Untuk alamat **permanen** (`https://hrm.perusahaan.com`) dibutuhkan domain + akun Cloudflare — di luar bundle portable, hubungi vendor.
 
 ### C.4 Backup & restore
 
