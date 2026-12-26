@@ -275,3 +275,55 @@ def onboarding_completion_trend(request):
         for jp in position_qs
     ]
     return JsonResponse({"positions": positions})
+
+
+@login_required
+def onboarding_tasks_by_branch(request):
+    """Onboarding tasks per branch, for pipeline candidates (all-time).
+
+    Candidates aren't employees yet -- EmployeeWorkInformation (and its
+    branch) is only created partway through onboarding and branch_id isn't
+    captured there -- so there is no candidate->branch path. The branch
+    dimension here is the work branch of the employees assigned as task
+    managers (OnboardingTask.employee_id "Task Managers"), mirroring
+    onboarding_task_managers' manager-centric view: it shows which branches'
+    HR staff carry the onboarding workload. A task with managers in several
+    branches counts once under each (Count distinct).
+    """
+    if not _has_onboarding_permission(request):
+        return JsonResponse({"no_permission": True})
+    from onboarding.models import CandidateStage, CandidateTask
+
+    branches = []
+
+    try:
+        pipeline_candidates = (
+            CandidateStage.objects.filter(candidate_id__is_active=True)
+            .exclude(candidate_id__converted_employee_id__isnull=False)
+            .values("candidate_id")
+        )
+        data = (
+            CandidateTask.objects.filter(candidate_id__in=pipeline_candidates)
+            .values(
+                "onboarding_task_id__employee_id__employee_work_info__branch_id",
+                "onboarding_task_id__employee_id__employee_work_info__branch_id__name",
+            )
+            .annotate(count=Count("id", distinct=True))
+            .order_by("-count")
+        )
+
+        for item in data:
+            branch = item[
+                "onboarding_task_id__employee_id__employee_work_info__branch_id__name"
+            ]
+            branch_id = item[
+                "onboarding_task_id__employee_id__employee_work_info__branch_id"
+            ]
+            if branch:
+                branches.append(
+                    {"branch": branch, "branch_id": branch_id, "count": item["count"]}
+                )
+    except Exception:
+        pass
+
+    return JsonResponse({"branches": branches})

@@ -34937,3 +34937,81 @@ msgstr "Roster Anda telah dipublikasikan."
 
 msgid "For more details,"
 msgstr "Untuk informasi lebih lanjut,"
+
+msgid "Active employees by branch"
+msgstr "Karyawan aktif per cabang"
+
+msgid "All branches"
+msgstr "Semua cabang"
+
+msgid "Allocated assets ranked by branch"
+msgstr "Aset teralokasi berdasarkan cabang"
+
+msgid "Assets by Branch"
+msgstr "Aset per Cabang"
+
+msgid "Avg objective progress by branch"
+msgstr "Rata-rata progres objektif per cabang"
+
+msgid "Branch Attrition"
+msgstr "Karyawan Keluar per Cabang"
+
+msgid "Branch Distribution"
+msgstr "Distribusi per Cabang"
+
+msgid "Branch Headcount"
+msgstr "Jumlah Karyawan per Cabang"
+
+msgid "Branch Performance"
+msgstr "Kinerja per Cabang"
+
+msgid "Branch/site where this attendance was recorded."
+msgstr "Cabang/lokasi tempat kehadiran ini dicatat."
+
+msgid "Cost by Branch"
+msgstr "Biaya per Cabang"
+
+msgid "Hires by Branch"
+msgstr "Karyawan Baru per Cabang"
+
+msgid "Hours by Branch"
+msgstr "Jam Kerja per Cabang"
+
+msgid "Leave Requests by Branch"
+msgstr "Pengajuan Cuti per Cabang"
+
+msgid "Name of the branch"
+msgstr "Nama cabang"
+
+msgid "Net pay by branch"
+msgstr "Gaji bersih per cabang"
+
+msgid "No Branch"
+msgstr "Tanpa Cabang"
+
+msgid "No branch data"
+msgstr "Tidak ada data cabang"
+
+msgid "Offboarding by branch"
+msgstr "Proses Offboarding per Cabang"
+
+msgid "Onboarding tasks per branch (task manager's work branch)"
+msgstr "Tugas onboarding per cabang (cabang kerja manajer tugas)"
+
+msgid "Open tickets raised by branch"
+msgstr "Tiket terbuka per cabang"
+
+msgid "Select branch..."
+msgstr "Pilih cabang..."
+
+msgid "Shortlisted candidates by work branch"
+msgstr "Kandidat Terpilih per Cabang Kerja"
+
+msgid "Tasks by Branch"
+msgstr "Tugas per Cabang"
+
+msgid "Tickets by Branch"
+msgstr "Tiket per Cabang"
+
+msgid "Timesheet hours per branch"
+msgstr "Total jam timesheet per cabang"

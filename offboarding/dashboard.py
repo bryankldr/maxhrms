@@ -280,6 +280,46 @@ def offboarding_department_attrition(request):
 
 @login_required
 @permission_required("offboarding.view_offboarding")
+def offboarding_branch_attrition(request):
+    """Offboarding count by branch (offboardings opened within the selected period)."""
+    from offboarding.models import OffboardingEmployee
+
+    from_date, to_date = _parse_period(request)
+    branches = []
+
+    try:
+        data = (
+            OffboardingEmployee.objects.filter(
+                created_at__date__gte=from_date,
+                created_at__date__lte=to_date,
+            )
+            .values(
+                "employee_id__employee_work_info__branch_id",
+                "employee_id__employee_work_info__branch_id__name",
+            )
+            .annotate(count=Count("id"))
+            .order_by("-count")
+        )
+
+        for item in data:
+            branch = item["employee_id__employee_work_info__branch_id__name"]
+            branch_id = item["employee_id__employee_work_info__branch_id"]
+            if branch:
+                branches.append(
+                    {
+                        "branch": branch,
+                        "branch_id": branch_id,
+                        "count": item["count"],
+                    }
+                )
+    except Exception:
+        pass
+
+    return JsonResponse({"branches": branches})
+
+
+@login_required
+@permission_required("offboarding.view_offboarding")
 def offboarding_exit_reasons(request):
     """Exit reasons breakdown for reasons logged within the selected period."""
     from offboarding.models import ExitReason

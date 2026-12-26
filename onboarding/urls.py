@@ -341,4 +341,9 @@ urlpatterns = [
         on_dashboard.onboarding_completion_trend,
         name="onboarding-dashboard-completion-trend",
     ),
+    path(
+        "dashboard/api/branch/",
+        on_dashboard.onboarding_tasks_by_branch,
+        name="onboarding-dashboard-branch",
+    ),
 ]

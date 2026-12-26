@@ -367,6 +367,11 @@ urlpatterns = [
         name="offboarding-dashboard-dept",
     ),
     path(
+        "dashboard/api/branch/",
+        ob_dashboard.offboarding_branch_attrition,
+        name="offboarding-dashboard-branch",
+    ),
+    path(
         "dashboard/api/exit-reasons/",
         ob_dashboard.offboarding_exit_reasons,
         name="offboarding-dashboard-reasons",

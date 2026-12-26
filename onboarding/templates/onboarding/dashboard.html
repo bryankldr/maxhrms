@@ -179,6 +179,10 @@
                     <div class="on-chart-card__header"><div><div class="on-chart-card__title">{% trans "Candidates in Final Stage" %}</div><div class="on-chart-card__subtitle">{% trans "By job position — active recruitments" %}</div></div></div>
                     <div class="on-chart-card__body"><div id="chart-completion-trend"></div></div>
                 </div>
+                <div class="on-chart-card" data-chart-id="tasks_by_branch" data-chart-label="{% trans 'Tasks by Branch' %}">
+                    <div class="on-chart-card__header"><div><div class="on-chart-card__title">{% trans "Tasks by Branch" %}</div><div class="on-chart-card__subtitle">{% trans "Onboarding tasks per branch (task manager's work branch)" %}</div></div></div>
+                    <div class="on-chart-card__body"><div id="chart-tasks-branch"></div></div>
+                </div>
             </div>
         </div>
 
@@ -578,6 +582,52 @@
     }
     loadCompletionTrend();
 
+    // ─── TASKS BY BRANCH ───
+    // Candidates have no branch of their own (they're not employees yet), so
+    // this groups pipeline onboarding tasks by the work branch of their
+    // assigned task managers -- same manager-centric dimension as the
+    // "Managing Tasks" panel, which is scoped to the logged-in user.
+    let tasksByBranchData = null;
+    const tasksByBranchLegend = PieLegend.forChart(
+        document.querySelector("#chart-tasks-branch"), () => chartInstances['tasks-by-branch'], '{% trans "more"|escapejs %}',
+        { onChange: () => drawTasksByBranch() }
+    );
+    function drawTasksByBranch() {
+        const data = tasksByBranchData;
+        if (!data) return;
+        const picked = new Set(tasksByBranchLegend.selectedNames());
+        const colorMap = new Map(data.branches.map((b, i) => [b.branch, PieLegend.color(i, COLORS)]));
+        const branches = data.branches.filter(b => picked.has(b.branch));
+        renderChart('tasks-by-branch', document.querySelector("#chart-tasks-branch"), {
+            series: [{ name: '{% trans "Tasks"|escapejs %}', data: branches.map(b => b.count) }],
+            chart: { type: 'bar', height: 260, toolbar: { show: false }, background: 'transparent', fontFamily: 'inherit' },
+            colors: branches.map(b => colorMap.get(b.branch)),
+            plotOptions: { bar: { borderRadius: 6, horizontal: true, barHeight: '55%', distributed: true } },
+            xaxis: { categories: branches.map(b => b.branch), min: 0, labels: { style: { colors: textColor }, formatter: v => Number.isInteger(Number(v)) ? v : '' } },
+            yaxis: { labels: { style: { colors: textColor, fontSize: '11px' } } },
+            grid: { borderColor: gridColor },
+            dataLabels: { enabled: true, style: { fontSize: '11px' } },
+            legend: { show: false },
+            tooltip: { theme: isDark ? 'dark' : 'light', y: { formatter: v => v + ' tasks' } },
+            states: { hover: { filter: { type: 'darken', value: 0.85 } } },
+        });
+    }
+    function loadTasksByBranch() {
+        fetchP("{% url 'onboarding-dashboard-branch' %}")
+        .then(r => r.json())
+        .then(data => {
+            tasksByBranchData = data;
+            if (!data.branches.length) {
+                document.querySelector("#chart-tasks-branch").innerHTML = emptyHtml('{% trans "No data"|escapejs %}');
+                tasksByBranchLegend.clear();
+                return;
+            }
+            tasksByBranchLegend.set(data.branches.map((b, i) => ({ name: b.branch, value: b.count, color: PieLegend.color(i, COLORS) })));
+            drawTasksByBranch();
+        });
+    }
+    loadTasksByBranch();
+
     // ─── MY TASKS ───
     function loadMyTasks() {
         fetchP("{% url 'onboarding-dashboard-my-tasks' %}")
@@ -615,6 +665,7 @@
         loadOfferStatus();
         loadByPosition();
         loadCompletionTrend();
+        loadTasksByBranch();
         loadMyTasks();
     }
 

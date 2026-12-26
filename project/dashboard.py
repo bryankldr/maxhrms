@@ -251,6 +251,56 @@ def project_timesheet_trend(request):
     )
 
 
+@is_projectmanager_or_member_or_perms(perm="project.view_project")
+def project_timesheet_by_branch(request):
+    """Hours logged per branch over the selected period.
+
+    Branch comes from the timesheet employee's work info
+    (employee_id__employee_work_info__branch_id). Entries with no branch
+    land in an "unassigned" bucket (key None) so the total always equals
+    all logged hours in the range.
+    """
+    from project.models import TimeSheet
+
+    from_date, to_date = _parse_period(request)
+    entries = TimeSheet.objects.filter(
+        date__gte=from_date, date__lte=to_date
+    ).values_list(
+        "employee_id__employee_work_info__branch_id",
+        "employee_id__employee_work_info__branch_id__name",
+        "time_spent",
+    )
+
+    def _hours(value):
+        try:
+            hours, minutes = str(value or "0:0").split(":")[:2]
+            return int(hours) + int(minutes) / 60
+        except (ValueError, TypeError):
+            return 0.0
+
+    totals = Counter()
+    names = {}
+    for branch_id, branch_name, time_spent in entries:
+        key = branch_id or 0
+        names[key] = branch_name or str(_("Unassigned"))
+        totals[key] += _hours(time_spent)
+
+    ranked = [key for key, _total in totals.most_common()]
+    labels = [str(names[key]) for key in ranked]
+    counts = [round(totals[key], 2) for key in ranked]
+    keys = [key or None for key in ranked]
+
+    return JsonResponse(
+        {
+            "labels": labels,
+            "counts": counts,
+            "keys": keys,
+            "total_hours": round(sum(totals.values()), 2),
+            "entries": sum(1 for _ in entries),
+        }
+    )
+
+
 @login_required
 @is_projectmanager_or_member_or_perms(perm="project.view_project")
 def project_top_active(request):

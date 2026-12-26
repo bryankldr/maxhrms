@@ -308,6 +308,11 @@ urlpatterns = [
         name="employee-dashboard-dept",
     ),
     path(
+        "dashboard/api/branches/",
+        emp_dashboard.employee_by_branch,
+        name="employee-dashboard-branch",
+    ),
+    path(
         "dashboard/api/department-positions/",
         emp_dashboard.employee_department_positions,
         name="employee-dashboard-dept-positions",

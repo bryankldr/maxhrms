@@ -261,6 +261,12 @@
                     <div class="ld-chart-card__body"><div id="chart-monthly-trend"></div></div>
                 </div>
 
+                <!-- Branch Trend -->
+                <div class="ld-chart-card ld-chart-card--wide" data-chart-id="branch_trend" data-chart-label="{% trans 'Leave Requests by Branch' %}">
+                    <div class="ld-chart-card__header"><div><div class="ld-chart-card__title">{% trans "Leave Requests by Branch" %}</div><div class="ld-chart-card__subtitle">{% trans "Click a status in the legend to show or hide it" %} — <span data-period-label></span></div></div></div>
+                    <div class="ld-chart-card__body"><div id="chart-branch-trend"></div></div>
+                </div>
+
                 <!-- Leave Type Distribution -->
                 <div class="ld-chart-card" data-chart-id="type_distribution" data-chart-label="{% trans 'Leave Type vs Requested Days' %}">
                     <div class="ld-chart-card__header"><div><div class="ld-chart-card__title">{% trans "Leave Type vs Requested Days" %}</div><div class="ld-chart-card__subtitle" id="lt-month" data-period-label>{% trans "This month" %}</div></div></div>
@@ -729,6 +735,64 @@
     }
     loadDepartmentTrend();
 
+    // ─── BRANCH TREND ───
+    // Same stacked-by-status chart as the department trend, grouped by the
+    // employee's branch (work location) instead of department.
+    let branchTrendData = null;
+    const branchTrendHiddenSeries = new Set([1, 2]);
+    const branchTrendEl = document.querySelector("#chart-branch-trend");
+    const branchTrendLegend = PieLegend.forChart(branchTrendEl, () => chartInstances['branch-trend'], '{% trans "branches"|escapejs %}',
+        { topN: 20, onChange: () => drawBranchTrend() });
+    function drawBranchTrend() {
+        const names = new Set(branchTrendLegend.selectedNames());
+        const branches = branchTrendData.branches.filter(d => names.has(d.branch));
+        const statusForSeries = ['approved', 'rejected', 'requested'];
+        renderChart('branch-trend', branchTrendEl, {
+            series: [
+                { name: TREND_STATUS_NAMES[0], data: branches.map(d => d.approved) },
+                { name: TREND_STATUS_NAMES[1], data: branches.map(d => d.rejected) },
+                { name: TREND_STATUS_NAMES[2], data: branches.map(d => d.pending) },
+            ],
+            chart: { type: 'bar', height: 280, toolbar: { show: false }, background: 'transparent', fontFamily: 'inherit', stacked: true,
+                events: {
+                mounted: ctx => branchTrendHiddenSeries.forEach(i => ctx.hideSeries(TREND_STATUS_NAMES[i])),
+                legendClick: (ctx, seriesIndex) => { if (branchTrendHiddenSeries.has(seriesIndex)) branchTrendHiddenSeries.delete(seriesIndex); else branchTrendHiddenSeries.add(seriesIndex); },
+                dataPointSelection: (e, ctx, config) => {
+                    const d = branches[config.dataPointIndex];
+                    const status = statusForSeries[config.seriesIndex] || 'approved';
+                    if (d) {
+                        const base = "{% url 'request-view' %}?status=" + status +
+                            "&start_date_gte=" + branchTrendData.from_date + "&to_date=" + branchTrendData.to_date + "&filter_applied=on";
+                        window.location.href = d.branch_id
+                            ? base + "&branch=" + d.branch_id
+                            : base;
+                    }
+                }}
+            },
+            colors: ['#22c55e', '#ef4444', '#f59e0b'],
+            plotOptions: { bar: { borderRadius: 4, columnWidth: '55%', borderRadiusApplication: 'end' } },
+            xaxis: { categories: branches.map(d => d.branch), labels: { style: { colors: textColor, fontSize: '11px' } }, axisBorder: { show: false }, axisTicks: { show: false } },
+            yaxis: { labels: { style: { colors: textColor } } },
+            grid: { borderColor: gridColor, strokeDashArray: 4 },
+            dataLabels: { enabled: false },
+            legend: { position: 'top', horizontalAlign: 'right', labels: { colors: textColor }, fontSize: '11px', markers: { width: 8, height: 8, radius: 2 } },
+            tooltip: { theme: isDark ? 'dark' : 'light' },
+        });
+    }
+    function loadBranchTrend() {
+        fetchP("{% url 'leave-dashboard-branch-trend' %}")
+        .then(r => r.json())
+        .then(data => {
+            if (!data.branches.length) { branchTrendLegend.clear(); branchTrendEl.innerHTML = emptyHtml('{% trans "No data"|escapejs %}'); return; }
+            branchTrendData = data;
+            branchTrendLegend.set(data.branches.map((d, i) => ({
+                name: d.branch, value: d.approved + d.rejected + d.pending, color: PieLegend.color(i, COLORS),
+            })));
+            drawBranchTrend();
+        }).catch(() => { branchTrendEl.innerHTML = chartFailHtml(); });
+    }
+    loadBranchTrend();
+
     // ─── LEAVE TYPE DISTRIBUTION ───
     function loadLeaveTypeDistribution() {
         fetchP("{% url 'leave-dashboard-type-dist' %}")
@@ -923,6 +987,7 @@
     function refreshAllData() {
         loadKpiCards();
         loadDepartmentTrend();
+        loadBranchTrend();
         loadLeaveTypeDistribution();
         loadPaidVsUnpaid();
         loadWeeklyPattern();

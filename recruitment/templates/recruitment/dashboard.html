@@ -1111,6 +1111,21 @@
                         </div>
                         <div class="rd-chart-card__body"><div id="chart-rejection-reasons"></div></div>
                     </div>
+
+                    <!-- Hires by Branch -->
+                    <div
+                        class="rd-chart-card"
+                        data-chart-id="hires_by_branch"
+                        data-chart-label="{% trans 'Hires by Branch' %}"
+                    >
+                        <div class="rd-chart-card__header">
+                            <div>
+                                <div class="rd-chart-card__title">{% trans "Hires by Branch" %}</div>
+                                <div class="rd-chart-card__subtitle">{% trans "Shortlisted candidates by work branch" %}</div>
+                            </div>
+                        </div>
+                        <div class="rd-chart-card__body"><div id="chart-hires-branch"></div></div>
+                    </div>
                 </div>
             </div>
 
@@ -1899,6 +1914,32 @@
             */
             {% endcomment %}
 
+            // ─── HIRES BY BRANCH ───
+            // Candidates only get an employee (and a branch) once converted,
+            // so this covers shortlisted/hired candidates -- the pipeline
+            // itself has no branch dimension.
+            function loadHiresByBranch() {
+                fetchP("{% url 'recruitment-dashboard-branch' %}")
+                .then(r => r.json())
+                .then(data => {
+                    const el = document.querySelector("#chart-hires-branch");
+                    if (!data.branches.length) { el.innerHTML = emptyHtml('{% trans "No hires yet"|escapejs %}'); return; }
+                    renderChart('hires-by-branch', el, {
+                        series: [{ name: '{% trans "Hires"|escapejs %}', data: data.branches.map(b => b.count) }],
+                        chart: { type: 'bar', height: 300, toolbar: { show: false }, background: 'transparent', fontFamily: 'inherit' },
+                        colors: COLORS,
+                        plotOptions: { bar: { borderRadius: 6, horizontal: true, barHeight: '55%', distributed: true } },
+                        xaxis: { categories: data.branches.map(b => b.branch), min: 0, labels: { style: { colors: textColor } } },
+                        yaxis: { labels: { style: { colors: textColor, fontSize: '11px' } } },
+                        grid: { borderColor: gridColor },
+                        dataLabels: { enabled: true, style: { fontSize: '11px' } },
+                        legend: { show: false },
+                        tooltip: { theme: isDark ? 'dark' : 'light', y: { formatter: v => v + ' {% trans "hire(s)"|escapejs %}' } },
+                    });
+                });
+            }
+            loadHiresByBranch();
+
             // ── Refresh all data ──
             function refreshAllData() {
                 loadKpiCards();
@@ -1911,6 +1952,7 @@
                 loadJoinings();
                 loadRejectionReasons();
                 loadSourceConversion();
+                loadHiresByBranch();
             }
 
         })();

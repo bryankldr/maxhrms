@@ -198,6 +198,52 @@ def pms_department_performance(request):
 
 @login_required
 @permission_required("pms.view_employeeobjective")
+def pms_branch_performance(request):
+    """Average objective progress by branch for objectives active in the picker range."""
+    from pms.models import EmployeeObjective
+
+    branches = []
+
+    try:
+        data = (
+            _period_overlap(
+                EmployeeObjective.objects.all().filter(archive=False), request
+            )
+            .values(
+                "employee_id__employee_work_info__branch_id",
+                "employee_id__employee_work_info__branch_id__name",
+            )
+            .annotate(
+                avg_progress=Avg("progress_percentage"),
+                total=Count("id"),
+                closed=Count("id", filter=Q(status="Closed")),
+                at_risk=Count("id", filter=Q(status="At Risk")),
+            )
+            .order_by("-avg_progress")
+        )
+
+        for item in data:
+            branch = item["employee_id__employee_work_info__branch_id__name"]
+            branch_id = item["employee_id__employee_work_info__branch_id"]
+            if branch:
+                branches.append(
+                    {
+                        "branch": branch,
+                        "branch_id": branch_id,
+                        "avg_progress": round(float(item["avg_progress"] or 0), 1),
+                        "total": item["total"],
+                        "closed": item["closed"],
+                        "at_risk": item["at_risk"],
+                    }
+                )
+    except Exception:
+        pass
+
+    return JsonResponse({"branches": branches})
+
+
+@login_required
+@permission_required("pms.view_employeeobjective")
 def pms_top_performers(request):
     """Top performers by objective completion and bonus points, for the picker range."""
     from employee.models import Employee

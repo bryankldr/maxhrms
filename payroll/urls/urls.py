@@ -370,6 +370,11 @@ urlpatterns = [
         name="payroll-dashboard-dept",
     ),
     path(
+        "dashboard/api/branch/",
+        pay_dashboard.payroll_branch_cost,
+        name="payroll-dashboard-branch",
+    ),
+    path(
         "dashboard/api/pipeline/",
         pay_dashboard.payroll_status_pipeline,
         name="payroll-dashboard-pipeline",

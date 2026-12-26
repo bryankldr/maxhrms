@@ -749,6 +749,46 @@ def dashboard_department_headcount(request):
 
 
 @login_required
+def dashboard_branch_headcount(request):
+    """Branch-wise headcount for every branch, largest first."""
+    branches = []
+
+    try:
+        from django.db.models import Count
+
+        from base.models import Branch
+        from employee.models import Employee
+
+        data = (
+            Employee.objects.filter(is_active=True)
+            .values(
+                "employee_work_info__branch_id",
+                "employee_work_info__branch_id__name",
+            )
+            .annotate(count=Count("id"))
+            .order_by("-count")
+        )
+
+        seen = set()
+        for item in data:
+            branch = item["employee_work_info__branch_id__name"]
+            branch_id = item["employee_work_info__branch_id"]
+            if branch:
+                branches.append({"id": branch_id, "branch": branch, "count": item["count"]})
+                seen.add(branch_id)
+        for branch_id, name in (
+            Branch.objects.exclude(id__in=seen)
+            .order_by("name")
+            .values_list("id", "name")
+        ):
+            branches.append({"id": branch_id, "branch": name, "count": 0})
+    except Exception:
+        pass
+
+    return JsonResponse({"branches": branches})
+
+
+@login_required
 def dashboard_gender_split(request):
     """Gender distribution -- overall (default), or ?view=department for a
     per-department breakdown.

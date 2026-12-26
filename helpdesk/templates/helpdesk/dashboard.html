@@ -136,6 +136,7 @@
     #chart-hd-trend .apexcharts-marker,
     #chart-hd-priority .apexcharts-bar-area,
     #chart-hd-dept .apexcharts-bar-area,
+    #chart-hd-branch .apexcharts-bar-area,
     #chart-hd-status .apexcharts-pie-slice-donut,
     #chart-hd-type .apexcharts-pie-slice-donut { cursor: pointer; }
     /* Pie legend: chips that fit on one row, then a "+N" chip with a popover for the rest */
@@ -217,6 +218,10 @@
                 <div class="hd-chart-card" data-chart-id="tickets_by_dept" data-chart-label="{% trans 'Tickets by Department' %}">
                     <div class="hd-chart-card__header"><div><div class="hd-chart-card__title">{% trans "Tickets by Department" %}</div><div class="hd-chart-card__subtitle">{% trans "Open tickets raised by department" %}<span data-period-label></span></div></div></div>
                     <div class="hd-chart-card__body"><div id="chart-hd-dept"></div></div>
+                </div>
+                <div class="hd-chart-card" data-chart-id="tickets_by_branch" data-chart-label="{% trans 'Tickets by Branch' %}">
+                    <div class="hd-chart-card__header"><div><div class="hd-chart-card__title">{% trans "Tickets by Branch" %}</div><div class="hd-chart-card__subtitle">{% trans "Open tickets raised by branch" %}<span data-period-label></span></div></div></div>
+                    <div class="hd-chart-card__body"><div id="chart-hd-branch"></div></div>
                 </div>
                 <div class="hd-chart-card hd-chart-card--wide" data-chart-id="ticket_trend" data-chart-label="{% trans 'Ticket Trend' %}">
                     <div class="hd-chart-card__header"><div><div class="hd-chart-card__title">{% trans "Ticket Trend" %}</div><div class="hd-chart-card__subtitle">{% trans "Created vs resolved — 6 months up to period end" %}</div></div></div>
@@ -731,6 +736,35 @@
         });
     }
     loadTicketsByDept();
+
+    // ─── TICKETS BY BRANCH ───
+    function loadTicketsByBranch() {
+    fetchP("{% url 'helpdesk-dashboard-branch' %}")
+        .then(r => r.json())
+        .then(data => {
+            if (!data.branches.length) { document.querySelector("#chart-hd-branch").innerHTML = emptyHtml('{% trans "No data"|escapejs %}'); return; }
+            renderChart('hd-branch', document.querySelector("#chart-hd-branch"), {
+                series: [{ name: '{% trans "Tickets"|escapejs %}', data: data.branches.map(d => d.count) }],
+                chart: { type: 'bar', height: 300, toolbar: { show: false }, background: 'transparent', fontFamily: 'inherit',
+                    events: { dataPointSelection: (e, ctx, config) => {
+                        const d = data.branches[config.dataPointIndex];
+                        const base = "{% url 'ticket-view' %}?ticket_tab=all_tickets";
+                        const range = createdDateRangeParams(data.period_from_date, data.period_to_date);
+                        window.location.href = (d && d.id ? base + "&branch=" + d.id : base) + "&is_open=true" + range;
+                    }}
+                },
+                colors: COLORS,
+                plotOptions: { bar: { borderRadius: 6, horizontal: true, barHeight: '55%', distributed: true } },
+                xaxis: { categories: data.branches.map(d => d.branch), labels: { style: { colors: textColor } } },
+                yaxis: { labels: { style: { colors: textColor, fontSize: '11px' } } },
+                grid: { borderColor: gridColor },
+                dataLabels: { enabled: true, style: { fontSize: '11px' } },
+                legend: { show: false },
+                tooltip: { theme: isDark ? 'dark' : 'light' },
+            });
+        });
+    }
+    loadTicketsByBranch();
 
     // ─── TICKET TREND ───
     function loadTicketTrend() {

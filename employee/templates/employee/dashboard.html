@@ -924,6 +924,21 @@
                     </div>
                     <div
                         class="em-chart-card"
+                        data-accent="teal"
+                        data-cust-id="chart-branch"
+                        data-cust-group="chart"
+                        data-cust-label="{% trans 'Branch Distribution' %}"
+                    >
+                        <div class="em-chart-card__header">
+                            <div>
+                                <div class="em-chart-card__title">{% trans "Branch Distribution" %}</div>
+                                <div class="em-chart-card__subtitle">{% trans "Active employees by branch" %}</div>
+                            </div>
+                        </div>
+                        <div class="em-chart-card__body"><div id="chart-em-branch"></div></div>
+                    </div>
+                    <div
+                        class="em-chart-card"
                         data-accent="blue"
                         data-cust-id="chart-managers"
                         data-cust-group="chart"
@@ -1497,6 +1512,7 @@
             donutChart('work-type', '#chart-em-work-type', "{% url 'employee-dashboard-work-type' %}", 'employee_work_info__work_type_id', "{% trans 'No work type data'|escapejs %}", "{% trans 'work types'|escapejs %}");
             donutChart('shift', '#chart-em-shift', "{% url 'employee-dashboard-shift' %}", 'employee_work_info__shift_id', "{% trans 'No shift data'|escapejs %}", "{% trans 'shifts'|escapejs %}");
             donutChart('dept', '#chart-em-dept', "{% url 'employee-dashboard-dept' %}", 'employee_work_info__department_id', "{% trans 'No department data'|escapejs %}", "{% trans 'departments'|escapejs %}");
+            donutChart('branch', '#chart-em-branch', "{% url 'employee-dashboard-branch' %}", 'employee_work_info__branch_id', "{% trans 'No branch data'|escapejs %}", "{% trans 'branches'|escapejs %}");
             loadEmployeeTurnover();
             loadDeptPositions();
             loadManagers();

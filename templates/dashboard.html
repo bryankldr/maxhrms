@@ -1987,6 +1987,25 @@
                         </div>
                     </div>
 
+                    <!-- Branch Headcount -->
+                    <div
+                        class="md-chart-card"
+                        data-chart-id="branch_headcount"
+                        data-chart-section="overview"
+                        data-chart-label="{% trans 'Branch Headcount' %}"
+                    >
+                        <div class="md-chart-card__header">
+                            <div>
+                                <div class="md-chart-card__title">{% trans "Branch Headcount" %}</div>
+                                <div class="md-chart-card__subtitle">{% trans "All branches" %}</div>
+                            </div>
+                        </div>
+                        <div class="md-chart-card__body">
+                            <div id="chart-branches"></div>
+                            <div class="md-pie-legend" id="md-pie-legend-branches"></div>
+                        </div>
+                    </div>
+
                     {% if perms.leave.view_leaverequest or request.user.is_superuser %}
                         <!-- Leave Trends -->
                         <div
@@ -3232,6 +3251,52 @@
                 });
             }
             loadDepartmentHeadcount();
+
+            // ─── BRANCH HEADCOUNT ───
+            const branchLegend = createPieLegend({
+                el: document.getElementById('md-pie-legend-branches'),
+                chartKey: 'branches',
+                noun: '{% trans "branches"|escapejs %}',
+            });
+            let branchData = [];
+
+            function loadBranchHeadcount() {
+                fetch("{% url 'dashboard-branch-headcount' %}")
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.branches.length) {
+                        document.querySelector("#chart-branches").innerHTML = emptyHtml('{% trans "No branch data"|escapejs %}');
+                        branchLegend.clear();
+                        return;
+                    }
+                    branchData = data.branches;
+                    branchLegend.set(branchData.map((d, i) => ({ name: d.branch, value: d.count, color: deptColor(i) })));
+                    renderChart('branches', document.querySelector("#chart-branches"), {
+                        series: branchLegend.series(),
+                        chart: { type: 'donut', height: 300, background: 'transparent', fontFamily: 'inherit', animations: ANIM,
+                            events: { dataPointSelection: (e, ctx, config) => {
+                                if (!PERM.employee) return;
+                                const branch = branchData[config.dataPointIndex];
+                                window.location.href = branch && branch.id
+                                    ? "{% url 'employee-view' %}?employee_work_info__branch_id=" + encodeURIComponent(branch.id) + "&filter_applied=on"
+                                    : "{% url 'employee-view' %}";
+                            }}
+                        },
+                        labels: branchData.map(d => d.branch),
+                        colors: branchData.map((d, i) => deptColor(i)),
+                        plotOptions: { pie: { expandOnClick: true, donut: { size: '68%',
+                            labels: { show: true,
+                                name: { fontSize: '13px', fontWeight: 700, color: textColor, offsetY: -4 },
+                                value: { fontSize: '22px', fontWeight: 800, color: textColor, offsetY: 4 },
+                                total: { show: true, label: '{% trans "Total"|escapejs %}', color: subTextColor, fontSize: '12px', fontWeight: 600, formatter: w => w.globals.seriesTotals.reduce((a,b)=>a+b,0) } } } } },
+                        stroke: { width: 3, colors: [cardBg] },
+                        dataLabels: { enabled: false },
+                        legend: { show: false },
+                        tooltip: stdTooltip({ rowLabel: '{% trans "Employees"|escapejs %}' }),
+                    });
+                });
+            }
+            loadBranchHeadcount();
 
             // ─── GENDER ───
             {# keyed on the raw gender value: the name the API sends is translated #}

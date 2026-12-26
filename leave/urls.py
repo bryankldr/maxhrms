@@ -771,6 +771,11 @@ urlpatterns = [
         name="leave-dashboard-department-trend",
     ),
     path(
+        "dashboard/api/branch-trend/",
+        leave_dashboard.leave_branch_trend,
+        name="leave-dashboard-branch-trend",
+    ),
+    path(
         "dashboard/api/type-distribution/",
         leave_dashboard.leave_type_distribution,
         name="leave-dashboard-type-dist",

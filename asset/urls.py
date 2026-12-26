@@ -574,6 +574,11 @@ urlpatterns = [
         name="asset-dashboard-dept",
     ),
     path(
+        "dashboard/api/branch/",
+        asset_dashboard.asset_branch_distribution,
+        name="asset-dashboard-branch",
+    ),
+    path(
         "dashboard/api/age/",
         asset_dashboard.asset_age_distribution,
         name="asset-dashboard-age",

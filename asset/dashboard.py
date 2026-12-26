@@ -375,6 +375,53 @@ def asset_department_distribution(request):
 
 
 @login_required
+def asset_branch_distribution(request):
+    """Assets currently held, distributed by branch (via assigned employees).
+
+    Same current-holdings snapshot as asset_department_distribution -- not
+    scoped to the picker, since filtering by assigned_date would hide
+    currently-held assets recorded outside the current month.
+    """
+    from asset.models import AssetAssignment
+
+    branches = []
+
+    try:
+        data = (
+            AssetAssignment.objects.filter(
+                return_status__isnull=True,
+                assigned_to_employee_id__is_active=True,
+            )
+            .values(
+                "assigned_to_employee_id__employee_work_info__branch_id",
+                "assigned_to_employee_id__employee_work_info__branch_id__name",
+            )
+            .annotate(count=Count("id"))
+            .order_by("-count")
+        )
+
+        for item in data:
+            branch = item[
+                "assigned_to_employee_id__employee_work_info__branch_id__name"
+            ]
+            branch_id = item[
+                "assigned_to_employee_id__employee_work_info__branch_id"
+            ]
+            if branch:
+                branches.append(
+                    {
+                        "branch_id": branch_id,
+                        "branch": branch,
+                        "count": item["count"],
+                    }
+                )
+    except Exception:
+        pass
+
+    return JsonResponse({"branches": branches})
+
+
+@login_required
 def asset_age_distribution(request):
     """Age distribution of the entire current asset fleet."""
     from asset.models import Asset

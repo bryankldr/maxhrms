@@ -34,6 +34,11 @@ urlpatterns = [
         name="project-dashboard-timesheet",
     ),
     path(
+        "dashboard/api/branch-hours/",
+        proj_dashboard.project_timesheet_by_branch,
+        name="project-dashboard-branch",
+    ),
+    path(
         "dashboard/api/top/",
         proj_dashboard.project_top_active,
         name="project-dashboard-top",

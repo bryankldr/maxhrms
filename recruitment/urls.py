@@ -1248,4 +1248,9 @@ urlpatterns = [
         rec_dashboard.recruitment_joinings_monthly,
         name="recruitment-dashboard-joinings",
     ),
+    path(
+        "dashboard/api/branch/",
+        rec_dashboard.recruitment_hires_by_branch,
+        name="recruitment-dashboard-branch",
+    ),
 ]

@@ -859,6 +859,22 @@
 
                     <div
                         class="ob-chart-card"
+                        data-chart-id="branch_attrition"
+                        data-chart-label="{% trans 'Branch Attrition' %}"
+                    >
+                        <div class="ob-chart-card__header">
+                            <div>
+                                <div class="ob-chart-card__title">{% trans "Branch Attrition" %}</div>
+                                <div class="ob-chart-card__subtitle">
+                                    {% trans "Offboarding by branch" %}<span data-period-label></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ob-chart-card__body"><div id="chart-branch-attrition"></div></div>
+                    </div>
+
+                    <div
+                        class="ob-chart-card"
                         data-chart-id="exit_reasons"
                         data-chart-label="{% trans 'Exit Reasons' %}"
                     >
@@ -1350,6 +1366,42 @@
             }
             loadDeptAttrition();
 
+            // ─── BRANCH ATTRITION ───
+            function loadBranchAttrition() {
+            fetchP("{% url 'offboarding-dashboard-branch' %}")
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.branches.length) { document.querySelector("#chart-branch-attrition").innerHTML = emptyHtml('{% trans "No data"|escapejs %}'); return; }
+                    renderChart('branch-attrition', document.querySelector("#chart-branch-attrition"), {
+                        series: [{ name: '{% trans "Exits"|escapejs %}', data: data.branches.map(d => d.count) }],
+                        chart: { type: 'bar', height: 300, toolbar: { show: false }, background: 'transparent', fontFamily: 'inherit',
+                            events: { dataPointSelection: (e, ctx, config) => {
+                                const d = data.branches[config.dataPointIndex];
+                                const base = "{% url 'resignation-request-view' %}";
+                                if (d && d.branch_id) {
+                                    window.location.href = base + "?branch=" + d.branch_id +
+                                        "&has_offboarding=true" +
+                                        dateRangeParams('offboarding_created_at', fromInput.value, toInput.value);
+                                } else {
+                                    window.location.href = base;
+                                }
+                            }}
+                        },
+                        colors: COLORS,
+                        plotOptions: { bar: { borderRadius: 6, horizontal: true, barHeight: '55%', distributed: true } },
+                        xaxis: { categories: data.branches.map(d => d.branch), min: 0, forceNiceScale: true, decimalsInFloat: 0,
+                            tickAmount: Math.min(Math.max(...data.branches.map(d => d.count)), 6),
+                            labels: { style: { colors: textColor }, formatter: v => (isNaN(v) ? v : Math.round(v)) } },
+                        yaxis: { labels: { style: { colors: textColor, fontSize: '11px' } } },
+                        grid: { borderColor: gridColor },
+                        dataLabels: { enabled: true, style: { fontSize: '11px' } },
+                        legend: { show: false },
+                        tooltip: { theme: isDark ? 'dark' : 'light' },
+                    });
+                });
+            }
+            loadBranchAttrition();
+
             // ─── EXIT REASONS ───
             function loadExitReasons() {
             fetchP("{% url 'offboarding-dashboard-reasons' %}")
@@ -1482,6 +1534,7 @@
                 loadResignationStatus();
                 loadTaskCompletion();
                 loadDeptAttrition();
+                loadBranchAttrition();
                 loadExitReasons();
                 loadJoinExitTrend();
                 loadNoticeTracker();

@@ -303,6 +303,18 @@
                     </div>
                 </div>
 
+                <div class="pr-chart-card" data-chart-id="timesheet_branch" data-chart-label="{% trans 'Hours by Branch' %}">
+                    <div class="pr-chart-card__header">
+                        <div>
+                            <div class="pr-chart-card__title">{% trans "Hours by Branch" %}</div>
+                            <div class="pr-chart-card__sub">{% trans "Timesheet hours per branch" %}<span data-period-label></span></div>
+                        </div>
+                    </div>
+                    <div class="pr-chart-card__body">
+                        <div id="pr-branch-chart"></div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -363,6 +375,7 @@
         pipeline:     "{% url 'project-dashboard-pipeline' %}",
         tasks:        "{% url 'project-dashboard-tasks' %}",
         timesheet:    "{% url 'project-dashboard-timesheet' %}",
+        branchHours:  "{% url 'project-dashboard-branch' %}",
         top:          "{% url 'project-dashboard-top' %}",
         contributors: "{% url 'project-dashboard-contributors' %}",
         deadlines:    "{% url 'project-dashboard-task-deadlines' %}",
@@ -647,6 +660,33 @@
         });
     }
 
+    // ─── TIMESHEET HOURS BY BRANCH ───
+    function prLoadBranchHours() {
+        prFetch(PR_URLS.branchHours).then(d => {
+            const el = document.getElementById('pr-branch-chart');
+            if (!d.counts.length) { PieLegend.clearFor(el); el.innerHTML = emptyHtml('{% trans "No timesheet entries in this period"|escapejs %}'); return; }
+            el.style.cursor = "pointer";
+            renderChart('branch-hours', el, PieLegend.options(el, () => chartInstances['branch-hours'], '{% trans "branches"|escapejs %}', {
+                series: d.counts,
+                labels: d.labels,
+                chart: {
+                    type: "donut", height: 240, toolbar: { show: false }, background: 'transparent', fontFamily: 'inherit',
+                    events: { dataPointSelection: (e, ctx, cfg) => {
+                        const key = d.keys[cfg.dataPointIndex];
+                        if (!key) return;
+                        window.location.href = "{% url 'view-time-sheet' %}?branch=" + encodeURIComponent(key)
+                            + "&start_from=" + encodeURIComponent(prFromDate)
+                            + "&end_till=" + encodeURIComponent(prToDate);
+                    }},
+                },
+                dataLabels: { enabled: false },
+                plotOptions: { pie: { donut: { size: "62%", labels: { show: true, total: { show: true, label: '{% trans "Hours"|escapejs %}', color: textColor, fontSize: '12px', fontWeight: 600, formatter: w => Math.round(w.globals.seriesTotals.reduce((a, b) => a + b, 0) * 10) / 10 } } } } },
+                stroke: { width: 2, colors: [cardBg] },
+                tooltip: { theme: isDark ? 'dark' : 'light', y: { formatter: v => Math.round(v * 10) / 10 + ' h' } },
+            }));
+        });
+    }
+
     // ─── TOP ACTIVE PROJECTS ───
     function prLoadTop() {
         prFetch(PR_URLS.top).then(d => {
@@ -841,6 +881,7 @@
         prLoadTaskKpi();
         prLoadTasks();
         prLoadTimesheet();
+        prLoadBranchHours();
         prLoadTop();
         prLoadContributors();
         prLoadDeadlines();

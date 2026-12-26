@@ -1005,6 +1005,11 @@ urlpatterns = [
         name="pms-dashboard-dept",
     ),
     path(
+        "dashboard/api/branch/",
+        pms_dashboard.pms_branch_performance,
+        name="pms-dashboard-branch",
+    ),
+    path(
         "dashboard/api/performers/",
         pms_dashboard.pms_top_performers,
         name="pms-dashboard-performers",

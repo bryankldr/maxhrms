@@ -1107,6 +1107,22 @@
                     </div>
 
                     <div
+                        class="pm-chart-card"
+                        data-chart-id="branch_performance"
+                        data-chart-label="{% trans 'Branch Performance' %}"
+                    >
+                        <div class="pm-chart-card__header">
+                            <div>
+                                <div class="pm-chart-card__title">{% trans "Branch Performance" %}</div>
+                                <div class="pm-chart-card__subtitle">
+                                    {% trans "Avg objective progress by branch" %}<span data-period-label></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pm-chart-card__body"><div id="chart-branch-perf"></div><div id="legend-branch-perf" class="pm-pill-legend"></div></div>
+                    </div>
+
+                    <div
                         class="pm-chart-card pm-chart-card--wide"
                         data-chart-id="okr_overview"
                         data-chart-label="{% trans 'OKR Progress Overview' %}"
@@ -1643,6 +1659,60 @@
             }
             loadDepartmentPerformance();
 
+            // ─── BRANCH PERFORMANCE ───
+            function loadBranchPerformance() {
+                fetchP("{% url 'pms-dashboard-branch' %}")
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.branches.length) { document.querySelector("#chart-branch-perf").innerHTML = emptyHtml('{% trans "No data"|escapejs %}'); return; }
+                    const hiddenBranches = new Set();
+                    let shownBranches = data.branches;
+                    const buildBranchSeries = () => [
+                        { name: '{% trans "On Track"|escapejs %}', data: shownBranches.map(d => d.avg_progress >= 70 ? d.avg_progress : null) },
+                        { name: '{% trans "Needs Attention"|escapejs %}', data: shownBranches.map(d => d.avg_progress >= 40 && d.avg_progress < 70 ? d.avg_progress : null) },
+                        { name: '{% trans "At Risk"|escapejs %}', data: shownBranches.map(d => d.avg_progress < 40 ? d.avg_progress : null) },
+                    ];
+                    const branchChart = renderChart('branch-perf', document.querySelector("#chart-branch-perf"), {
+                        series: buildBranchSeries(),
+                        chart: { type: 'bar', stacked: true, height: 300, toolbar: { show: false }, background: 'transparent', fontFamily: 'inherit',
+                            events: { dataPointSelection: (e, ctx, config) => {
+                                const d = shownBranches[config.dataPointIndex];
+                                const base = "{% url 'employee-objective-list-view' %}";
+                                if (d && d.branch_id) {
+                                    window.location.href = base + "?branch=" + d.branch_id;
+                                } else {
+                                    window.location.href = base;
+                                }
+                            }}
+                        },
+                        colors: ['#22c55e', '#f59e0b', '#ef4444'],
+                        plotOptions: { bar: { borderRadius: 6, horizontal: true, barHeight: '55%' } },
+                        xaxis: { categories: shownBranches.map(d => d.branch), labels: { style: { colors: textColor } }, max: 100 },
+                        yaxis: { labels: { style: { colors: textColor, fontSize: '11px' } } },
+                        grid: { borderColor: gridColor },
+                        dataLabels: { enabled: true, formatter: (v, { dataPointIndex: i }) => v === null || !shownBranches[i] ? '' : `${v}% (${shownBranches[i].closed}/${shownBranches[i].total})`, style: { fontSize: '11px' } },
+                        legend: { position: 'top', horizontalAlign: 'right', labels: { colors: textColor }, fontSize: '11px', fontWeight: 500, markers: { width: 8, height: 8, radius: 3 }, itemMargin: { horizontal: 8 } },
+                        tooltip: { theme: isDark ? 'dark' : 'light', y: { formatter: (v, { dataPointIndex: i }) => v === null || !shownBranches[i] ? '' : `${v}% avg · ${shownBranches[i].at_risk} at risk` } },
+                    });
+                    makeOverflowLegend(document.getElementById('legend-branch-perf'), {
+                        items: data.branches.map(d => ({
+                            label: d.branch,
+                            color: d.avg_progress >= 70 ? '#22c55e' : d.avg_progress >= 40 ? '#f59e0b' : '#ef4444',
+                            count: `${d.avg_progress}%`,
+                        })),
+                        noun: '{% trans "branches"|escapejs %}',
+                        isOff: (i) => hiddenBranches.has(i),
+                        onToggle: (i) => {
+                            if (hiddenBranches.has(i)) hiddenBranches.delete(i);
+                            else if (hiddenBranches.size < data.branches.length - 1) hiddenBranches.add(i);
+                            shownBranches = data.branches.filter((d, k) => !hiddenBranches.has(k));
+                            branchChart.updateOptions({ series: buildBranchSeries(), xaxis: { categories: shownBranches.map(d => d.branch) } });
+                        },
+                    });
+                });
+            }
+            loadBranchPerformance();
+
             // ─── OKR PROGRESS OVERVIEW ───
             function loadOkrOverview() {
                 fetchP("{% url 'pms-dashboard-okr-overview' %}")
@@ -1742,6 +1812,7 @@
                 loadKeyResultStatus();
                 loadFeedbackStatus();
                 loadDepartmentPerformance();
+                loadBranchPerformance();
                 loadOkrOverview();
                 loadTopPerformers();
                 loadUpcomingMeetings();

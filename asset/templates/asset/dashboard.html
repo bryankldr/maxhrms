@@ -682,6 +682,7 @@
         #chart-by-category .apexcharts-grid,
         #chart-by-category .apexcharts-xaxis-label,
         #chart-dept-assets .apexcharts-bar-area,
+        #chart-branch-assets .apexcharts-bar-area,
         #chart-age-dist .apexcharts-bar-area {
             cursor: pointer;
         }
@@ -980,6 +981,20 @@
                         </div>
                         <div class="as-chart-card__body"><div id="chart-dept-assets"></div></div>
                         <div class="as-pie-legend" id="as-pie-legend-dept"></div>
+                    </div>
+                    <div
+                        class="as-chart-card"
+                        data-chart-id="branch_assets"
+                        data-chart-label="{% trans 'Assets by Branch' %}"
+                    >
+                        <div class="as-chart-card__header">
+                            <div>
+                                <div class="as-chart-card__title">{% trans "Assets by Branch" %}</div>
+                                <div class="as-chart-card__subtitle">{% trans "Allocated assets ranked by branch" %}</div>
+                            </div>
+                        </div>
+                        <div class="as-chart-card__body"><div id="chart-branch-assets"></div></div>
+                        <div class="as-pie-legend" id="as-pie-legend-branch"></div>
                     </div>
                     <div
                         class="as-chart-card"
@@ -1621,6 +1636,62 @@
                 .catch(() => { document.querySelector("#chart-dept-assets").innerHTML = emptyHtml('{% trans "Could not load data"|escapejs %}'); });
             }
             loadDeptAssets();
+
+            // ─── ASSETS BY BRANCH ───
+            // Same current-holdings snapshot as Assets by Department, grouped by the
+            // assigned employee's branch instead.
+            let branchData = null;
+            const branchColor = i => COLORS[i % COLORS.length];
+            const branchLegend = createPieLegend({
+                el: document.getElementById('as-pie-legend-branch'),
+                chartKey: 'branch-assets',
+                noun: '{% trans "branches"|escapejs %}',
+                onChange: () => drawBranchAssets(),
+            });
+            function drawBranchAssets() {
+                if (!branchData) return;
+                const names = new Set(branchLegend.selectedNames());
+                const rows = branchData.branches
+                    .map((d, i) => ({ ...d, color: branchColor(i) }))
+                    .filter(d => names.has(d.branch));
+                renderChart('branch-assets', document.querySelector("#chart-branch-assets"), {
+                    series: [{ name: '{% trans "Assets"|escapejs %}', data: rows.map(d => d.count) }],
+                    chart: { type: 'bar', height: 300, toolbar: { show: false }, zoom: { enabled: false }, background: 'transparent', fontFamily: 'inherit',
+                        events: { dataPointSelection: (e, ctx, config) => {
+                            const branchId = rows[config.dataPointIndex] && rows[config.dataPointIndex].branch_id;
+                            const url = "{% url 'asset-request-allocation-view' %}";
+                            // open_tab=3 -- "Asset Allocation" is the destination's 3rd tab; without
+                            // it, whichever tab was last active there (persisted per user) wins
+                            // instead, landing on "Asset" or "Asset Request" where this filter means
+                            // nothing.
+                            // held=true: the bar counts assets still out, not returned ones.
+                            window.location.href = branchId
+                                ? url + "?open_tab=3&branch=" + branchId + "&held=true&filter_applied=1"
+                                : url + "?open_tab=3&held=true";
+                        }}
+                    },
+                    colors: rows.map(d => d.color),
+                    plotOptions: { bar: { borderRadius: 6, horizontal: false, columnWidth: '45%', distributed: true } },
+                    xaxis: { categories: rows.map(d => d.branch), labels: { rotate: 0, trim: true, hideOverlappingLabels: true, style: { colors: textColor, fontSize: '11px' } }, axisBorder: { show: false }, axisTicks: { show: false } },
+                    yaxis: { min: 0, forceNiceScale: true, labels: { style: { colors: textColor, fontSize: '11px' }, formatter: v => Number.isInteger(+v) ? v : '' } },
+                    grid: { borderColor: gridColor, strokeDashArray: 4 },
+                    dataLabels: { enabled: true, style: { fontSize: '11px' } },
+                    legend: { show: false },
+                    tooltip: stdTooltip({ rowLabel: '{% trans "Assets"|escapejs %}' }),
+                });
+            }
+            function loadBranchAssets() {
+            fetchP("{% url 'asset-dashboard-branch' %}")
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.branches.length) { document.querySelector("#chart-branch-assets").innerHTML = emptyHtml('{% trans "No allocated assets"|escapejs %}'); branchLegend.clear(); return; }
+                    branchData = data;
+                    branchLegend.set(data.branches.map((d, i) => ({ name: d.branch, value: d.count, color: branchColor(i), detail: d.count + ' {% trans "assets"|escapejs %}' })));
+                    drawBranchAssets();
+                })
+                .catch(() => { document.querySelector("#chart-branch-assets").innerHTML = emptyHtml('{% trans "Could not load data"|escapejs %}'); });
+            }
+            loadBranchAssets();
 
             // ─── ASSET AGE ───
             function loadAgeDist() {

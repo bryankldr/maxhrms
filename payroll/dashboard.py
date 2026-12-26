@@ -258,6 +258,56 @@ def payroll_department_cost(request):
 
 @login_required
 @permission_required("payroll.view_payslip")
+def payroll_branch_cost(request):
+    """Payroll cost by branch for the selected period."""
+    from payroll.models.models import Payslip
+
+    from_date, to_date = _parse_period(request)
+    today = to_date
+    first_of_month = from_date
+    branches = []
+
+    try:
+        data = (
+            Payslip.objects.filter(
+                employee_id__is_active=True,
+                start_date__gte=first_of_month,
+                start_date__lte=today,
+                status="paid",
+            )
+            .values(
+                "employee_id__employee_work_info__branch_id",
+                "employee_id__employee_work_info__branch_id__name",
+            )
+            .annotate(
+                total_net=Coalesce(Sum("net_pay"), 0.0, output_field=FloatField()),
+                total_gross=Coalesce(Sum("gross_pay"), 0.0, output_field=FloatField()),
+                count=Count("id"),
+            )
+            .order_by("-total_net")
+        )
+
+        for item in data:
+            branch = item["employee_id__employee_work_info__branch_id__name"]
+            branch_id = item["employee_id__employee_work_info__branch_id"]
+            if branch:
+                branches.append(
+                    {
+                        "branch": branch,
+                        "branch_id": branch_id,
+                        "net": round(float(item["total_net"]), 2),
+                        "gross": round(float(item["total_gross"]), 2),
+                        "count": item["count"],
+                    }
+                )
+    except Exception:
+        pass
+
+    return JsonResponse({"branches": branches, "month": today.strftime("%B %Y")})
+
+
+@login_required
+@permission_required("payroll.view_payslip")
 def payroll_status_pipeline(request):
     """Payslip status distribution for the current month."""
     from payroll.models.models import Payslip

@@ -309,6 +309,41 @@ def helpdesk_department_breakdown(request):
 
 @login_required
 @permission_required("helpdesk.view_ticket")
+def helpdesk_branch_breakdown(request):
+    """Open tickets by branch (via employee owner's work info), created in the picker's range."""
+    branches = []
+
+    try:
+        data = (
+            _period_tickets(request)
+            .filter(status__in=["new", "in_progress", "on_hold"])
+            .values(
+                "employee_id__employee_work_info__branch_id",
+                "employee_id__employee_work_info__branch_id__name",
+            )
+            .annotate(count=Count("id"))
+            .order_by("-count")
+        )
+
+        for item in data:
+            branch = item["employee_id__employee_work_info__branch_id__name"]
+            branch_id = item["employee_id__employee_work_info__branch_id"]
+            if branch:
+                branches.append(
+                    {"id": branch_id, "branch": branch, "count": item["count"]}
+                )
+    except Exception:
+        pass
+
+    return JsonResponse(
+        {
+            "branches": branches,
+        }
+    )
+
+
+@login_required
+@permission_required("helpdesk.view_ticket")
 def helpdesk_overdue_tickets(request):
     """Open tickets whose deadline has already passed (live, not scoped to the picker)."""
     today = date.today()

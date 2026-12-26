@@ -189,6 +189,64 @@ def leave_department_trend(request):
 
 @login_required
 @permission_required("leave.view_leaverequest")
+def leave_branch_trend(request):
+    """Leave request counts per branch, split by status, for the selected period."""
+    from leave.models import LeaveRequest
+
+    from_date, to_date = _parse_period(request)
+    branch_field = "employee_id__employee_work_info__branch_id__name"
+    branch_id_field = "employee_id__employee_work_info__branch_id"
+    rows = (
+        LeaveRequest.objects.filter(
+            status__in=["approved", "cancel_requested", "rejected", "requested"],
+            start_date__gte=from_date,
+            start_date__lte=to_date,
+            employee_id__is_active=True,
+        )
+        .values(branch_field, branch_id_field, "status")
+        .annotate(count=Count("id"))
+    )
+
+    by_branch = {}
+    for row in rows:
+        branch = row[branch_field] or _("No Branch")
+        branch_id = row[branch_id_field]
+        entry = by_branch.setdefault(
+            branch,
+            {
+                "branch": branch,
+                "branch_id": branch_id,
+                "approved": 0,
+                "rejected": 0,
+                "pending": 0,
+            },
+        )
+        key = (
+            "pending"
+            if row["status"] == "requested"
+            else "approved" if row["status"] == "cancel_requested" else row["status"]
+        )
+        entry[key] += row["count"]
+
+    branches = sorted(
+        by_branch.values(),
+        key=lambda b: (
+            -b["approved"],
+            -(b["rejected"] + b["pending"]),
+            b["branch"],
+        ),
+    )
+    return JsonResponse(
+        {
+            "branches": branches,
+            "from_date": from_date.isoformat(),
+            "to_date": to_date.isoformat(),
+        }
+    )
+
+
+@login_required
+@permission_required("leave.view_leaverequest")
 def leave_type_distribution(request):
     """Leave days by type for the current month."""
     from leave.models import LeaveRequest

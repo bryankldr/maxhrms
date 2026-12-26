@@ -362,6 +362,11 @@ urlpatterns = [
         name="helpdesk-dashboard-dept",
     ),
     path(
+        "dashboard/api/branch/",
+        hd_dashboard.helpdesk_branch_breakdown,
+        name="helpdesk-dashboard-branch",
+    ),
+    path(
         "dashboard/api/overdue/",
         hd_dashboard.helpdesk_overdue_tickets,
         name="helpdesk-dashboard-overdue",

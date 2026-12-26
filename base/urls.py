@@ -95,6 +95,11 @@ urlpatterns = [
         name="dashboard-department-headcount",
     ),
     path(
+        "dashboard/api/branches/",
+        dashboard_module.dashboard_branch_headcount,
+        name="dashboard-branch-headcount",
+    ),
+    path(
         "dashboard/api/gender/",
         dashboard_module.dashboard_gender_split,
         name="dashboard-gender-split",

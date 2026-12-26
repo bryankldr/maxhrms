@@ -148,6 +148,7 @@ DISTRIBUTION_LABELS = {
     "work_type": "work_type",
     "shift": "employee_shift",
     "department": "department",
+    "branch": "name",
 }
 
 
@@ -194,6 +195,13 @@ def employee_by_shift(request):
 def employee_by_department(request):
     """Active employees by department."""
     return JsonResponse({"items": _distribution("department")})
+
+
+@login_required
+@manager_can_enter(EMPLOYEE_PERM)
+def employee_by_branch(request):
+    """Active employees by branch (work location)."""
+    return JsonResponse({"items": _distribution("branch")})
 
 
 REPORTING_MANAGER_LIMIT = 10

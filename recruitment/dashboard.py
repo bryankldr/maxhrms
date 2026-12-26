@@ -725,3 +725,52 @@ def recruitment_joinings_monthly(request):
     data = [b["count"] for b in buckets]
 
     return JsonResponse({"labels": labels, "data": data, "buckets": buckets})
+
+
+@login_required
+def recruitment_hires_by_branch(request):
+    """Hired candidates grouped by the work branch of their employee record.
+
+    All-time snapshot (same scope as recruitment_offer_status /
+    recruitment_stage_summary -- this dashboard has no global period picker,
+    only the Joinings card's month range). Candidates only get an employee --
+    and therefore a branch via employee_work_info -- once converted, so this
+    covers hires; candidates still in the pipeline have no branch dimension
+    yet. "Hired" matches the KPI definition: hired flag or shortlisted stage.
+    """
+    if not _has_recruitment_permission(request):
+        return JsonResponse({"no_permission": True})
+    from recruitment.models import Candidate
+
+    branches = []
+
+    try:
+        data = (
+            Candidate.objects.filter(
+                Q(hired=True) | Q(stage_id__stage_type="shortlisted"),
+                is_active=True,
+                converted_employee_id__isnull=False,
+            )
+            .values(
+                "converted_employee_id__employee_work_info__branch_id",
+                "converted_employee_id__employee_work_info__branch_id__name",
+            )
+            .annotate(count=Count("id"))
+            .order_by("-count")
+        )
+
+        for item in data:
+            branch = item[
+                "converted_employee_id__employee_work_info__branch_id__name"
+            ]
+            branch_id = item[
+                "converted_employee_id__employee_work_info__branch_id"
+            ]
+            if branch:
+                branches.append(
+                    {"branch": branch, "branch_id": branch_id, "count": item["count"]}
+                )
+    except Exception:
+        pass
+
+    return JsonResponse({"branches": branches})
