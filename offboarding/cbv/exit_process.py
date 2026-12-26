@@ -1032,6 +1032,7 @@ class OffboardingEmployeeList(MaxhrmsListView):
     custom_empty_template = "cbv/pipeline/empty.html"
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Notice Period"), "get_notice_period_col"),
         (_("Start Date"), "notice_period_starts"),
         (_("End Date"), "notice_period_ends"),
@@ -1262,6 +1263,7 @@ class DashboardTaskListview(MaxhrmsListView):
 
     columns = [
         ("Employee", "employee_id", "employee_id__get_avatar"),
+        ("Branch", "employee_id__employee_work_info__branch_id"),
         ("Stage", "stage_id"),
         ("Task Status", "get_task_status_col"),
     ]

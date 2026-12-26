@@ -5,6 +5,7 @@ Module containing custom filter classes for various models.
 import uuid
 
 import django_filters
+from base.models import Branch
 from django import forms
 from django.db.models import Q
 from django.utils import timezone
@@ -364,7 +365,22 @@ class AssetRequestFilter(CustomFilterSet):
     # -- Requesting User and Asset Category opt into AJAX-searched
     # comboboxes instead of pre-rendering their whole queryset as
     # <option> tags.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="requested_employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "asset-request-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "requested_employee_id": {
             "key": "asset-request-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -474,6 +490,12 @@ class AssetRequestFilter(CustomFilterSet):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for visible in self.form.visible_fields():
             visible.field.widget.attrs["id"] = str(uuid.uuid4())
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
@@ -488,7 +510,22 @@ class AssetServiceRequestFilter(CustomFilterSet):
 
     search = django_filters.CharFilter(method="search_method")
 
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="requested_employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "asset-service-request-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "requested_employee_id": {
             "key": "asset-service-request-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -527,6 +564,12 @@ class AssetServiceRequestFilter(CustomFilterSet):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for visible in self.form.visible_fields():
             visible.field.widget.attrs["id"] = str(uuid.uuid4())
 
@@ -565,7 +608,22 @@ class AssetAllocationFilter(CustomFilterSet):
     # assigned_to_employee_id and assigned_by_employee_id are two
     # separate employee-role fields with no single clear owner, same
     # reasoning as the Recruitment Pipeline panel.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="assigned_to_employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "asset-allocation-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "assigned_to_employee_id": {
             "key": "asset-allocation-assigned-to",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -678,6 +736,12 @@ class AssetAllocationFilter(CustomFilterSet):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for visible in self.form.visible_fields():
             visible.field.widget.attrs["id"] = str(uuid.uuid4())
 

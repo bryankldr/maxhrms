@@ -18,6 +18,10 @@
                         {{ form.employee_id__employee_work_info__department_id }}
                     </div>
                     <div class="oh-input-group">
+                        <label class="oh-label" for="{{form.branch.id_for_label}}">{% trans "Branch" %}</label>
+                        {{ form.branch }}
+                    </div>
+                    <div class="oh-input-group">
                         <label
                             class="oh-label"
                             for="{{form.employee_id__employee_work_info__shift_id.id_for_label}}"

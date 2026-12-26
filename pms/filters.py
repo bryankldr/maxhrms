@@ -18,7 +18,7 @@ from django_filters import DateFilter, DateFromToRangeFilter
 
 from base.filters import FilterSet
 from base.methods import reload_queryset
-from base.models import Company, Department, EmployeeShift, JobPosition, WorkType
+from base.models import Branch, Company, Department, EmployeeShift, JobPosition, WorkType
 from employee.models import Employee
 from maxhrms.filters import MaxhrmsFilterSet
 from maxhrms.week import week_start
@@ -340,7 +340,22 @@ class FeedbackFilter(MaxhrmsFilterSet):
     # -- Employee, Manager, Subordinate, and Colleague opt into
     # AJAX-searched comboboxes instead of pre-rendering their whole
     # queryset as <option> tags.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "feedback-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "feedback-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -822,6 +837,14 @@ class EmployeeObjectiveFilter(MaxhrmsFilterSet):
 
         return queryset
 
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     class Meta:
         model = EmployeeObjective
         fields = [
@@ -905,7 +928,22 @@ class MeetingsFilter(MaxhrmsFilterSet):
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- every model/queryset-backed field in the modern filter panel opts
     # in here instead of pre-rendering its whole queryset as <option> tags.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "meetings-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "meeting-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -1201,6 +1239,14 @@ class EmployeeBonusPointFilter(FilterSet):
     """
 
     search = django_filters.CharFilter(method="search_method")
+
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
 
     class Meta:
         model = EmployeeBonusPoint

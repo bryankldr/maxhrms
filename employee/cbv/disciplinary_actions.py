@@ -46,6 +46,7 @@ class DisciplinaryActionsList(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_column"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Action Taken"), "action_taken_col"),
         (_("Login Block"), "block_option_col"),
         (_("Action Date"), "action_date_col"),

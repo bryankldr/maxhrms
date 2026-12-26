@@ -32,6 +32,7 @@ from maxhrms.models import has_xss
 logger = logging.getLogger(__name__)
 
 from base.models import (
+    Branch,
     Company,
     CompanyLeaves,
     DefaultExportPermission,
@@ -360,6 +361,18 @@ def build_safe_template_request(request):
         path=getattr(request, "path", ""),
         user=safe_user,
     )
+
+
+def company_has_branches():
+    """
+    Whether the current company scope has any branches. Branch is optional:
+    a single-location company has none, and branch UI should hide itself.
+    Uses the company-scoped manager so the selected company is respected.
+    """
+    try:
+        return Branch.objects.exists()
+    except Exception:
+        return False
 
 
 def users_count(self):

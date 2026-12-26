@@ -118,6 +118,7 @@ class LoanListView(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Title"), "title"),
         (_("Provided Date"), "provided_date"),
         (_("Installment Start Date"), "installment_start_date"),
@@ -129,6 +130,7 @@ class LoanListView(MaxhrmsListView):
 
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Provided Date"), "provided_date"),
         (_("Installment Start Date"), "installment_start_date"),
         (_("Total Installments"), "installments"),

@@ -9,7 +9,7 @@ from django.utils.translation import gettext_lazy as _
 from django_filters import filters
 
 from base.filters import FilterSet
-from base.models import Company
+from base.models import Branch, Company
 from employee.models import Employee
 from maxhrms.filters import MaxhrmsFilterSet
 from onboarding.models import (
@@ -463,7 +463,22 @@ class OnboardingStageFilter(MaxhrmsFilterSet):
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- Stage Manager opts into an AJAX-searched combobox instead of
     # pre-rendering its whole queryset as <option> tags.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "onboarding-stage-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "onboarding-stage-manager",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -485,6 +500,12 @@ class OnboardingStageFilter(MaxhrmsFilterSet):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         self.form.fields["employee_id"].widget.attrs.update({"style": "width:100%;"})
 
     def search_method(self, queryset, _, value):

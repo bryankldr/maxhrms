@@ -488,6 +488,7 @@ class DocumentListView(MaxhrmsListView):
 
     columns = [
         (_("Document"), "document_title_display", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Status"), "document_status_display"),
         (_("Date"), "issue_date"),
     ]

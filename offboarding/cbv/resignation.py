@@ -140,6 +140,7 @@ class ResignationListView(MaxhrmsListView):
                 """
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Title"), "title"),
         (_("Requested Date"), "requested_date_col"),
         (_("Notice Period Start"), "notice_period_start_col"),
@@ -157,6 +158,7 @@ class ResignationListView(MaxhrmsListView):
 
     sortby_mapping = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Requested Date"), "created_at"),
         (_("Notice Period Start"), "planned_to_leave_on"),
         (_("Status"), "get_status"),

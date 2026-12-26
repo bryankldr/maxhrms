@@ -77,6 +77,7 @@ class GeneralParent(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Rotating Work Type"), "rotating_work_type_id"),
         (_("Based On"), "get_based_on_display"),
         (_("Rotate"), "rotate_data"),
@@ -88,6 +89,7 @@ class GeneralParent(MaxhrmsListView):
 
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Rotating Work Type"), "rotating_work_type_id__name"),
         (_("Based On"), "get_based_on_display"),
         (_("Rotate"), "rotate_data"),

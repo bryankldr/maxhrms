@@ -472,6 +472,7 @@ class TabEmployeeWorkList(MaxhrmsListView):
     columns = [
         (_("Badge Id"), "badge_id"),
         (_("Work Email"), "employee_work_info__email"),
+        (_("Branch"), "employee_work_info__branch_id"),
         (
             _("Reporting Manager"),
             "employee_work_info__reporting_manager_id__get_full_name",

@@ -85,6 +85,7 @@ class WorkRequestListView(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Requested Work Type"), "work_type_id"),
         (_("Previous/current Work Type"), "previous_work_type_id"),
         (_("Requested Date"), "requested_date"),
@@ -96,6 +97,7 @@ class WorkRequestListView(MaxhrmsListView):
 
     default_columns = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Requested Work Type"), "work_type_id"),
         (_("Previous/current Work Type"), "previous_work_type_id"),
         (_("Requested Date"), "requested_date"),
@@ -113,6 +115,7 @@ class WorkRequestListView(MaxhrmsListView):
 
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Requested Work Type"), "work_type_id__work_type"),
         (_("Previous/current Work Type"), "previous_work_type_id__work_type"),
         (_("Requested Date"), "requested_date"),

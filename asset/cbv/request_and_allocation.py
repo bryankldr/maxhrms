@@ -189,6 +189,10 @@ class AssetAllocationList(AllocationList):
             "assigned_to_employee_id",
             "assigned_to_employee_id__get_avatar",
         ),
+        (
+            _("Branch"),
+            "assigned_to_employee_id__employee_work_info__branch_id",
+        ),
         (_("Asset"), "asset_id__asset_name"),
         (_("Asset Item"), "asset_item_id__tracking_id"),
         (_("Assigned Date"), "assigned_date"),
@@ -267,6 +271,10 @@ class AssetRequestList(MaxhrmsListView):
             "requested_employee_id",
             "requested_employee_id__get_avatar",
         ),
+        (
+            _("Branch"),
+            "requested_employee_id__employee_work_info__branch_id",
+        ),
         (_("Asset Category"), "asset_category_id"),
         (_("Requested Date"), "asset_request_date"),
         (_("Status"), "status_col"),
@@ -335,6 +343,10 @@ class AssetServiceRequestList(MaxhrmsListView):
             _("Requested By"),
             "requested_employee_id",
             "requested_employee_id__get_avatar",
+        ),
+        (
+            _("Branch"),
+            "requested_employee_id__employee_work_info__branch_id",
         ),
         (_("Asset"), "assignment_id__asset_id"),
         (_("Requested Date"), "request_date"),

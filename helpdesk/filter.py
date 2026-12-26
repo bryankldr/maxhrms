@@ -12,7 +12,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 from django_filters import CharFilter, DateFilter
 
-from base.models import Tags
+from base.models import Branch, Tags
 from employee.models import Employee
 from helpdesk.models import FAQ, DepartmentManager, FAQCategory, Ticket, TicketType
 from maxhrms.filters import FilterSet, MaxhrmsFilterSet
@@ -110,6 +110,13 @@ class TicketFilter(MaxhrmsFilterSet):
     department = django_filters.NumberFilter(
         field_name="employee_id__employee_work_info__department_id",
     )
+    # Owner's assigned branch — multi-branch companies can triage tickets per
+    # site. Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
 
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- Owner, Ticket Type, Assigned To, and Tags opt into AJAX-searched
@@ -119,6 +126,13 @@ class TicketFilter(MaxhrmsFilterSet):
     # fields with no single clear owner, same reasoning as
     # AssetAllocationFilter/the Recruitment Pipeline panel.
     ajax_fields = {
+        "branch": {
+            "key": "ticket-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "ticket-owner",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),

@@ -341,6 +341,7 @@ class EmployeeBonusPointListView(views.MaxhrmsListView):
 
     columns = [
         ("Employee", "employee_id"),
+        ("Branch", "employee_id__employee_work_info__branch_id"),
         ("Bonus Point", "bonus_point"),
         ("Based On", "based_on"),
     ]

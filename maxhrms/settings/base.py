@@ -377,6 +377,7 @@ TEMPLATES = [
                 "base.context_processors.export_access_enabled",
                 "base.context_processors.navbar_languages",
                 "base.context_processors.first_day_of_week",
+                "base.context_processors.has_branches",
                 "maxhrms_tour.context_processors.pending_tours_flag",
                 "maxhrms_crumbs.context_processors.breadcrumbs",
                 "license.context_processors.license_context",

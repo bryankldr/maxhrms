@@ -29,7 +29,7 @@ from attendance.models import (
     AttendanceValidationCondition,
 )
 from attendance.views.views import strtime_seconds
-from base.methods import filtersubordinates, paginator_qry
+from base.methods import company_has_branches, filtersubordinates, paginator_qry
 from base.models import Branch, Department
 from base.templatetags.basefilters import is_reportingmanager
 from employee.models import Employee
@@ -409,7 +409,7 @@ def total_attendance_branch(start_date, branch, end_date=None):
     return Attendance.objects.filter(
         attendance_date__gte=start_date,
         attendance_date__lte=end_date,
-        employee_id__employee_work_info__branch_id=branch,
+        branch=branch,
     )
 
 
@@ -421,7 +421,7 @@ def find_late_come_branch(start_date, branch, end_date=None):
         type="late_come",
         attendance_id__attendance_date__gte=start_date,
         attendance_id__attendance_date__lte=end_date,
-        employee_id__employee_work_info__branch_id=branch,
+        attendance_id__branch=branch,
     )
 
 
@@ -433,7 +433,7 @@ def find_early_out_branch(start_date, end_date=None, branch=None):
         type="early_out",
         attendance_id__attendance_date__gte=start_date,
         attendance_id__attendance_date__lte=end_date,
-        employee_id__employee_work_info__branch_id=branch,
+        attendance_id__branch=branch,
     )
 
 
@@ -526,6 +526,12 @@ def dashboard_attendance_branch(request):
     start_date = date.today()
     end_date = start_date
     type = "date"
+
+    # Single-location company: no branches to group by.
+    if not company_has_branches():
+        return JsonResponse(
+            {"dataSet": [], "labels": labels, "message": _("No records available at the moment.")}
+        )
 
     if request.GET.get("date"):
         start_date = request.GET.get("date")

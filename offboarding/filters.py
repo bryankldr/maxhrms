@@ -12,6 +12,7 @@ from django.utils.translation import gettext_lazy as _
 
 from base.filters import FilterSet
 from base.models import (
+    Branch,
     Department,
     EmployeeShift,
     EmployeeType,
@@ -123,7 +124,22 @@ class LetterFilter(MaxhrmsFilterSet):
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- every model/queryset-backed field in the modern filter panel opts
     # in here instead of pre-rendering its whole queryset as <option> tags.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "letter-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "resignation-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -265,6 +281,12 @@ class LetterFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
             "e.g. John, PEP01, PEP02"
         )
@@ -520,7 +542,22 @@ class PipelineEmployeeFilter(MaxhrmsFilterSet):
     # -- Department/Job Position/Job Role/Employee Type/Shift/Work Type
     # opt into AJAX-searched comboboxes instead of pre-rendering their
     # whole queryset as <option> tags.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "pipeline-employee-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id__employee_work_info__department_id": {
             "key": "exit-process-department",
             "queryset_fn": lambda request: Department.objects.all(),

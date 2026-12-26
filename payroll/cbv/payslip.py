@@ -115,6 +115,7 @@ class PayslipList(MaxhrmsListView):
     filter_class = PayslipFilter
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Start date"), "start_date"),
         (_("End Date"), "end_date"),
         (_("Batch"), "group_name"),
@@ -132,6 +133,7 @@ class PayslipList(MaxhrmsListView):
 
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Start date"), "start_date"),
         (_("End Date"), "end_date"),
         (_("Gross Pay"), "gross_pay_display"),

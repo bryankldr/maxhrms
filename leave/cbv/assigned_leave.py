@@ -74,6 +74,7 @@ class AssignedleaveList(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Badge ID"), "employee_id__badge_id"),
         (_("Leave Type"), "leave_type_id"),
         (_("Available Days"), "available_days"),

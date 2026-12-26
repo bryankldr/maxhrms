@@ -19,6 +19,7 @@ from django.utils.translation import gettext_lazy as _
 from django_filters import DateFilter, NumberFilter, filters
 
 from base.models import (
+    Branch,
     Company,
     Department,
     EmployeeShift,
@@ -132,7 +133,22 @@ class AssignedLeaveFilter(MaxhrmsFilterSet):
 
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
     # see LeaveRequestFilter.ajax_fields for the full explanation).
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "assigned-leave-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "assigned-leave-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -201,6 +217,12 @@ class AssignedLeaveFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for field in self.form.fields.keys():
             self.form.fields[field].widget.attrs["id"] = f"{uuid.uuid4()}"
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
@@ -264,6 +286,13 @@ class LeaveRequestFilter(MaxhrmsFilterSet):
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
     )
+    # Employee's assigned branch — lets a multi-branch company recap leave
+    # per site. Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
 
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
     # see EmployeeFilter.ajax_fields for the full explanation) -- every
@@ -313,6 +342,13 @@ class LeaveRequestFilter(MaxhrmsFilterSet):
             "display_fn": lambda obj: obj.department,
             "search_fields": ["department"],
             "placeholder": _("Select department..."),
+        },
+        "branch": {
+            "key": "leave-request-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
         },
         "employee_id__employee_work_info__job_position_id": {
             "key": "leave-request-job-position",
@@ -629,7 +665,22 @@ class LeaveAllocationRequestFilter(MaxhrmsFilterSet):
 
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism,
     # see EmployeeFilter.ajax_fields for the full explanation).
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "leave-allocation-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "leave-allocation-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -721,6 +772,12 @@ class LeaveAllocationRequestFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for field in self.form.fields.keys():
             self.form.fields[field].widget.attrs["id"] = f"{uuid.uuid4()}"
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(

@@ -34,7 +34,7 @@ from attendance.methods.utils import (
 )
 from base.maxhrms_company_manager import MaxhrmsCompanyManager
 from base.methods import is_company_leave, is_holiday
-from base.models import Company, EmployeeShift, EmployeeShiftDay, WorkType
+from base.models import Branch, Company, EmployeeShift, EmployeeShiftDay, WorkType
 from employee.models import Employee
 
 # Create your models here.
@@ -272,6 +272,15 @@ class Attendance(MaxhrmsModel):
         related_name="attendance_check_outs",
         verbose_name=_("Check-Out Location"),
     )
+    branch = models.ForeignKey(
+        Branch,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="attendances",
+        verbose_name=_("Branch"),
+        help_text=_("Branch/site where this attendance was recorded."),
+    )
     attendance_worked_hour = models.CharField(
         null=True,
         default="00:00",
@@ -347,6 +356,20 @@ class Attendance(MaxhrmsModel):
 
     def get_instance_id(self):
         return self.id
+
+    def _resolve_branch(self):
+        """
+        Branch/site this attendance belongs to: prefer the punch geofence's
+        linked branch, else fall back to the employee's assigned branch.
+        """
+        fence = self.check_in_geofence or self.check_out_geofence
+        if fence is not None and fence.branch_id:
+            return fence.branch
+        employee = self.employee_id
+        if employee is None:
+            return None
+        work_info = getattr(employee, "employee_work_info", None)
+        return getattr(work_info, "branch_id", None) if work_info else None
 
     def diff_cell(self):
         if self.request_type == "created_request":
@@ -958,6 +981,13 @@ class Attendance(MaxhrmsModel):
         diff_work = new_work - old_work
         diff_approved_ot = new_approved_ot - old_approved_ot
         diff_pending = new_pending_today - old_pending_today
+
+        # Snapshot the branch once so the record reflects where the attendance
+        # happened, not later employee branch reassignments.
+        if self.branch_id is None:
+            resolved_branch = self._resolve_branch()
+            if resolved_branch is not None:
+                self.branch = resolved_branch
 
         super().save(*args, **kwargs)
 

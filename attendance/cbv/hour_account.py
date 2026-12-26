@@ -74,6 +74,7 @@ class HourAccountList(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Month"), "get_month_capitalized"),
         (_("Year"), "year"),
         (_("Worked Hours"), "worked_hours"),
@@ -85,6 +86,7 @@ class HourAccountList(MaxhrmsListView):
 
     default_columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Worked Hours"), "worked_hours"),
         (_("Hours to Validate"), "not_validated_hrs"),
         (_("Pending Hours"), "pending_hours"),
@@ -112,6 +114,7 @@ class HourAccountList(MaxhrmsListView):
                 """
     sortby_mapping = [
         ("Employee", "employee_id__get_full_name", "employee_id__get_avatar"),
+        ("Branch", "employee_id__employee_work_info__branch_id__name"),
         ("Month", "get_month_capitalized"),
         ("Year", "year"),
         ("Worked Hours", "worked_hours"),

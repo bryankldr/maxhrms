@@ -43,6 +43,7 @@ class MyAttendancesListView(MaxhrmsListView):
         (_("Check-Out Location"), "check_out_location_display"),
         (_("Out Date"), "attendance_clock_out_date"),
         (_("Shift"), "shift_id"),
+        (_("Branch"), "branch"),
         (_("Work Type"), "work_type_id"),
         (_("Min Hour"), "minimum_hour"),
         (_("At Work"), "attendance_worked_hour"),
@@ -58,6 +59,7 @@ class MyAttendancesListView(MaxhrmsListView):
         (_("Check-Out"), "attendance_clock_out"),
         (_("Check-Out Location"), "check_out_location_display"),
         (_("Shift"), "shift_id"),
+        (_("Branch"), "branch"),
         (_("At Work"), "attendance_worked_hour"),
         (_("Penalties"), "penalty_col"),
     ]
@@ -75,6 +77,7 @@ class MyAttendancesListView(MaxhrmsListView):
         (_("Day"), "attendance_day__day"),
         (_("Check-In"), "attendance_clock_in"),
         (_("Shift"), "shift_id__employee_shift"),
+        (_("Branch"), "branch__name"),
         (_("Work Type"), "work_type_id__work_type"),
         (_("Min Hour"), "minimum_hour"),
         (_("Pending Hour"), "hours_pending"),

@@ -147,6 +147,7 @@ class LeaveRequestsListView(MaxhrmsListView):
     model = LeaveRequest
     columns = [
         (_("Employee"), "leave_requests_custom_emp_col"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Leave Type"), "leave_type_id__name"),
         (_("Start Date"), "start_date"),
         (_("End Date"), "end_date"),
@@ -160,6 +161,7 @@ class LeaveRequestsListView(MaxhrmsListView):
 
     default_columns = [
         (_("Employee"), "leave_requests_custom_emp_col"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Leave Type"), "leave_type_id__name"),
         (_("Start Date"), "start_date"),
         (_("End Date"), "end_date"),
@@ -176,6 +178,7 @@ class LeaveRequestsListView(MaxhrmsListView):
     """
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Leave Type"), "leave_type_id__name"),
         (_("Start Date"), "start_date"),
         (_("End Date"), "end_date"),

@@ -113,6 +113,7 @@ class PayAdjustmentListView(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Type"), "get_kind_display"),
         (_("Title"), "title"),
         (_("Amount"), "amount"),
@@ -122,6 +123,7 @@ class PayAdjustmentListView(MaxhrmsListView):
     ]
     sortby_mapping = [
         (_("Employee"), "employee_id__employee_first_name"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Amount"), "amount"),
         (_("Pay Date"), "pay_date"),
     ]

@@ -74,6 +74,7 @@ class EmployeeObjectivesList(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Objective"), "objective_id__title"),
         (_("Start Date"), "start_date"),
         (_("End Date"), "end_date"),

@@ -140,6 +140,7 @@ class ShiftRequestList(ShiftList):
 
     columns = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Requested Shift"), "shift_id"),
         (_("Previous/Current Shift"), "previous_shift_id"),
         (_("Requested Date"), "requested_date"),
@@ -151,6 +152,7 @@ class ShiftRequestList(ShiftList):
 
     default_columns = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Requested Shift"), "shift_id"),
         (_("Previous/Current Shift"), "previous_shift_id"),
         (_("Requested Date"), "requested_date"),
@@ -167,6 +169,7 @@ class ShiftRequestList(ShiftList):
 
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Requested Shift"), "shift_id__employee_shift"),
         (_("Previous/Current Shift"), "previous_shift_id__employee_shift"),
         (_("Requested Date"), "requested_date"),

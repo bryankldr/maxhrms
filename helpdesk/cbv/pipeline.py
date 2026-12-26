@@ -305,6 +305,7 @@ class TicketListBase(MaxhrmsListView):
         (_("Ticket ID"), "get_ticket_id_col"),
         (_("Title"), "title"),
         (_("Owner"), "employee_id"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Type"), "ticket_type"),
         (_("Forward to"), "get_raised_on"),
         (_("Assigned to"), "get_assigned_to"),

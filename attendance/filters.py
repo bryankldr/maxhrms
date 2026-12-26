@@ -111,6 +111,14 @@ class AttendanceOverTimeFilter(MaxhrmsFilterSet):
         lookup_expr="icontains",
     )
 
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     class Meta:
         """
         Meta class to add additional options
@@ -135,6 +143,12 @@ class AttendanceOverTimeFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for field in self.form.fields.keys():
             self.form.fields[field].widget.attrs["id"] = f"{uuid.uuid4()}"
 
@@ -185,7 +199,22 @@ class LateComeEarlyOutFilter(MaxhrmsFilterSet):
     # see EmployeeFilter.ajax_fields for the full explanation) -- mirrors
     # AttendanceFilters.ajax_fields, keys prefixed "late-" so they don't
     # collide with the other Attendance FilterSets' ajax-choices keys.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "late-early-out-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "late-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -419,6 +448,12 @@ class LateComeEarlyOutFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for field in self.form.fields.keys():
             self.form.fields[field].widget.attrs["id"] = f"{uuid.uuid4()}"
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
@@ -490,7 +525,22 @@ class AttendanceActivityFilter(MaxhrmsFilterSet):
     # employee_work_info__* paths, since AttendanceActivity also has an
     # employee_id FK), keys prefixed "activity-" so they don't collide
     # with AttendanceFilters' own ajax-choices endpoint keys.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "attendance-activity-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "activity-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -650,6 +700,12 @@ class AttendanceActivityFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for field in self.form.fields.keys():
             self.form.fields[field].widget.attrs["id"] = f"{uuid.uuid4()}"
 
@@ -678,6 +734,13 @@ class AttendanceFilters(MaxhrmsFilterSet):
     employee_id = django_filters.ModelMultipleChoiceFilter(
         queryset=Employee.objects.all(),
         widget=forms.SelectMultiple(),
+    )
+    # Snapshot of the branch/site where the attendance was recorded (set at
+    # punch time). Single-select; rendered through ajax_fields below.
+    branch = django_filters.ModelChoiceFilter(
+        queryset=Branch.objects.all(),
+        field_name="branch",
+        label=_("Branch"),
     )
     # Dedicated comma-separated "Name or Badge ID" search, alongside the
     # AJAX employee_id picker above rather than instead of it -- e.g.
@@ -766,7 +829,7 @@ class AttendanceFilters(MaxhrmsFilterSet):
             "search_fields": ["department"],
             "placeholder": _("Select department..."),
         },
-        "employee_id__employee_work_info__branch_id": {
+        "branch": {
             "key": "attendance-branch",
             "queryset_fn": lambda request: Branch.objects.all(),
             "display_fn": lambda obj: obj.name,
@@ -1017,7 +1080,7 @@ class AttendanceFilters(MaxhrmsFilterSet):
             "id",
             "employee_id",
             "employee_id__employee_work_info__department_id",
-            "employee_id__employee_work_info__branch_id",
+            "branch",
             "employee_id__employee_work_info__company_id",
             "employee_id__employee_work_info__job_position_id",
             "employee_id__employee_work_info__location",
@@ -1053,6 +1116,13 @@ class AttendanceFilters(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter
+        # entirely rather than render an empty control.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for field in self.form.fields.keys():
             self.form.fields[field].widget.attrs["id"] = f"{uuid.uuid4()}"
 

@@ -58,6 +58,7 @@ class LeaveAllocationRequestList(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Leave Type"), "leave_type_id"),
         (_("Requested Days"), "requested_days"),
         (_("Created By"), "created_by__employee_get"),
@@ -73,6 +74,7 @@ class LeaveAllocationRequestList(MaxhrmsListView):
 
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Leave Type"), "leave_type_id__name"),
         (_("Requested Days"), "requested_days"),
         (_("Created By"), "created_by__get_full_name"),

@@ -63,6 +63,7 @@ class AttendanceActivityListView(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Attendance Date"), "attendance_date"),
         (_("In Date"), "clock_in_date"),
         (_("Check In"), "clock_in"),
@@ -84,6 +85,7 @@ class AttendanceActivityListView(MaxhrmsListView):
                 """
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Attendance Date"), "attendance_date"),
         (_("Check In"), "clock_in"),
         (_("In Date"), "clock_in_date"),

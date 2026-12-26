@@ -31,6 +31,12 @@
                         </div>
                     </div>
                     <div class="col-sm-12 col-md-12 col-lg-12">
+                      <div class="oh-input-group">
+                        <label class="oh-label">{% trans "Branch" %}</label>
+                        {{ form.branch }}
+                      </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-12">
                         <div class="oh-input-group">
                             <label class="oh-label" for="{{form.assigned_to.id_for_label}}">{% trans "Assigned to" %}</label>
                             {{form.assigned_to}}

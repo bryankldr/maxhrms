@@ -1,6 +1,7 @@
 from datetime import date as _date
 
 import django_filters
+from base.models import Branch
 from django import forms
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
@@ -247,7 +248,22 @@ class TimeSheetFilter(MaxhrmsFilterSet):
     search = django_filters.CharFilter(method="filter_by_employee")
 
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "timesheet-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "project_id": {
             "key": "timesheet-project",
             "queryset_fn": lambda request: Project.objects.filter(is_active=True),

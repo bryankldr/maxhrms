@@ -17,6 +17,7 @@ from django.utils.translation import gettext_lazy as _
 
 from base.filters import FilterSet
 from base.models import (
+    Branch,
     Company,
     Department,
     EmployeeShift,
@@ -99,7 +100,22 @@ class ContractFilter(MaxhrmsFilterSet):
     # declared directly on the Contract model itself (not traversed via
     # employee_id__employee_work_info__...), unlike most other filters in
     # this rollout.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "contract-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "contract-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -187,6 +203,12 @@ class ContractFilter(MaxhrmsFilterSet):
             data = QueryDict(mutable=True)
             data.setlist("contract_status", ["active", "draft"])
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for field in self.form.fields.keys():
             self.form.fields[field].widget.attrs["id"] = f"{uuid.uuid4()}"
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
@@ -438,6 +460,13 @@ class PayslipFilter(MaxhrmsFilterSet):
     name_or_badge = django_filters.CharFilter(
         method="filter_name_or_badge", label=_("Name or Badge ID")
     )
+    # Employee's assigned branch — lets a multi-branch company recap payroll
+    # per site. Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
 
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- Employee is opted into an AJAX-searched combobox instead of a
@@ -449,6 +478,13 @@ class PayslipFilter(MaxhrmsFilterSet):
             "display_fn": lambda obj: obj.get_full_name(),
             "search_fields": ["employee_first_name", "employee_last_name", "badge_id"],
             "placeholder": _("Search employee..."),
+        },
+        "branch": {
+            "key": "payslip-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
         },
     }
 
@@ -636,6 +672,12 @@ class PayslipFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         for field in self.form.fields.keys():
             self.form.fields[field].widget.attrs["id"] = f"{uuid.uuid4()}"
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
@@ -677,7 +719,22 @@ class LoanAccountFilter(MaxhrmsFilterSet):
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- every model/queryset-backed field in the modern filter panel opts
     # in here instead of pre-rendering its whole queryset as <option> tags.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "loan-account-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "loan-account-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -800,6 +857,12 @@ class LoanAccountFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
             "e.g. John, PEP01, PEP02"
         )
@@ -832,7 +895,22 @@ class ReimbursementFilter(MaxhrmsFilterSet):
     # MaxhrmsFilterSet.ajax_fields (generic AJAX-loaded combobox mechanism)
     # -- every model/queryset-backed field in the modern filter panel opts
     # in here instead of pre-rendering its whole queryset as <option> tags.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "reimbursement-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "reimbursement-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -946,6 +1024,12 @@ class ReimbursementFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
             "e.g. John, PEP01, PEP02"
         )
@@ -1132,7 +1216,22 @@ class PayAdjustmentFilter(MaxhrmsFilterSet):
     )
     # The pickers load their options as you type instead of rendering every one, as on the
     # Employee list; each is a field of the employee's work info.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "pay-adjustment-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "approved_by": {
             "key": "pay-adjustment-confirmed-by",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -1202,6 +1301,12 @@ class PayAdjustmentFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         self.form.fields["approved_by"].label = _("Confirmed By")
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
             "e.g. John, PEP01, PEP02"

@@ -553,3 +553,18 @@ def first_day_of_week(request):
     start the week on the same day as the server-side filters.
     """
     return {"first_day_of_week": _first_day_of_week()}
+
+
+def has_branches(request):
+    """
+    Whether the current company scope has any branches. Branch is optional:
+    a single-location company has none, and branch filters/charts/columns
+    should hide themselves rather than render empty controls.
+    """
+    from base.models import Branch
+
+    try:
+        exists = Branch.objects.exists()
+    except Exception:
+        exists = False
+    return {"has_branches": exists}

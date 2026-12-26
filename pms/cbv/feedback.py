@@ -74,6 +74,7 @@ class FeedbackListView(MaxhrmsListView):
     filter_class = FeedbackFilter
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Title"), "review_cycle"),
         (_("Status"), "custom_status_style"),
         (_("Start Date"), "start_date"),
@@ -98,6 +99,7 @@ class FeedbackListView(MaxhrmsListView):
 
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Status"), "custom_status_style"),
         (_("Title"), "review_cycle"),
         (_("Start Date"), "start_date"),

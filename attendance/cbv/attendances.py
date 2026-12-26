@@ -87,6 +87,7 @@ class AttendancesListView(MaxhrmsListView):
         (_("Check-Out"), "attendance_clock_out"),
         (_("Out Date"), "attendance_clock_out_date"),
         (_("Shift"), "shift_id"),
+        (_("Branch"), "branch"),
         (_("Work Type"), "work_type_id"),
         (_("Min Hour"), "minimum_hour"),
         (_("At Work"), "attendance_worked_hour"),
@@ -99,6 +100,7 @@ class AttendancesListView(MaxhrmsListView):
         (_("Check-In"), "attendance_clock_in"),
         (_("Check-Out"), "attendance_clock_out"),
         (_("Shift"), "shift_id"),
+        (_("Branch"), "branch"),
         (_("At Work"), "attendance_worked_hour"),
     ]
     sortby_mapping = [
@@ -110,6 +112,7 @@ class AttendancesListView(MaxhrmsListView):
         (_("Check-Out"), "attendance_clock_out"),
         (_("Out Date"), "attendance_clock_out_date"),
         (_("Shift"), "shift_id__employee_shift"),
+        (_("Branch"), "branch__name"),
         (_("Work Type"), "work_type_id__work_type"),
         (_("Min Hour"), "minimum_hour"),
         (_("At Work"), "attendance_worked_hour"),
@@ -138,6 +141,7 @@ class AttendancesListView(MaxhrmsListView):
             _("Employment Type"),
         ),
         ("employee_id__employee_work_info__company_id", _("Company")),
+        ("branch", _("Branch")),
     ]
 
     show_quick_date_filters = True

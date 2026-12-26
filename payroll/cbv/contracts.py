@@ -72,6 +72,7 @@ class ContractsList(MaxhrmsListView):
     columns = [
         (_("Contract"), "contract_name"),
         (_("Employee"), "employee_id"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Start Date"), "contract_start_date"),
         (_("End Date"), "contract_end_date"),
         (_("Wage Type"), "get_wage_type_display"),
@@ -90,6 +91,7 @@ class ContractsList(MaxhrmsListView):
     sortby_mapping = [
         (_("Contract"), "contract_name"),
         (_("Employee"), "employee_id__get_full_name"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Start Date"), "contract_start_date"),
         (_("End Date"), "contract_end_date"),
         (_("Contract wage"), "wage"),

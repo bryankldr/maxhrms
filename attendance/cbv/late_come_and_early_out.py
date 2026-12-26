@@ -86,6 +86,7 @@ class LateComeAndEarlyOutList(MaxhrmsListView):
     filter_class = LateComeEarlyOutFilter
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Type"), "get_type"),
         (_("Attendance Date"), "attendance_id__attendance_date"),
         (_("Check-In"), "attendance_id__attendance_clock_in"),
@@ -99,6 +100,7 @@ class LateComeAndEarlyOutList(MaxhrmsListView):
 
     default_columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
         (_("Type"), "get_type"),
         (_("Attendance Date"), "attendance_id__attendance_date"),
         (_("Check-In"), "attendance_id__attendance_clock_in"),
@@ -109,6 +111,7 @@ class LateComeAndEarlyOutList(MaxhrmsListView):
 
     sortby_mapping = [
         (_("Employee"), "employee_id__get_full_name", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id__name"),
         (_("Type"), "get_type"),
         (_("Attendance Date"), "attendance_id__attendance_date"),
         (_("Check-In"), "attendance_id__attendance_clock_in"),

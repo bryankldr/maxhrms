@@ -131,6 +131,7 @@ class DasboardObjectivesRisk(MaxhrmsListView):
 
     columns = [
         (_("Employee"), "employee_id", "employee_id__get_avatar"),
+        (_("Branch"), "employee_id__employee_work_info__branch_id"),
     ]
 
     row_attrs = """

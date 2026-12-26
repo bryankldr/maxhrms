@@ -16,7 +16,7 @@ from django_filters import CharFilter
 
 # from attendance.models import Attendance
 from accessibility.methods import check_is_accessible
-from base.methods import filtersubordinatesemployeemodel
+from base.methods import company_has_branches, filtersubordinatesemployeemodel
 from base.models import (
     Branch,
     Company,
@@ -74,6 +74,19 @@ class EmployeeFilter(MaxhrmsFilterSet):
     exited_till = django_filters.DateFilter(
         method="filter_exited", label=_("Exited till")
     )
+
+    def filter_branch(self, queryset, name, value):
+        """
+        Match employees whose primary branch OR any additional branch is in
+        the selected set — a multi-site employee shows under each of their
+        branches rather than only their primary one.
+        """
+        if not value:
+            return queryset
+        return queryset.filter(
+            Q(employee_work_info__branch_id__in=value)
+            | Q(employee_work_info__additional_branches__in=value)
+        ).distinct()
 
     def filter_exited(self, queryset, name, value):
         # Both ends arrive together; the first call does the work.
@@ -211,6 +224,7 @@ class EmployeeFilter(MaxhrmsFilterSet):
         field_name="employee_work_info__branch_id",
         queryset=Branch.objects.all(),
         label=_("Branch"),
+        method="filter_branch",
     )
     employee_work_info__job_position_id = django_filters.ModelMultipleChoiceFilter(
         field_name="employee_work_info__job_position_id",
@@ -494,6 +508,11 @@ class EmployeeFilter(MaxhrmsFilterSet):
         # is exactly why that base __init__ builds this fresh per
         # request instead of it being a class-level constant.
         super().__init__(*args, **kwargs)
+        # Single-location companies have no branches — hide the branch filter
+        # entirely rather than render an empty control.
+        if not company_has_branches():
+            self.filters.pop("employee_work_info__branch_id", None)
+            self.form.fields.pop("employee_work_info__branch_id", None)
         self._apply_ajax_selects()
 
     def _build_custom_filter_fields(self):
@@ -793,7 +812,22 @@ class DocumentRequestFilter(MaxhrmsFilterSet):
     # is naturally small (the fixed set of document-request "types" a
     # company has configured, e.g. "Upload Passport"), not a scale
     # concern the way Employee is.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "document-request-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "document-request-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -882,6 +916,12 @@ class DocumentRequestFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
             "e.g. John, PEP01, PEP02"
         )
@@ -990,7 +1030,22 @@ class DisciplinaryActionFilter(MaxhrmsFilterSet):
     # (Actiontype) is left as a classic select -- its option list is
     # naturally small (the fixed set of disciplinary action types a
     # company has configured), not a scale concern the way Employee is.
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_id__employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
+
     ajax_fields = {
+        "branch": {
+            "key": "disciplinary-action-branch",
+            "queryset_fn": lambda request: Branch.objects.all(),
+            "display_fn": lambda obj: obj.name,
+            "search_fields": ["name"],
+            "placeholder": _("Select branch..."),
+        },
         "employee_id": {
             "key": "disciplinary-action-employee",
             "queryset_fn": lambda request: Employee.objects.filter(is_active=True),
@@ -1070,6 +1125,12 @@ class DisciplinaryActionFilter(MaxhrmsFilterSet):
 
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data=data, queryset=queryset, request=request, prefix=prefix)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         self.form.fields["name_or_badge"].widget.attrs["placeholder"] = _(
             "e.g. John, PEP01, PEP02"
         )
@@ -1165,6 +1226,14 @@ class EmployeeWorkInformationFilter(MaxhrmsFilterSet):
 
     search = django_filters.CharFilter(
         field_name="employee_id__employee_first_name", lookup_expr="icontains"
+    )
+
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
     )
 
     class Meta:

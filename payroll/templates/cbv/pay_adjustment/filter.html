@@ -91,6 +91,12 @@ Advanced section, the shared "+ Add filter" builder: amount, pay date, confirmed
         </div>
         <div class="col-sm-12">
           <div class="oh-input-group">
+            <label class="oh-label">{% trans "Branch" %}</label>
+            {{ form.branch }}
+          </div>
+        </div>
+        <div class="col-sm-12">
+          <div class="oh-input-group">
             <label class="oh-label">{% trans "Job Position" %}</label>
             {{ form.employee_id__employee_work_info__job_position_id }}
           </div>

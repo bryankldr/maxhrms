@@ -5,6 +5,7 @@ accessibility/filters.py
 from functools import reduce
 
 import django_filters
+from base.models import Branch
 from django.contrib.auth.models import Permission
 from django.db.models import Q
 from django.template.loader import render_to_string
@@ -39,6 +40,12 @@ class AccessibilityFilter(MaxhrmsFilterSet):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Single-location companies have no branches — hide the branch filter.
+        from base.methods import company_has_branches
+
+        if not company_has_branches():
+            self.filters.pop("branch", None)
+            self.form.fields.pop("branch", None)
         self.form.structured = _filter_form_structured(self.form)
 
     pk = django_filters.ModelMultipleChoiceFilter(
@@ -68,6 +75,14 @@ class AccessibilityFilter(MaxhrmsFilterSet):
         "employee_user_id__groups": _("Groups"),
         "employee_user_id__user_permissions": _("Permissions"),
     }
+
+    # Employee's assigned branch — multi-branch companies can recap per site.
+    # Hidden automatically when the company has no branches.
+    branch = django_filters.ModelChoiceFilter(
+        field_name="employee_work_info__branch_id",
+        queryset=Branch.objects.all(),
+        label=_("Branch"),
+    )
 
     class Meta:
         """
