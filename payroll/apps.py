@@ -36,6 +36,11 @@ class PayrollConfig(AppConfig):
         from django.db.models.signals import post_migrate
 
         post_migrate.connect(seed_system_components, sender=self)
+        # Indonesia is this product's home jurisdiction, so its PPh21 pack is
+        # seeded on install rather than left for an admin to find in the picker.
+        # Idempotent on the filing-status name: a no-op once it exists, and it
+        # never overwrites an admin's edits. See payroll/tax_packs.py.
+        post_migrate.connect(seed_indonesia_tax_pack, sender=self)
         return ready
 
 
@@ -56,3 +61,20 @@ def seed_system_components(sender, **kwargs):
         logging.getLogger(__name__).info(
             "Created %s standard payroll component(s)", len(created)
         )
+
+
+def seed_indonesia_tax_pack(sender, **kwargs):
+    """Load the Indonesia PPh21 tax pack so a fresh install already has it."""
+    import logging
+
+    try:
+        from payroll.tax_packs import load_tax_packs
+
+        created = load_tax_packs(keys=["id_pph21"])
+    except Exception:  # a partially migrated database, say
+        logging.getLogger(__name__).exception(
+            "Could not seed the Indonesia tax pack"
+        )
+        return
+    if created:
+        logging.getLogger(__name__).info("Created the Indonesia tax pack")

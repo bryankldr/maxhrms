@@ -129,19 +129,24 @@ class ContractForm(ModelForm):
         self.fields["employee_id"].widget.attrs.update(
             {"onchange": "contractInitial(this)"}
         )
+        # type="date" inputs only accept ISO YYYY-MM-DD; without an explicit
+        # format the widget renders the localized DD-MM-YYYY and the browser
+        # shows the field empty even though the instance has a value.
         self.fields["contract_start_date"].widget = widgets.DateInput(
             attrs={
                 "type": "date",
                 "class": "oh-input w-100",
                 "placeholder": "Select a date",
-            }
+            },
+            format="%Y-%m-%d",
         )
         self.fields["contract_end_date"].widget = widgets.DateInput(
             attrs={
                 "type": "date",
                 "class": "oh-input w-100",
                 "placeholder": "Select a date",
-            }
+            },
+            format="%Y-%m-%d",
         )
         self.fields["contract_status"].widget.attrs.update(
             {

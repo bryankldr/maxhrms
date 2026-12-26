@@ -152,6 +152,33 @@ TAX_PACKS = [
         ],
     },
     {
+        "key": "id_pph21",
+        "country": _("Indonesia"),
+        # The year in the name IS the version. load_tax_packs keys filing
+        # statuses on this exact name, so when the law changes, bumping it
+        # (e.g. "UU HPP 2022" -> "UU HPP 2026") creates a NEW filing status and
+        # leaves the old one intact for contracts and payslips that still
+        # reference it -- rather than silently rewriting the rules under them.
+        "name": "Indonesia — PPh21 Pasal 17 (UU HPP 2022)",
+        "based_on": "taxable_gross_pay",
+        "description": _(
+            "Pajak Penghasilan Pasal 17 UU HPP (berlaku sejak 2022): bracket "
+            "progresif 5%/15%/25%/30%/35% atas penghasilan neto setahun. PTKP "
+            "TK/0 sebesar 54.000.000 diperlakukan sebagai standard deduction. "
+            "Status PTKP lain (TK/1, K/0, dst) menyesuaikan standard deduction "
+            "dengan nilai PTKP masing-masing. Engine menganualisasi gaji "
+            "bulanan lalu membagi kembali per periode."
+        ),
+        "standard_deduction": 54000000,
+        "slabs": [
+            (0, 60000000, 5),
+            (60000000, 250000000, 15),
+            (250000000, 4500000000, 25),
+            (4500000000, 50000000000, 30),
+            (50000000000, None, 35),
+        ],
+    },
+    {
         "key": "flat_10",
         "country": _("Generic"),
         "name": "Flat 10%",
