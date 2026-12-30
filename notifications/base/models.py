@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 # pylint: disable=too-many-lines
+import logging
+
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.contrib.contenttypes.fields import GenericForeignKey  # noqa
 from django.contrib.contenttypes.models import ContentType
@@ -20,6 +23,8 @@ from notifications.signals import notify
 from notifications.utils import id2slug
 
 EXTRA_DATA = notifications_settings.get_config()["USE_JSONFIELD"]
+
+logger = logging.getLogger(__name__)
 
 
 def is_soft_delete():
@@ -349,49 +354,88 @@ def notify_handler(verb, **kwargs):
 
     # Check if User or Group
     if isinstance(recipient, Group):
-        recipients = recipient.user_set.all()
-    elif isinstance(recipient, (QuerySet, list)):
-        recipients = recipient
+        recipients = list(recipient.user_set.all())
+    elif isinstance(recipient, (QuerySet, list, tuple, set)):
+        recipients = list(recipient)
     else:
         recipients = [recipient]
 
+    # Normalise every recipient into a user row. Call sites variously pass
+    # User instances, Employee rows (via ``employee_user_id``), raw pks, or
+    # None (e.g. a reporting manager without a login). Anything that cannot
+    # be resolved is dropped instead of aborting the whole broadcast — and
+    # the request that triggered it.
+    User = get_user_model()
+    resolved_recipients = []
+    for item in recipients:
+        if item is None or isinstance(item, User):
+            if item is not None:
+                resolved_recipients.append(item)
+            continue
+        linked_user = getattr(item, "employee_user_id", None)
+        if isinstance(linked_user, User):
+            resolved_recipients.append(linked_user)
+            continue
+        pk = linked_user if linked_user is not None else item
+        if isinstance(pk, (int, str)):
+            try:
+                resolved_recipients.append(User.objects.get(pk=pk))
+            except (User.DoesNotExist, ValueError, TypeError):
+                continue
+        # Anything else (unexpected type) is left for the per-recipient
+        # guard below to reject without killing the rest.
+
+    try:
+        actor_content_type = ContentType.objects.get_for_model(
+            actor, for_concrete_model=actor_for_concrete_model
+        )
+        actor_object_id = actor.pk
+    except Exception:
+        logger.exception("notify_handler: cannot resolve actor %r", actor)
+        return []
+
     new_notifications = []
 
-    for recipient in recipients:
-        newnotify = Notification(
-            recipient=recipient,
-            actor_content_type=ContentType.objects.get_for_model(
-                actor, for_concrete_model=actor_for_concrete_model
-            ),
-            actor_object_id=actor.pk,
-            verb=str(verb),
-            public=public,
-            description=description,
-            timestamp=timestamp,
-            level=level,
-        )
+    for recipient in resolved_recipients:
+        try:
+            newnotify = Notification(
+                recipient=recipient,
+                actor_content_type=actor_content_type,
+                actor_object_id=actor_object_id,
+                verb=str(verb),
+                public=public,
+                description=description,
+                timestamp=timestamp,
+                level=level,
+            )
 
-        # Set optional objects
-        for obj, opt in optional_objs:
-            if obj is not None:
-                for_concrete_model = kwargs.pop(f"{opt}_for_concrete_model", True)
-                setattr(newnotify, "%s_object_id" % opt, obj.pk)
-                setattr(
-                    newnotify,
-                    "%s_content_type" % opt,
-                    ContentType.objects.get_for_model(
-                        obj, for_concrete_model=for_concrete_model
-                    ),
-                )
+            # Set optional objects
+            for obj, opt in optional_objs:
+                if obj is not None:
+                    for_concrete_model = kwargs.pop(f"{opt}_for_concrete_model", True)
+                    setattr(newnotify, "%s_object_id" % opt, obj.pk)
+                    setattr(
+                        newnotify,
+                        "%s_content_type" % opt,
+                        ContentType.objects.get_for_model(
+                            obj, for_concrete_model=for_concrete_model
+                        ),
+                    )
 
-        if kwargs and EXTRA_DATA:
-            # set kwargs as model column if available
-            for key in list(kwargs.keys()):
-                if hasattr(newnotify, key):
-                    setattr(newnotify, key, kwargs.pop(key))
-            newnotify.data = kwargs
-        newnotify.save()
-        new_notifications.append(newnotify)
+            if kwargs and EXTRA_DATA:
+                # set kwargs as model column if available
+                for key in list(kwargs.keys()):
+                    if hasattr(newnotify, key):
+                        setattr(newnotify, key, kwargs.pop(key))
+                newnotify.data = kwargs
+            newnotify.save()
+            new_notifications.append(newnotify)
+        except Exception:
+            logger.exception(
+                "notify_handler: failed to notify recipient %r (verb=%r)",
+                recipient,
+                verb,
+            )
 
     return new_notifications
 

@@ -32,6 +32,30 @@ date and open a fresh Unreleased above it.
 ### Security      — vulnerabilities fixed; link the advisory and credit the reporter
 -->
 
+### Fixed
+
+- Notification dropdown and "all notifications" page returned HTTP 500
+  (`NameError: gettext`) because `Notification.get_translated_verb()` used
+  `gettext` without importing it; the unread badge kept counting while the
+  list rendered empty.
+- `get_translated_verb()` now falls back to the raw verb when `verb_params`
+  are missing or do not match the placeholders, so one malformed notification
+  can no longer break the whole list (web theme templates and the mobile API
+  serializer both use it).
+- `notify_handler` now resolves Employee rows, raw user pks and drops
+  `None` recipients instead of raising, and isolates per-recipient failures
+  so a single bad recipient cannot abort a broadcast or fail the triggering
+  request.
+- WhatsApp notify receiver no longer requires `redirect` and is wrapped in
+  error handling; `notify.send()` calls without a `redirect` (e.g. rejected
+  helpdesk ticket claims) previously raised `TypeError`.
+- Helpdesk ticket-claim rejection notification now includes a `redirect` to
+  the ticket detail page.
+- Mobile notification API (`/api/v1/notifications/`): `list/<type>` with an
+  unknown type raised `UnboundLocalError` (HTTP 500) and now returns 404;
+  `list/all` no longer returns soft-deleted notifications; marking read or
+  deleting a missing/foreign notification id returns 404 instead of 500.
+
 ## [2.4.0] — 2026-11-10
 
 Payroll and recruitment release. It adds Arrears & Recovery entries, a much faster payslip

@@ -50,11 +50,20 @@ class Notification(AbstractNotification):
         return naturaltime(self.timestamp)
 
     def get_translated_verb(self):
+        from django.utils.translation import gettext
+
+        text = gettext(str(self.verb))
         params = translate_notification_params(
             (self.data or {}).get("verb_params") or {}
         )
-        text = gettext(self.verb)
-        return text % params if params else text
+        if not params:
+            return text
+        try:
+            return text % params
+        except (TypeError, ValueError, KeyError):
+            # A verb with placeholders but missing/mismatched verb_params must
+            # never break rendering of the whole notification list.
+            return text
 
 
 class DeviceToken(models.Model):

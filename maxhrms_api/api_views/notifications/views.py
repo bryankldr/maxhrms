@@ -14,9 +14,16 @@ class NotificationView(APIView):
 
     def get(self, request, type):
         if type == "all":
-            queryset = request.user.notifications.all()
+            # SOFT_DELETE keeps deleted rows in the table; the manager's
+            # all() does not filter them, so exclude them explicitly or the
+            # mobile inbox keeps showing notifications the user deleted.
+            queryset = request.user.notifications.filter(deleted=False)
         elif type == "unread":
             queryset = request.user.notifications.unread()
+        else:
+            return Response(
+                {"detail": "Unknown notification type."}, status=404
+            )
 
         pagination = MaxhrmsPageNumberPagination()
         page = pagination.paginate_queryset(queryset, request)
@@ -28,13 +35,17 @@ class NotificationReadDelView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request, id):
-        obj = request.user.notifications.filter(id=id).first()
+        obj = request.user.notifications.filter(id=id, deleted=False).first()
+        if obj is None:
+            return Response({"detail": "Not found."}, status=404)
         obj.mark_as_read()
         serializer = NotificationSerializer(obj)
         return Response(serializer.data, status=200)
 
     def delete(self, request, id):
-        obj = request.user.notifications.filter(id=id).first()
+        obj = request.user.notifications.filter(id=id, deleted=False).first()
+        if obj is None:
+            return Response({"detail": "Not found."}, status=404)
         obj.deleted = True
         obj.save()
         return Response({"status": "deleted"}, status=200)

@@ -1598,6 +1598,7 @@ def approve_claim_request(request, req_id):
                 ),
                 verb_params={"ticket": str(ticket)},
                 icon="infinite",
+                redirect=reverse("ticket-detail", kwargs={"ticket_id": ticket.id}),
             )
     ticket.save()
     claim_request.is_approved = approve

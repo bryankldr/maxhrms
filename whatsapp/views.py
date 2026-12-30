@@ -415,22 +415,25 @@ def send_notification_task(request, recipient, verb, verb_params, redirect, icon
 
 @receiver(notify)
 def send_notification_on_whatsapp(
-    sender, recipient, verb, redirect, icon=None, verb_params=None, **kwargs
+    sender, recipient, verb, redirect=None, icon=None, verb_params=None, **kwargs
 ):
     """
     Send notification on whatspp
     """
 
-    if not IntegrationApps.objects.filter(
-        app_label="whatsapp", is_enabled=True
-    ).exists():
-        return
-    request = getattr(_thread_locals, "request", None)
-    thread = threading.Thread(
-        target=send_notification_task,
-        args=(request, recipient, verb, verb_params, redirect, icon),
-    )
-    thread.start()
+    try:
+        if not IntegrationApps.objects.filter(
+            app_label="whatsapp", is_enabled=True
+        ).exists():
+            return
+        request = getattr(_thread_locals, "request", None)
+        thread = threading.Thread(
+            target=send_notification_task,
+            args=(request, recipient, verb, verb_params, redirect, icon),
+        )
+        thread.start()
+    except Exception:
+        logger.exception("WhatsApp notify receiver failed")
 
 
 def send_announcement_task(instance, request):

@@ -35,6 +35,10 @@ SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = env("CSRF_TRUSTED_ORIGINS")
+# Trust X-Forwarded-Proto from the reverse proxy (Cloudflare Tunnel / nginx)
+# so build_absolute_uri() emits https:// for the public domain. Inert when the
+# header is absent (direct LAN access).
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 MAXHRMS_ENV = env("MAXHRMS_ENV", default="")
 
 # --- License activation (offline Ed25519-signed keys) ---
