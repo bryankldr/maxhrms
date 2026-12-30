@@ -14,14 +14,15 @@ screen needs an aggregate, it gets its own, so each one stays readable and
 cheap.
 """
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from django.apps import apps
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from attendance.models import Attendance, AttendanceActivity
+from attendance.models import Attendance, AttendanceActivity, AttendanceLateComeEarlyOut
+from employee.models import EmployeeWorkInformation
 from maxhrms_api.api_methods.base.announcements import announcements_for
 from maxhrms_api.api_methods.base.capabilities import build_capabilities
 
@@ -324,3 +325,161 @@ class MobileHomeAPIView(APIView):
             },
             status=200,
         )
+
+
+class MobileTeamAPIView(APIView):
+    """
+    Screen-shaped aggregate for the manager "Team" screen.
+
+    The client previously assembled this from four resource endpoints
+    (work-information, directory, attendance, leave) and only showed
+    present/on-leave/not-in plus a raw clock-in time. Managers also need the
+    exceptions -- late arrival, early departure, overtime -- which live in
+    AttendanceLateComeEarlyOut and Attendance.overtime_second, neither of
+    which the attendance list serializer exposes. This returns exactly what
+    the screen draws, computed once server-side so the flags agree with
+    Horilla's own late/early records rather than a client re-derivation.
+
+    State rule mirrors the old client build: a clock-in wins over leave
+    (someone in on a leave day is, for today, in).
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    _STATE_ORDER = {"checked_in": 0, "on_leave": 1, "not_in": 2}
+
+    def get(self, request):
+        employee = getattr(request.user, "employee_get", None)
+        if employee is None:
+            return Response({"members": [], "week": []}, status=200)
+
+        today = date.today()
+        monday = today - timedelta(days=today.weekday())
+        week_end = monday + timedelta(days=6)
+
+        # Direct reports: work-info rows whose reporting manager is me.
+        reports = list(
+            EmployeeWorkInformation.objects.filter(
+                reporting_manager_id=employee
+            ).select_related("employee_id", "job_position_id")
+        )
+        report_ids = {wi.employee_id_id for wi in reports if wi.employee_id_id}
+        if not report_ids:
+            return Response({"members": [], "week": []}, status=200)
+
+        wi_by_emp = {wi.employee_id_id: wi for wi in reports}
+
+        # Today's attendance per report.
+        attendances = {
+            a.employee_id_id: a
+            for a in Attendance.objects.filter(
+                employee_id__in=report_ids, attendance_date=today
+            )
+        }
+
+        # Late / early-out flags for today's attendances (Horilla's records).
+        flags_by_attendance = {}
+        att_ids = [a.id for a in attendances.values()]
+        if att_ids:
+            for rec in AttendanceLateComeEarlyOut.objects.filter(
+                attendance_id__in=att_ids
+            ).values("attendance_id", "type"):
+                flags_by_attendance.setdefault(rec["attendance_id"], set()).add(
+                    rec["type"]
+                )
+
+        # Approved leave overlapping this week (Mon-Sun) for the reports.
+        leaves = []
+        if apps.is_installed("leave"):
+            LeaveRequest = apps.get_model("leave", "LeaveRequest")
+            for lr in (
+                LeaveRequest.objects.filter(
+                    status__in=["approved", "cancel_requested"],
+                    start_date__lte=week_end,
+                    end_date__gte=monday,
+                    employee_id__in=report_ids,
+                )
+                .select_related("employee_id", "leave_type_id")[:300]
+            ):
+                emp = lr.employee_id
+                if emp is None:
+                    continue
+                leaves.append(
+                    {
+                        "employee_id": emp.id,
+                        "name": emp.get_full_name(),
+                        "start": lr.start_date,
+                        "end": lr.end_date,
+                        "type": getattr(lr.leave_type_id, "leave_type", None),
+                    }
+                )
+
+        def _covers(leave, day):
+            return leave["start"] <= day <= leave["end"]
+
+        members = []
+        for emp_id in report_ids:
+            wi = wi_by_emp.get(emp_id)
+            emp = wi.employee_id if wi else None
+            att = attendances.get(emp_id)
+
+            clock_in = (
+                att.attendance_clock_in.strftime("%H:%M")
+                if att and att.attendance_clock_in
+                else None
+            )
+            flags = flags_by_attendance.get(att.id, set()) if att else set()
+            overtime_seconds = (att.overtime_second or 0) if att else 0
+
+            leave_today = next(
+                (
+                    l
+                    for l in leaves
+                    if l["employee_id"] == emp_id and _covers(l, today)
+                ),
+                None,
+            )
+
+            if clock_in:
+                state = "checked_in"
+            elif leave_today:
+                state = "on_leave"
+            else:
+                state = "not_in"
+
+            members.append(
+                {
+                    "id": emp_id,
+                    "name": emp.get_full_name() if emp else "",
+                    "job_position": (
+                        getattr(wi.job_position_id, "job_position", None)
+                        if wi
+                        else None
+                    ),
+                    "state": state,
+                    "clock_in": clock_in,
+                    "leave_type": leave_today["type"] if leave_today else None,
+                    "is_late": "late_come" in flags,
+                    "is_early_out": "early_out" in flags,
+                    "overtime_seconds": overtime_seconds,
+                }
+            )
+
+        members.sort(
+            key=lambda m: (self._STATE_ORDER[m["state"]], m["name"])
+        )
+
+        # Monday-Friday clash strip: names off each weekday.
+        week = []
+        for i in range(5):
+            day = monday + timedelta(days=i)
+            off = sorted(
+                {
+                    l["name"].split(" ")[0]
+                    for l in leaves
+                    if l["employee_id"] in report_ids and _covers(l, day)
+                }
+            )
+            week.append({"date": day.isoformat(), "off": off})
+
+        return Response({"members": members, "week": week}, status=200)
